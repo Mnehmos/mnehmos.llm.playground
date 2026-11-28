@@ -1,0 +1,67 @@
+{
+ "P04_Z12": {
+  "kernel_size_mod12": 6,
+  "statement_holds_for_mod12_codomain": true,
+  "unreduced_real_codomain_is_injective_hence_sufficient": true,
+  "correction": "Sufficiency depends on the representation's codomain: a periodic/phase code (reduction mod 12) inherits zero divisors; an unreduced real linear code of integer exponents with real rank 3 is injective. State the codomain."
+ },
+ "P04_C06_construction": {
+  "solvable_cases": 123,
+  "verified": 123,
+  "holds": true,
+  "note": "Valid whenever e_i is in the GF(2) column space of D; the count 391 is not re-verified here."
+ },
+ "P07_kron_rank": {
+  "ranks_for_13_5_0_active": [
+   156,
+   60,
+   0
+  ],
+  "expected": [
+   156,
+   60,
+   0
+  ],
+  "holds": true,
+  "caveat": "Rank of the outgoing-coefficient chart with incoming weights and activations fixed; not a whole-network or reachable-set statement."
+ },
+ "P08_margin": {
+  "violations_when_m_gt_2e": 0,
+  "holds": true,
+  "tight_at_equality": true
+ },
+ "P08_lipschitz_needs_invariance": {
+  "errors": [
+   0.001,
+   0.011,
+   0.111,
+   1.111,
+   11.111,
+   111.111,
+   1111.111,
+   11111.111
+  ],
+  "stated_bound": [
+   0.001,
+   0.002,
+   0.003,
+   0.004,
+   0.005,
+   0.006,
+   0.007,
+   0.008
+  ],
+  "bound_violated": true,
+  "correction": "Add: the implemented trajectory remains in the domain on which L_a and eps_a are certified (or use a global L)."
+ },
+ "P10_break_even": {
+  "holds": true,
+  "caveat": "Valid for deterministic per-call saving; with random savings use a registered probability or expectation; compare against the best alternative policy, not no-op."
+ },
+ "P12_attribution": {
+  "single_pair_false_improvement_rate": 0.505,
+  "winners_curse_mean_gain_same_set": 1.429,
+  "winners_curse_mean_gain_fresh_set": 0.03,
+  "correction": "J must be compared as distributions over each improver's internal randomness, with fresh, never-selected-on challenge families per generation and a registered replicate count."
+ }
+}
