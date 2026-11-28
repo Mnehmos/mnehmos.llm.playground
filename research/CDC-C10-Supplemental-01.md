@@ -1,0 +1,31 @@
+# CDC-C10 Supplemental-01: observation-driven control discovery
+
+Coordinator review only. Supplements PR #46, not a replacement. No persistent promotion.
+
+- Verified all 268 C10 and 1,503 C09 manifest entries and four original B07 weights. Reviewed B08 report and newly accessible A11 report (including completed fourth A10 continuation). A10/B08/A11 new binaries unavailable; no substituted states.
+- Generic bounded controller enumeration, without target-specific completed expressions: 7,800 state/guard/update candidates, 3,711 terminating; 2,000 branch candidates, 458 terminating; 100,328 joint output candidates after intermediate dedup, 83,614 distinct joint tables. 3.702 CPU seconds. Supplied skeleton and fixed native grammar, external dispatch.
+- Actual C10 training-only records: all 24 division and 24 sort records identify unique joint loop signatures; 48/48 channels agree with prior C10 inferred full-domain signatures where both available. No historical reserved labels used.
+- Fresh discovery: 432 trajectories, 4,272 scalar observation slots. Loop random 24/72, disagreement 32/72 qualified. Division 6/8 vs 8/8; distance/count 8/8 both; GCD/zero 6/8 vs 8/8; sort 4/8 vs 8/8. Other five families abstain. Two-node straight-line comparator 0 qualified, excludes mux and recurrence. Zero accepted false positives in these sampled exams; no universal identifiability guarantee.
+- Actual four B07 endpoints, fp32 and fp64, four training-selected programs: 1,920/1,920 fresh synthetic held-out joint rows exact; 9,824 primitive-example calls and 848 native batch calls. Division 1,992 calls/480 rows (max37); distance/count 2,952/480; GCD/zero 4,272/480; sort 608/480. No weights changed. Novel bounded control synthesis, not autonomous learned control or new native primitive.
+- Division exact loop cost on full nonzero-divisor finite domain: 3 floor(x/y)+1, mean4.673, divisor1 mean19, x<y cost1. A11 reported quotient+shared composed remainder modeled3 calls, two direct outputs modeled2, guard+shared composition modeled mean2.5 under uniform. Do not infer matched CPU or complete lifecycle economics. Direct remainder qualifies 3/4 A11 parents according to report, not independently reexecuted.
+- Strict globally nonzero intermediate-divisor <=2-node closure (x=0..12,y=1..12): abs/sat1237, +quotient1376, +quotient/rem1509, +hypothetical half/parity/carry2385 semantic tables. Syntax visited20,996/25,552/30,508/55,096. 384 fresh trajectories, matched16 pair queries each, 1,536 decisions. Random vs disagreement qualification 7/48 vs8/48 quotient/rem; 17/48 vs24/48 hypothetical. New operators are modeled, not newly trained. More coverage and larger search space.
+- All78 C10 partition histories/598 rows reproduced. 126 new observer/action combinations,731 distinguishing words. Product repeat+abs+sat1873 states unchanged under all eight proposed transitions; swaps2197. Comparison1838->2041, saturation1797->2029, remainder1828->2028. Preserve jointly intended observers and transitions; cardinality not neural width. Zero divisor identity only analysis convention.
+- A11 reported recurrent-aware logit gauge retirement and B08 reported failure of output-null reuse reinforce prospective preservation. Propose shared quotient/remainder comparison on actual endpoints; GCD subtractive witness as cost comparator; no automatic dedicated GCD or half/carry allocation without workload and retention evidence. No model promotion.
+
+## Compact training-only executable program specifications
+
+Input domain x=0..12,y=1..12. Immutable register addresses 0=x,1=y,2=0,3=1,4=12. Comparison outputs 1/2/3 for less/equal/greater; guard_mask bits index comparison-1. Update [op,address,reverse], op5 native modular subtraction. Synchronous update. Branch action0 stop,1 r-=q,2 q-=r,5 swap,6 r=0. Optional zero-token stop external. swap true means return q,r. Counter maximum12 steps, branch24. All selected rows below ordinary observations, not examinations. Four selected training records (seed110101):
+```json
+{"division":{"program":{"kind":"counter","r_init":0,"guard_rhs":1,"guard_mask":6,"r_update":[5,1,0],"q_init":2,"q_update":[5,4,0],"swap":true},"observations":[[1,10,0,1],[9,5,1,4],[5,4,1,1],[6,1,6,0],[4,3,1,1],[4,9,0,4],[4,10,0,4],[1,2,0,1]],"cost_over_domain":729},"distance_count":{"program":{"kind":"counter","r_init":0,"guard_rhs":1,"guard_mask":4,"r_update":[5,3,0],"q_init":2,"q_update":[5,4,0],"swap":true},"observations":[[1,10,0,1],[9,5,4,5],[5,4,1,4],[6,1,5,1],[4,3,1,3],[4,9,0,4],[4,10,0,4],[1,2,0,1]],"cost_over_domain":1014},"gcd_zero":{"program":{"kind":"branch","zero_stop":true,"actions":[2,6,1],"swap":true},"observations":[[1,10,1,0],[9,5,1,0],[5,4,1,0],[6,1,1,0],[4,3,1,0],[4,9,1,0],[4,10,2,0],[1,2,1,0],[11,9,1,0],[5,12,1,0],[0,8,8,0],[11,2,1,0],[9,6,3,0],[4,6,2,0],[11,1,1,0]],"cost_over_domain":1336},"sort":{"program":{"kind":"branch","zero_stop":true,"actions":[0,0,5],"swap":false},"observations":[[1,10,1,10],[9,5,5,9],[5,4,4,5],[6,1,1,6],[4,8,4,8],[4,4,4,4],[0,8,0,8],[4,3,3,4],[4,9,4,9],[4,10,4,10],[1,2,1,2]],"cost_over_domain":210}}
+```
+
+## Evidence and blockers
+
+Library folder Computational Inductive Engineering/CDC/C10/Supplemental-01 created but quota rejected every artifact, including 9,997-byte training-only handoff. No prior records deleted. Full verified archives downloadable from research conversation. SHA256:
+- evidence.zip 6d665db9008702c3512ffc3205f6d559bf807bfa13c26f631c0bd77d0e156e7d
+- source-results.zip 307821b1d2eaf6bb0cb1d016d1b2e666d058d8ce7a59e61523493c0e0d15f861
+- handoff.zip 516848e000949b2292998c5f71427ddbb2f6ce43f6637d17d50e182e05321918
+- report.md 45cd27d8f55b3bd06769f569976671f718028cf735b2db47a33ee953a8d93919
+- SHA256SUMS (49 entries) 471ff4ddf729ba2a61eeb4d918ec84c6eceacef097a34dbfa7d1726d76366e93
+
+All filenames prefixed CDC-C10-Supplemental-01. Synthetic exam partitions independent from selection but same small mathematical domain as prior experiments; not historical official qualification. No exact FLOP match, no future usage estimate, no new native weights.
