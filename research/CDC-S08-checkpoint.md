@@ -1,0 +1,12 @@
+# CDC-S08 — Independent mathematical consolidation audit (partial)
+
+Coordinator review only; no promotion. Actual A11 native bytes unavailable; A11 report and hash manifest recovered. C10 PR #46 reviewed. B09 and S04–S07 unavailable. New experiments are constructed controls, not historical checkpoint replay.
+
+- Centered logit chart: rank(AWP)=rank(A)*12 in the outgoing coefficient Jacobian for 13 logits. 13 independent activation columns -> 156; positive-cone retirement -> 0; five supplied independent new-task columns -> 60. All eight constructed seed/precision cases agree. This is chart-specific, not an architectural rank.
+- Synthetic recurrent reset control: 606207/606208 decision agreements through horizons 32/128/1024; naive retirement 95220/606208. The single float32 failure is seed 81004, step 860, original margin 4.768e-7 becomes a tie after shift. Offset sweep 8/16/32/64: 0/0/1/1 disagreements in float32; all exact float64. Smaller gauge reduces rounding but reduces positivity margin. Negative-cone controls fail, as predicted.
+- Independent finite-lattice quotient and remainder constructions: 156/156 in explicit float32 and float64. Remainder uses 13 hinges plus affine bypass, excluding native gate cost. 10907-feature greedy dictionary fails; ten-unit LP status 4 is numerical failure, not an infeasibility proof. Eight Adam starts each at width 10/14/24, 3000 steps, best sampled 138/140/145 of 156; no exact result even at width 24 despite exact 13-hinge construction. No bound on A11 tight parent.
+- Formula-only mixed curricula: 303104/303104 nodes, 768/768 traces at 32/128/1024, float32/64 accumulator storage; primary quotient logits use NumPy wider arithmetic, explicitly matched dtype audited separately on whole lattice. Not native execution.
+- C10 cost example implies hypothetical break-even 34/419/1676 calls for extra acquisition costs 20/250/1000 ms. Not matched benchmarking or deployment reuse prediction. Account for full acquisition, retention, memory, verification, failures, execution.
+- No sealed exams used, original weights untouched. Actual A11 native reload and B09 integration remain blocked. Library rejected report and compact archive due to storage quota.
+
+Archive CDC-S08_partial_audit.zip SHA256: 07ac4e266a7b82d6387955302eac3dd9fb35343557064d26777cd4ded2daa3b5. Contains registered protocols, executable scripts, metrics, optimizer-bearing endpoints, negative results and file manifest; delivered in research conversation.
