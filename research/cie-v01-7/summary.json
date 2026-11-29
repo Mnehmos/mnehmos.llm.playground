@@ -1,0 +1,420 @@
+[
+  {
+    "origin": "T307",
+    "space": "cold",
+    "H": 22648,
+    "missing": [
+      5
+    ],
+    "costs": {
+      "5": 1
+    },
+    "candidateScans": 22648,
+    "groups": 14297,
+    "fullN": 22648,
+    "unique": 5946,
+    "abstainIfNoQueries": 16702,
+    "stats": {
+      "fixed": {
+        "queries": 16702,
+        "cost": 16702,
+        "fullQueries": 16702,
+        "fullCost": 16702,
+        "planningStates": 8351,
+        "planningTests": 16702,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "greedy": {
+        "queries": 16702,
+        "cost": 16702,
+        "fullQueries": 16702,
+        "fullCost": 16702,
+        "planningStates": 8351,
+        "planningTests": 16702,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "optimal": {
+        "queries": 16702,
+        "cost": 16702,
+        "fullQueries": 16702,
+        "fullCost": 16702,
+        "planningStates": 8351,
+        "planningTests": 16702,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "weighted": {
+        "queries": 16702,
+        "cost": 16702,
+        "fullQueries": 16702,
+        "fullCost": 16702,
+        "planningStates": 8351,
+        "planningTests": 16702,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      }
+    },
+    "implicit": {
+      "queryCount": 1,
+      "cost": 1,
+      "candidateScans": 0,
+      "uniqueInitially": 0,
+      "abstainIfNoQueries": 22648
+    }
+  },
+  {
+    "origin": "T307",
+    "space": "expanded",
+    "H": 32734,
+    "missing": [
+      5
+    ],
+    "costs": {
+      "5": 1
+    },
+    "candidateScans": 32734,
+    "groups": 14297,
+    "fullN": 28572,
+    "unique": 22,
+    "abstainIfNoQueries": 22626,
+    "stats": {
+      "fixed": {
+        "queries": 22626,
+        "cost": 22626,
+        "fullQueries": 28550,
+        "fullCost": 28550,
+        "planningStates": 14275,
+        "planningTests": 28550,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "greedy": {
+        "queries": 22626,
+        "cost": 22626,
+        "fullQueries": 28550,
+        "fullCost": 28550,
+        "planningStates": 14275,
+        "planningTests": 28550,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "optimal": {
+        "queries": 22626,
+        "cost": 22626,
+        "fullQueries": 28550,
+        "fullCost": 28550,
+        "planningStates": 14275,
+        "planningTests": 28550,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "weighted": {
+        "queries": 22626,
+        "cost": 22626,
+        "fullQueries": 28550,
+        "fullCost": 28550,
+        "planningStates": 14275,
+        "planningTests": 28550,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      }
+    },
+    "implicit": {
+      "queryCount": 1,
+      "cost": 1,
+      "candidateScans": 0,
+      "uniqueInitially": 0,
+      "abstainIfNoQueries": 22648
+    }
+  },
+  {
+    "origin": "H6301",
+    "space": "cold",
+    "H": 22648,
+    "missing": [
+      6,
+      11
+    ],
+    "costs": {
+      "6": 2,
+      "11": 2
+    },
+    "candidateScans": 22648,
+    "groups": 7984,
+    "fullN": 22648,
+    "unique": 1016,
+    "abstainIfNoQueries": 21632,
+    "stats": {
+      "fixed": {
+        "queries": 37024,
+        "cost": 74048,
+        "fullQueries": 37024,
+        "fullCost": 74048,
+        "planningStates": 14664,
+        "planningTests": 58656,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      },
+      "greedy": {
+        "queries": 37024,
+        "cost": 74048,
+        "fullQueries": 37024,
+        "fullCost": 74048,
+        "planningStates": 14664,
+        "planningTests": 58656,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      },
+      "optimal": {
+        "queries": 37024,
+        "cost": 74048,
+        "fullQueries": 37024,
+        "fullCost": 74048,
+        "planningStates": 22360,
+        "planningTests": 74048,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      },
+      "weighted": {
+        "queries": 37024,
+        "cost": 74048,
+        "fullQueries": 37024,
+        "fullCost": 74048,
+        "planningStates": 22360,
+        "planningTests": 74048,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      }
+    },
+    "implicit": {
+      "queryCount": 2,
+      "cost": 4,
+      "candidateScans": 0,
+      "uniqueInitially": 0,
+      "abstainIfNoQueries": 22648
+    }
+  },
+  {
+    "origin": "H6301",
+    "space": "expanded",
+    "H": 32734,
+    "missing": [
+      6,
+      11
+    ],
+    "costs": {
+      "6": 2,
+      "11": 2
+    },
+    "candidateScans": 32734,
+    "groups": 7984,
+    "fullN": 31907,
+    "unique": 0,
+    "abstainIfNoQueries": 22648,
+    "stats": {
+      "fixed": {
+        "queries": 45283,
+        "cost": 90566,
+        "fullQueries": 63785,
+        "fullCost": 127570,
+        "planningStates": 23923,
+        "planningTests": 95692,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      },
+      "greedy": {
+        "queries": 45283,
+        "cost": 90566,
+        "fullQueries": 63785,
+        "fullCost": 127570,
+        "planningStates": 23923,
+        "planningTests": 95692,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      },
+      "optimal": {
+        "queries": 45283,
+        "cost": 90566,
+        "fullQueries": 63785,
+        "fullCost": 127570,
+        "planningStates": 39862,
+        "planningTests": 127570,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      },
+      "weighted": {
+        "queries": 45283,
+        "cost": 90566,
+        "fullQueries": 63785,
+        "fullCost": 127570,
+        "planningStates": 39862,
+        "planningTests": 127570,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 2
+      }
+    },
+    "implicit": {
+      "queryCount": 2,
+      "cost": 4,
+      "candidateScans": 0,
+      "uniqueInitially": 0,
+      "abstainIfNoQueries": 22648
+    }
+  },
+  {
+    "origin": "P_C",
+    "space": "cold",
+    "H": 22648,
+    "missing": [
+      11
+    ],
+    "costs": {
+      "11": 2
+    },
+    "candidateScans": 22648,
+    "groups": 14240,
+    "fullN": 22648,
+    "unique": 5832,
+    "abstainIfNoQueries": 16816,
+    "stats": {
+      "fixed": {
+        "queries": 16816,
+        "cost": 33632,
+        "fullQueries": 16816,
+        "fullCost": 33632,
+        "planningStates": 8408,
+        "planningTests": 16816,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "greedy": {
+        "queries": 16816,
+        "cost": 33632,
+        "fullQueries": 16816,
+        "fullCost": 33632,
+        "planningStates": 8408,
+        "planningTests": 16816,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "optimal": {
+        "queries": 16816,
+        "cost": 33632,
+        "fullQueries": 16816,
+        "fullCost": 33632,
+        "planningStates": 8408,
+        "planningTests": 16816,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "weighted": {
+        "queries": 16816,
+        "cost": 33632,
+        "fullQueries": 16816,
+        "fullCost": 33632,
+        "planningStates": 8408,
+        "planningTests": 16816,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      }
+    },
+    "implicit": {
+      "queryCount": 1,
+      "cost": 2,
+      "candidateScans": 0,
+      "uniqueInitially": 0,
+      "abstainIfNoQueries": 22648
+    }
+  },
+  {
+    "origin": "P_C",
+    "space": "expanded",
+    "H": 32734,
+    "missing": [
+      11
+    ],
+    "costs": {
+      "11": 2
+    },
+    "candidateScans": 32734,
+    "groups": 14240,
+    "fullN": 28467,
+    "unique": 13,
+    "abstainIfNoQueries": 22635,
+    "stats": {
+      "fixed": {
+        "queries": 22635,
+        "cost": 45270,
+        "fullQueries": 28454,
+        "fullCost": 56908,
+        "planningStates": 14227,
+        "planningTests": 28454,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "greedy": {
+        "queries": 22635,
+        "cost": 45270,
+        "fullQueries": 28454,
+        "fullCost": 56908,
+        "planningStates": 14227,
+        "planningTests": 28454,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "optimal": {
+        "queries": 22635,
+        "cost": 45270,
+        "fullQueries": 28454,
+        "fullCost": 56908,
+        "planningStates": 14227,
+        "planningTests": 28454,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      },
+      "weighted": {
+        "queries": 22635,
+        "cost": 45270,
+        "fullQueries": 28454,
+        "fullCost": 56908,
+        "planningStates": 14227,
+        "planningTests": 28454,
+        "evaluations": 22648,
+        "wrong": 0,
+        "worst": 1
+      }
+    },
+    "implicit": {
+      "queryCount": 1,
+      "cost": 2,
+      "candidateScans": 0,
+      "uniqueInitially": 0,
+      "abstainIfNoQueries": 22648
+    }
+  }
+]
