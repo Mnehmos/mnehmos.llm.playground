@@ -94,6 +94,7 @@ def enumerate_pool(engine, a, b, m, max_size, on_new=None):
                     index[v] = (e, s, gen); ne.append(e); nt.append(T[q]); nv.append(v)
                     if on_new: on_new(e, v, s, gen)
         if ne: pool[s] = (ne, torch.stack(nt), nv)
+        engine.gen_at_size = getattr(engine, 'gen_at_size', {}); engine.gen_at_size[s] = gen
     return index, pool, gen
 
 
