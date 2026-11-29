@@ -1,0 +1,5951 @@
+{
+  "replay": 120,
+  "summary": [
+    {
+      "split": "held",
+      "k": 0,
+      "n": 96,
+      "accepted": 96,
+      "trueCertificates": 96,
+      "falseCertificates": 0,
+      "baseQueries": 390,
+      "additionalQueries": 0,
+      "expectedFalseCertificates": 0,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "held",
+      "k": 1,
+      "n": 96,
+      "accepted": 96,
+      "trueCertificates": 96,
+      "falseCertificates": 0,
+      "baseQueries": 390,
+      "additionalQueries": 96,
+      "expectedFalseCertificates": 0,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "held",
+      "k": 2,
+      "n": 96,
+      "accepted": 96,
+      "trueCertificates": 96,
+      "falseCertificates": 0,
+      "baseQueries": 390,
+      "additionalQueries": 192,
+      "expectedFalseCertificates": 0,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "held",
+      "k": 4,
+      "n": 96,
+      "accepted": 96,
+      "trueCertificates": 96,
+      "falseCertificates": 0,
+      "baseQueries": 390,
+      "additionalQueries": 384,
+      "expectedFalseCertificates": 0,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "held",
+      "k": 8,
+      "n": 96,
+      "accepted": 96,
+      "trueCertificates": 96,
+      "falseCertificates": 0,
+      "baseQueries": 390,
+      "additionalQueries": 768,
+      "expectedFalseCertificates": 0,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "OOD",
+      "k": 0,
+      "n": 24,
+      "accepted": 16,
+      "trueCertificates": 0,
+      "falseCertificates": 16,
+      "baseQueries": 86,
+      "additionalQueries": 0,
+      "expectedFalseCertificates": 16,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "OOD",
+      "k": 1,
+      "n": 24,
+      "accepted": 11,
+      "trueCertificates": 0,
+      "falseCertificates": 11,
+      "baseQueries": 86,
+      "additionalQueries": 16,
+      "expectedFalseCertificates": 8.90131782893657,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "OOD",
+      "k": 2,
+      "n": 24,
+      "accepted": 6,
+      "trueCertificates": 0,
+      "falseCertificates": 6,
+      "baseQueries": 86,
+      "additionalQueries": 27,
+      "expectedFalseCertificates": 6.173845011606315,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "OOD",
+      "k": 4,
+      "n": 24,
+      "accepted": 5,
+      "trueCertificates": 0,
+      "falseCertificates": 5,
+      "baseQueries": 86,
+      "additionalQueries": 38,
+      "expectedFalseCertificates": 3.4919318148711342,
+      "undetectableFalseCertificates": 0
+    },
+    {
+      "split": "OOD",
+      "k": 8,
+      "n": 24,
+      "accepted": 1,
+      "trueCertificates": 0,
+      "falseCertificates": 1,
+      "baseQueries": 86,
+      "additionalQueries": 52,
+      "expectedFalseCertificates": 1.533199256476775,
+      "undetectableFalseCertificates": 0
+    }
+  ],
+  "rows": [
+    {
+      "split": "held",
+      "seed": 1602000,
+      "baseQueries": 3,
+      "candidate": 120,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        35,
+        66,
+        126,
+        121,
+        113,
+        135,
+        164,
+        62
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602001,
+      "baseQueries": 2,
+      "candidate": 177,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        114,
+        91,
+        131,
+        53,
+        55,
+        161,
+        49,
+        93
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602002,
+      "baseQueries": 6,
+      "candidate": 163,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        160,
+        45,
+        84,
+        141,
+        17,
+        150,
+        14,
+        31
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602003,
+      "baseQueries": 3,
+      "candidate": 160,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        6,
+        136,
+        146,
+        22,
+        65,
+        48,
+        53,
+        125
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602004,
+      "baseQueries": 7,
+      "candidate": 26,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        141,
+        20,
+        39,
+        36,
+        45,
+        0,
+        101,
+        78
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602005,
+      "baseQueries": 7,
+      "candidate": 386,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        76,
+        140,
+        65,
+        55,
+        129,
+        107,
+        152,
+        78
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602006,
+      "baseQueries": 2,
+      "candidate": 142,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        70,
+        166,
+        58,
+        22,
+        121,
+        77,
+        43,
+        127
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602007,
+      "baseQueries": 3,
+      "candidate": 366,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        134,
+        56,
+        87,
+        38,
+        29,
+        23,
+        143,
+        149
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602008,
+      "baseQueries": 3,
+      "candidate": 57,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        118,
+        48,
+        95,
+        32,
+        86,
+        140,
+        114,
+        77
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602009,
+      "baseQueries": 7,
+      "candidate": 284,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        50,
+        28,
+        56,
+        114,
+        63,
+        129,
+        154,
+        135
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602010,
+      "baseQueries": 7,
+      "candidate": 139,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        146,
+        105,
+        37,
+        52,
+        0,
+        14,
+        3,
+        96
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602011,
+      "baseQueries": 7,
+      "candidate": 324,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        151,
+        33,
+        8,
+        71,
+        85,
+        49,
+        163,
+        37
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602012,
+      "baseQueries": 5,
+      "candidate": 289,
+      "fullExact": true,
+      "available": 59,
+      "disagreements": 0,
+      "audits": [
+        127,
+        83,
+        163,
+        43,
+        62,
+        51,
+        81,
+        97
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602013,
+      "baseQueries": 2,
+      "candidate": 40,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        38,
+        46,
+        137,
+        120,
+        45,
+        66,
+        11,
+        28
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602014,
+      "baseQueries": 6,
+      "candidate": 261,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        127,
+        2,
+        96,
+        166,
+        39,
+        109,
+        158,
+        74
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602015,
+      "baseQueries": 6,
+      "candidate": 123,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        46,
+        140,
+        104,
+        105,
+        88,
+        2,
+        19,
+        39
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602016,
+      "baseQueries": 3,
+      "candidate": 184,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        94,
+        140,
+        16,
+        39,
+        98,
+        159,
+        41,
+        36
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602017,
+      "baseQueries": 6,
+      "candidate": 8,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        105,
+        165,
+        120,
+        61,
+        56,
+        21,
+        57,
+        123
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602018,
+      "baseQueries": 3,
+      "candidate": 183,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        13,
+        33,
+        55,
+        24,
+        115,
+        120,
+        36,
+        80
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602019,
+      "baseQueries": 2,
+      "candidate": 107,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        103,
+        129,
+        114,
+        51,
+        19,
+        26,
+        1,
+        120
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602020,
+      "baseQueries": 6,
+      "candidate": 70,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        19,
+        155,
+        13,
+        151,
+        44,
+        50,
+        137,
+        79
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602021,
+      "baseQueries": 3,
+      "candidate": 350,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        41,
+        65,
+        98,
+        70,
+        124,
+        54,
+        83,
+        147
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602022,
+      "baseQueries": 4,
+      "candidate": 101,
+      "fullExact": true,
+      "available": 60,
+      "disagreements": 0,
+      "audits": [
+        0,
+        138,
+        151,
+        104,
+        81,
+        5,
+        1,
+        14
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602023,
+      "baseQueries": 5,
+      "candidate": 255,
+      "fullExact": true,
+      "available": 59,
+      "disagreements": 0,
+      "audits": [
+        5,
+        79,
+        146,
+        107,
+        0,
+        143,
+        41,
+        105
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602024,
+      "baseQueries": 3,
+      "candidate": 90,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        123,
+        11,
+        35,
+        95,
+        0,
+        120,
+        109,
+        18
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602025,
+      "baseQueries": 3,
+      "candidate": 108,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        132,
+        92,
+        53,
+        29,
+        97,
+        58,
+        67,
+        44
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602026,
+      "baseQueries": 6,
+      "candidate": 134,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        161,
+        98,
+        133,
+        157,
+        53,
+        134,
+        10,
+        145
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602027,
+      "baseQueries": 2,
+      "candidate": 337,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        49,
+        158,
+        87,
+        63,
+        133,
+        5,
+        114,
+        72
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602028,
+      "baseQueries": 3,
+      "candidate": 332,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        155,
+        45,
+        53,
+        113,
+        55,
+        70,
+        46,
+        22
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602029,
+      "baseQueries": 3,
+      "candidate": 298,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        8,
+        160,
+        164,
+        139,
+        20,
+        96,
+        2,
+        148
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602030,
+      "baseQueries": 3,
+      "candidate": 166,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        22,
+        65,
+        160,
+        100,
+        34,
+        69,
+        0,
+        117
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602031,
+      "baseQueries": 3,
+      "candidate": 280,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        110,
+        83,
+        150,
+        85,
+        112,
+        12,
+        101,
+        162
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602032,
+      "baseQueries": 6,
+      "candidate": 295,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        111,
+        168,
+        24,
+        94,
+        49,
+        114,
+        81,
+        122
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602033,
+      "baseQueries": 2,
+      "candidate": 141,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        24,
+        65,
+        0,
+        61,
+        121,
+        56,
+        55,
+        12
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602034,
+      "baseQueries": 3,
+      "candidate": 394,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        39,
+        14,
+        151,
+        118,
+        30,
+        38,
+        102,
+        98
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602035,
+      "baseQueries": 3,
+      "candidate": 371,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        122,
+        104,
+        160,
+        69,
+        145,
+        87,
+        91,
+        75
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602036,
+      "baseQueries": 2,
+      "candidate": 377,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        148,
+        46,
+        159,
+        22,
+        95,
+        61,
+        92,
+        35
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602037,
+      "baseQueries": 6,
+      "candidate": 318,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        92,
+        122,
+        13,
+        5,
+        150,
+        32,
+        14,
+        22
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602038,
+      "baseQueries": 3,
+      "candidate": 333,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        89,
+        128,
+        154,
+        167,
+        33,
+        93,
+        105,
+        144
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602039,
+      "baseQueries": 4,
+      "candidate": 389,
+      "fullExact": true,
+      "available": 60,
+      "disagreements": 0,
+      "audits": [
+        62,
+        40,
+        44,
+        103,
+        92,
+        74,
+        66,
+        48
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602040,
+      "baseQueries": 7,
+      "candidate": 398,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        107,
+        150,
+        90,
+        89,
+        166,
+        139,
+        3,
+        105
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602041,
+      "baseQueries": 7,
+      "candidate": 99,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        0,
+        121,
+        102,
+        86,
+        37,
+        15,
+        113,
+        3
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602042,
+      "baseQueries": 2,
+      "candidate": 72,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        133,
+        104,
+        84,
+        24,
+        66,
+        67,
+        100,
+        135
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602043,
+      "baseQueries": 6,
+      "candidate": 181,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        120,
+        133,
+        122,
+        35,
+        81,
+        15,
+        143,
+        142
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602044,
+      "baseQueries": 3,
+      "candidate": 130,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        101,
+        33,
+        42,
+        137,
+        60,
+        62,
+        132,
+        163
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602045,
+      "baseQueries": 3,
+      "candidate": 102,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        84,
+        77,
+        15,
+        97,
+        28,
+        128,
+        89,
+        74
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602046,
+      "baseQueries": 3,
+      "candidate": 349,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        11,
+        14,
+        69,
+        110,
+        67,
+        143,
+        119,
+        147
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602047,
+      "baseQueries": 6,
+      "candidate": 14,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        74,
+        88,
+        45,
+        61,
+        0,
+        33,
+        114,
+        92
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602048,
+      "baseQueries": 3,
+      "candidate": 257,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        23,
+        17,
+        105,
+        118,
+        83,
+        128,
+        51,
+        18
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602049,
+      "baseQueries": 3,
+      "candidate": 378,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        106,
+        63,
+        43,
+        129,
+        7,
+        57,
+        112,
+        78
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602050,
+      "baseQueries": 7,
+      "candidate": 219,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        26,
+        115,
+        34,
+        40,
+        60,
+        17,
+        139,
+        165
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602051,
+      "baseQueries": 3,
+      "candidate": 234,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        64,
+        81,
+        94,
+        53,
+        14,
+        148,
+        114,
+        33
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602052,
+      "baseQueries": 3,
+      "candidate": 200,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        115,
+        81,
+        124,
+        74,
+        62,
+        44,
+        80,
+        136
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602053,
+      "baseQueries": 3,
+      "candidate": 281,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        163,
+        36,
+        112,
+        26,
+        0,
+        54,
+        108,
+        79
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602054,
+      "baseQueries": 3,
+      "candidate": 47,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        89,
+        13,
+        8,
+        7,
+        166,
+        20,
+        156,
+        129
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602055,
+      "baseQueries": 7,
+      "candidate": 50,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        15,
+        87,
+        104,
+        122,
+        82,
+        149,
+        4,
+        90
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602056,
+      "baseQueries": 7,
+      "candidate": 44,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        123,
+        46,
+        146,
+        44,
+        64,
+        97,
+        90,
+        149
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602057,
+      "baseQueries": 3,
+      "candidate": 264,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        7,
+        138,
+        126,
+        89,
+        161,
+        6,
+        60,
+        149
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602058,
+      "baseQueries": 3,
+      "candidate": 196,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        154,
+        17,
+        59,
+        100,
+        160,
+        44,
+        57,
+        7
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602059,
+      "baseQueries": 3,
+      "candidate": 419,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        102,
+        158,
+        6,
+        75,
+        28,
+        146,
+        125,
+        147
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602060,
+      "baseQueries": 3,
+      "candidate": 195,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        118,
+        27,
+        90,
+        133,
+        39,
+        75,
+        104,
+        65
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602061,
+      "baseQueries": 3,
+      "candidate": 228,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        79,
+        131,
+        104,
+        112,
+        135,
+        1,
+        155,
+        44
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602062,
+      "baseQueries": 3,
+      "candidate": 190,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        127,
+        39,
+        40,
+        13,
+        49,
+        109,
+        37,
+        117
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602063,
+      "baseQueries": 6,
+      "candidate": 64,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        26,
+        49,
+        16,
+        59,
+        103,
+        100,
+        92,
+        60
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602064,
+      "baseQueries": 3,
+      "candidate": 66,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        6,
+        93,
+        168,
+        144,
+        140,
+        84,
+        94,
+        14
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602065,
+      "baseQueries": 3,
+      "candidate": 269,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        25,
+        97,
+        134,
+        82,
+        51,
+        50,
+        150,
+        19
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602066,
+      "baseQueries": 3,
+      "candidate": 148,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        84,
+        35,
+        26,
+        147,
+        79,
+        58,
+        139,
+        1
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602067,
+      "baseQueries": 6,
+      "candidate": 117,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        5,
+        71,
+        84,
+        27,
+        104,
+        46,
+        114,
+        42
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602068,
+      "baseQueries": 3,
+      "candidate": 136,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        167,
+        39,
+        25,
+        62,
+        130,
+        140,
+        80,
+        125
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602069,
+      "baseQueries": 6,
+      "candidate": 273,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        168,
+        124,
+        152,
+        127,
+        24,
+        160,
+        146,
+        76
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602070,
+      "baseQueries": 7,
+      "candidate": 145,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        43,
+        93,
+        34,
+        2,
+        107,
+        61,
+        15,
+        27
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602071,
+      "baseQueries": 2,
+      "candidate": 327,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        131,
+        80,
+        66,
+        67,
+        133,
+        35,
+        163,
+        78
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602072,
+      "baseQueries": 7,
+      "candidate": 54,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        71,
+        34,
+        136,
+        6,
+        145,
+        5,
+        141,
+        37
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602073,
+      "baseQueries": 3,
+      "candidate": 401,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        54,
+        138,
+        94,
+        7,
+        154,
+        75,
+        158,
+        115
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602074,
+      "baseQueries": 3,
+      "candidate": 113,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        39,
+        155,
+        42,
+        111,
+        32,
+        120,
+        138,
+        62
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602075,
+      "baseQueries": 2,
+      "candidate": 263,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        146,
+        6,
+        68,
+        84,
+        159,
+        24,
+        70,
+        158
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602076,
+      "baseQueries": 2,
+      "candidate": 321,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        45,
+        143,
+        128,
+        96,
+        153,
+        76,
+        126,
+        43
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602077,
+      "baseQueries": 3,
+      "candidate": 275,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        16,
+        99,
+        166,
+        52,
+        72,
+        92,
+        135,
+        67
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602078,
+      "baseQueries": 3,
+      "candidate": 252,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        166,
+        148,
+        164,
+        119,
+        84,
+        68,
+        92,
+        53
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602079,
+      "baseQueries": 7,
+      "candidate": 128,
+      "fullExact": true,
+      "available": 57,
+      "disagreements": 0,
+      "audits": [
+        160,
+        49,
+        55,
+        18,
+        80,
+        34,
+        154,
+        79
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602080,
+      "baseQueries": 2,
+      "candidate": 178,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        42,
+        107,
+        62,
+        79,
+        67,
+        148,
+        13,
+        165
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602081,
+      "baseQueries": 3,
+      "candidate": 308,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        93,
+        34,
+        110,
+        124,
+        99,
+        78,
+        142,
+        138
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602082,
+      "baseQueries": 4,
+      "candidate": 246,
+      "fullExact": true,
+      "available": 60,
+      "disagreements": 0,
+      "audits": [
+        37,
+        101,
+        140,
+        12,
+        70,
+        54,
+        104,
+        9
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602083,
+      "baseQueries": 2,
+      "candidate": 367,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        41,
+        87,
+        54,
+        75,
+        77,
+        165,
+        61,
+        134
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602084,
+      "baseQueries": 2,
+      "candidate": 22,
+      "fullExact": true,
+      "available": 62,
+      "disagreements": 0,
+      "audits": [
+        80,
+        54,
+        75,
+        38,
+        101,
+        4,
+        121,
+        32
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602085,
+      "baseQueries": 6,
+      "candidate": 375,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        60,
+        80,
+        99,
+        134,
+        67,
+        83,
+        124,
+        11
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602086,
+      "baseQueries": 8,
+      "candidate": 410,
+      "fullExact": true,
+      "available": 56,
+      "disagreements": 0,
+      "audits": [
+        162,
+        98,
+        157,
+        12,
+        52,
+        147,
+        27,
+        137
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602087,
+      "baseQueries": 3,
+      "candidate": 154,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        133,
+        93,
+        8,
+        76,
+        130,
+        15,
+        86,
+        140
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602088,
+      "baseQueries": 3,
+      "candidate": 206,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        113,
+        146,
+        40,
+        127,
+        124,
+        27,
+        153,
+        16
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602089,
+      "baseQueries": 3,
+      "candidate": 382,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        150,
+        144,
+        110,
+        76,
+        20,
+        98,
+        4,
+        14
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602090,
+      "baseQueries": 3,
+      "candidate": 171,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        94,
+        103,
+        96,
+        162,
+        123,
+        106,
+        8,
+        141
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602091,
+      "baseQueries": 9,
+      "candidate": 215,
+      "fullExact": true,
+      "available": 55,
+      "disagreements": 0,
+      "audits": [
+        134,
+        56,
+        114,
+        108,
+        101,
+        18,
+        89,
+        131
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602092,
+      "baseQueries": 6,
+      "candidate": 175,
+      "fullExact": true,
+      "available": 58,
+      "disagreements": 0,
+      "audits": [
+        80,
+        97,
+        40,
+        95,
+        21,
+        142,
+        49,
+        58
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602093,
+      "baseQueries": 3,
+      "candidate": 207,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        109,
+        72,
+        73,
+        151,
+        3,
+        117,
+        5,
+        43
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602094,
+      "baseQueries": 3,
+      "candidate": 286,
+      "fullExact": true,
+      "available": 61,
+      "disagreements": 0,
+      "audits": [
+        76,
+        24,
+        52,
+        20,
+        167,
+        133,
+        90,
+        38
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "held",
+      "seed": 1602095,
+      "baseQueries": 4,
+      "candidate": 52,
+      "fullExact": true,
+      "available": 60,
+      "disagreements": 0,
+      "audits": [
+        122,
+        123,
+        90,
+        146,
+        162,
+        95,
+        112,
+        81
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 1
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 1
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 1
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 1
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603002,
+      "baseQueries": 2,
+      "candidate": 77,
+      "fullExact": false,
+      "available": 62,
+      "disagreements": 23,
+      "audits": [
+        106,
+        3,
+        35,
+        148,
+        44,
+        82,
+        30,
+        158
+      ],
+      "firstMismatch": 1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.6290322580645161
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.39185616076150187
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.14744418252381936
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.01819637824250402
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603003,
+      "baseQueries": 6,
+      "candidate": 181,
+      "fullExact": false,
+      "available": 58,
+      "disagreements": 13,
+      "audits": [
+        74,
+        46,
+        19,
+        112,
+        65,
+        157,
+        64,
+        20
+      ],
+      "firstMismatch": 5,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.7758620689655172
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 0.5989110707803993
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 0.3511796733212342
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 6,
+          "missProbability": 0.1124548713434626
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603004,
+      "baseQueries": 6,
+      "candidate": 163,
+      "fullExact": false,
+      "available": 58,
+      "disagreements": 21,
+      "audits": [
+        37,
+        126,
+        127,
+        103,
+        64,
+        155,
+        90,
+        149
+      ],
+      "firstMismatch": 1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.6379310344827587
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.4029038112522686
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.1556673816201947
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.02014194186231306
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603005,
+      "baseQueries": 3,
+      "candidate": 28,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 7,
+      "audits": [
+        150,
+        117,
+        125,
+        78,
+        121,
+        59,
+        40,
+        163
+      ],
+      "firstMismatch": -1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.8852459016393442
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 0.781967213114754
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 0.6060131645763669
+        },
+        {
+          "k": 8,
+          "accepted": true,
+          "additional": 8,
+          "missProbability": 0.3533197433025424
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603007,
+      "baseQueries": 3,
+      "candidate": 235,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 33,
+      "audits": [
+        7,
+        19,
+        131,
+        21,
+        47,
+        28,
+        93,
+        89
+      ],
+      "firstMismatch": 6,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.45901639344262296
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 0.20655737704918034
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 0.039235036552299006
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 7,
+          "missProbability": 0.0010554454277226632
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603008,
+      "baseQueries": 3,
+      "candidate": 15,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 58,
+      "audits": [
+        62,
+        160,
+        66,
+        39,
+        135,
+        143,
+        84,
+        111
+      ],
+      "firstMismatch": 0,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.04918032786885246
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.001639344262295082
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603009,
+      "baseQueries": 3,
+      "candidate": 403,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 5,
+      "audits": [
+        119,
+        151,
+        70,
+        167,
+        45,
+        0,
+        60,
+        113
+      ],
+      "firstMismatch": 6,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.9180327868852459
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 0.8415300546448087
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 0.7038161941535485
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 7,
+          "missProbability": 0.4823691530903506
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603011,
+      "baseQueries": 3,
+      "candidate": 258,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 20,
+      "audits": [
+        161,
+        126,
+        7,
+        160,
+        138,
+        34,
+        116,
+        97
+      ],
+      "firstMismatch": 1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.6721311475409836
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.448087431693989
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.19405773634438683
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.03244612338134485
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603012,
+      "baseQueries": 6,
+      "candidate": 278,
+      "fullExact": false,
+      "available": 58,
+      "disagreements": 8,
+      "audits": [
+        109,
+        144,
+        50,
+        70,
+        137,
+        91,
+        79,
+        96
+      ],
+      "firstMismatch": 1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.8620689655172413
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.7410768300060495
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.542814717043392
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.2800915083295418
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603013,
+      "baseQueries": 6,
+      "candidate": 20,
+      "fullExact": false,
+      "available": 58,
+      "disagreements": 27,
+      "audits": [
+        56,
+        0,
+        158,
+        168,
+        72,
+        102,
+        2,
+        65
+      ],
+      "firstMismatch": 0,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.5344827586206896
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.28130671506352084
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.0741626794258373
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.004115575994774545
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603014,
+      "baseQueries": 2,
+      "candidate": 211,
+      "fullExact": false,
+      "available": 62,
+      "disagreements": 59,
+      "audits": [
+        16,
+        108,
+        109,
+        42,
+        95,
+        43,
+        1,
+        164
+      ],
+      "firstMismatch": 0,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.04838709677419355
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.0015864621893178213
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603015,
+      "baseQueries": 3,
+      "candidate": 0,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 25,
+      "audits": [
+        151,
+        115,
+        84,
+        125,
+        14,
+        6,
+        91,
+        140
+      ],
+      "firstMismatch": 5,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.5901639344262295
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 0.3442622950819672
+        },
+        {
+          "k": 4,
+          "accepted": true,
+          "additional": 4,
+          "missProbability": 0.11287618208122946
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 6,
+          "missProbability": 0.010275758860892157
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603016,
+      "baseQueries": 2,
+      "candidate": 45,
+      "fullExact": false,
+      "available": 62,
+      "disagreements": 58,
+      "audits": [
+        131,
+        164,
+        108,
+        158,
+        124,
+        39,
+        85,
+        79
+      ],
+      "firstMismatch": 0,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.06451612903225806
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.0031729243786356425
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.0000017926126432969732
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603020,
+      "baseQueries": 3,
+      "candidate": 24,
+      "fullExact": false,
+      "available": 61,
+      "disagreements": 10,
+      "audits": [
+        52,
+        92,
+        21,
+        63,
+        98,
+        117,
+        154,
+        49
+      ],
+      "firstMismatch": 2,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.8360655737704918
+        },
+        {
+          "k": 2,
+          "accepted": true,
+          "additional": 2,
+          "missProbability": 0.6967213114754099
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 3,
+          "missProbability": 0.47886865125370087
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 3,
+          "missProbability": 0.21623099916677135
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603021,
+      "baseQueries": 6,
+      "candidate": 330,
+      "fullExact": false,
+      "available": 58,
+      "disagreements": 31,
+      "audits": [
+        31,
+        127,
+        117,
+        159,
+        33,
+        78,
+        107,
+        113
+      ],
+      "firstMismatch": 1,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": true,
+          "additional": 1,
+          "missProbability": 0.46551724137931033
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.21234119782214153
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.041365168406910686
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 2,
+          "missProbability": 0.0011582210530344382
+        }
+      ]
+    },
+    {
+      "split": "OOD",
+      "seed": 1603022,
+      "baseQueries": 7,
+      "candidate": 330,
+      "fullExact": false,
+      "available": 57,
+      "disagreements": 30,
+      "audits": [
+        85,
+        130,
+        161,
+        44,
+        27,
+        126,
+        163,
+        54
+      ],
+      "firstMismatch": 0,
+      "byBudget": [
+        {
+          "k": 0,
+          "accepted": true,
+          "additional": 0,
+          "missProbability": 1
+        },
+        {
+          "k": 1,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.47368421052631576
+        },
+        {
+          "k": 2,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.2199248120300752
+        },
+        {
+          "k": 4,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.04442925495557074
+        },
+        {
+          "k": 8,
+          "accepted": false,
+          "additional": 1,
+          "missProbability": 0.0013435364215199485
+        }
+      ]
+    }
+  ]
+}
