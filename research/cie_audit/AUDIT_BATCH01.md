@@ -49,7 +49,9 @@ Run in a separate copy.
 - The **entire** saving comes from `transfer`, `mixture` and `reuse` tasks, in quanta of 120 or 360 oracle calls.
   `novel`, `dense`, `cubic` and `hidden` tasks cost the same, or more (n = 20 OMP novel: growing 1,968 vs fixed 1,848).
 - The stream generator (`s07/experiment.py::generate`) builds each `transfer` task from the coordinate introduced by
-  the immediately preceding `novel` task. The saving's **magnitude is set by the curriculum**.
+  the immediately preceding `novel` task, and `mixture` tasks draw from the growing pool. The saving therefore
+  depends on the task **family**'s reuse structure. (Corrected by B.3: it does not depend on adjacency or order. The
+  earlier wording "magnitude set by the curriculum" was too strong.)
 - There is one stream per n.
 - The costs are oracle calls, not compute.
 - At n = 64 the neural ranker's arms equal OMP's exactly, so the ranker adds nothing there.
@@ -75,6 +77,29 @@ that break the novel → transfer adjacency?
 
 **Interpretation rule:** a saving that disappears under reordering is curriculum-dependent reuse, not a general
 property of accumulation. Exploratory: 5 streams and 5 orders, with no significance claim.
+
+### B.4 Results of B.3 (`gap01_followup.json`)
+
+| condition | savings, range | mean | qualification | false accepts |
+|---|---|---|---|---|
+| GF1, 5 new streams, n = 20 | 15.1–21.4% | 17.8% | 22/22 in every arm | 0 |
+| GF1, 5 new streams, n = 64 | 17.2–29.2% | 23.8% | 22/22 | 0 |
+| GF2, 5 random orders, n = 20 | 15.6–17.6% | 16.0% | 22/22 | 0 |
+| GF2, 5 random orders, n = 64 | 26.9–30.1% | 28.5% | 22/22 | 0 |
+| original designed stream | 13.7% (n = 20, OMP); 26.9% (n = 64) | — | 22/22 | 0 |
+
+**Predictions.**
+- GF1 (positive in every stream, varying in size): **confirmed**.
+- GF2 (savings shrink under reordering): **not supported**. Savings are as large or larger.
+
+**Reading.**
+- The growing-bank saving in Gap Closure A is robust to stream seed and task order **within this generator's family**.
+  Tasks draw on a shared pool of coordinates, so the bank pays off wherever the reusing tasks fall.
+- It is level-2 evidence (knowledge-assisted acquisition at a fixed search mechanism). It is now **replayed and
+  replicated across 10 additional streams and orders**.
+- It remains untested on task families that do not share acquired coordinates, where the expected saving is zero.
+- Costs are oracle calls, not compute.
+- The neural ranker adds nothing over OMP at n = 64.
 
 ## C. G05 S15 re-execution (done)
 
