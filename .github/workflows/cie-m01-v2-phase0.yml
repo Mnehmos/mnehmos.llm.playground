@@ -1,0 +1,38 @@
+name: CIE-M01-v2 generator smoke
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/cie/m01_math_frontier/v2/**'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.head_ref == 'research/cie-m01-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: research/cie/m01_math_frontier/v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 sympy==1.14.0 six==1.17.0 absl-py==2.3.1
+      - run: |
+          python -V
+          python -m pip freeze
+          cp -a vendor/mathematics_dataset pristine
+          (cd vendor && sha256sum -c SHA256SUMS)
+          python vendor/apply_compat.py vendor/mathematics_dataset
+          diff -ru pristine vendor/mathematics_dataset > compat.diff || test "$?" = 1
+          PYTHONPATH=vendor python -m mathematics_dataset.generate --per_train_module=3 --per_test_module=3 > generator.log 2>&1
+          cat generator.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generator-smoke
+          path: |
+            research/cie/m01_math_frontier/v2/generator.log
+            research/cie/m01_math_frontier/v2/compat.diff
