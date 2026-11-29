@@ -1,0 +1,30 @@
+{
+  "n": 14336,
+  "win": 4663,
+  "lose": 2900,
+  "tie": 6773,
+  "short": 152,
+  "maxRegret": 28,
+  "shortage": {
+    "base": 4,
+    "res": 3.5,
+    "lost": 1,
+    "late": 0.25,
+    "delta": -0.5,
+    "dp": 4
+  },
+  "certain": {
+    "base": 4,
+    "res": 14,
+    "lost": 1,
+    "late": 1,
+    "delta": 10,
+    "dp": 24
+  },
+  "preservation": {
+    "smallChange": 0.0000010000000000287557,
+    "smallFlip": true,
+    "largeChange": 9.499999,
+    "largeSame": true
+  }
+}
