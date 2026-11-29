@@ -110,3 +110,96 @@ instances plus 128 drawn from a **failure buffer**. The failure buffer holds:
 | **3E** | 5 | **Strategy construction:** construction proposals learned from Stage-3 construction traces | after 3D |
 | **3F** | 6 | **Competition track:** a formal problem language, and a clearly labelled human-translated diagnostic subset that measures the gap between "solve once formalised" and "solve from text" | in parallel, diagnostic only |
 | **3G** | 7 | **Compression** | last |
+
+## 3B. Algorithm discovery by recurrence discovery and falsification (Priority 2): full registration
+
+Registered before any 3B code was run. 3A was still running; none of its results were used here.
+
+**Why not search directly for loop bodies.** A 4-instruction loop body in the 2C-L action space spans about 200⁴
+canonical candidates. Even with observational-equivalence pruning, that is on the order of 10⁸–10⁹ neurally executed
+bodies. This is not feasible here, and is recorded as such.
+
+**What is supplied, and labelled as programmed help.** Three **recursion schemas**. Supplying schemas is a real
+inductive bias. The claim is limited to *discovering the step function and base case within a schema, and verifying
+the result*. Discovering the schemas themselves is not claimed.
+
+| schema | form | trip count and execution |
+|---|---|---|
+| **S1: fold over the bits of b** (b ≥ 0) | f(a, b) = g(f(a, ⌊b/2⌋), a, β, m), with β = b mod 2 and f(a, 0) = c(a, m) | runs MSB-first over the bits of b, fixed by the width |
+| **S2: Euclidean descent** (a, b ≥ 0) | f(a, b) = g(f(b, a mod b), a, b) for b > 0, and f(a, 0) = c(a) | a bound of 2w + 2 steps, where w is the width, with predicated no-ops once b = 0 |
+| **S3: counted iteration** (n ≥ 0) | f(a, n) = g(f(a, n − 1), a, n), with f(a, 0) = c(a) | a bound of 2^(w−1) − 1 steps, with predication on i ≤ n |
+
+**Search grammar.**
+- **Step function g:** the 2E grammar over its own variables, with constants 0, 1, 2 and size ≤ 7.
+- **Base case c:** size ≤ 3, over (a, m) or a.
+- Both are enumerated by the 2E engine on *observation rows*. **All values are neural.**
+
+**Observations.** One observation = one oracle query of the target, f at a chosen input. An S1 row (x = f(a, ⌊b/2⌋),
+a, β, m → y = f(a, b)) costs 2 queries. Base rows cost 1 query.
+
+**Discovery loop (falsification, up to 4 rounds per schema).**
+1. Start with 8 random recursion rows and 4 base rows, from seed range 1xxxx.
+2. Find the smallest consistent (c, g). If there is none, the schema fails.
+3. **Compile** (c, g) into a ROM procedure (see 3C below).
+4. **Execute** it on the neural machine (IM-P v3 cell) on 32 fresh random inputs at 8-bit width.
+5. Compare with oracle queries on those inputs. Every mismatch is a **counterexample**. Add the recursion rows along
+   that input's descent chain and go back to step 2.
+6. Accept the procedure once a round produces no mismatch.
+
+**Schema order.** S1, then S2, then S3. The first accepted schema wins; if none is accepted, **abstain**.
+
+**3C (native integration, executed together with 3B).** An accepted (c, g) is compiled by a programmed compiler (code
+is counted) into ISA instructions **appended to the ROM** as a new procedure.
+- **Step function g:** compiled to straight-line code, a specialisation of the EXPR handlers.
+- **Loop:** the schema's loop template, with a neural counter, neural CMP/BR termination and neural SEL predication.
+
+**Final verification.** One use of a fresh held-out panel, seeds 3xxxx, 256 inputs per width, on **IM-P v3 and IM-T
+v5**.
+- **S1 and S2:** b at widths 8, 16 and 32 bits; a ∈ [−16, 16] (S1) or a ≥ 0 at the same widths (S2); m ∈ [1, 9].
+- **S3:** n ∈ [0, 31], given as 6-bit tapes.
+
+### Targets (14)
+
+**Expected to be expressible:**
+
+| target | domain | schema | step function and base case |
+|---|---|---|---|
+| a·b | b ≥ 0 | S1 | g = 2x + β·a (size 7), c = 0 |
+| popcount(b) | | S1 | g = x + β |
+| parity(b) | | S1 | g = (x + β) mod 2 |
+| b | | S1 | g = 2x + β |
+| (a·b) mod m | | S1 | needs size 9, so a **failure is expected** at the size-7 limit |
+| gcd(a, b) | a, b ≥ 0 | S2 | g = x, c = a |
+| T(n) = n(n+1)/2 | | S3 | g = x + n |
+| n! | | S3 | g = x·n, c = 1 |
+| aⁿ | | S3 | g = x·a, c = 1 |
+| 2ⁿ | | S3 | g = 2x, c = 1 |
+| n² | | S3 | g = x + 2n − 1 (size 7) |
+
+**Controls (no schema should be accepted):**
+
+| control | why no schema fits |
+|---|---|
+| Fibonacci F(n) | needs two-state recursion, so it falls outside S3 |
+| isqrt(b) | — |
+| ⌊b/3⌋ | needs a remainder state, so it falls outside S1 |
+
+### Measures
+
+- accepted, wrong (accepted but failing held-out), and abstained counts;
+- schema used, with c and g;
+- falsification rounds and counterexamples;
+- oracle queries;
+- candidates executed and cell evaluations;
+- ROM instructions added;
+- held-out exactness per width.
+
+### Predictions
+
+1. 9 of the 10 targets other than (a·b) mod m are accepted and held-out exact on both models, at every width.
+2. (a·b) mod m is not accepted (abstain).
+3. All 3 controls abstain, **or** are accepted spuriously and then fail held-out. Each is reported as observed. A
+   spurious acceptance that is *exact* held-out would be a finding in its own right.
+4. At least one target needs a falsification round greater than 1, meaning a counterexample was used.
+5. MUL is discovered, and its compiled procedure is exact at 32-bit b. This would contrast with 2C-L, where
+   multiplication was never discovered.
