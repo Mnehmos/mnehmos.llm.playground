@@ -48,20 +48,22 @@ class Engine:
         return T, V, ~B
 
 
-def enumerate_pool(engine, a, b, m, max_size, on_new=None):
+def enumerate_pool(engine, a, b, m, max_size, on_new=None, envd=None, stop_value=None):
     """Bottom-up enumeration. Returns (index: value-tuple -> (expr, size, ordinal), pool: size -> (exprs, tapes, values),
     total_generated). `ordinal` counts every generated candidate (incl. pruned and duplicates) before the expression."""
-    E = len(a); env = {0: a, 1: b, 2: m}
+    env = envd if envd is not None else {0: a, 1: b, 2: m}; E = len(next(iter(env.values())))
+    leaves = [("VAR", k) for k in sorted(env)] + [("NUM", 0), ("NUM", 1), ("NUM", 2)] if envd is not None else LEAVES
     index = {}; pool = {}; gen = 0
     def leaf_vals(l): return env[l[1]] if l[0] == "VAR" else [l[1]] * E
     exprs, tapes, vals = [], [], []
-    for l in LEAVES:
+    for l in leaves:
         gen += 1; v = tuple(leaf_vals(l))
         if v in index: continue
         index[v] = (l, 1, gen); exprs.append(l); tapes.append(BN.to_bits_fast(list(v), W)); vals.append(v)
         if on_new: on_new(l, v, 1, gen)
     pool[1] = (exprs, torch.stack(tapes), vals)
     for s in range(2, max_size + 1):
+        if stop_value is not None and stop_value in index: break       # iterative deepening: stop at the first size that matches
         ne, nt, nv = [], [], []
         jobs = []
         if s - 1 in pool: jobs.append(("ABS", s - 1, None))
