@@ -241,3 +241,38 @@ Constants are integers in −8…15.
 
 **Prediction.** 100% exact on every held-out family and width for both models, with the undefined flag agreeing on
 every row.
+
+## Addendum 2C-L-1: learned scheduling details (registered before any 2C-L run)
+
+**Machine.** Four registers R0–R3, each a W = 2n + 2-bit tape. At the start R0 = a, R1 = b and R2 = R3 = 0, where a
+and b are non-negative n-bit integers. The output is R2.
+
+**Actions.** At each step the policy picks one action (opcode, dst, s1, s2), a factored space of 6 × 4 × 4 × 4.
+
+| opcode | effect |
+|---|---|
+| ADD | dst ← s1 + s2 (cell pass) |
+| SUB | dst ← s1 − s2 (cell pass) |
+| SEL | dst ← (bit 0 of s2) ? s1 : 0 (cell pass) |
+| SHL | dst ← s1 << 1 (transport) |
+| SHR | dst ← s1 >> 1 (transport) |
+| HALT | stop |
+
+The episode is capped at 4n + 4 steps.
+
+**Observation.** At each step the policy sees the previous action and, for every register, its zero flag (neural CMP EQ
+with 0) and its bit 0. Control is per instance.
+
+**Policy and training.**
+- GRU policy, hidden size 64.
+- REINFORCE with reward = exact final answer (0 or 1), a batch-mean baseline and an entropy bonus of 0.01.
+- 3,000 updates of 256 episodes on n ∈ {2, 3, 4}, with seeds 0, 1 and 2.
+
+**Evaluation.** Greedy decoding at n ∈ {2, 3, 4, 6, 8, 12, 16}, with 256 instances each from select-range seeds 2xxxx.
+This arm is exploratory and is not a canonical model, so it makes no qual-panel use.
+
+**Existence check.** A shift-and-add program exists in this action space and needs 4n + 1 steps. It is verified by a
+scripted policy.
+
+**Prediction (as registered).** Training-length accuracy is below 1 for at least 2 of 3 seeds, or it fails to
+length-generalise to n ≥ 8.
