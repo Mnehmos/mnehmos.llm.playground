@@ -82,7 +82,7 @@ Earlier versions are unchanged.
 | codebook | none | 9 × 2 fp32 = 576 bits | 9 × 3 = 864 bits |
 | all-length certificate | E (exact closure) | E (product automaton) under both the original and the corrected alphabet | **E under the corrected constant-c alphabet (2A-C)**; fails under the original over-broad alphabet |
 | Level-1 qual (18 ops) | v1 (microcode) and **v2 (ROM)**: exact | v2 (microcode), **v3** (microcode + projection) and **v4 (ROM)**: exact | v1 failed; **v2: qualified, all 18 ops × every cell exact (2A-C)** |
-| Level-2 qual (expressions) | **v3: exact, 0 / 7,680 failures** | **v5: [PENDING]** | not attempted, because IM-H has no ROM version yet |
+| Level-2 qual (expressions) | **v3: exact, 0 / 7,680 failures** | **v5: exact, 0 / 7,680 failures** | not attempted, because IM-H has no ROM version yet |
 
 **Lineage rules.**
 - **Earlier versions:** every earlier version is kept byte-identical, with its checkpoint, optimizer record and
@@ -262,13 +262,13 @@ register fields and a 10-bit immediate, 39 bits per instruction, so the whole RO
 
 | family | IM-P v3: 8 / 16 / 32 bits | IM-T v5: 8 / 16 / 32 bits | rows undefined (division by 0), matched | cell evaluations per row (32-bit) |
 |---|---|---|---|---|
-| F1: depth 1–3 (dev) | 320 / 320 / 320 | [PENDING] | 32 / 0 / 0 | 7.7 k |
-| **F2: depth 4–8** | **640 / 640 / 640** | [PENDING] | 142 / 135 / 195 | 60 k |
-| **F3: polynomials of degree ≤ 6** | **640 / 640 / 640** | [PENDING] | 0 | 780 k |
-| **F4: LET reuse** | **640 / 640 / 640** | [PENDING] | 80 / 64 / 59 | 29 k |
-| **F5: unseen combinations** | **640 / 640 / 640** | [PENDING] | 111 / 115 / 90 | 30 k |
+| F1: depth 1–3 (dev) | 320 / 320 / 320 | 320 / 320 / 320 | 32 / 0 / 0 | 7.7 k |
+| **F2: depth 4–8** | **640 / 640 / 640** | **640 / 640 / 640** | 142 / 135 / 195 | 60 k |
+| **F3: polynomials of degree ≤ 6** | **640 / 640 / 640** | **640 / 640 / 640** | 0 | 780 k |
+| **F4: LET reuse** | **640 / 640 / 640** | **640 / 640 / 640** | 80 / 64 / 59 | 29 k |
+| **F5: unseen combinations** | **640 / 640 / 640** | **640 / 640 / 640** | 111 / 115 / 90 | 30 k |
 
-**Prediction: met for IM-P v3.** IM-T v5: [PENDING].
+**Prediction: met for both IM-P v3 and IM-T v5.** The trained, projected cell reproduces every row of the programmed cell, including the undefined flags.
 
 **Deviations.**
 - **Width cap:** 1 expression was rejected and redrawn (F2, 32-bit).
@@ -382,7 +382,7 @@ first).
 | 2C-P2 | ROM ≤ 5,000 bits | **no**: 5,346 |
 | 2C-P3 | mathematical-procedure share ≤ 60% | **yes**: 11.2% |
 | 2C-L | fails at training length or beyond n ≥ 8 | **yes**: both, in 3/3 seeds |
-| 2D | exact on every held-out family and width | IM-P v3 **yes**; IM-T v5 [PENDING] |
+| 2D | exact on every held-out family and width | **yes**: IM-P v3 and IM-T v5 |
 | 2E-P1 to P4 | 16/16; ≥ 14; ≥ 5/8 abstain; 16/16 | **no, no, yes, yes** |
 | 2F | 0/N | **yes**: 0/30 |
 
