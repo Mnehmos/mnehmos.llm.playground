@@ -1,0 +1,232 @@
+{
+  "training": 416506,
+  "frozen": [
+    -301.48043895087005,
+    548.5708584835334,
+    957.2356859783168,
+    -16.140998244276147,
+    435.1411985709979
+  ],
+  "out": [
+    {
+      "family": "shared",
+      "mode": "fresh",
+      "selected": 275301,
+      "shadow": 0,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 205083,
+      "reuse": 0,
+      "qualified": 512
+    },
+    {
+      "family": "shared",
+      "mode": "cache",
+      "selected": 71048,
+      "shadow": 275301,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 830,
+      "reuse": 512,
+      "qualified": 512
+    },
+    {
+      "family": "shared",
+      "mode": "frozen",
+      "selected": 71048,
+      "shadow": 275033,
+      "updates": 0,
+      "predictions": 512,
+      "regret": 830,
+      "reuse": 507,
+      "qualified": 512
+    },
+    {
+      "family": "shared",
+      "mode": "online",
+      "selected": 71048,
+      "shadow": 275301,
+      "updates": 512,
+      "predictions": 512,
+      "regret": 830,
+      "reuse": 507,
+      "qualified": 512
+    },
+    {
+      "family": "shared",
+      "mode": "oracle",
+      "selected": 70218,
+      "shadow": 236696,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 0,
+      "reuse": 400,
+      "qualified": 512
+    },
+    {
+      "family": "unrelated",
+      "mode": "fresh",
+      "selected": 246546,
+      "shadow": 0,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 45233,
+      "reuse": 0,
+      "qualified": 512
+    },
+    {
+      "family": "unrelated",
+      "mode": "cache",
+      "selected": 246193,
+      "shadow": 246546,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 44880,
+      "reuse": 512,
+      "qualified": 512
+    },
+    {
+      "family": "unrelated",
+      "mode": "frozen",
+      "selected": 241412,
+      "shadow": 210099,
+      "updates": 0,
+      "predictions": 512,
+      "regret": 40099,
+      "reuse": 391,
+      "qualified": 512
+    },
+    {
+      "family": "unrelated",
+      "mode": "online",
+      "selected": 241201,
+      "shadow": 251538,
+      "updates": 512,
+      "predictions": 512,
+      "regret": 39888,
+      "reuse": 389,
+      "qualified": 512
+    },
+    {
+      "family": "unrelated",
+      "mode": "oracle",
+      "selected": 201313,
+      "shadow": 72810,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 0,
+      "reuse": 134,
+      "qualified": 512
+    },
+    {
+      "family": "alternating",
+      "mode": "fresh",
+      "selected": 253446,
+      "shadow": 0,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 88087,
+      "reuse": 0,
+      "qualified": 512
+    },
+    {
+      "family": "alternating",
+      "mode": "cache",
+      "selected": 197412,
+      "shadow": 253446,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 32053,
+      "reuse": 512,
+      "qualified": 512
+    },
+    {
+      "family": "alternating",
+      "mode": "frozen",
+      "selected": 195561,
+      "shadow": 250473,
+      "updates": 0,
+      "predictions": 512,
+      "regret": 30202,
+      "reuse": 489,
+      "qualified": 512
+    },
+    {
+      "family": "alternating",
+      "mode": "online",
+      "selected": 194351,
+      "shadow": 256507,
+      "updates": 512,
+      "predictions": 512,
+      "regret": 28992,
+      "reuse": 473,
+      "qualified": 512
+    },
+    {
+      "family": "alternating",
+      "mode": "oracle",
+      "selected": 165359,
+      "shadow": 137393,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 0,
+      "reuse": 230,
+      "qualified": 512
+    },
+    {
+      "family": "shifted",
+      "mode": "fresh",
+      "selected": 298210,
+      "shadow": 0,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 213106,
+      "reuse": 0,
+      "qualified": 512
+    },
+    {
+      "family": "shifted",
+      "mode": "cache",
+      "selected": 87610,
+      "shadow": 298210,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 2506,
+      "reuse": 512,
+      "qualified": 512
+    },
+    {
+      "family": "shifted",
+      "mode": "frozen",
+      "selected": 87610,
+      "shadow": 298210,
+      "updates": 0,
+      "predictions": 512,
+      "regret": 2506,
+      "reuse": 512,
+      "qualified": 512
+    },
+    {
+      "family": "shifted",
+      "mode": "online",
+      "selected": 87610,
+      "shadow": 298210,
+      "updates": 512,
+      "predictions": 512,
+      "regret": 2506,
+      "reuse": 510,
+      "qualified": 512
+    },
+    {
+      "family": "shifted",
+      "mode": "oracle",
+      "selected": 85104,
+      "shadow": 251056,
+      "updates": 0,
+      "predictions": 0,
+      "regret": 0,
+      "reuse": 393,
+      "qualified": 512
+    }
+  ]
+}
