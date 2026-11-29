@@ -156,3 +156,31 @@ reverts, learner forward and backward passes, supervisor seconds, added paramete
 - **Results:** doc 70.
 - **Compact package** under 10 MB.
 - No promotion; historical states are untouched.
+
+## 69.7 Stage 1b addendum: complete-domain self-distillation (registered after partial Stage 1 results; labelled as such)
+
+**Why it was added.** Partial Stage-1 results had been seen: all `cproj_buf` runs, all `cproj_broad` runs and the
+baseline arms. The constructive arms preserve the old outputs **exactly on their observed prompts** but lose 14–55% of
+them elsewhere. That matches Universal-04's warning that finite observations can be satisfied while the function
+changes elsewhere.
+
+**Question.** Is the failure *insufficient observation* rather than *absence of a feasible change*? The supervisor may
+query the original network on **any** input (outputs only, no labels), and this domain is finite.
+
+**Arms** (18 learners each, K = 1,000, otherwise as §69.3):
+
+| arm | description |
+|---|---|
+| `distill_dom` | new loss + KL(original ‖ current) on a fresh random 256-prompt sample of the complete domain at every update. This is self-distillation over the whole input set (cf. Learning without Forgetting) |
+| `distill_dom_gate` | the same, plus the validated preview gate on a fixed random 256-prompt domain sample, with scales 1…⅛ |
+
+**Predictions.**
+1. `distill_dom` domain identity is ≥ 0.98 median in every type, far above the constructive arms. In that case the
+   Stage-1 failure is attributed to observation coverage.
+2. Its new familiar accuracy exceeds `head` in ≥ 3 of 4 types.
+3. It reaches the original joint criterion in at least one non-expansion learner (exploratory).
+
+**Cost.** One extra 256-prompt forward and backward pass per update.
+
+**Observed prompts.** These arms observe almost the entire domain, so the "unobserved" identity is computed over the
+few never-sampled prompts and is reported as such.

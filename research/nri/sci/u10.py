@@ -40,6 +40,7 @@ REFRESH = 25
 AGREE, EPS_KL = 0.995, 0.02
 ARMS = ["unres", "head", "expand", "reclaim", "replay", "prevent", "cproj_buf", "cproj_broad", "cproj_design",
         "cproj_active", "cproj_relax", "cproj_nogate"]
+ARMS_1B = ["distill_dom", "distill_dom_gate"]   # Stage 1b (doc 69 §69.7), registered after partial Stage 1 results
 
 
 # ------------------------------------------------------------------ panels and observation sets
@@ -250,7 +251,9 @@ def run_one(job):
                                  sum(float(v.norm() ** 2) for v in params0.values()) ** 0.5), n_obs=len(O))
 
     log.append(monitor(0))
-    gated = arm.startswith("cproj") or arm == "prevent"
+    gated = arm.startswith("cproj") or arm in ("prevent", "distill_dom_gate")
+    gate_dom = torch.randperm(N, generator=torch.Generator().manual_seed(SEED + 5))[:256]
+    if arm == "distill_dom_gate": observed |= set(gate_dom.tolist())
     t_start = time.time()
     diverged = None
     for t in range(1, K + 1):
@@ -260,6 +263,12 @@ def run_one(job):
         if arm == "replay":
             Zb = m(tok[pn["buf"]], torch.zeros_like(tok[pn["buf"]])); loss = loss + F.cross_entropy(Zb, y[pn["buf"]])
             cost["learner_fwd"] += 256; cost["learner_bwd"] += 256
+        if arm.startswith("distill_dom"):
+            # self-distillation over the complete finite domain: a fresh 256-prompt sample each update, original outputs only
+            di = torch.randint(0, N, (256,), generator=g)
+            Zd = m(tok[di], torch.zeros_like(tok[di])); loss = loss + U3.kl_t0(Zd, Z0dom[di])
+            cost["learner_fwd"] += 256; cost["learner_bwd"] += 256; cost["obs_queries"] += 256
+            observed |= set(di.tolist())
         cost["learner_fwd"] += BATCH; cost["learner_bwd"] += BATCH
         opt.zero_grad(); loss.backward(); zero_masked_grads()
         if not gated:
@@ -285,12 +294,13 @@ def run_one(job):
                         O = torch.cat([O, add]); observed |= set(add.tolist()); ZO0 = Z0dom[O]
                 ker = Kernel(m, tok, O); cost["jac_rows"] += ker.J.shape[0]; cost["jac_refresh"] += 1
             accepted = None; dec = "reject"
-            if arm == "prevent":
+            if arm in ("prevent", "distill_dom_gate"):
+                gidx = pn["buf"] if arm == "prevent" else gate_dom
                 for sc in (1.0, 0.5, 0.25, 0.125):
                     c = {n: d_ * sc for n, d_ in delta.items()}
                     with torch.no_grad():
                         for n, p in m.named_parameters(): p.add_(c[n])
-                    a_, k_, _ = gate(pn["buf"], Z0dom[pn["buf"]])
+                    a_, k_, _ = gate(gidx, Z0dom[gidx])
                     with torch.no_grad():
                         for n, p in m.named_parameters(): p.sub_(c[n])
                     if a_ >= AGREE and k_ <= EPS_KL: accepted = c; dec = f"raw:{sc}"; break
@@ -396,6 +406,7 @@ if __name__ == "__main__":
             for n in ex.map(diagnose_one, LEARNERS): print("diag", n, flush=True)
     elif cmd == "run":
         only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
-        jobs = [(n, a) for a in ARMS for n in LEARNERS if only is None or a in only]
+        arms_ = ARMS_1B if "--stage1b" in sys.argv else ARMS
+        jobs = [(n, a) for a in arms_ for n in LEARNERS if only is None or a in only]
         with ProcessPoolExecutor(w) as ex:
             for j in ex.map(run_one, jobs): print("run", *j, flush=True)
