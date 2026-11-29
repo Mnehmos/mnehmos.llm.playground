@@ -1,0 +1,145 @@
+{
+  "torch": "2.10.0+cpu",
+  "archives": [
+    [
+      "CDC-A09_compact_checkpoints.zip",
+      6289200,
+      "c87f4c331e7c2221914df942da9871f5097da862075bd7a3041b0cf721120f81",
+      83,
+      81,
+      81,
+      0,
+      0,
+      0
+    ],
+    [
+      "CDC-A09_minimal_training_handoff.zip",
+      13775067,
+      "a2c9d3252bd837692bce42eef922c683bc4cddbdb987f340b51e07cfe7e715e6",
+      42,
+      41,
+      41,
+      0,
+      0,
+      0
+    ],
+    [
+      "CDC-A09_source_results.zip",
+      509777,
+      "7b666bf15455d9a08680472760838d12d7b591448fc12433636a3dd267164bff",
+      306,
+      1369,
+      305,
+      81,
+      9,
+      974
+    ]
+  ],
+  "archiveColumns": [
+    "name",
+    "bytes",
+    "sha256",
+    "members",
+    "manifestEntries",
+    "ownMatches",
+    "crossMatches",
+    "mismatches",
+    "missing"
+  ],
+  "overlappingPathsEqual": 13,
+  "overlappingPathsDifferent": 0,
+  "weightsOnlyLoads": 108,
+  "nonfiniteFiles": 0,
+  "optimizerMomentBearingLoads": 9,
+  "nativeReplay": {
+    "models": 27,
+    "inputRows": 90720,
+    "stateEqual": 27,
+    "vectorChecked": 18,
+    "vectorExact": 18,
+    "vectorMax": 0,
+    "headMax": 1.8189894035458565e-12,
+    "biasMax": 7.105427357601002e-15,
+    "nativeDirectMax": 0,
+    "nativeGroupsMax": 2.255351461144528e-11,
+    "optimizerStates": 9,
+    "optimizerMatch": 9,
+    "optimizerShape": 9,
+    "optimizerStep": 140,
+    "checkpointStage": 240,
+    "sourceShaParentMatch": 18
+  },
+  "resumed": [
+    [
+      "2311_adam_rational",
+      "09ee29e64cb58bfc12017e68bc05d72570fc3bcd30bab27b26d538fdcda11d66",
+      5211,
+      13,
+      4.220179761205145e-12
+    ],
+    [
+      "2311_backtrack_rational",
+      "2352c8e6caf900ee4071551d4db813dc25ed8b198b86e4213ed0eaf52fd5cc5e",
+      4866,
+      13,
+      3.566036355096003e-12
+    ],
+    [
+      "2311_original_quadratic",
+      "be4b13e197fb21c0dd926cc6ae874e00acf589b3c72e48ecd2637b25a7571b27",
+      4866,
+      12,
+      4.5008441418303846e-13
+    ],
+    [
+      "2741_adam_rational",
+      "7ab1b659e01798a0428801e1a4205bf9ae42799a3a64d7b405e6603999abf974",
+      4866,
+      13,
+      4.37705427458468e-12
+    ],
+    [
+      "2741_backtrack_rational",
+      "3ee26aedb388acb78254a207112e5b6b4e5576e7535db2784130bec98a43a0a4",
+      5513,
+      13,
+      3.2440716779547074e-12
+    ],
+    [
+      "2741_original_quadratic",
+      "c2f2a087c08b9b45c65026f4df04117da557fd0a9e525d3d6066c9d9aaeafa6e",
+      6005,
+      13,
+      2.249178621127612e-11
+    ],
+    [
+      "3301_adam_rational",
+      "6ef704840b8b995078f463a38255fa9e97e003b7384315eaba2d8d6d2fb4048e",
+      5687,
+      14,
+      4.589217894590547e-12
+    ],
+    [
+      "3301_backtrack_rational",
+      "c0b36acd67d5ad0af94ad5e8cf1855d6b64d5124e4afd2dc956d79833ca012fa",
+      4866,
+      13,
+      3.614109012062272e-12
+    ],
+    [
+      "3301_original_quadratic",
+      "c44c91e79afffe553487c4c19d851f6f8af2b74aaaf49bfb03961516160c9d2e",
+      4866,
+      12,
+      7.052136652418994e-13
+    ]
+  ],
+  "resumedColumns": [
+    "lineage",
+    "checkpointSha256",
+    "nativeParameters",
+    "groupCount",
+    "maxNativeVsSumAbsoluteError"
+  ],
+  "limitations": "Source manifest references 974 missing files and 9 chart paths with differing bytes in the internally verified training-only handoff. Original chart equality not established. Full original evaluation and historical A08 step220 resume train panels unavailable in recovered archives. 108 loads include duplicate archive members, not 108 distinct models. No training, mutation or independent task qualification."
+}
