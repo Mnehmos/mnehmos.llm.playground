@@ -1,0 +1,120 @@
+{
+  "initial": 99,
+  "initialCounts": [
+    0,
+    5
+  ],
+  "initialFits": 9900,
+  "features": 183,
+  "fits": 10083,
+  "obs": 280,
+  "queries": 1,
+  "acquisitionMs": 23,
+  "acqUnits": 49124,
+  "models": [
+    [
+      {
+        "ids": [
+          107
+        ],
+        "num": [
+          "8"
+        ],
+        "den": "8",
+        "terms": [
+          "0*1*2"
+        ]
+      }
+    ],
+    [
+      {
+        "ids": [
+          4,
+          9
+        ],
+        "num": [
+          "-512",
+          "-512"
+        ],
+        "den": "-512",
+        "terms": [
+          "x3",
+          "0*1"
+        ]
+      },
+      {
+        "ids": [
+          9,
+          41
+        ],
+        "num": [
+          "512",
+          "512"
+        ],
+        "den": "512",
+        "terms": [
+          "0*1",
+          "max1,3"
+        ]
+      },
+      {
+        "ids": [
+          9,
+          58
+        ],
+        "num": [
+          "512",
+          "512"
+        ],
+        "den": "512",
+        "terms": [
+          "0*1",
+          "max2,3"
+        ]
+      },
+      {
+        "ids": [
+          9,
+          75
+        ],
+        "num": [
+          "512",
+          "512"
+        ],
+        "den": "512",
+        "terms": [
+          "0*1",
+          "max3,4"
+        ]
+      }
+    ]
+  ],
+  "rows": [
+    {
+      "phase": "held",
+      "totals": {
+        "cold": 79804,
+        "basis": 47215,
+        "first": 50133,
+        "discovered": 47081,
+        "oracle": 47081
+      },
+      "err": 0,
+      "wrong": 0,
+      "decisionMs": 2
+    },
+    {
+      "phase": "shift",
+      "totals": {
+        "cold": 148497,
+        "basis": 126881,
+        "first": 126537,
+        "discovered": 126158,
+        "oracle": 126158
+      },
+      "err": 0,
+      "wrong": 0,
+      "decisionMs": 1
+    }
+  ]
+}
