@@ -1,0 +1,606 @@
+{
+  "cacheSize": 1425,
+  "results": [
+    {
+      "name": "stress_cold",
+      "k": 6,
+      "training": true,
+      "totals": {
+        "groups": 512,
+        "targets": 22648,
+        "profileWork": 8065424,
+        "dpWork": 98304,
+        "keyWork": 197632,
+        "cacheDpWork": 97344,
+        "hits": 5,
+        "trainingHits": 0,
+        "newHits": 5,
+        "boundWork": 536752,
+        "boundMatches": 0,
+        "boundHybridWork": 8701504,
+        "exhaustiveOrders": 0,
+        "exhaustiveEdges": 0,
+        "verification": 126802,
+        "adaptiveGapGroups": 262,
+        "adaptiveGap": 481,
+        "weight": 22648,
+        "fixedT": 409310,
+        "adaptiveT": 408829,
+        "seedT": 409735,
+        "allT": 452960,
+        "wrong": 0,
+        "nearTransferChecks": 511,
+        "nearTransferMaxGap": 0.6774193548387096,
+        "nearTransferMaxBound": 13.562412342215989
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 102400,
+            "adaptive": 99374.60594095149,
+            "fixed": 99799.53691732469,
+            "cached": 99996.20891732472,
+            "boundHybrid": 100337.31291732473,
+            "seed": 91874.11783449083,
+            "budgetedReset": 92519.02489730318
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 1024000,
+            "adaptive": 922962.1034095144,
+            "fixed": 924521.8171732477,
+            "cached": 924718.4891732481,
+            "boundHybrid": 925059.5931732467,
+            "seed": 917579.38634491,
+            "budgetedReset": 917486.7789407735
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 102400,
+            "adaptive": 170158.5619409515,
+            "fixed": 173273.08891732473,
+            "cached": 175239.80891732473,
+            "boundHybrid": 178650.8489173248,
+            "seed": 93035.90983449078,
+            "budgetedReset": 102625.07934159947
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 1024000,
+            "adaptive": 993746.0594095141,
+            "fixed": 997995.3691732474,
+            "cached": 999962.089173247,
+            "boundHybrid": 1003373.1291732481,
+            "seed": 918741.1783449093,
+            "budgetedReset": 925190.2489730314
+          }
+        }
+      ]
+    },
+    {
+      "name": "stress_expanded",
+      "k": 6,
+      "training": true,
+      "totals": {
+        "groups": 512,
+        "targets": 32734,
+        "profileWork": 11352312,
+        "dpWork": 98304,
+        "keyWork": 197632,
+        "cacheDpWork": 576,
+        "hits": 509,
+        "trainingHits": 1,
+        "newHits": 508,
+        "boundWork": 785582,
+        "boundMatches": 481,
+        "boundHybridWork": 1469556,
+        "exhaustiveOrders": 0,
+        "exhaustiveEdges": 0,
+        "verification": 196370,
+        "adaptiveGapGroups": 0,
+        "adaptiveGap": 0,
+        "weight": 32734,
+        "fixedT": 654510,
+        "adaptiveT": 654510,
+        "seedT": 654510,
+        "allT": 654680,
+        "wrong": 0,
+        "nearTransferChecks": 512,
+        "nearTransferMaxGap": 0,
+        "nearTransferMaxBound": 0.6451612903225801
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 102400,
+            "adaptive": 114745.14020736427,
+            "fixed": 113823.52820736439,
+            "cached": 113923.43220736562,
+            "boundHybrid": 103842.46820736503,
+            "seed": 102569.28220736545,
+            "budgetedReset": 102448.99798360557
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 1024000,
+            "adaptive": 1036101.350073656,
+            "fixed": 1035179.7380736612,
+            "cached": 1035279.64207364,
+            "boundHybrid": 1025198.6780736357,
+            "seed": 1023925.4920736422,
+            "budgetedReset": 1023800.328073641
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 102400,
+            "adaptive": 226095.19220736716,
+            "fixed": 216879.0722073625,
+            "cached": 217878.1122073633,
+            "boundHybrid": 117068.47220736551,
+            "seed": 104336.61220736378,
+            "budgetedReset": 102464.19000000032
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 1024000,
+            "adaptive": 1147451.4020736536,
+            "fixed": 1138235.2820736482,
+            "cached": 1139234.322073659,
+            "boundHybrid": 1038424.6820736518,
+            "seed": 1025692.8220736434,
+            "budgetedReset": 1024489.979836072
+          }
+        }
+      ]
+    },
+    {
+      "name": "heldout_cold",
+      "k": 5,
+      "training": false,
+      "totals": {
+        "groups": 1024,
+        "targets": 22648,
+        "profileWork": 3729324,
+        "dpWork": 81920,
+        "keyWork": 165888,
+        "cacheDpWork": 69680,
+        "hits": 153,
+        "trainingHits": 0,
+        "newHits": 153,
+        "boundWork": 445803,
+        "boundMatches": 2,
+        "boundHybridWork": 4248717,
+        "exhaustiveOrders": 0,
+        "exhaustiveEdges": 0,
+        "verification": 104017,
+        "adaptiveGapGroups": 181,
+        "adaptiveGap": 313,
+        "weight": 22648,
+        "fixedT": 304022,
+        "adaptiveT": 303709,
+        "seedT": 304745,
+        "allT": 339720,
+        "wrong": 0,
+        "nearTransferChecks": 1023,
+        "nearTransferMaxGap": 1,
+        "nearTransferMaxBound": 30.08
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 153600,
+            "adaptive": 138190.41042564058,
+            "fixed": 139067.67409481452,
+            "cached": 139221.32209481456,
+            "boundHybrid": 139505.14709481466,
+            "seed": 135737.57508957424,
+            "budgetedReset": 135988.92512837818
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 1536000,
+            "adaptive": 1353920.4942564012,
+            "fixed": 1356375.5449481476,
+            "cached": 1356529.1929481456,
+            "boundHybrid": 1356813.017948143,
+            "seed": 1356421.003895746,
+            "budgetedReset": 1354696.2242837807
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 153600,
+            "adaptive": 166174.02042564048,
+            "fixed": 173368.87009481437,
+            "cached": 174905.35009481438,
+            "boundHybrid": 177743.60009481414,
+            "seed": 136692.3220895742,
+            "budgetedReset": 141632.74858190457
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 1536000,
+            "adaptive": 1381904.104256401,
+            "fixed": 1390676.740948144,
+            "cached": 1392213.2209481446,
+            "boundHybrid": 1395051.4709481485,
+            "seed": 1357375.7508957363,
+            "budgetedReset": 1359889.251283782
+          }
+        }
+      ]
+    },
+    {
+      "name": "heldout_expanded",
+      "k": 5,
+      "training": false,
+      "totals": {
+        "groups": 1024,
+        "targets": 32734,
+        "profileWork": 5226618,
+        "dpWork": 81920,
+        "keyWork": 165888,
+        "cacheDpWork": 0,
+        "hits": 1024,
+        "trainingHits": 1024,
+        "newHits": 0,
+        "boundWork": 654646,
+        "boundMatches": 990,
+        "boundHybridWork": 828122,
+        "exhaustiveOrders": 0,
+        "exhaustiveEdges": 0,
+        "verification": 163636,
+        "adaptiveGapGroups": 0,
+        "adaptiveGap": 0,
+        "weight": 32734,
+        "fixedT": 490874,
+        "adaptiveT": 490874,
+        "seedT": 490874,
+        "allT": 491010,
+        "wrong": 0,
+        "nearTransferChecks": 1024,
+        "nearTransferMaxGap": 0,
+        "nearTransferMaxBound": 13.5
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 153600,
+            "adaptive": 158629.049032259,
+            "fixed": 158864.66703225917,
+            "cached": 158948.63503225695,
+            "boundHybrid": 154384.2510322599,
+            "seed": 153719.76503226074,
+            "budgetedReset": 153584.52703225645
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 1536000,
+            "adaptive": 1540634.2103225598,
+            "fixed": 1540869.8283225934,
+            "cached": 1540953.7963225492,
+            "boundHybrid": 1536389.4123225748,
+            "seed": 1535724.9263225615,
+            "budgetedReset": 1535589.6883226002
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 153600,
+            "adaptive": 204285.3290322615,
+            "fixed": 206641.50903226278,
+            "cached": 207481.1890322568,
+            "boundHybrid": 161837.3490322593,
+            "seed": 155192.4890322609,
+            "budgetedReset": 153702.4199999995
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 1536000,
+            "adaptive": 1586290.4903226001,
+            "fixed": 1588646.6703225542,
+            "cached": 1589486.3503225583,
+            "boundHybrid": 1543842.5103225696,
+            "seed": 1537197.6503225977,
+            "budgetedReset": 1535845.270322595
+          }
+        }
+      ]
+    },
+    {
+      "name": "ternary_transfer",
+      "k": 4,
+      "training": false,
+      "totals": {
+        "groups": 30,
+        "targets": 1424,
+        "profileWork": 100993,
+        "dpWork": 960,
+        "keyWork": 1980,
+        "cacheDpWork": 256,
+        "hits": 22,
+        "trainingHits": 0,
+        "newHits": 22,
+        "boundWork": 22563,
+        "boundMatches": 18,
+        "boundHybridWork": 51808,
+        "exhaustiveOrders": 720,
+        "exhaustiveEdges": 2880,
+        "verification": 5464,
+        "adaptiveGapGroups": 6,
+        "adaptiveGap": 58,
+        "weight": 1424,
+        "fixedT": 22644,
+        "adaptiveT": 22586,
+        "seedT": 22663,
+        "allT": 24208,
+        "wrong": 0,
+        "nearTransferChecks": 29,
+        "nearTransferMaxGap": 0.3090909090909091,
+        "nearTransferMaxBound": 14
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 5100,
+            "adaptive": 4596.298684528957,
+            "fixed": 4632.035240926851,
+            "cached": 4633.311240926851,
+            "boundHybrid": 4581.89024092685,
+            "seed": 4539.368646912169,
+            "budgetedReset": 4550.36773782126
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 51000,
+            "adaptive": 45229.198845289575,
+            "fixed": 45402.77540926851,
+            "cached": 45404.05140926851,
+            "boundHybrid": 45352.63040926851,
+            "seed": 45344.411469121704,
+            "budgetedReset": 45327.94837821261
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 5100,
+            "adaptive": 5330.086684528957,
+            "fixed": 5549.61224092685,
+            "cached": 5562.37224092685,
+            "boundHybrid": 5048.162240926851,
+            "seed": 4588.643646912169,
+            "budgetedReset": 4694.299084304965
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 51000,
+            "adaptive": 45962.98684528956,
+            "fixed": 46320.35240926851,
+            "cached": 46333.112409268506,
+            "boundHybrid": 45818.9024092685,
+            "seed": 45393.686469121705,
+            "budgetedReset": 45503.6773782126
+          }
+        }
+      ]
+    },
+    {
+      "name": "mixed_uniform",
+      "k": 4,
+      "training": false,
+      "totals": {
+        "groups": 30,
+        "targets": 2180,
+        "profileWork": 153190,
+        "dpWork": 960,
+        "keyWork": 1980,
+        "cacheDpWork": 480,
+        "hits": 15,
+        "trainingHits": 5,
+        "newHits": 10,
+        "boundWork": 34812,
+        "boundMatches": 6,
+        "boundHybridWork": 152363,
+        "exhaustiveOrders": 720,
+        "exhaustiveEdges": 2880,
+        "verification": 8044,
+        "adaptiveGapGroups": 6,
+        "adaptiveGap": 83,
+        "weight": 2180,
+        "fixedT": 35385,
+        "adaptiveT": 35302,
+        "seedT": 36464,
+        "allT": 37060,
+        "wrong": 0,
+        "nearTransferChecks": 30,
+        "nearTransferMaxGap": 1.6,
+        "nearTransferMaxBound": 18
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 5100,
+            "adaptive": 4848.065362384179,
+            "fixed": 4899.775903447261,
+            "cached": 4901.27590344726,
+            "boundHybrid": 4897.988903447261,
+            "seed": 4969.048125517103
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 51000,
+            "adaptive": 47386.3616238418,
+            "fixed": 47610.40903447261,
+            "cached": 47611.90903447261,
+            "boundHybrid": 47608.62203447261,
+            "seed": 49612.61325517102
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 5100,
+            "adaptive": 5942.3573623841785,
+            "fixed": 6287.1259034472605,
+            "cached": 6302.125903447261,
+            "boundHybrid": 6269.255903447261,
+            "seed": 5046.916125517102
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 51000,
+            "adaptive": 48480.65362384179,
+            "fixed": 48997.75903447261,
+            "cached": 49012.759034472605,
+            "boundHybrid": 48979.889034472595,
+            "seed": 49690.48125517102
+          }
+        }
+      ]
+    },
+    {
+      "name": "mixed_skew",
+      "k": 4,
+      "training": false,
+      "totals": {
+        "groups": 30,
+        "targets": 2180,
+        "profileWork": 153190,
+        "dpWork": 960,
+        "keyWork": 1980,
+        "cacheDpWork": 672,
+        "hits": 9,
+        "trainingHits": 6,
+        "newHits": 3,
+        "boundWork": 34812,
+        "boundMatches": 6,
+        "boundHybridWork": 152363,
+        "exhaustiveOrders": 720,
+        "exhaustiveEdges": 2880,
+        "verification": 8110,
+        "adaptiveGapGroups": 12,
+        "adaptiveGap": 26253,
+        "weight": 240512,
+        "fixedT": 3903435,
+        "adaptiveT": 3877182,
+        "seedT": 4019805,
+        "allT": 4088704,
+        "wrong": 0,
+        "nearTransferChecks": 30,
+        "nearTransferMaxGap": 1.8123441396508728,
+        "nearTransferMaxBound": 18.510806317539483
+      },
+      "economics": [
+        {
+          "lambda": 0.001,
+          "R": 10,
+          "cost": {
+            "all": 5100,
+            "adaptive": 4813.143000027354,
+            "fixed": 4898.346775333989,
+            "cached": 4900.03877533399,
+            "boundHybrid": 4896.559775333991,
+            "seed": 4961.746041509339
+          }
+        },
+        {
+          "lambda": 0.001,
+          "R": 100,
+          "cost": {
+            "all": 51000,
+            "adaptive": 47037.138000273546,
+            "fixed": 47596.11775333991,
+            "cached": 47597.80975333992,
+            "boundHybrid": 47594.33075333992,
+            "seed": 49539.59241509338
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 10,
+          "cost": {
+            "all": 5100,
+            "adaptive": 5907.435000027354,
+            "fixed": 6285.696775333992,
+            "cached": 6302.6167753339905,
+            "boundHybrid": 6267.826775333991,
+            "seed": 5039.614041509339
+          }
+        },
+        {
+          "lambda": 0.01,
+          "R": 100,
+          "cost": {
+            "all": 51000,
+            "adaptive": 48131.43000027355,
+            "fixed": 48983.4677533399,
+            "cached": 49000.38775333991,
+            "boundHybrid": 48965.5977533399,
+            "seed": 49617.460415093396
+          }
+        }
+      ]
+    }
+  ]
+}
