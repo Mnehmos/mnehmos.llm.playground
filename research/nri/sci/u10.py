@@ -50,7 +50,7 @@ def setup():
     newpool = set(pn["new"].tolist())
     fam_exam = torch.tensor([i for i in torch.nonzero(~un).flatten().tolist() if i not in newpool])
     uns_all = torch.nonzero(un).flatten()
-    g = torch.Generator().manual_seed(SEED)
+    g = torch.Generator().manual_seed(6900)   # examination/observation panels fixed across seed replications
     # unlabeled query pool for observation selection: any prompt outside the new-task pool (inputs only; the supervisor
     # observes the ORIGINAL network's outputs, never labels)
     pool = torch.tensor([i for i in range(N) if i not in newpool])
@@ -187,7 +187,7 @@ def run_one(job):
     if out.exists(): return job
     torch.set_num_threads(1); torch.use_deterministic_algorithms(True)
     tok, y, gnew, can, un, pn, L, X = setup()
-    m, hist = U2.load_learner(name); dev = U2.Dev(m, U2.SEED)
+    m, hist = U2.load_learner(name); dev = U2.Dev(m, U2.SEED if SEED == 6900 else SEED)
     N = len(y); domain = torch.arange(N)
     with torch.no_grad():
         Z0dom = m(tok, torch.zeros_like(tok)); pred0 = Z0dom.argmax(-1)
@@ -398,6 +398,8 @@ def prepare():
 
 
 if __name__ == "__main__":
+    if "--seed" in sys.argv:
+        SEED = int(sys.argv[sys.argv.index("--seed") + 1]); OUT = OUT.parent / f"u10_seed{SEED}"
     cmd = sys.argv[1]; w = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 3
     torch.set_num_threads(1)
     if cmd == "prepare": prepare()
@@ -407,6 +409,8 @@ if __name__ == "__main__":
     elif cmd == "run":
         only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
         arms_ = ARMS_1B if "--stage1b" in sys.argv else ARMS
+        if "--seed" in sys.argv:   # Stage 1b-R seed replication: separate output directory, distill_dom only
+            SEED = int(sys.argv[sys.argv.index("--seed") + 1]); OUT = OUT.parent / f"u10_seed{SEED}"; arms_ = ["distill_dom"]
         jobs = [(n, a) for a in arms_ for n in LEARNERS if only is None or a in only]
         with ProcessPoolExecutor(w) as ex:
             for j in ex.map(run_one, jobs): print("run", *j, flush=True)

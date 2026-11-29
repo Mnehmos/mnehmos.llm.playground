@@ -242,3 +242,19 @@ state, which uses outputs, not labels; and development accuracy):
 
 **Not claimed.** No autonomous improvement of the developmental mechanism itself. The commit rule is programmed. Any
 improvement across stages is in the learner's capabilities, not in the supervisor's algorithm.
+
+## 69.9 Stage 1b-R: seed replication of complete-domain self-distillation (registered before execution)
+
+**Why it was added.** Stage 2's G1 `distill` branch on T_mass_only_307 reached preservation 0.990. Stage 1b's
+`distill_dom` on the same learner and task reached 1.000. The two differ in seed and in the training split, so
+exactness may be seed-sensitive.
+
+**Replication.** `distill_dom` is re-run on all 18 learners with **two new seeds**: 6901 and 6902. These change the
+new-head initialisation, the batch order and the distillation samples. Everything else is identical.
+
+**Predictions.**
+1. The exact-identity outcome (0 changed predictions on the domain) replicates in ≥ 3 of 4 H learners at both seeds.
+2. For T_mass_only_307, domain identity is ≥ 0.99 at both seeds. Exactness itself may not replicate.
+3. Programmed learners fail again (identity < 0.5).
+
+Results are reported per seed alongside the original.
