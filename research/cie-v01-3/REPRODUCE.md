@@ -1,0 +1,11 @@
+# Reproduction and cost boundaries
+Use Node 22 or another modern JS implementation. Inputs: PR92 research/cdc-b20/fresh_targets.json, survivor_sets_0.json, survivor_sets_80.json. PR99 research/cie_universal_06_discovery/results_T307.json, results_H6301.json, results_P_C.json. Retrieve at the PR heads and confirm exact Git blob IDs in b20_results.json and boolean_results.json (git hash-object <file>). Place in an inputs directory; from this directory run:
+```js
+const fs=require('fs'),read=p=>JSON.parse(fs.readFileSync('inputs/'+p,'utf8'));
+console.log(JSON.stringify(require('./validate_b20')(read('fresh_targets.json'),[...read('survivor_sets_0.json'),...read('survivor_sets_80.json')])));
+const origins=['T307','H6301','P_C'].map(x=>read('results_'+x+'.json'));
+console.log(JSON.stringify(require('./audit_boolean')(origins)));
+console.log(JSON.stringify(require('./cap_sensitivity')(origins)));
+```
+Execution occurred in tool V8, not the historical agent environment; Date.now elapsed, no process-level CPU/RSS. Runtime not expected bitwise identical. B20 48 targets and 8112 independently calculated outputs. Six runs 288 exact solver-target comparisons. First direct trial includes semantic audit; comparisons of timing are descriptive only. Source's unused preliminary d assignment is immediately overwritten, does not affect result. Direct uses precomputed prefix states, not original uncached direct algorithm; this is an independent comparator. No full-mask cache arm, as singleton factorization is the tested alternative. No native weights or Adam states restored; raw inputs are historical program targets and historical-origin recorded signatures, not synthetic replacements for native models. Broader cap diagnostic is post-primary, not preregistered as primary; mathematical recurrence is independent of measurements. Prior V01.2 artifact retrieval failed; no prior ledger overwritten.
+Next: obtain independent probes for missing signatures or prove unreachable for a specified native atom map, then repeat with novel external mathematical targets, grammar expansions and matched acquisition costs. Recover optimizer-bearing native parent before promotion.
