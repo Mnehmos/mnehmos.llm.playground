@@ -1,0 +1,1 @@
+Exhaustively compare relational joins and direct evaluation for shared-parameter Boolean DAGs, including marginal relaxation false positives; enumerate preservation-compatible paths on all incumbent truth tables of a 3-bit cube. Benchmark actual B20 source locally if transferable; report timing and memory separately from operation counts. No native or RSI claim.
