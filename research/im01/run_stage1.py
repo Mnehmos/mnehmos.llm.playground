@@ -33,16 +33,21 @@ def select_eval(cell):
     return res
 
 
+def make_cell(kind, cfg, seed):
+    if kind in ("T", "T1b"): return CE.TrainedCell(cfg[0], cfg[1], layers=2, seed=seed)
+    if kind in ("H", "H1b"): return CE.HybridCell(cfg, 2, seed=seed)
+    if kind == "H2": return CE.HybridCellV2(cfg, 2, seed=seed)
+    raise ValueError(kind)
+
+
 def sweep_job(job):
     kind, cfg, seed = job
     f = OUT / "sweep" / f"{kind}_{cfg}_s{seed}.json"
     if f.exists(): return job
     torch.set_num_threads(1)
-    if kind == "T":
-        h, m = cfg; cell = CE.TrainedCell(h, m, layers=2, seed=seed)
-    else:
-        cell = CE.HybridCell(cfg, 2, seed=seed)
-    tr = TR.train(cell, steps=4000, bs=512, lr=3e-3, seed=seed)
+    cell = make_cell(kind, cfg, seed)
+    stage1b = kind in ("T1b", "H1b", "H2")
+    tr = TR.train(cell, steps=8000 if stage1b else 4000, bs=512, lr=3e-3, seed=seed, exclude_negneg=not stage1b)
     sel = select_eval(cell)
     acct = AC.cell_params(cell)
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -51,8 +56,12 @@ def sweep_job(job):
     return job
 
 
-def sweep():
-    jobs = [("T", c, s) for c in T_GRID for s in SEEDS] + [("H", h, s) for h in H_GRID for s in SEEDS]
+def sweep(stage="1"):
+    if stage == "1":
+        jobs = [("T", c, s) for c in T_GRID for s in SEEDS] + [("H", h, s) for h in H_GRID for s in SEEDS]
+    else:
+        jobs = [("H2", h, s) for h in H_GRID for s in SEEDS] + [("T1b", (h, m), s) for h in (8, 16, 32) for m in (2, 4) for s in SEEDS] + \
+               [("H1b", h, s) for h in H_GRID for s in SEEDS]
     with ProcessPoolExecutor(3) as ex:
         for j in ex.map(sweep_job, jobs): print("done", j, flush=True)
 
@@ -101,34 +110,40 @@ def choose(kind):
 
 
 def build(kind, rec):
-    if kind == "T": cell = CE.TrainedCell(rec["cfg"][0], rec["cfg"][1], layers=2, seed=rec["seed"])
-    else: cell = CE.HybridCell(rec["cfg"], 2, seed=rec["seed"])
-    cell.load_state_dict(torch.load(OUT / "sweep" / f"{kind}_{rec['cfg']}_s{rec['seed']}.pt")); return cell
+    cell = make_cell(kind, rec["cfg"], rec["seed"])
+    cfg = tuple(rec["cfg"]) if isinstance(rec["cfg"], list) else rec["cfg"]
+    cell.load_state_dict(torch.load(OUT / "sweep" / f"{kind}_{cfg}_s{rec['seed']}.pt")); return cell
 
 
-def qualify():
+def qualify(stage="1"):
     torch.set_num_threads(1)
     MODELS.mkdir(parents=True, exist_ok=True); summary = {}
-    canon = {"IM-P": (CE.ProgrammedCell(), dict(rule="programmed construction", record=None))}
-    for kind, name in (("T", "IM-T"), ("H", "IM-H")):
+    if stage == "1":
+        canon = {"IM-P": (CE.ProgrammedCell(), dict(rule="programmed construction", record=None))}
+        kinds = (("T", "IM-T"), ("H", "IM-H"))
+    else:
+        canon = {}; kinds = (("T1b", "IM-T"), ("H2", "IM-H"), ("H1b", "IM-H-v1-1b-control"))
+    for kind, name in kinds:
         rec, rule, rows = choose(kind)
         summary[f"{name}_curve"] = rows
         if rec is None: summary[name] = dict(rule=rule); continue
-        canon[name] = (build(kind, rec), dict(rule=rule, record=dict(cfg=rec["cfg"], seed=rec["seed"], train=rec["train"])))
+        if name.endswith("control"): continue        # controls are reported from the select panel only; qual reserved for canonicals
+        canon[name] = (build(kind, rec), dict(rule=rule, record=dict(kind=kind, cfg=rec["cfg"], seed=rec["seed"], train=rec["train"])))
     for name, (cell, meta) in canon.items():
         t0 = time.time(); q = qualify_cell(cell); cert = VE.certificate(cell)
         acct = AC.cell_params(cell)
         prof = AC.execution_profile(cell, BN.OPS, (8, 64), BN)
-        sd = cell.state_dict(); torch.save(sd, MODELS / f"{name}.pt")
-        lineage = dict(model=name, version=1, stage="IM01 Stage 1", state_sha256=sha_state(sd),
-                       file_sha256=hashlib.sha256((MODELS / f"{name}.pt").read_bytes()).hexdigest(), selection=meta)
-        (MODELS / f"{name}.lineage.json").write_text(json.dumps(lineage, indent=1))
+        ver = 1 if stage == "1" else 2
+        sd = cell.state_dict(); torch.save(sd, MODELS / f"{name}.v{ver}.pt")
+        lineage = dict(model=name, version=ver, stage=f"IM01 Stage {stage}", state_sha256=sha_state(sd), cell_class=type(cell).__name__,
+                       file_sha256=hashlib.sha256((MODELS / f"{name}.v{ver}.pt").read_bytes()).hexdigest(), selection=meta)
+        (MODELS / f"{name}.v{ver}.lineage.json").write_text(json.dumps(lineage, indent=1))
         summary[name] = dict(selection=meta, qualification=q, certificate=cert, params=acct,
                              macs_per_cell_eval=AC.macs_per_eval(cell), state_dim=cell.init_state(1).shape[1],
                              profile=prof, verification_seconds=time.time() - t0, lineage=lineage)
         print(name, "qualified:", q["_qualified"], {k: v["certified"] for k, v in cert.items() if not k.startswith("_")}, acct, flush=True)
     summary["controller_bytes"] = AC.controller_bytes()
-    (OUT / "qualification.json").write_text(json.dumps(summary, indent=1))
+    (OUT / f"qualification_stage{stage}.json").write_text(json.dumps(summary, indent=1))
 
 
 def negative():
@@ -164,4 +179,5 @@ def negative():
 
 
 if __name__ == "__main__":
-    {"sweep": sweep, "qualify": qualify, "negative": negative}[sys.argv[1]]()
+    fn = {"sweep": sweep, "qualify": qualify, "negative": negative}[sys.argv[1]]
+    fn(*sys.argv[2:])

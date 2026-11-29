@@ -12,9 +12,9 @@ from .cells import OPCODES, onehot
 from .verify import ref_step
 
 
-def batch(opn, T, N, g):
+def batch(opn, T, N, g, exclude_negneg=True):
     A = torch.randint(0, 2, (N, T), generator=g).float(); B = torch.randint(0, 2, (N, T), generator=g).float()
-    if opn == "CMP":   # exclude (-,-): resample b's sign bit to 0 where both negative
+    if opn == "CMP" and exclude_negneg:   # exclude (-,-): resample b's sign bit to 0 where both negative
         both = (A[:, -1] == 1) & (B[:, -1] == 1); B[both, -1] = 0
     C = torch.randint(0, 2, (N,), generator=g).float()
     out = torch.zeros(N, T); cls = torch.zeros(N, dtype=torch.long)
@@ -27,17 +27,17 @@ def batch(opn, T, N, g):
     return A, B, C, out, cls
 
 
-def precompute(N_per, seed):
+def precompute(N_per, seed, exclude_negneg=True):
     g = torch.Generator().manual_seed(seed); pool = {}
     for opn in OPCODES:
         for T in range(1, 8):
-            pool[(opn, T)] = batch(opn, T, N_per, g)
+            pool[(opn, T)] = batch(opn, T, N_per, g, exclude_negneg)
     return pool
 
 
-def train(cell, steps=4000, bs=512, lr=3e-3, seed=0, pool=None):
+def train(cell, steps=4000, bs=512, lr=3e-3, seed=0, pool=None, exclude_negneg=True):
     g = torch.Generator().manual_seed(seed + 1)
-    if pool is None: pool = precompute(4096, seed + 2)
+    if pool is None: pool = precompute(4096, seed + 2, exclude_negneg)
     opt = torch.optim.Adam(cell.parameters(), lr=lr)
     t0 = time.time(); evals = 0; keys = list(pool)
     for step in range(steps):

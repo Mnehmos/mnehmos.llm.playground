@@ -189,3 +189,37 @@ correctness from the microcode's algorithmic correctness. That is a conditional 
 - **Canonical models:** `im01/models/IM-{T,P,H}.pt`, each with a lineage JSON (hashes, construction record).
 - **Stages 2–7** (Levels 2–5, unification, recurrence depth, compression, persistent acquisition, renewable freedom,
   developmental improvement) are registered separately before they run.
+
+## 8. Stage 1b (registered after the Stage-1 sweep results, before any Stage-1b run)
+
+**Stage-1 sweep facts** (select panel; full detail in the Stage-1 results document):
+- **IM-T:** no (h, m) qualifies at all 3 seeds. The smallest qualifying configuration is (16, 4) at 1 of 3 seeds, so
+  the canonical model is seed-fragile.
+- **IM-H:** 0 of 9 qualify.
+- **The dominant failure is signed comparison** on the held-out (−,−) sign combination.
+
+**Diagnoses fixed before the remedy is tested:**
+- **(D1) Unseen input symbol.** With (−,−) excluded, the trained cell never sees the input symbol (a = 1, b = 1,
+  last = 1) under CMP. A finite-state cell cannot be expected to generalise to an unseen symbol without a structural
+  prior. Length generalisation and unseen-symbol generalisation are different capabilities.
+- **(D2) Gain-1 core under approximate inputs.** IM-H's exact core has gain 1 in the carry. Approximate (sigmoid)
+  routed inputs therefore accumulate error over the sequence. The core must *contract* near binary values.
+
+**Stage-1b arms** (8,000 steps each; otherwise as Stage 1; select-panel selection; qual used once per new canonical
+model):
+
+| arm | grid | change |
+|---|---|---|
+| **IM-T-1b** | h ∈ {8, 16, 32} × m ∈ {2, 4} × 3 seeds | training includes **all** sign combinations. The held-out-sign result of Stage 1 stays recorded as a negative finding on unseen-symbol generalisation |
+| **IM-H-v2** | h_r ∈ {4, 8, 16} × 3 seeds | the programmed core uses **saturating** primitives: maj = clamp(2(t − 1.5) + 0.5, 0, 1); parity = clamp(2(t − 0.5) + 0.5) − clamp(2(t − 1.5) + 0.5) + clamp(2(t − 2.5) + 0.5), where clamp(x) = relu(x) − relu(x − 1). These are exact at integers and flat (gain 0) within ±0.25 of each integer. The learned router, state and readout are unchanged; all sign combinations |
+| **IM-H-v1-1b** | h_r ∈ {4, 8, 16} × 3 seeds | the original gain-1 core with all sign combinations and 8,000 steps. This control separates D1 from D2 |
+
+**Predictions.**
+1. **IM-T-1b** qualifies at all 3 seeds for some (h, m) ≤ (32, 4).
+2. **IM-H-v2** qualifies at all 3 seeds for some h_r ≤ 16, with fewer trainable parameters than the canonical IM-T-1b.
+3. **IM-H-v1-1b** qualifies less often than IM-H-v2, which would attribute the Stage-1 hybrid failure to D2 rather
+   than D1.
+4. The canonical IM-T-1b and IM-H-v2 pass the contraction-box certificate for all four opcodes.
+
+The Stage-1 canonical models and results remain recorded. A Stage-1b canonical model, if it qualifies, replaces its
+paradigm's canonical model as **version 2** of the same lineage, with the replacement recorded.

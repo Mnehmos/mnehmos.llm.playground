@@ -149,3 +149,17 @@ class HybridCell(nn.Module):
 
 def onehot(name, N):
     t = torch.zeros(N, 4); t[:, OPCODES.index(name)] = 1; return t
+
+
+def clamp01(x): return relu(x) - relu(x - 1)
+
+
+class HybridCellV2(HybridCell):
+    """IM-H v2: identical learned router/readout/state; the programmed core uses SATURATING primitives that are exact at
+    integer t and flat within +-0.25 of each integer (contraction), so approximate routed inputs do not accumulate error."""
+    @staticmethod
+    def core(alpha, beta, gamma):
+        t = alpha + beta + gamma
+        maj = clamp01(2 * (t - 1.5) + 0.5)
+        par = clamp01(2 * (t - 0.5) + 0.5) - clamp01(2 * (t - 1.5) + 0.5) + clamp01(2 * (t - 2.5) + 0.5)
+        return par, maj
