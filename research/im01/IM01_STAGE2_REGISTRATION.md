@@ -393,9 +393,12 @@ fixed. This arm attempts that repair under the following rules.
 
 ## Addendum 2A-C: correction of the certificate's input language (registered before re-certification)
 
-**Finding that prompted this addendum.** The 2A-R run stopped in its first round, before any fine-tuning step. The
-first witness it extracted was SUB with A = 011, B = 111 and c = 0, given LSB first. On the real machine this tape
-produces the **correct** 3-bit result, −4.
+**Finding that prompted this addendum.** 2A-R ran all **8 rounds** before this addendum was written, and none of
+them certified. It was negative under the original certificate. This statement corrects an earlier commit of this
+addendum, which said the run had stopped in round 0; the record is `runs/stage2/stage2ar.json` together with the run log.
+
+The first witness was SUB with A = 011, B = 111 and c = 0, given LSB first. On the real machine this tape produces the
+**correct** 3-bit result, −4.
 
 The cause: `certify_product` lets the cond bit c take a new value at **every step**. In real execution c is
 **constant per tape**:
@@ -418,7 +421,7 @@ input language: tapes with constant c.
 **Repair arm.** 2A-R resumes only if IM-H v2 still fails the corrected certificate. It would then use witnesses under
 the corrected alphabet.
 
-**Preserved.** The original 2A certificate records and the stopped 2A-R log stay as they are.
+**Preserved.** The original 2A certificate records and the complete 8-round 2A-R record (a negative under the over-broad alphabet) stay as they are. The fine-tuned 2A-R weights were not saved, because the runner saves only on certification.
 
 **Prediction.** IM-H v2 certifies under the corrected language, because the reported counterexample is unreachable,
 and it then qualifies.
