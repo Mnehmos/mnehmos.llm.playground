@@ -1,0 +1,48 @@
+# CDC-B15 — Bounded discovery pilot and native-continuation gate
+
+Status: partial, coordinator review only. No native B14 continuation, promotion, or merge. The historical lineage was neither loaded nor modified.
+
+## Provenance
+
+Reviewed PR #54 and #58–63, plus the committed B13, A14 ADS, C14, and Universal-03 reports. PR60 explicitly lacks native binary payloads; Universal-03 independently reexecuted 36 small B13 screen curricula, not its native transformer. Library CDC contains B13 (empty when listed), no B14 or A15 folder. GitHub branch searches for b14 and a15 returned no matches. The reported B14 endpoint (21 functions, 71,050 parameters) is report-level, not independently recovered. Do not reconstruct B14 from the report. No original weights or optimizer states are included in this PR.
+
+## Executed independent pilot
+
+A new bounded, discrete grammar study, not a native neural experiment. The candidate grammar supplies six binary operators, depth-one/two latent programs (150 syntactic candidates), and six possible consumers (900 total programs). Forty-eight deterministic curricula, four tasks each: square of an unknown latent, conditional consumer, operand-dependent consumer, then a newly drawn latent with threshold consumer. This last latent is independently drawn, not guaranteed distinct. Each task receives ten ordinary labeled rows, 159 reserved remaining input pairs. All arms share identical row sets, random initial ordering and 200 candidate-preview cap. The exam is used for reporting only. Four arms: cold search; programmed reuse of accepted latent syntax; online trained ten-scalar logistic ranker; hybrid reuse plus learned ranking. The ranker learns from observed accept/reject feedback only. First consistent candidate accepted; no exhaustive certificate used for selection. Exhaustive survivor diagnostics are computed separately. A preview can short-circuit on a mismatched observation. Source and all 768 decisions committed.
+
+| Method | Exact /192 | Related /96 | Candidate previews | Primitive invocations | Ranker evaluations | SGD updates |
+|---|---:|---:|---:|---:|---:|---:|
+| Cold |89|41|28821|99212|0|0|
+| Programmed reuse |123|75|19346|68992|0|0|
+| Trained ranker |99|56|27250|89629|172800|27250|
+| Hybrid |107|63|21319|72142|172800|21319|
+
+All four use 1,920 label exposures; these are shared between arms, not independently purchased observations. Related preview counts 15,805 / 6,199 / 13,255 / 7,518. Unrelated/new-draw exact counts 23 / 23 / 18 / 19 of 48. Across 192 tasks, 16 had at least one consistent candidate with incorrect held predictions, demonstrating the need for abstention or additional observations; this diagnostic is conditional on the supplied grammar. Programmed reuse is best on this constructed curriculum. Learned scoring incurs considerable additional arithmetic (not counted as primitive invocations); exact FLOPs, CPU and memory matched comparisons are not claimed. Search sorting, registry and exhaustive diagnostic work not charged in the preview counts. No target grammar invention, reduced observations, universal transfer or native causal execution claim. Accepted syntax can be equivalent to a different latent; latent identity is not established by output qualification. One-hot ranker features and explicit reuse registry supplied. The learned ranker is a linear logistic policy, not a neural learner of the latent. The comparison is preview-budget matched, not parameter matched.
+
+## Numerical horizon witness
+
+A float32 scalar recurrence x_next = gain*x and initial perturbation 1e-7 yields errors at 128/256/512/1024 of approximately 3.57e-7 / 1.28e-6 / 1.63e-5 / 2.66e-3 at gain 1.01; gain .99 reduces the error to 3.39e-12 at 1024. Gain 1.05 produces 5.16e-5 at 128 and 4.99e14 at 1024. This is an illustrative constructed system, not a measurement of B14. For a recurrence with Lipschitz constant L and per-step perturbation bound epsilon in an invariant region, e_T <= L^T e_0 + epsilon sum_{j=0}^{T-1} L^j. For B14, measure local Jacobian products along raw recurrent trajectories, rather than treating a one-pass classification as a recurrence certificate.
+
+## Native B15 qualification protocol (not executed)
+
+1. Recover actual B14 endpoint, all ancestor and optimizer artifacts, original source/runtime and SHA-256 manifest. Hash-lock read-only parents and replay incumbent ordinary and donor panels and raw recurrence, separately for fp32/fp64. Record exact optimizer state on forks. Abort native continuation if parent hash/reload fails.
+2. Register independently generated hidden intermediate, conditional and multistage target families with disjoint operand recombinations; include outside-grammar negatives and unrelated tasks. Compare cold symbolic enumeration, learned native acquisition, programmed compilation and hybrid discovery with matched parameter, observation and compute budgets; separately compare macro search vs genuinely new intermediate representations. Track ambiguity and abstention, not merely acceptance.
+3. Freeze independent evaluation panels before training. Use no-op, replay, direct stable fitting, programmed native compilation, expansion, and shared machinery controls. Charge stored parameters and optimizer scalars, activation bytes, actual primitive/native invocations, derivatives, candidate checks, full CPU costs and all observations. Compare shared consumer and dedicated alternative on causal interchange; ablate latent paths, recombine donors and verify external oracle is absent during native inference.
+4. For joint acquisition, use incumbent residual Jacobian J_o, new-task J_n and new residual r_n. Solve min ||J_n d+r_n||² + lambda||d||² subject to J_o d=0, optionally with calibrated trust radius, via SVD/nullspace or constrained iterative solve. Local predicted improvement exists if the projected new gradient is nonzero; zero gradient does not rule out finite nonlinear improvements. Verify actual old/new outcomes, nonlinear correction and retraction costs. Retain failures and compare analytical fitting, replay, no-op, expansion and unconstrained updates at matched budget. Report meaningful internal causal changes, not weight norms alone. Preserve optimizer moments and compare reset only as explicit control.
+5. Raw recurrent exam horizons 128/256/512/1024, exact operand recombination, native execution, fp32/fp64, independent generated trace families. Measure intermediate deviation, Jacobian product gain, first failure and terminal accuracy; do not use sealed exams to tune candidates.
+6. Apply full 18-cell trained/programmed/hybrid construction × conventional/fixed/researcher/programmed/trained/hybrid supervision matrix. Include procedural, recurrent and self-modifying variants where implemented, matched controls, multiple independent seeds. A programmed origin edited by gradients is a hybrid transition. Record protocol and all negative findings. This pilot does NOT fulfill that matrix.
+7. Persistent economics: compare acquisition cost on related and unrelated new-family tasks, versus cold and matched static-memory baselines, with qualification held fixed. Count failed attempts and retention verification. More callable functions alone do not indicate greater learning intelligence.
+
+## Review implications
+
+#54: conflicting output targets confounded original R2. #58: replay 9/9 strong control. #59: learning supervision can increase false passes. #60: direct fitting and replay rival learned ADS; tiny releases harm recurrence. #61: corrected audit still lacked original native R2b replay. #62: bounded mathematical preflight 298→51 trials, same 96 decisions. #63: task conditioning fixes output contradiction, second order useful but limited in scope; B13 small-screen replay not native. These motivate strict task conditioning, replay baseline, certificate/abstention, and horizon checks.
+
+## Reproduce
+
+Run `node research/cdc-b15/pilot.js > reproduced.json` and compare deterministic fields to results.json. No external package dependencies. Source committed exactly from the executed function. All results are new pilot results. There is no independently custodial exam and no native tensor/optimizer checkpoint in this branch. Ranker state is deterministically recoverable by replay but not serialized separately. Protocol choices were authored for this pilot, not independently preregistered; full universal communication GIFs and construction matrix remain incomplete.
+
+## KISS synthesis
+
+We tested a narrow version of the idea that discovering an intermediate computation can make later tasks easier. Each synthetic curriculum reused an unknown mathematical expression across several different outputs. Remembering an accepted expression and trying it first recovered more exact functions while making fewer candidate attempts than searching from scratch. A small trained scoring policy helped compared with cold search, but lost to the simpler programmed reuse rule, even before its own scoring cost was included. Every method received the same number of observations. Some tasks had multiple explanations consistent with those observations, so a successful fit did not always guarantee the right answer. A separate numerical example shows how small recurrence errors can become large over longer horizons. We could not recover the actual B14 native checkpoint, so none of this establishes new neural acquisition, preservation or recursive self-improvement.
+
+Social: A bounded discovery test found explicit latent reuse recovered 123/192 tasks vs 89/192 cold, with fewer previews. Learned ranking lost to simple reuse. Observations were matched; native B14 continuation remains blocked by missing artifacts.
