@@ -1,0 +1,8 @@
+function audit(rs){
+const [a,b,c,d]=[0xaaaa,0xcccc,0xf0f0,0xff00],t0=a^b,t1=c&d,t2=a|c,t3=t0^c,t4=t1&b,t5=t2^d,truth=[t0,t1,t2,t3,t4,t5,t3|d,t4^a,t5&b,(a&d)^(b|c)];
+function table(t){if(typeof t==='number')return [a,b,c,d][t];let x=table(t[1]),y=table(t[2]);return t[0]==='&'?x&y:t[0]==='|'?x|y:x^y}
+const out={origins:[],totals:{},stages:{},fullTruthFailures:[],panelFailures:0,maskFailures:0,overlap:0,checks:0,retainedProgramChecks:0,retainedProgramFailures:0};
+for(let R of rs){let support=R.pre.reduce((s,r)=>s|(1<<r.sig),0);if(support!==R.support)throw Error('support');let o={id:R.id,support:R.sigs,storage:{}};for(let [name,ts] of Object.entries(R.policies)){out.totals[name]??={};out.stages[name]??={};o.storage[name]={archive:ts.at(-1).archiveEntries,cache:ts.at(-1).cacheEntries};for(let t of ts){let mask=table(t.chosen.tree),target=truth[t.k];if((mask&support)!==t.chosen.mask)out.maskFailures++;if(mask!==target)out.fullTruthFailures.push({id:R.id,policy:name,k:t.k,mask,target});for(let r of R.pre){out.checks++;if(((mask^target)>>r.sig)&1)out.panelFailures++}
+let stage=t.k===9?'alien':String(t.cap);out.stages[name][stage]??={};for(let [k,v] of Object.entries(t.counts)){out.totals[name][k]=(out.totals[name][k]||0)+v;out.stages[name][stage][k]=(out.stages[name][stage][k]||0)+v}
+}if(name==='knowledge')for(let t of ts)for(let r of R.pre){out.retainedProgramChecks++;if(((table(t.chosen.tree)^truth[t.k])>>r.sig)&1)out.retainedProgramFailures++}}out.origins.push(o)}return out}
+if(typeof module!=='undefined')module.exports={audit};
