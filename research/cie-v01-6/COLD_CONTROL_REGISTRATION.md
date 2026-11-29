@@ -1,0 +1,1 @@
+Run identical monomial-basis solver on the four raw atom leaves as a matched control, all 22,648 target truth tables. Compare acquisition operations, formula gate counts and full assignment verification with prefix-only solver. This is a full-label realization control, not an observation-driven discovery or measured runtime result.
