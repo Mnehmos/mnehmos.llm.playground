@@ -1,0 +1,1 @@
+Compare cold, basis, periodic and triggered calibration on finite transition kernels, alternating sparse/dense masks and reuse. Measure actual elapsed including calibration, verify outputs independently. Four repetitions. Prove deterministic observation limits and safe fallback bounds.
