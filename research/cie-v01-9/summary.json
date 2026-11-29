@@ -1,0 +1,1234 @@
+[
+  {
+    "lambda": 0.001,
+    "R": 10,
+    "summaries": [
+      {
+        "name": "stress_cold",
+        "training": true,
+        "all": 102400,
+        "dp": 99374.60594095149,
+        "totals": {
+          "reset": {
+            "cost": 92519.02489730318,
+            "baseline": 102400,
+            "work": 853125,
+            "charge": 854149,
+            "attempts": 3406,
+            "aborted": 0,
+            "adopt": 511,
+            "verify": 126925,
+            "lossGroups": 1,
+            "gainGroups": 511,
+            "targets": 22648,
+            "maxLoss": 2.2280000000000086
+          },
+          "persistent": {
+            "cost": 92567.2233499805,
+            "baseline": 102400,
+            "work": 868271,
+            "charge": 869295,
+            "attempts": 3458,
+            "aborted": 0,
+            "adopt": 511,
+            "verify": 126942,
+            "lossGroups": 1,
+            "gainGroups": 511,
+            "targets": 22648,
+            "maxLoss": 2.2280000000000086
+          }
+        },
+        "state": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "stress_expanded",
+        "training": true,
+        "all": 102400,
+        "dp": 114745.14020736427,
+        "totals": {
+          "reset": {
+            "cost": 102448.99798360557,
+            "baseline": 102400,
+            "work": 50433,
+            "charge": 51457,
+            "attempts": 157,
+            "aborted": 29,
+            "adopt": 1,
+            "verify": 196401,
+            "lossGroups": 511,
+            "gainGroups": 1,
+            "targets": 32734,
+            "maxLoss": 2.2280000000000086
+          },
+          "persistent": {
+            "cost": 102448.99798360557,
+            "baseline": 102400,
+            "work": 50433,
+            "charge": 51457,
+            "attempts": 157,
+            "aborted": 29,
+            "adopt": 1,
+            "verify": 196401,
+            "lossGroups": 511,
+            "gainGroups": 1,
+            "targets": 32734,
+            "maxLoss": 2.2280000000000086
+          }
+        },
+        "state": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "heldout_cold",
+        "training": false,
+        "all": 153600,
+        "dp": 138190.41042564058,
+        "totals": {
+          "reset": {
+            "cost": 135988.92512837818,
+            "baseline": 153600,
+            "work": 574955,
+            "charge": 577003,
+            "attempts": 5545,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104217,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.0020000000000095497
+          },
+          "persistent": {
+            "cost": 136088.1715516827,
+            "baseline": 153600,
+            "work": 593452,
+            "charge": 595500,
+            "attempts": 5748,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104217,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.0020000000000095497
+          },
+          "frozen": {
+            "cost": 136113.4108843288,
+            "baseline": 153600,
+            "work": 708224,
+            "charge": 710272,
+            "attempts": 6964,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104134,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.0020000000000095497
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "heldout_expanded",
+        "training": false,
+        "all": 153600,
+        "dp": 158629.049032259,
+        "totals": {
+          "reset": {
+            "cost": 153584.52703225645,
+            "baseline": 153600,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.0020000000000095497
+          },
+          "persistent": {
+            "cost": 153584.52703225645,
+            "baseline": 153600,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.0020000000000095497
+          },
+          "frozen": {
+            "cost": 153584.52703225645,
+            "baseline": 153600,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.0020000000000095497
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "ternary_transfer",
+        "training": false,
+        "all": 5100,
+        "dp": 4596.298684528957,
+        "totals": {
+          "reset": {
+            "cost": 4550.36773782126,
+            "baseline": 5100,
+            "work": 19505,
+            "charge": 19565,
+            "attempts": 114,
+            "aborted": 2,
+            "adopt": 12,
+            "verify": 5468,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 1.2379999999999995
+          },
+          "persistent": {
+            "cost": 4550.531737821259,
+            "baseline": 5100,
+            "work": 19669,
+            "charge": 19729,
+            "attempts": 116,
+            "aborted": 2,
+            "adopt": 12,
+            "verify": 5468,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 1.2379999999999995
+          },
+          "frozen": {
+            "cost": 4556.35664691217,
+            "baseline": 5100,
+            "work": 22403,
+            "charge": 22463,
+            "attempts": 142,
+            "aborted": 2,
+            "adopt": 12,
+            "verify": 5473,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 1.2379999999999995
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "lambda": 0.001,
+    "R": 100,
+    "summaries": [
+      {
+        "name": "stress_cold",
+        "training": true,
+        "all": 1024000,
+        "dp": 922962.1034095144,
+        "totals": {
+          "reset": {
+            "cost": 917486.7789407735,
+            "baseline": 1024000,
+            "work": 853125,
+            "charge": 854149,
+            "attempts": 3406,
+            "aborted": 0,
+            "adopt": 512,
+            "verify": 126923,
+            "lossGroups": 0,
+            "gainGroups": 512,
+            "targets": 22648,
+            "maxLoss": 0
+          },
+          "persistent": {
+            "cost": 917832.4494675478,
+            "baseline": 1024000,
+            "work": 868271,
+            "charge": 869295,
+            "attempts": 3458,
+            "aborted": 0,
+            "adopt": 512,
+            "verify": 126940,
+            "lossGroups": 0,
+            "gainGroups": 512,
+            "targets": 22648,
+            "maxLoss": 0
+          }
+        },
+        "state": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "stress_expanded",
+        "training": true,
+        "all": 1024000,
+        "dp": 1036101.350073656,
+        "totals": {
+          "reset": {
+            "cost": 1023800.328073641,
+            "baseline": 1024000,
+            "work": 70182,
+            "charge": 71206,
+            "attempts": 186,
+            "aborted": 0,
+            "adopt": 31,
+            "verify": 196370,
+            "lossGroups": 481,
+            "gainGroups": 31,
+            "targets": 32734,
+            "maxLoss": 0.0019999999999527063
+          },
+          "persistent": {
+            "cost": 1023800.328073641,
+            "baseline": 1024000,
+            "work": 70182,
+            "charge": 71206,
+            "attempts": 186,
+            "aborted": 0,
+            "adopt": 31,
+            "verify": 196370,
+            "lossGroups": 481,
+            "gainGroups": 31,
+            "targets": 32734,
+            "maxLoss": 0.0019999999999527063
+          }
+        },
+        "state": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "heldout_cold",
+        "training": false,
+        "all": 1536000,
+        "dp": 1353920.4942564012,
+        "totals": {
+          "reset": {
+            "cost": 1354696.2242837807,
+            "baseline": 1536000,
+            "work": 574955,
+            "charge": 577003,
+            "attempts": 5545,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104217,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.0019999999999527063
+          },
+          "persistent": {
+            "cost": 1355522.215516827,
+            "baseline": 1536000,
+            "work": 593452,
+            "charge": 595500,
+            "attempts": 5748,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104217,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.0019999999999527063
+          },
+          "frozen": {
+            "cost": 1354741.6608432862,
+            "baseline": 1536000,
+            "work": 708224,
+            "charge": 710272,
+            "attempts": 6964,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104134,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.0019999999999527063
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "heldout_expanded",
+        "training": false,
+        "all": 1536000,
+        "dp": 1540634.2103225598,
+        "totals": {
+          "reset": {
+            "cost": 1535589.6883226002,
+            "baseline": 1536000,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.0019999999999527063
+          },
+          "persistent": {
+            "cost": 1535589.6883226002,
+            "baseline": 1536000,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.0019999999999527063
+          },
+          "frozen": {
+            "cost": 1535589.6883226002,
+            "baseline": 1536000,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.0019999999999527063
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "ternary_transfer",
+        "training": false,
+        "all": 51000,
+        "dp": 45229.198845289575,
+        "totals": {
+          "reset": {
+            "cost": 45327.94837821261,
+            "baseline": 51000,
+            "work": 19861,
+            "charge": 19921,
+            "attempts": 114,
+            "aborted": 0,
+            "adopt": 12,
+            "verify": 5468,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 1.2699999999999818
+          },
+          "persistent": {
+            "cost": 45328.11237821261,
+            "baseline": 51000,
+            "work": 20025,
+            "charge": 20085,
+            "attempts": 116,
+            "aborted": 0,
+            "adopt": 12,
+            "verify": 5468,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 1.2699999999999818
+          },
+          "frozen": {
+            "cost": 45361.755469121694,
+            "baseline": 51000,
+            "work": 22759,
+            "charge": 22819,
+            "attempts": 142,
+            "aborted": 0,
+            "adopt": 12,
+            "verify": 5473,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 1.2699999999999818
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "lambda": 0.01,
+    "R": 10,
+    "summaries": [
+      {
+        "name": "stress_cold",
+        "training": true,
+        "all": 102400,
+        "dp": 170158.5619409515,
+        "totals": {
+          "reset": {
+            "cost": 102625.07934159947,
+            "baseline": 102400,
+            "work": 813070,
+            "charge": 814094,
+            "attempts": 3314,
+            "aborted": 54,
+            "adopt": 287,
+            "verify": 129769,
+            "lossGroups": 225,
+            "gainGroups": 287,
+            "targets": 22648,
+            "maxLoss": 29.599999999999994
+          },
+          "persistent": {
+            "cost": 102585.76076667043,
+            "baseline": 102400,
+            "work": 815668,
+            "charge": 816692,
+            "attempts": 3313,
+            "aborted": 62,
+            "adopt": 290,
+            "verify": 129706,
+            "lossGroups": 222,
+            "gainGroups": 290,
+            "targets": 22648,
+            "maxLoss": 29.599999999999994
+          }
+        },
+        "state": [
+          0,
+          1,
+          3,
+          4,
+          2,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "stress_expanded",
+        "training": true,
+        "all": 102400,
+        "dp": 226095.19220736716,
+        "totals": {
+          "reset": {
+            "cost": 102464.19000000032,
+            "baseline": 102400,
+            "work": 5395,
+            "charge": 6419,
+            "attempts": 32,
+            "aborted": 31,
+            "adopt": 0,
+            "verify": 196404,
+            "lossGroups": 512,
+            "gainGroups": 0,
+            "targets": 32734,
+            "maxLoss": 4.930000000000007
+          },
+          "persistent": {
+            "cost": 102464.19000000032,
+            "baseline": 102400,
+            "work": 5395,
+            "charge": 6419,
+            "attempts": 32,
+            "aborted": 31,
+            "adopt": 0,
+            "verify": 196404,
+            "lossGroups": 512,
+            "gainGroups": 0,
+            "targets": 32734,
+            "maxLoss": 4.930000000000007
+          }
+        },
+        "state": [
+          0,
+          1,
+          3,
+          4,
+          2,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          3,
+          4,
+          2,
+          5
+        ]
+      },
+      {
+        "name": "heldout_cold",
+        "training": false,
+        "all": 153600,
+        "dp": 166174.02042564048,
+        "totals": {
+          "reset": {
+            "cost": 141632.74858190457,
+            "baseline": 153600,
+            "work": 560452,
+            "charge": 562500,
+            "attempts": 5472,
+            "aborted": 40,
+            "adopt": 889,
+            "verify": 104644,
+            "lossGroups": 135,
+            "gainGroups": 889,
+            "targets": 22648,
+            "maxLoss": 12.259999999999991
+          },
+          "persistent": {
+            "cost": 141970.37651420402,
+            "baseline": 153600,
+            "work": 579961,
+            "charge": 582009,
+            "attempts": 5682,
+            "aborted": 42,
+            "adopt": 881,
+            "verify": 104678,
+            "lossGroups": 143,
+            "gainGroups": 881,
+            "targets": 22648,
+            "maxLoss": 10.72999999999999
+          },
+          "frozen": {
+            "cost": 147429.0564811731,
+            "baseline": 153600,
+            "work": 966803,
+            "charge": 968851,
+            "attempts": 9628,
+            "aborted": 148,
+            "adopt": 697,
+            "verify": 105653,
+            "lossGroups": 327,
+            "gainGroups": 697,
+            "targets": 22648,
+            "maxLoss": 15.219999999999999
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          3,
+          4,
+          2,
+          5
+        ]
+      },
+      {
+        "name": "heldout_expanded",
+        "training": false,
+        "all": 153600,
+        "dp": 204285.3290322615,
+        "totals": {
+          "reset": {
+            "cost": 153702.4199999995,
+            "baseline": 153600,
+            "work": 8194,
+            "charge": 10242,
+            "attempts": 68,
+            "aborted": 34,
+            "adopt": 0,
+            "verify": 163670,
+            "lossGroups": 1024,
+            "gainGroups": 0,
+            "targets": 32734,
+            "maxLoss": 2.430000000000007
+          },
+          "persistent": {
+            "cost": 153702.4199999995,
+            "baseline": 153600,
+            "work": 8194,
+            "charge": 10242,
+            "attempts": 68,
+            "aborted": 34,
+            "adopt": 0,
+            "verify": 163670,
+            "lossGroups": 1024,
+            "gainGroups": 0,
+            "targets": 32734,
+            "maxLoss": 2.430000000000007
+          },
+          "frozen": {
+            "cost": 153702.4199999995,
+            "baseline": 153600,
+            "work": 8194,
+            "charge": 10242,
+            "attempts": 68,
+            "aborted": 34,
+            "adopt": 0,
+            "verify": 163670,
+            "lossGroups": 1024,
+            "gainGroups": 0,
+            "targets": 32734,
+            "maxLoss": 2.430000000000007
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          3,
+          4,
+          2,
+          5
+        ]
+      },
+      {
+        "name": "ternary_transfer",
+        "training": false,
+        "all": 5100,
+        "dp": 5330.086684528957,
+        "totals": {
+          "reset": {
+            "cost": 4694.299084304965,
+            "baseline": 5100,
+            "work": 14679,
+            "charge": 14739,
+            "attempts": 100,
+            "aborted": 5,
+            "adopt": 10,
+            "verify": 5483,
+            "lossGroups": 20,
+            "gainGroups": 10,
+            "targets": 1424,
+            "maxLoss": 12.889999999999986
+          },
+          "persistent": {
+            "cost": 4694.299084304965,
+            "baseline": 5100,
+            "work": 14679,
+            "charge": 14739,
+            "attempts": 100,
+            "aborted": 5,
+            "adopt": 10,
+            "verify": 5483,
+            "lossGroups": 20,
+            "gainGroups": 10,
+            "targets": 1424,
+            "maxLoss": 12.889999999999986
+          },
+          "frozen": {
+            "cost": 4712.869084304965,
+            "baseline": 5100,
+            "work": 16536,
+            "charge": 16596,
+            "attempts": 120,
+            "aborted": 5,
+            "adopt": 10,
+            "verify": 5483,
+            "lossGroups": 20,
+            "gainGroups": 10,
+            "targets": 1424,
+            "maxLoss": 12.379999999999995
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          3,
+          4,
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "lambda": 0.01,
+    "R": 100,
+    "summaries": [
+      {
+        "name": "stress_cold",
+        "training": true,
+        "all": 1024000,
+        "dp": 993746.0594095141,
+        "totals": {
+          "reset": {
+            "cost": 925190.2489730314,
+            "baseline": 1024000,
+            "work": 853125,
+            "charge": 854149,
+            "attempts": 3406,
+            "aborted": 0,
+            "adopt": 511,
+            "verify": 126925,
+            "lossGroups": 1,
+            "gainGroups": 511,
+            "targets": 22648,
+            "maxLoss": 22.279999999999973
+          },
+          "persistent": {
+            "cost": 925672.2334998064,
+            "baseline": 1024000,
+            "work": 868271,
+            "charge": 869295,
+            "attempts": 3458,
+            "aborted": 0,
+            "adopt": 511,
+            "verify": 126942,
+            "lossGroups": 1,
+            "gainGroups": 511,
+            "targets": 22648,
+            "maxLoss": 22.279999999999973
+          }
+        },
+        "state": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "stress_expanded",
+        "training": true,
+        "all": 1024000,
+        "dp": 1147451.4020736536,
+        "totals": {
+          "reset": {
+            "cost": 1024489.979836072,
+            "baseline": 1024000,
+            "work": 50433,
+            "charge": 51457,
+            "attempts": 157,
+            "aborted": 29,
+            "adopt": 1,
+            "verify": 196401,
+            "lossGroups": 511,
+            "gainGroups": 1,
+            "targets": 32734,
+            "maxLoss": 22.279999999999973
+          },
+          "persistent": {
+            "cost": 1024489.979836072,
+            "baseline": 1024000,
+            "work": 50433,
+            "charge": 51457,
+            "attempts": 157,
+            "aborted": 29,
+            "adopt": 1,
+            "verify": 196401,
+            "lossGroups": 511,
+            "gainGroups": 1,
+            "targets": 32734,
+            "maxLoss": 22.279999999999973
+          }
+        },
+        "state": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "heldout_cold",
+        "training": false,
+        "all": 1536000,
+        "dp": 1381904.104256401,
+        "totals": {
+          "reset": {
+            "cost": 1359889.251283782,
+            "baseline": 1536000,
+            "work": 574955,
+            "charge": 577003,
+            "attempts": 5545,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104217,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.01999999999998181
+          },
+          "persistent": {
+            "cost": 1360881.715516826,
+            "baseline": 1536000,
+            "work": 593452,
+            "charge": 595500,
+            "attempts": 5748,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104217,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.01999999999998181
+          },
+          "frozen": {
+            "cost": 1361134.1088432877,
+            "baseline": 1536000,
+            "work": 708224,
+            "charge": 710272,
+            "attempts": 6964,
+            "aborted": 0,
+            "adopt": 1022,
+            "verify": 104134,
+            "lossGroups": 2,
+            "gainGroups": 1022,
+            "targets": 22648,
+            "maxLoss": 0.01999999999998181
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "heldout_expanded",
+        "training": false,
+        "all": 1536000,
+        "dp": 1586290.4903226001,
+        "totals": {
+          "reset": {
+            "cost": 1535845.270322595,
+            "baseline": 1536000,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.01999999999998181
+          },
+          "persistent": {
+            "cost": 1535845.270322595,
+            "baseline": 1536000,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.01999999999998181
+          },
+          "frozen": {
+            "cost": 1535845.270322595,
+            "baseline": 1536000,
+            "work": 26350,
+            "charge": 28398,
+            "attempts": 170,
+            "aborted": 0,
+            "adopt": 34,
+            "verify": 163636,
+            "lossGroups": 990,
+            "gainGroups": 34,
+            "targets": 32734,
+            "maxLoss": 0.01999999999998181
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "ternary_transfer",
+        "training": false,
+        "all": 51000,
+        "dp": 45962.98684528956,
+        "totals": {
+          "reset": {
+            "cost": 45503.6773782126,
+            "baseline": 51000,
+            "work": 19505,
+            "charge": 19565,
+            "attempts": 114,
+            "aborted": 2,
+            "adopt": 12,
+            "verify": 5468,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 12.38000000000011
+          },
+          "persistent": {
+            "cost": 45505.317378212596,
+            "baseline": 51000,
+            "work": 19669,
+            "charge": 19729,
+            "attempts": 116,
+            "aborted": 2,
+            "adopt": 12,
+            "verify": 5468,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 12.38000000000011
+          },
+          "frozen": {
+            "cost": 45563.56646912169,
+            "baseline": 51000,
+            "work": 22403,
+            "charge": 22463,
+            "attempts": 142,
+            "aborted": 2,
+            "adopt": 12,
+            "verify": 5473,
+            "lossGroups": 18,
+            "gainGroups": 12,
+            "targets": 1424,
+            "maxLoss": 12.38000000000011
+          }
+        },
+        "state": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frozen": [
+          0,
+          2,
+          3,
+          1,
+          4,
+          5
+        ]
+      }
+    ]
+  }
+]
