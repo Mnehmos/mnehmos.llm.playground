@@ -1,0 +1,1 @@
+Actual 48 B20 fresh and 96 B19 historical targets, separate panels. Compare cold, unbounded Map, direct-mapped typed array 65536 slots and 262144 slots. Four alternating runs per panel; exact survivor equality. Charge allocation and audit, report elapsed and exact typed-array bytes, not RSS. No tuning on historical panel.
