@@ -1,0 +1,1088 @@
+[
+  {
+    "name": "stress_cold",
+    "k": 6,
+    "base": 2,
+    "cost": [
+      2,
+      3,
+      5,
+      3,
+      2,
+      5
+    ],
+    "groups": 512,
+    "targets": 22648,
+    "totals": {
+      "all": {
+        "splitTests": 0,
+        "projectionTests": 0,
+        "states": 0,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 135888,
+        "total": 452960,
+        "wrong": 0
+      },
+      "dp": {
+        "splitTests": 7864884,
+        "projectionTests": 0,
+        "states": 244938,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 126366,
+        "total": 408829,
+        "wrong": 0
+      },
+      "product": {
+        "splitTests": 7864884,
+        "projectionTests": 135888,
+        "states": 244938,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 126366,
+        "total": 408829,
+        "wrong": 0
+      },
+      "root": {
+        "splitTests": 7847304,
+        "projectionTests": 271869,
+        "states": 244496,
+        "factors": 1,
+        "products": 0,
+        "failedFactorTests": 3072,
+        "queries": 126366,
+        "total": 408829,
+        "wrong": 0
+      },
+      "recursive": {
+        "splitTests": 5044752,
+        "projectionTests": 10778472,
+        "states": 230123,
+        "factors": 12637,
+        "products": 87663,
+        "failedFactorTests": 398242,
+        "queries": 126366,
+        "total": 408829,
+        "wrong": 0
+      }
+    },
+    "economics": [
+      {
+        "lambda": 0.001,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 17015.85619409516,
+          "product": 17151.74419409516,
+          "root": 17270.14519409516,
+          "recursive": 24974.196194095155
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 99374.60594095154,
+          "product": 99510.49394095145,
+          "root": 99628.89494095143,
+          "recursive": 107332.94594095148
+        },
+        "best": "dp"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 922962.1034095155,
+          "product": 923097.991409514,
+          "root": 923216.3924095153,
+          "recursive": 930920.4434095133
+        },
+        "best": "dp"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 87799.81219409512,
+          "product": 89158.6921940952,
+          "root": 90342.70219409507,
+          "recursive": 167383.2121940949
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 170158.56194095107,
+          "product": 171517.44194095145,
+          "root": 172701.4519409513,
+          "recursive": 249741.9619409506
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 993746.0594095145,
+          "product": 995104.9394095144,
+          "root": 996288.9494095145,
+          "recursive": 1073329.4594095156
+        },
+        "best": "dp"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 795639.3721940961,
+          "product": 809228.172194095,
+          "root": 821068.272194096,
+          "recursive": 1591473.3721940971
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 877998.121940953,
+          "product": 891586.9219409523,
+          "root": 903427.0219409531,
+          "recursive": 1673832.1219409527
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 1701585.6194095165,
+          "product": 1715174.4194095163,
+          "root": 1727014.5194095178,
+          "recursive": 2497419.6194095113
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 7874034.972194078,
+          "product": 8009922.97219408,
+          "root": 8128323.972194079,
+          "recursive": 15832374.972194074
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 7956393.721940946,
+          "product": 8092281.721940946,
+          "root": 8210682.721940946,
+          "recursive": 15914733.721940944
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 8779981.219409514,
+          "product": 8915869.219409516,
+          "root": 9034270.219409516,
+          "recursive": 16738321.219409503
+        },
+        "best": "all"
+      }
+    ]
+  },
+  {
+    "name": "stress_expanded",
+    "k": 6,
+    "base": 2,
+    "cost": [
+      2,
+      3,
+      5,
+      3,
+      2,
+      5
+    ],
+    "groups": 512,
+    "targets": 32734,
+    "totals": {
+      "all": {
+        "splitTests": 0,
+        "projectionTests": 0,
+        "states": 0,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 196404,
+        "total": 654680,
+        "wrong": 0
+      },
+      "dp": {
+        "splitTests": 12372228,
+        "projectionTests": 0,
+        "states": 340276,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 196370,
+        "total": 654510,
+        "wrong": 0
+      },
+      "product": {
+        "splitTests": 735876,
+        "projectionTests": 196404,
+        "states": 20892,
+        "factors": 0,
+        "products": 481,
+        "failedFactorTests": 0,
+        "queries": 196370,
+        "total": 654510,
+        "wrong": 0
+      },
+      "root": {
+        "splitTests": 735876,
+        "projectionTests": 208104,
+        "states": 20892,
+        "factors": 0,
+        "products": 481,
+        "failedFactorTests": 186,
+        "queries": 196370,
+        "total": 654510,
+        "wrong": 0
+      },
+      "recursive": {
+        "splitTests": 130692,
+        "projectionTests": 678448,
+        "states": 8390,
+        "factors": 0,
+        "products": 6474,
+        "failedFactorTests": 6223,
+        "queries": 196370,
+        "total": 654510,
+        "wrong": 0
+      }
+    },
+    "economics": [
+      {
+        "lambda": 0.001,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 22609.51922073621,
+          "product": 11169.571220736498,
+          "root": 11181.271220736488,
+          "recursive": 11046.43122073649
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 114745.1402073642,
+          "product": 103305.19220736543,
+          "root": 103316.89220736538,
+          "recursive": 103182.05220736543
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 1036101.3500736578,
+          "product": 1024661.4020736422,
+          "root": 1024673.1020736424,
+          "recursive": 1024538.2620736425
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 133959.5712207359,
+          "product": 19560.091220736544,
+          "root": 19677.091220736544,
+          "recursive": 18328.69122073654
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 226095.1922073671,
+          "product": 111695.71220736364,
+          "root": 111812.7122073636,
+          "recursive": 110464.3122073637
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 1147451.4020736553,
+          "product": 1033051.9220736456,
+          "root": 1033168.9220736444,
+          "recursive": 1031820.5220736449
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 1247460.0912207258,
+          "product": 103465.29122073577,
+          "root": 104635.29122073569,
+          "recursive": 91151.29122073587
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 1339595.7122073546,
+          "product": 195600.91220736344,
+          "root": 196770.9122073632,
+          "recursive": 183286.91220736335
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 2260951.9220736413,
+          "product": 1116957.1220736536,
+          "root": 1118127.122073654,
+          "recursive": 1104643.1220736552
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 1,
+        "costs": {
+          "all": 10240,
+          "dp": 12382465.291220732,
+          "product": 942517.2912207359,
+          "root": 954217.2912207359,
+          "recursive": 819377.291220736
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 10,
+        "costs": {
+          "all": 102400,
+          "dp": 12474600.912207367,
+          "product": 1034652.9122073655,
+          "root": 1046352.9122073655,
+          "recursive": 911512.9122073654
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 100,
+        "costs": {
+          "all": 1024000,
+          "dp": 13395957.122073647,
+          "product": 1956009.1220736485,
+          "root": 1967709.1220736485,
+          "recursive": 1832869.1220736485
+        },
+        "best": "all"
+      }
+    ]
+  },
+  {
+    "name": "heldout_cold",
+    "k": 5,
+    "base": 2,
+    "cost": [
+      3,
+      4,
+      4,
+      3,
+      1
+    ],
+    "groups": 1024,
+    "targets": 22648,
+    "totals": {
+      "all": {
+        "splitTests": 0,
+        "projectionTests": 0,
+        "states": 0,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 113240,
+        "total": 339720,
+        "wrong": 0
+      },
+      "dp": {
+        "splitTests": 3109290,
+        "projectionTests": 0,
+        "states": 145574,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 103875,
+        "total": 303709,
+        "wrong": 0
+      },
+      "product": {
+        "splitTests": 3099370,
+        "projectionTests": 113240,
+        "states": 145154,
+        "factors": 0,
+        "products": 2,
+        "failedFactorTests": 0,
+        "queries": 103875,
+        "total": 303709,
+        "wrong": 0
+      },
+      "root": {
+        "splitTests": 3082480,
+        "projectionTests": 226628,
+        "states": 144457,
+        "factors": 10,
+        "products": 2,
+        "failedFactorTests": 5117,
+        "queries": 103875,
+        "total": 303709,
+        "wrong": 0
+      },
+      "recursive": {
+        "splitTests": 1718050,
+        "projectionTests": 4058082,
+        "states": 131376,
+        "factors": 5879,
+        "products": 59261,
+        "failedFactorTests": 185916,
+        "queries": 103875,
+        "total": 303709,
+        "wrong": 0
+      }
+    },
+    "economics": [
+      {
+        "lambda": 0.001,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 16617.402042563976,
+          "product": 16720.722042564026,
+          "root": 16817.220042564015,
+          "recursive": 19284.244042564023
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 138190.41042564085,
+          "product": 138293.7304256407,
+          "root": 138390.22842564073,
+          "recursive": 140857.25242564065
+        },
+        "best": "dp"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 1353920.494256396,
+          "product": 1354023.814256398,
+          "root": 1354120.312256398,
+          "recursive": 1356587.3362563986
+        },
+        "best": "dp"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 44601.0120425641,
+          "product": 45634.21204256394,
+          "root": 46599.19204256402,
+          "recursive": 71269.43204256384
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 166174.02042563978,
+          "product": 167207.22042564023,
+          "root": 168172.20042563986,
+          "recursive": 192842.44042563988
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 1381904.104256397,
+          "product": 1382937.3042563985,
+          "root": 1383902.2842563968,
+          "recursive": 1408572.5242563991
+        },
+        "best": "dp"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 324437.11204256525,
+          "product": 334769.11204256536,
+          "root": 344418.9120425655,
+          "recursive": 591121.3120425661
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 446010.1204256392,
+          "product": 456342.12042563915,
+          "root": 465991.920425639,
+          "recursive": 712694.3204256399
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 1661740.2042563946,
+          "product": 1672072.204256395,
+          "root": 1681722.0042563954,
+          "recursive": 1928424.4042563948
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 3122798.112042565,
+          "product": 3226118.1120425644,
+          "root": 3322616.112042564,
+          "recursive": 5789640.112042562
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 3244371.1204256406,
+          "product": 3347691.12042564,
+          "root": 3444189.12042564,
+          "recursive": 5911213.120425623
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 4460101.204256398,
+          "product": 4563421.204256399,
+          "root": 4659919.204256397,
+          "recursive": 7126943.2042564005
+        },
+        "best": "all"
+      }
+    ]
+  },
+  {
+    "name": "heldout_expanded",
+    "k": 5,
+    "base": 2,
+    "cost": [
+      3,
+      4,
+      4,
+      3,
+      1
+    ],
+    "groups": 1024,
+    "targets": 32734,
+    "totals": {
+      "all": {
+        "splitTests": 0,
+        "projectionTests": 0,
+        "states": 0,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 163670,
+        "total": 491010,
+        "wrong": 0
+      },
+      "dp": {
+        "splitTests": 5072920,
+        "projectionTests": 0,
+        "states": 215894,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 163636,
+        "total": 490874,
+        "wrong": 0
+      },
+      "product": {
+        "splitTests": 162520,
+        "projectionTests": 163670,
+        "states": 7994,
+        "factors": 0,
+        "products": 990,
+        "failedFactorTests": 0,
+        "queries": 163636,
+        "total": 490874,
+        "wrong": 0
+      },
+      "root": {
+        "splitTests": 162520,
+        "projectionTests": 168940,
+        "states": 7994,
+        "factors": 0,
+        "products": 990,
+        "failedFactorTests": 170,
+        "queries": 163636,
+        "total": 490874,
+        "wrong": 0
+      },
+      "recursive": {
+        "splitTests": 35020,
+        "projectionTests": 286070,
+        "states": 4424,
+        "factors": 0,
+        "products": 3540,
+        "failedFactorTests": 2550,
+        "queries": 163636,
+        "total": 490874,
+        "wrong": 0
+      }
+    },
+    "economics": [
+      {
+        "lambda": 0.001,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 20428.53290322531,
+          "product": 15681.802903225684,
+          "root": 15687.072903225695,
+          "recursive": 15676.702903225687
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 158629.0490322589,
+          "product": 153882.31903226065,
+          "root": 153887.5890322606,
+          "recursive": 153877.21903226082
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 1540634.2103225603,
+          "product": 1535887.4803225624,
+          "root": 1535892.7503225612,
+          "recursive": 1535882.3803225607
+        },
+        "best": "recursive"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 66084.81290322484,
+          "product": 18617.51290322587,
+          "root": 18670.212903225867,
+          "recursive": 18566.51290322587
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 204285.32903226156,
+          "product": 156818.02903226105,
+          "root": 156870.72903226083,
+          "recursive": 156767.02903226105
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 1586290.490322602,
+          "product": 1538823.1903225991,
+          "root": 1538875.8903225984,
+          "recursive": 1538772.1903225991
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 522647.61290322593,
+          "product": 47974.61290322577,
+          "root": 48501.61290322577,
+          "recursive": 47464.612903225774
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 660848.129032258,
+          "product": 186175.12903225803,
+          "root": 186702.12903225803,
+          "recursive": 185665.12903225803
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 2042853.2903225794,
+          "product": 1568180.29032258,
+          "root": 1568707.29032258,
+          "recursive": 1567670.29032258
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 1,
+        "costs": {
+          "all": 15360,
+          "dp": 5088275.612903228,
+          "product": 341545.61290322593,
+          "root": 346815.61290322593,
+          "recursive": 336445.61290322593
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 10,
+        "costs": {
+          "all": 153600,
+          "dp": 5226476.129032257,
+          "product": 479746.1290322578,
+          "root": 485016.12903225777,
+          "recursive": 474646.1290322578
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 100,
+        "costs": {
+          "all": 1536000,
+          "dp": 6608481.290322578,
+          "product": 1861751.29032258,
+          "root": 1867021.29032258,
+          "recursive": 1856651.29032258
+        },
+        "best": "all"
+      }
+    ]
+  },
+  {
+    "name": "ternary_transfer",
+    "k": 4,
+    "base": 3,
+    "cost": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "groups": 30,
+    "targets": 1424,
+    "totals": {
+      "all": {
+        "splitTests": 0,
+        "projectionTests": 0,
+        "states": 0,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 5696,
+        "total": 24208,
+        "wrong": 0
+      },
+      "dp": {
+        "splitTests": 81532,
+        "projectionTests": 0,
+        "states": 3748,
+        "factors": 0,
+        "products": 0,
+        "failedFactorTests": 0,
+        "queries": 5451,
+        "total": 22586,
+        "wrong": 0
+      },
+      "product": {
+        "splitTests": 60472,
+        "projectionTests": 5696,
+        "states": 2889,
+        "factors": 0,
+        "products": 6,
+        "failedFactorTests": 0,
+        "queries": 5451,
+        "total": 22586,
+        "wrong": 0
+      },
+      "root": {
+        "splitTests": 60472,
+        "projectionTests": 9988,
+        "states": 2889,
+        "factors": 0,
+        "products": 6,
+        "failedFactorTests": 96,
+        "queries": 5451,
+        "total": 22586,
+        "wrong": 0
+      },
+      "recursive": {
+        "splitTests": 29928,
+        "projectionTests": 75364,
+        "states": 2324,
+        "factors": 72,
+        "products": 1288,
+        "failedFactorTests": 2246,
+        "queries": 5451,
+        "total": 22586,
+        "wrong": 0
+      }
+    },
+    "economics": [
+      {
+        "lambda": 0.001,
+        "reps": 1,
+        "costs": {
+          "all": 510,
+          "dp": 533.0086684528957,
+          "product": 517.6446684528956,
+          "root": 521.9366684528957,
+          "recursive": 556.7686684528958
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 10,
+        "costs": {
+          "all": 5100,
+          "dp": 4596.298684528957,
+          "product": 4580.9346845289565,
+          "root": 4585.226684528957,
+          "recursive": 4620.058684528957
+        },
+        "best": "product"
+      },
+      {
+        "lambda": 0.001,
+        "reps": 100,
+        "costs": {
+          "all": 51000,
+          "dp": 45229.19884528957,
+          "product": 45213.834845289566,
+          "root": 45218.12684528957,
+          "recursive": 45252.958845289584
+        },
+        "best": "product"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 1,
+        "costs": {
+          "all": 510,
+          "dp": 1266.7966684528958,
+          "product": 1113.1566684528955,
+          "root": 1156.0766684528958,
+          "recursive": 1504.3966684528957
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 10,
+        "costs": {
+          "all": 5100,
+          "dp": 5330.086684528958,
+          "product": 5176.446684528957,
+          "root": 5219.366684528956,
+          "recursive": 5567.686684528959
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.01,
+        "reps": 100,
+        "costs": {
+          "all": 51000,
+          "dp": 45962.98684528957,
+          "product": 45809.34684528957,
+          "root": 45852.26684528958,
+          "recursive": 46200.58684528957
+        },
+        "best": "product"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 1,
+        "costs": {
+          "all": 510,
+          "dp": 8604.676668452896,
+          "product": 7068.276668452896,
+          "root": 7497.476668452897,
+          "recursive": 10980.676668452901
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 10,
+        "costs": {
+          "all": 5100,
+          "dp": 12667.966684528958,
+          "product": 11131.566684528958,
+          "root": 11560.766684528955,
+          "recursive": 15043.966684528965
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 0.1,
+        "reps": 100,
+        "costs": {
+          "all": 51000,
+          "dp": 53300.86684528958,
+          "product": 51764.466845289564,
+          "root": 52193.66684528958,
+          "recursive": 55676.86684528954
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 1,
+        "costs": {
+          "all": 510,
+          "dp": 81983.4766684529,
+          "product": 66619.4766684529,
+          "root": 70911.4766684529,
+          "recursive": 105743.4766684529
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 10,
+        "costs": {
+          "all": 5100,
+          "dp": 86046.76668452896,
+          "product": 70682.76668452896,
+          "root": 74974.76668452896,
+          "recursive": 109806.76668452896
+        },
+        "best": "all"
+      },
+      {
+        "lambda": 1,
+        "reps": 100,
+        "costs": {
+          "all": 51000,
+          "dp": 126679.66684528957,
+          "product": 111315.66684528957,
+          "root": 115607.66684528957,
+          "recursive": 150439.66684528955
+        },
+        "best": "all"
+      }
+    ]
+  }
+]
