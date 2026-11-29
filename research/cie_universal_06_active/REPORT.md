@@ -1,0 +1,28 @@
+# U06.6 — Active observation and joint feasibility
+Registered main protocol dac84efd261b8ea9bd47423b1871aa4c466b8848; executable 8878ac9492f19ece5a402cffc6e4ae52a97ad208. Training results committed before frozen policy choice and held evaluation. Separate secondary closure registered in JOINT_PROTOCOL.md. No native execution.
+
+## Results
+48 training tasks and 48 held-family tasks, all31 splits. Direct full-table reference and 3 partial methods agree on all 8928 nonreference split decisions. Held weighted threshold and biased random tables have no feasible splits; disjoint parity AND majority and multiplexer each have one per task. Full qualification is direct-table equality of feasibility decisions, not recovery of unknown function. The oracle table is precomputed; read counters describe logical observations, not real external label latency.
+
+|Policy|Train reads|Train median ms|Held reads|Held median ms|
+|---|---:|---:|---:|---:|
+|Direct|3072|14|3072|14|
+|Fixed|2190|113|2424|38|
+|Active8|2158|948|2312|306|
+|ActiveAll|2216|3301|2239|1838|
+
+Held active8 saves112 reads vs fixed (4.62%); activeAll saves185 (7.63%) but costs much more computation. Training activeAll is dominated by fixed. No universal improvement from myopic preview. Held activeAll previews60328 candidate positions, probes3551233 opposite-label rows, traverses2710764 parent links, inserts39576 edges. Fixed traverses57465, inserts40678. Active8 previews14752, probes525776, traverses509416, inserts35521. Counter units differ. Full reference scans95232 cells per panel. Timed policy compute includes selector, excludes panel generation and reference verification; same isolate, three repeats and warmup, not process CPU or measured real oracle cost. No peak memory, energy, or lifecycle equivalence.
+
+## Cost-conditioned transfer
+Define hypothetical total panel cost T+cR, c in ms/logical read. Break-even fixed vs direct on train99/882=0.11224 and held24/648=0.03704. Held active8 vs fixed268/112=2.39286; activeAll vs active8 1532/73=20.9863. At c=0,0.1,1,10 frozen training selector chooses direct,direct,fixed,fixed; held best direct,fixed,fixed,active8. Held regrets0,40.8,0,852 ms under hypothetical cost. Only 2/4 exact choices. Training itself costs4376 ms sum of policy medians (13081 ms sum of all timed repeats, warmup/reference extra) and 9636 logical reads per single evaluation of all four policies (3072 distinct task/input labels if shared). Not a measured adaptive lifecycle benefit. Held families differ from training but use the same six-bit domain, binary representation budget and supplied generators.
+
+## Proven preview correctness
+Given current bipartite graph and DSU parity to root, new observation introduces star edges from i to previously observed opposite-label vertices in same column. A star is consistent iff (i) any neighbor in i's existing component has opposite parity, (ii) within every other neighbor component all neighbor parities are equal. Necessity follows from imposed opposite colors; sufficiency by choosing each other component's orientation relative to i. Therefore preview detects exactly whether that side becomes nonbipartite, without mutation. Exact expected number of immediate one-sided rejections under uniform binary outcome prior is half the sum of rejection counts for both outcomes. It is not an optimal multi-step policy, nor a calibrated probability model. Independent BFS audit of all19683 partial 3x3 binary tables:16419 initially consistent row graphs,107154 possible new-label previews, zero discrepancies.
+
+## Close previously partial joint compatibility
+Separate row and column graph bipartiteness is necessary but not sufficient. Counterexample with ? unknown:
+? 1 1
+1 1 0
+0 ? ?
+Row conflicts force first and third rows same color; column conflicts force first and second columns same color. Thus observed (row1,col2)=1 and (row3,col1)=0 would share latent pair, contradiction. Six observed entries suffice.
+Exact general finite binary joint test: enumerate the 16 possible Boolean decoders D:{0,1}^2→{0,1}. Introduce one Boolean variable r_i for each row and c_j for each column. For each observed label y_ij and forbidden pair (a,b) with D(a,b) != y_ij, impose clause (r_i != a OR c_j != b). A satisfying assignment to any decoder's 2-CNF is equivalent to a compatible two-sided binary factorization. Necessity and sufficiency follow cellwise. Standard strongly connected component 2-SAT gives O(16(n+m+q)) time and O(n+m+q) working space for n rows,m columns,q observations, excluding output storage; at most four clauses per observation per decoder. Actual audit uses small bitset reachability, not a measured linear-time SCC implementation. Exhaustive 3x3 partial tables:19683 total,14583 separately feasible,14367 jointly feasible,216 false positives from separate feasibility, zero 2-SAT discrepancies against independent exhaustive assignments. Thus this closes exact joint partial compatibility, not unseen label correctness. Any full target compatible with a factorization remains compatible with all partial observations, so exact joint infeasibility is sound early rejection. Next benchmark incremental joint 2-SAT against current DSU and direct scan, use certificate-generating SCCs and evaluate active policies under real oracle costs; then move to variable-cardinality abstraction and native neural interfaces. No independently learned representations or native RSI established.

@@ -1,0 +1,20 @@
+// U06.6 exact preview of one-sided binary conflicts.
+const bits=m=>Array.from({length:6},(_,i)=>i).filter(i=>m>>i&1),idx=(x,b)=>b.reduce((a,i,j)=>a|((x>>i&1)<<j),0);
+const splits=Array.from({length:31},(_,i)=>{let a=bits(2*i+1),b=bits(63^(2*i+1));return {na:1<<a.length,nb:1<<b.length,u:Array.from({length:64},(_,x)=>idx(x,a)),v:Array.from({length:64},(_,x)=>idx(x,b))}});
+function panel(seeds,held){let out=[];for(let seed of seeds){let s=seed;const rnd=()=>s=(Math.imul(s,1664525)+1013904223)>>>0;function shuffle(a){for(let i=a.length-1;i>0;i--){let j=(rnd()>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+for(let k=0;k<16;k++){let type=k%4,p=shuffle([0,1,2,3,4,5]),order=shuffle(Array.from({length:64},(_,i)=>i)),y=Array.from({length:64},(_,x)=>{let b=p.map(i=>x>>i&1),a=b[0]^b[1]^b[2],m=+(b[3]+b[4]+b[5]>=2);if(!held)return type===0?b.reduce((s,v)=>s^v,0):type===1?+(b.reduce((s,v)=>s+v,0)>=3):type===2?a^m:rnd()>>>31;return type===0?+(b.reduce((s,v,i)=>s+v*(i+1),0)>=11):type===1?+(rnd()>>>30===0):type===2?a&m:b[0]?(b[1]^b[2]):(b[3]&b[4])});out.push({seed,k,type,y,order})}}return out}
+function counts(){return {reads:0,previews:0,probes:0,traversals:0,edges:0,previewEliminations:0,cells:0}}
+function graph(n,m,c){let p=Array.from({length:n},(_,i)=>i),r=Array(n).fill(0),par=Array(n).fill(0),seen=Array.from({length:m},()=>[[],[]]);function find(i){let v=0;while(p[i]!==i){c.traversals++;v^=par[i];i=p[i]}return [i,v]}
+function preview(i,j,y){let list=seen[j][1-y];if(!list.length)return [false,0];let [a,u]=find(i),roots=new Map();for(let z of list){c.probes++;let [b,v]=find(z);if(a===b&& (u^v)!==1)return [true,list.length];if(roots.has(b)&&roots.get(b)!==v)return [true,list.length];roots.set(b,v)}return [false,list.length]}
+function insert(i,j,y){for(let z of seen[j][1-y]){c.edges++;let [a,u]=find(i),[b,v]=find(z);if(a===b){if((u^v)!==1)return false}else{if(r[a]<r[b])[a,b]=[b,a];p[b]=a;par[b]=u^v^1;if(r[a]===r[b])r[a]++}}seen[j][y].push(i);return true}return {preview,insert}}
+function direct(t){let c=counts(),accepted=[];c.reads=64;for(let [i,s] of splits.entries()){let r=Array(s.na).fill(0),q=Array(s.nb).fill(0);for(let x=0;x<64;x++){c.cells++;r[s.u[x]]|=t.y[x]<<s.v[x];q[s.v[x]]|=t.y[x]<<s.u[x]}if(new Set(r).size<=2&&new Set(q).size<=2)accepted.push(i)}return {accepted,c}}
+function run(t,policy){if(policy==='direct')return direct(t);let c=counts(),live=new Set(splits.map((_,i)=>i)),gs=splits.map(s=>[graph(s.na,s.nb,c),graph(s.nb,s.na,c)]),remaining=t.order.slice();
+while(remaining.length&&live.size){let best=0,score=-1,tie=-1,pred=0;if(policy!=='fixed'&&c.reads>=8){let lim=policy==='active8'?Math.min(8,remaining.length):remaining.length;
+for(let j=0;j<lim;j++){let x=remaining[j],s=0,e=0; c.previews++;for(let i of live){let q=splits[i],u=q.u[x],v=q.v[x];for(let y=0;y<2;y++){let a=gs[i][0].preview(u,v,y),b=gs[i][1].preview(v,u,y);s+=+(a[0]||b[0]);e+=a[1]+b[1]}}if(s>score||(s===score&&e>tie)){best=j;score=s;tie=e}}}
+let x=remaining.splice(best,1)[0],y=t.y[x],before=live.size;c.reads++;for(let i of live){let q=splits[i],u=q.u[x],v=q.v[x];if(!gs[i][0].insert(u,v,y)||!gs[i][1].insert(v,u,y))live.delete(i)}if(policy!=='fixed'&&c.reads>8)c.previewEliminations+=before-live.size}
+return {accepted:[...live],c}}
+const policies=['direct','fixed','active8','activeAll'];
+function bench(ts){let output={},ref=ts.map(direct);for(let policy of policies)ts.forEach(t=>run(t,policy));for(let policy of policies)output[policy]={times:[],rows:[]};
+for(let rep=0;rep<3;rep++)for(let policy of (rep%2?[...policies].reverse():policies)){let t0=Date.now(),r=ts.map(t=>run(t,policy)),ms=Date.now()-t0;output[policy].times.push(ms);for(let i=0;i<r.length;i++)if(JSON.stringify(r[i].accepted)!==JSON.stringify(ref[i].accepted))throw Error('decision mismatch');output[policy].rows=r.map((v,i)=>({seed:ts[i].seed,k:ts[i].k,type:ts[i].type,accepted:v.accepted,...v.c}))}
+for(let p of policies){let v=output[p];v.median=v.times.slice().sort((a,b)=>a-b)[1];v.total={};for(let k of Object.keys(counts()))v.total[k]=v.rows.reduce((s,r)=>s+r[k],0)}return output}
+if(typeof module!=='undefined')module.exports={panel,bench,run};
