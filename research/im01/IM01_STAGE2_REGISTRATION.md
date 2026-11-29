@@ -276,3 +276,89 @@ scripted policy.
 
 **Prediction (as registered).** Training-length accuracy is below 1 for at least 2 of 3 seeds, or it fails to
 length-generalise to n ≥ 8.
+
+## Addendum 2E-1: construction benchmark details (registered before any 2E run)
+
+### Grammar and search
+
+- **Grammar G.**
+  - Leaves: a, b, m, 0, 1, 2.
+  - Binary operators: +, −, ×, mod (floor), min, max.
+  - Unary operator: abs.
+  - Size is the number of nodes.
+- **Inputs.**
+  - Values: a, b ∈ [−16, 16] and m ∈ [1, 9].
+  - Training examples: 12 per target, from seeds 1xxxx.
+  - Held-out examples: 256 per target, from seeds 3xxxx.
+  - Domain restrictions are applied for the outside targets only: b ≠ 0 for a//b, and |·| inputs for gcd.
+- **Search rules.**
+  - **Pruning:** a candidate is pruned if it is undefined (mod by 0) or has |value| ≥ 2^28 on any training example.
+  - **Neural values:** every candidate value is computed by the neural machine in batched passes at a fixed 32-bit
+    width.
+  - **Strategy generator:** the decoded-value comparisons used for deduplication and consistency checks belong to the
+    *strategy generator*. Its source is counted and labelled "programmed strategy generator".
+
+### Arms
+
+| arm | method |
+|---|---|
+| **(a) supplied** | The registered expression is executed on the held-out panel through the ROM v2 evaluator. In-grammar targets only. |
+| **(b) enumerative** | Bottom-up enumeration by size up to **size 7**, with observational-equivalence pruning. Returns the first consistent program, otherwise **abstains**. |
+| **(c) observation-guided** | Bottom-up pool up to **size 5**, plus one level of goal inversion driven by observations (below). Returns the first consistent program in pool-size order, otherwise abstains. |
+
+Goal inversions for arm (c):
+1. The goal f itself.
+2. Subgoals f − ℓ, f + ℓ and ℓ − f, for each leaf ℓ, computed neurally on the target vector.
+3. **O1:** if 0 ≤ f < m on every example, the template mod(X, m).
+4. **O2:** if f ≥ 0 on every example, the template abs(X).
+
+### Execution
+
+The constructed program is compiled to tokens and executed on the held-out panel by **IM-P v3** and **IM-T v5**.
+Correct construction means exact on all 256 held-out examples.
+
+### Targets
+
+**In-grammar (16):**
+- a+b
+- a·b
+- a−b
+- max(a,b)
+- abs(a−b)
+- (a+b) mod m
+- (a·b) mod m
+- a·a+b
+- (a+1)·(b+1)
+- min(a,b)·2
+- abs(a)+abs(b)
+- max(a,b)−min(a,b)
+- (a·a) mod m
+- (a−b)·(a+b)
+- (a·b+1) mod m
+- max(abs a, abs b) mod m
+
+**Outside (8):**
+- a//2
+- a//b
+- gcd(|a|,|b|)
+- a xor b
+- popcount(|a|)
+- isqrt(|a|)
+- a and b
+- Collatz step
+
+### Measures and predictions
+
+**Measures:**
+- correct constructions, wrong constructions (spurious: consistent on the training examples but wrong on held-out), and
+  abstentions;
+- candidates executed;
+- cell evaluations;
+- wall time.
+
+**Predictions:**
+1. (b) constructs all 16 in-grammar targets, since all are size ≤ 7.
+2. (c) constructs at least 14 of 16, with fewer candidates executed than (b).
+3. On the outside targets, both arms abstain on at least 5 of 8. Spurious constructions are possible for
+   small-range targets such as popcount and are reported as errors.
+4. (a) is exact on 16 of 16.
