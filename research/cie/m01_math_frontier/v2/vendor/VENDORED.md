@@ -1,0 +1,50 @@
+# Official pristine vendor
+
+Upstream: https://github.com/google-deepmind/mathematics_dataset/tree/f3b5658cf4fcc5c16751f4e277c0336f404fcbba; setup.py declares 1.0.1. Copied through GitHub connector, not reimplemented. Each destination Git blob SHA matched the pinned source tree. Patch script reproduces the four requested changes (comments shortened). The pristine source stays in Git so the compatibility diff can be reproduced. Local Python runtime lacks network access; CI smoke is the alternative execution route. SHA256 manifest to be computed against these bytes.
+
+Git blob IDs (not SHA256):
+
+```
+d645695673349e3947e8e5ae42332d0ac3164cd7  LICENSE
+d780829a1f5101333577a1ca9adcb960529213f1  mathematics_dataset/__init__.py
+44344698f2f1fa9c8e32893b8e00f5aee44542ef  mathematics_dataset/example.py
+41bdf658a0e09775c83d6fdefc9dd73a5639f99b  mathematics_dataset/generate.py
+29e0c69bf58dc8c15ac5e70b71afe031a7311b2f  mathematics_dataset/generate_settings.py
+403f5c7c8edb7fb6d13df315a9ad1d8ec4c53f49  mathematics_dataset/generate_test.py
+f8fd5ffcf79ca28695f45aba155c97c17236bb45  mathematics_dataset/generate_to_file.py
+d780829a1f5101333577a1ca9adcb960529213f1  mathematics_dataset/modules/__init__.py
+409a7a9fa992ec7f47dcdd54282d89da4394429e  mathematics_dataset/modules/algebra.py
+4bc6ef994a9fc789fb9b0f7d5b663229f444f0d8  mathematics_dataset/modules/algebra_test.py
+efacf6298c09a7f707bad0284b86462d22536994  mathematics_dataset/modules/arithmetic.py
+6d010c3c7a5f8232a426537e3218b03c1fbbce28  mathematics_dataset/modules/arithmetic_test.py
+e1c363713b30b8052cdaa86fb3ce473fe3d2e111  mathematics_dataset/modules/calculus.py
+2b7c6a9b5965c2e0a0beb03cc7a2130058fa887e  mathematics_dataset/modules/calculus_test.py
+05f4a6d59820f19260eb046d99d8e465c5abdebc  mathematics_dataset/modules/comparison.py
+828e5b83b00b5d35a93e817aa35f462ec619268d  mathematics_dataset/modules/measurement.py
+2e86478d5812f384f3559098bfde9b16b69e83a0  mathematics_dataset/modules/modules.py
+7bab2c79da289f723b0a6d03e4269c5290789c97  mathematics_dataset/modules/numbers.py
+eb46a96bad9159fc8089ddd5d39b49eed990802f  mathematics_dataset/modules/polynomials.py
+b69a0c3d1420f27db6d755b63b470e97e599aa29  mathematics_dataset/modules/probability.py
+e85d3d991a480d0e8ef6cddd31bd0ed49aff9d3a  mathematics_dataset/modules/train_test_split.py
+d780829a1f5101333577a1ca9adcb960529213f1  mathematics_dataset/sample/__init__.py
+1620bcb13bdc26034c9ab829b7842afe60f17683  mathematics_dataset/sample/arithmetic.py
+f60e960282e291138dadfb89bcb749e98328b5d1  mathematics_dataset/sample/arithmetic_test.py
+ff42349c797a44065b17ddf21fea8fc7a341745e  mathematics_dataset/sample/linear_system.py
+e66063982424b7f2a6aeb73beae8d5125686fc9a  mathematics_dataset/sample/linear_system_test.py
+196cf1b16307df28eefd1325b2c5ab85d3e91f2d  mathematics_dataset/sample/number.py
+3381619974657f5d6e480c2daba3da3e46865d08  mathematics_dataset/sample/number_test.py
+a7522d1fa962f4ac5319f0afd63413f021b2cba9  mathematics_dataset/sample/ops.py
+c1cb681a1a2c47ef33ab3df4244a1ace83269e39  mathematics_dataset/sample/ops_test.py
+ef3d7b6e6e96fd103c3fea77e0dc556f4195b54f  mathematics_dataset/sample/polynomials.py
+2ef73fc0c59c9da8a023d954646243f11768ed29  mathematics_dataset/sample/polynomials_test.py
+d780829a1f5101333577a1ca9adcb960529213f1  mathematics_dataset/util/__init__.py
+92eb8288622c3fd9b6f9516619674e1b7db1c082  mathematics_dataset/util/combinatorics.py
+137178d3d932f925f0c6df722576ad3bffb0ec5e  mathematics_dataset/util/combinatorics_test.py
+7dbf779b8612356afa91bc7fbfafe3d964079082  mathematics_dataset/util/composition.py
+ad902f3ff9e7992a703ec36eda8f7a24da602517  mathematics_dataset/util/composition_test.py
+c4732902404c7f9aa988ee280cebaef5301fcbc3  mathematics_dataset/util/display.py
+9c18936882d46b5cada5e3b0a802cf8be367b27b  mathematics_dataset/util/display_test.py
+3016d0523306bebdd9671a104be8c6da51a61170  mathematics_dataset/util/probability.py
+26347a4369d7787244ca9bcf7a5960ea805fa39b  mathematics_dataset/util/probability_test.py
+150dd3f3599ea68a56767f1c669585a765e5d914  setup.py
+```
