@@ -35,7 +35,7 @@ def select_eval(cell):
 
 def make_cell(kind, cfg, seed):
     if kind in ("T", "T1b"): return CE.TrainedCell(cfg[0], cfg[1], layers=2, seed=seed)
-    if kind in ("H", "H1b"): return CE.HybridCell(cfg, 2, seed=seed)
+    if kind in ("H", "H1b", "H1c"): return CE.HybridCell(cfg, 2, seed=seed)
     if kind == "H2": return CE.HybridCellV2(cfg, 2, seed=seed)
     raise ValueError(kind)
 
@@ -46,7 +46,7 @@ def sweep_job(job):
     if f.exists(): return job
     torch.set_num_threads(1)
     cell = make_cell(kind, cfg, seed)
-    stage1b = kind in ("T1b", "H1b", "H2")
+    stage1b = kind in ("T1b", "H1b", "H2", "H1c")
     tr = TR.train(cell, steps=8000 if stage1b else 4000, bs=512, lr=3e-3, seed=seed, exclude_negneg=not stage1b)
     sel = select_eval(cell)
     acct = AC.cell_params(cell)
@@ -57,7 +57,9 @@ def sweep_job(job):
 
 
 def sweep(stage="1"):
-    if stage == "1":
+    if stage == "1c":
+        jobs = [("H1c", h, s) for h in (16, 24, 32) for s in (3, 4, 5)]
+    elif stage == "1":
         jobs = [("T", c, s) for c in T_GRID for s in SEEDS] + [("H", h, s) for h in H_GRID for s in SEEDS]
     else:
         jobs = [("H2", h, s) for h in H_GRID for s in SEEDS] + [("T1b", (h, m), s) for h in (8, 16, 32) for m in (2, 4) for s in SEEDS] + \
@@ -121,6 +123,8 @@ def qualify(stage="1"):
     if stage == "1":
         canon = {"IM-P": (CE.ProgrammedCell(), dict(rule="programmed construction", record=None))}
         kinds = (("T", "IM-T"), ("H", "IM-H"))
+    elif stage == "1c":
+        canon = {}; kinds = (("H1c", "IM-H"),)
     else:
         canon = {}; kinds = (("T1b", "IM-T"), ("H2", "IM-H"), ("H1b", "IM-H-v1-1b-control"))
     for kind, name in kinds:
@@ -133,7 +137,7 @@ def qualify(stage="1"):
         t0 = time.time(); q = qualify_cell(cell); cert = VE.certificate(cell)
         acct = AC.cell_params(cell)
         prof = AC.execution_profile(cell, BN.OPS, (8, 64), BN)
-        ver = 1 if stage == "1" else 2
+        ver = {"1": 1, "1b": 2, "1c": 1}[stage]
         sd = cell.state_dict(); torch.save(sd, MODELS / f"{name}.v{ver}.pt")
         lineage = dict(model=name, version=ver, stage=f"IM01 Stage {stage}", state_sha256=sha_state(sd), cell_class=type(cell).__name__,
                        file_sha256=hashlib.sha256((MODELS / f"{name}.v{ver}.pt").read_bytes()).hexdigest(), selection=meta)

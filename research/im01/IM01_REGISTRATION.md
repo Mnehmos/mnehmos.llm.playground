@@ -223,3 +223,20 @@ model):
 
 The Stage-1 canonical models and results remain recorded. A Stage-1b canonical model, if it qualifies, replaces its
 paradigm's canonical model as **version 2** of the same lineage, with the replacement recorded.
+
+## 9. Stage 1c: canonical IM-H (registered after Stage 1b, before any Stage-1c run)
+
+**Facts from Stage 1b.**
+- The saturating core (v2) failed 0/9.
+- The v1 core trained on all signs (the control) qualified 2/3 at h_r = 16 on the select panel.
+
+**Arm.**
+- **IM-H-1c:** HybridCell, the v1 programmed core with learned routing, readout and state m = 2, trained on all signs
+  for 8,000 steps.
+- h_r ∈ {16, 24, 32}.
+- **Fresh seeds 3, 4, 5.** The control seeds 0–2 are not candidates, so selection does not reuse seen results.
+- Selection rule as in §3. The qual panel is used once for the canonical IM-H.
+
+**Predictions.**
+1. Some h_r ≤ 32 qualifies at ≥ 2 of 3 seeds.
+2. The canonical IM-H has fewer trainable parameters than IM-T v2 (1,638).
