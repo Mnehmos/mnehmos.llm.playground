@@ -344,6 +344,20 @@ is "an unchanged external optimiser applied repeatedly", which P12 itself exclud
   resets, survivor rules and random.
 - The gate is calibrated, out-of-family predictive skill above the best baseline, replicated over parents.
 - This directly extends S15 and C11 and tests the "information, not capacity" hypothesis (finding 7).
+- **Status, 29 November 2026 (NRI docs 63 and 64): first slice done; gate partially met.**
+  - **Scope covered:** one action family only (group-local gradient steps). The null-space, compilation, retirement
+    and reorganisation actions are not yet built.
+  - **Passes the gate:** the executed calibration rollout (p3) beats every baseline in all 24 learners, across T, P,
+    H and H→T (median ρ 0.83–0.975).
+  - **Fails the gate:**
+    - first-order Taylor, which is also anti-aligned with the acquisition-plus-retention consequence;
+    - learned predictors fitted on trained networks, which transfer poorly to the other types.
+  - **Confounds:**
+    - the relative step size is unmatched in its functional effect across types;
+    - no action improved a programmed or hybrid network.
+  - **Not yet met:** a predictor cheaper than executing the action. R6 remains gated.
+  - **Proposed next:** R2b, with functional step calibration, a second-order predictor and the further action
+    families (doc 64 §64.6).
 
 ### R3 — Read access and pathway selection (bridges P03 and P06)
 

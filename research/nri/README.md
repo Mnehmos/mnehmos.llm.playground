@@ -70,6 +70,7 @@ an LLM's interpretation of a network be made *executable and refutable*?
 | 61 | [`docs/61_track_b_cpu01.md`](docs/61_track_b_cpu01.md) | **Track B (CPU-01)**: role-swap trainer profile, qualified speed candidates (exact vs numeric tiers), workers × threads calibration; historical zoo reproduces bitwise but per-seed outcomes are not stable under rounding-level changes |
 | 62 | [`docs/62_registration_phase9.md`](docs/62_registration_phase9.md) | Registration (draft, awaiting approval): Phase IX — matched 2×2×2×2 factorial of canonical variables × rendering read access × compiled registers × protection; availability vs accessibility vs causal sensitivity vs reuse; unfamiliar rules; Track C verification protocol |
 | 63 | [`docs/63_registration_R2_consequence_prediction.md`](docs/63_registration_R2_consequence_prediction.md) | Registration: R2 — developmental consequence prediction across trained, programmed, hybrid and released networks (24 matched learners; programmed, trained and hybrid predictors; cross-type transfer) |
+| 64 | [`docs/64_R2_results.md`](docs/64_R2_results.md) | **R2 results**: calibration rollout (p3) predicts exam consequence in every type (median ρ T 0.83, P 0.97, H 0.975, H→T 0.97); Taylor within-panel validity fails outside trained-network acquisition; loss-based predictors anti-aligned with acquisition + retention; T-fitted learned predictors transfer poorly; P > T confounded by unequal functional step size (reverses for acquisition at r = 0.1); releasing a hybrid erodes unseen exactness |
 
 ## Layout
 

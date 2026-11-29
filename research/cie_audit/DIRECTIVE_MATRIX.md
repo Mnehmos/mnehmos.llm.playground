@@ -31,13 +31,13 @@ This matrix records the current coverage, and the omissions and their reasons. I
 | observability, interpretability | ✓ (Phases II–V) | ✓ (VI) | ✓ (VII–VIII) | — | — | Covered retrospectively. Transitions are not studied; the T → P instrument comparison is planned in R2-adjacent work. |
 | representational geometry, accessibility | ✓ | ✓ | partial | — | — | Phase IX (doc 62) adds availability, accessibility, sensitivity and reuse across CV+/CV− (P/T encoders). |
 | generalisation, discovery | ✓ | ✓ (exact) | ✓ (VIII Q) | — | — | Unfamiliar-rule discovery is open in all types (Phase IX §62.U samples T and H). |
-| developmental dynamics, controllability | ✓ (IV, S15) | **✗** | **✗** | — | — | **R2 (doc 63) adds P and H.** |
+| developmental dynamics, controllability | ✓ (IV, S15, R2) | ✓ (R2) | ✓ (R2) | H → T release (R2) | — | **R2 done (doc 64).** Functional step size is unmatched across types (§64.5); R2b proposed. |
 | preservation, continual plasticity | partial (S09, T) | ✓ (structural) | ✓ (VIII) | H → T release in R2 | — | The unrestricted-plasticity baselines (EWC, OGD/GPM, replay) are not yet run (roadmap R5). |
 | reorganisation, consolidation | T reported (A11, B12: archives missing) | ✓ (G2 compiler) | — | T → P: **blocked** | — | Exact T → P consolidation of these trained networks failed historically (doc 54 decoder transplants). B12/A11 artifacts are needed for native evidence. |
 | acquisition economics | ✓ (Gap 01, replayed) | ✓ (VIII costs) | ✓ (VIII) | — | — | Gap 01 is procedural/sparse-pursuit, not a neural learner. |
-| **consequence prediction** | S15 (T, replayed) | **R2** | **R2** | **R2** (released H) | **R2:** programmed, trained and hybrid predictors | Registered in doc 63. |
+| **consequence prediction** | S15 (T, replayed) | **R2** | **R2** | **R2** (released H) | **R2:** programmed, trained and hybrid predictors | **Done (doc 64).** p3 transfers in all types; Taylor fails outside T acquisition; learned predictors fitted on T transfer poorly; type ordering confounded. |
 | learned / programmed / hybrid optimisation | partial (Gap 01 B: missing) | — | — | — | **R2 predictors** | The Gap 01 B archives (frozen learned controllers) are not uploaded. |
-| autonomous / recursive improvement | — | — | — | — | — | Gated on R2 (audit §7). Not attempted until consequence prediction meets its criterion. |
+| autonomous / recursive improvement | — | — | — | — | — | Gated on R2 (audit §7). R2 criterion met only by an executed rollout (p3), not by any cheaper predictor; no action improved P or H networks. Not attempted. |
 
 **Categories omitted from R2, with reasons.**
 - **Recurrent native networks:** no matched-task recurrent learner exists locally (S02/S03 and B08–B12 archives are

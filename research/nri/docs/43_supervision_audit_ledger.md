@@ -188,6 +188,9 @@ were seen, and that every post-hoc change is labelled.
 | 76 | Phase VIII approved as complete by the owner (25 Nov 2026); PR #36 kept unmerged | owner | — | — | — |
 | 77 | Independent-track updates recorded as reported, **unverified**: Track C decoder continuation (ternary and factored-binary decoders at 100% under 1% additive / 5% multiplicative noise, 20 seeds; factored decoder 8,125 parameters versus 33,920); Track A MM-02AC (≈ 4.39% nominal savings, slower than GEMM); longitudinal 5M-parameter reuse experiment (primitive preserved bitwise; transfer on familiar but not new states) | external | pre | manuscript robustness conclusions unchanged pending §62.V | doc 62 §62.0 |
 | 78 | Phase IX registration (doc 62) drafted and committed before any Phase IX run; awaiting owner approval; Track C package not yet available to this session | A | pre | — | doc 62 |
+| 79 | R2 (doc 63) executed as registered; §63.9 pre-execution correction of prediction 1 (degenerate as written) | A | pre | — | doc 63 §63.9 |
+| 80 | R2 predictions: 1 (Taylor within-panel ≥ 0.9) **not supported** in P/H/HT, T only on p2; 2 P > T supported and clear, "H/HT in between" not supported; 3 supported; 4 supported; 5 **not supported** (T's o1 is a floor effect) | A | post | reported | doc 64 §64.3 |
+| 81 | Post hoc (not registered): matched relative step is unmatched functionally across types; P > T reverses for acquisition at r = 0.1 (clear); pooled Taylor ρ for T inflated by pooling objectives; `rho()` scores constant inputs as 0 | A | post | labelled exploratory | doc 64 §64.5, §64.7 |
 
 ## Ledger after Phase VIII
 
