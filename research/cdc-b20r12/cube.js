@@ -1,0 +1,2 @@
+function cube(){let rows=[],delta=0;for(let n of [2,3])for(let J of [1,2])for(let q of [1,2]){let count=0;for(let j=0;j<J;j++)for(let i=0;i<q;i++)for(let x=0;x<n;x++)count++;let sign=(n===3?1:-1)*(J===2?1:-1)*(q===2?1:-1);delta+=sign*count;rows.push({n,J,q,count,sign})}return {rows,delta}}
+console.log(JSON.stringify(cube()));
