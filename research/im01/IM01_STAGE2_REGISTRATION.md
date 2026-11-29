@@ -362,3 +362,31 @@ Correct construction means exact on all 256 held-out examples.
 3. On the outside targets, both arms abstain on at least 5 of 8. Spurious constructions are possible for
    small-range targets such as popcount and are reported as errors.
 4. (a) is exact on 16 of 16.
+
+## Addendum 2A-R: counterexample-guided repair of the hybrid (registered before any run)
+
+**Motivation.** IM-H v2 failed the 2A certificate on SUB at one reachable transition: borrow = 1, (a, b, c) = (0, 1, 1)
+at the sign step, with output margin −5.65. The owner's Priority 1 asks for the hybrid's long-length failures to be
+fixed. This arm attempts that repair under the following rules.
+
+**Training rules.**
+- No state supervision. Targets are task outputs only, exactly as in Stage 1.
+- Every certificate counterexample is converted into an **input tape** by following the BFS parent pointers back to
+  the initial state. The cond bit is held at its value in the failing step.
+
+**Procedure.**
+1. Start from IM-H v1's weights and IM-H v2's codebook.
+2. Run up to 8 rounds. In each round:
+   1. Certify with `certify_product`. If it certifies, stop.
+   2. Otherwise extract the witness tape and add it to a counterexample pool. Also add 255 random tapes of the same
+      opcode and length.
+   3. Fine-tune for 1,000 steps (Adam, learning rate 1e-3, seed 6) with **straight-through projection**: the forward
+      pass uses the projected state, and the gradient passes through it as identity. Batches mix 50/50 between the
+      Stage-1 pool (lengths 1–7, all opcodes) and the counterexample pool.
+   4. Rebuild the codebook from dev tapes with `build_codebook`, seed 11000.
+3. If certification succeeds, this is **IM-H v3**: one qualification on the qual panel. If no round certifies, the
+   result is recorded as a negative and no qual panel is used.
+
+**Accounting.** Report the rounds used, the extra cell evaluations and the final codebook size.
+
+**Prediction.** Certification succeeds within 8 rounds, and IM-H v3 qualifies.
