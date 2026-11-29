@@ -1,0 +1,8 @@
+function audit(){
+function side(t,transpose){let edges=[];for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)for(let k=0;k<3;k++){let a=t[transpose?k*3+i:i*3+k],b=t[transpose?k*3+j:j*3+k];if(a>=0&&b>=0&&a!==b){edges.push([i,j]);break}}
+return Array.from({length:8},(_,i)=>i).some(m=>edges.every(([i,j])=>((m>>i)^(m>>j))&1))}
+function brute(t){for(let a=0;a<8;a++)for(let b=0;b<8;b++){let d=Array(4).fill(-1),ok=true;for(let x=0;x<9;x++)if(t[x]>=0){let i=Math.floor(x/3),j=x%3,k=((a>>i)&1)*2+((b>>j)&1);if(d[k]>=0&&d[k]!==t[x]){ok=false;break}d[k]=t[x]}if(ok)return true}return false}
+function sat(t){for(let d=0;d<16;d++){let g=Array.from({length:12},(_,i)=>1<<i);for(let x=0;x<9;x++)if(t[x]>=0){let i=Math.floor(x/3),j=x%3+3;for(let a=0;a<2;a++)for(let b=0;b<2;b++)if(((d>>(2*a+b))&1)!==t[x]){g[2*i+a]|=1<<(2*j+(1-b));g[2*j+b]|=1<<(2*i+(1-a))}}for(let k=0;k<12;k++)for(let i=0;i<12;i++)if(g[i]&(1<<k))g[i]|=g[k];let ok=true;for(let i=0;i<6;i++)if((g[2*i]&(1<<(2*i+1)))&&(g[2*i+1]&(1<<(2*i)))){ok=false;break}if(ok)return true}return false}
+let out={cases:0,separate:0,joint:0,mismatches:0,falsePositive:0,first:null,smallest:null};for(let n=0;n<3**9;n++){let z=n,t=[];for(let i=0;i<9;i++){t.push(z%3-1);z=Math.floor(z/3)}let a=side(t,false)&&side(t,true),b=brute(t),c=sat(t);out.cases++;out.separate+=+a;out.joint+=+b;out.mismatches+=+(b!==c||b&&!a);if(a&&!b){out.falsePositive++;out.first??=t;if(!out.smallest||t.filter(x=>x>=0).length<out.smallest.filter(x=>x>=0).length)out.smallest=t}}
+return out}
+if(typeof module!=='undefined')module.exports={audit};
