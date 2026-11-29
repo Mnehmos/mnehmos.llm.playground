@@ -1,6 +1,7 @@
 name: CIE-M01-v2 generator smoke
 on:
   pull_request:
+    types: [opened, reopened]
     branches: [main]
     paths:
       - 'research/cie/m01_math_frontier/v2/**'
@@ -24,7 +25,7 @@ jobs:
           python -V
           python -m pip freeze
           cp -a vendor/mathematics_dataset pristine
-          (cd vendor && { find mathematics_dataset -type f -print; printf '%s\n' LICENSE setup.py; } | sort | xargs sha256sum > SHA256SUMS)
+          (cd vendor && sha256sum -c SHA256SUMS)
           cat vendor/SHA256SUMS
           python vendor/apply_compat.py vendor/mathematics_dataset
           diff -ru pristine vendor/mathematics_dataset > compat.diff || test "$?" = 1
