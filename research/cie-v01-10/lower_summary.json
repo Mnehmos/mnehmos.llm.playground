@@ -1,0 +1,502 @@
+[
+  {
+    "name": "stress_cold",
+    "stats": {
+      "groups": 512,
+      "targets": 22648,
+      "weight": 22648,
+      "lower": 364105,
+      "forced": 332720,
+      "adaptive": 408829,
+      "fixed": 409310,
+      "tightAdaptive": 0,
+      "tightFixed": 0,
+      "improvesForced": 506,
+      "seedCertified": 0,
+      "projectionWork": 4475174,
+      "subsetChecks": 32708,
+      "groupChecks": 346028,
+      "auditComparisons": 1862662,
+      "actualTrainingHits": 0,
+      "onlineHits": 5,
+      "origins": {
+        "stress_cold": 5
+      },
+      "maxGap": 3.3214285714285716
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 92011.02983449087,
+          "certSeedFallback": 104919.44691732459,
+          "all": 102400,
+          "adaptive": 99374.60594095149,
+          "budgetedReset": 92519.02489730318
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 917716.2983449086,
+          "certSeedFallback": 929641.7271732473,
+          "all": 1024000,
+          "adaptive": 922962.1034095144,
+          "budgetedReset": 917486.7789407735
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 94405.02983449084,
+          "certSeedFallback": 224472.1889173248,
+          "all": 102400,
+          "adaptive": 170158.5619409515,
+          "budgetedReset": 102625.07934159947
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 920110.2983449091,
+          "certSeedFallback": 1049194.4691732477,
+          "all": 1024000,
+          "adaptive": 993746.0594095141,
+          "budgetedReset": 925190.2489730314
+        }
+      }
+    ]
+  },
+  {
+    "name": "stress_expanded",
+    "stats": {
+      "groups": 512,
+      "targets": 32734,
+      "weight": 32734,
+      "lower": 654000,
+      "forced": 654000,
+      "adaptive": 654510,
+      "fixed": 654510,
+      "tightAdaptive": 481,
+      "tightFixed": 481,
+      "improvesForced": 0,
+      "seedCertified": 481,
+      "projectionWork": 6481332,
+      "subsetChecks": 32768,
+      "groupChecks": 373214,
+      "auditComparisons": 3923508,
+      "actualTrainingHits": 0,
+      "onlineHits": 509,
+      "origins": {
+        "stress_expanded": 508,
+        "stress_cold": 1
+      },
+      "maxGap": 0.7377049180327869
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 102766.7102073651,
+          "certSeedFallback": 110336.9742073652,
+          "all": 102400,
+          "adaptive": 114745.14020736427,
+          "budgetedReset": 102448.99798360557
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 1024122.9200736552,
+          "certSeedFallback": 1031693.1840736435,
+          "all": 1024000,
+          "adaptive": 1036101.350073656,
+          "budgetedReset": 1023800.328073641
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 106310.89220736401,
+          "certSeedFallback": 182013.53220736646,
+          "all": 102400,
+          "adaptive": 226095.19220736716,
+          "budgetedReset": 102464.19000000032
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 1027667.10207364,
+          "certSeedFallback": 1103369.7420736442,
+          "all": 1024000,
+          "adaptive": 1147451.4020736536,
+          "budgetedReset": 1024489.979836072
+        }
+      }
+    ]
+  },
+  {
+    "name": "heldout_cold",
+    "stats": {
+      "groups": 1024,
+      "targets": 22648,
+      "weight": 22648,
+      "lower": 269627,
+      "forced": 248978,
+      "adaptive": 303709,
+      "fixed": 304022,
+      "tightAdaptive": 2,
+      "tightFixed": 2,
+      "improvesForced": 917,
+      "seedCertified": 2,
+      "projectionWork": 1906241,
+      "subsetChecks": 32463,
+      "groupChecks": 222595,
+      "auditComparisons": 877995,
+      "actualTrainingHits": 0,
+      "onlineHits": 153,
+      "origins": {
+        "heldout_cold": 153
+      },
+      "maxGap": 3.25
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 135852.86308957406,
+          "certSeedFallback": 141439.96609481442,
+          "all": 153600,
+          "adaptive": 138190.41042564058,
+          "budgetedReset": 135988.92512837818
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 1356536.2918957416,
+          "certSeedFallback": 1358747.836948144,
+          "all": 1536000,
+          "adaptive": 1353920.4942564012,
+          "budgetedReset": 1354696.2242837807
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 137845.20208957442,
+          "certSeedFallback": 197091.79009481458,
+          "all": 153600,
+          "adaptive": 166174.02042564048,
+          "budgetedReset": 141632.74858190457
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 1358528.6308957424,
+          "certSeedFallback": 1414399.660948145,
+          "all": 1536000,
+          "adaptive": 1381904.104256401,
+          "budgetedReset": 1359889.251283782
+        }
+      }
+    ]
+  },
+  {
+    "name": "heldout_expanded",
+    "stats": {
+      "groups": 1024,
+      "targets": 32734,
+      "weight": 32734,
+      "lower": 490500,
+      "forced": 490500,
+      "adaptive": 490874,
+      "fixed": 490874,
+      "tightAdaptive": 990,
+      "tightFixed": 990,
+      "improvesForced": 0,
+      "seedCertified": 990,
+      "projectionWork": 2782390,
+      "subsetChecks": 32768,
+      "groupChecks": 248798,
+      "auditComparisons": 1863560,
+      "actualTrainingHits": 0,
+      "onlineHits": 1024,
+      "origins": {
+        "heldout_cold": 1024
+      },
+      "maxGap": 0.3548387096774194
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 153885.483032256,
+          "certSeedFallback": 157120.8670322582,
+          "all": 153600,
+          "adaptive": 158629.049032259,
+          "budgetedReset": 153584.52703225645
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 1535890.6443225679,
+          "certSeedFallback": 1539126.028322604,
+          "all": 1536000,
+          "adaptive": 1540634.2103225598,
+          "budgetedReset": 1535589.6883226002
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 156849.66903225894,
+          "certSeedFallback": 189203.50903226103,
+          "all": 153600,
+          "adaptive": 204285.3290322615,
+          "budgetedReset": 153702.4199999995
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 1538854.8303225585,
+          "certSeedFallback": 1571208.6703225689,
+          "all": 1536000,
+          "adaptive": 1586290.4903226001,
+          "budgetedReset": 1535845.270322595
+        }
+      }
+    ]
+  },
+  {
+    "name": "ternary_transfer",
+    "stats": {
+      "groups": 30,
+      "targets": 1424,
+      "weight": 1424,
+      "lower": 22338,
+      "forced": 20557,
+      "adaptive": 22586,
+      "fixed": 22644,
+      "tightAdaptive": 24,
+      "tightFixed": 24,
+      "improvesForced": 12,
+      "seedCertified": 24,
+      "projectionWork": 48418,
+      "subsetChecks": 443,
+      "groupChecks": 5321,
+      "auditComparisons": 113661,
+      "actualTrainingHits": 0,
+      "onlineHits": 22,
+      "origins": {
+        "ternary_transfer": 22
+      },
+      "maxGap": 2.1578947368421053
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 4545.12464691217,
+          "certSeedFallback": 4612.26024092685,
+          "all": 5100,
+          "adaptive": 4596.298684528957,
+          "budgetedReset": 4550.36773782126
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 45350.1674691217,
+          "certSeedFallback": 45383.00040926851,
+          "all": 51000,
+          "adaptive": 45229.198845289575,
+          "budgetedReset": 45327.94837821261
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 4646.20364691217,
+          "certSeedFallback": 5351.862240926851,
+          "all": 5100,
+          "adaptive": 5330.086684528957,
+          "budgetedReset": 4694.299084304965
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 45451.246469121696,
+          "certSeedFallback": 46122.602409268504,
+          "all": 51000,
+          "adaptive": 45962.98684528956,
+          "budgetedReset": 45503.6773782126
+        }
+      }
+    ]
+  },
+  {
+    "name": "mixed_uniform",
+    "stats": {
+      "groups": 30,
+      "targets": 2180,
+      "weight": 2180,
+      "lower": 34674,
+      "forced": 33435,
+      "adaptive": 35302,
+      "fixed": 35385,
+      "tightAdaptive": 18,
+      "tightFixed": 18,
+      "improvesForced": 11,
+      "seedCertified": 6,
+      "projectionWork": 76428,
+      "subsetChecks": 466,
+      "groupChecks": 7970,
+      "auditComparisons": 300461,
+      "actualTrainingHits": 0,
+      "onlineHits": 15,
+      "origins": {
+        "ternary_transfer": 5,
+        "mixed_uniform": 10
+      },
+      "maxGap": 1.7272727272727273
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 4977.828125517101,
+          "certSeedFallback": 4965.412903447261,
+          "all": 5100,
+          "adaptive": 4848.065362384179
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 49621.393255171024,
+          "certSeedFallback": 47676.046034472594,
+          "all": 51000,
+          "adaptive": 47386.3616238418
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 5134.716125517102,
+          "certSeedFallback": 6943.4959034472595,
+          "all": 5100,
+          "adaptive": 5942.3573623841785
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 49778.281255171016,
+          "certSeedFallback": 49654.12903447261,
+          "all": 51000,
+          "adaptive": 48480.65362384179
+        }
+      }
+    ]
+  },
+  {
+    "name": "mixed_skew",
+    "stats": {
+      "groups": 30,
+      "targets": 2180,
+      "weight": 240512,
+      "lower": 3821011,
+      "forced": 3681790,
+      "adaptive": 3877182,
+      "fixed": 3903435,
+      "tightAdaptive": 18,
+      "tightFixed": 18,
+      "improvesForced": 11,
+      "seedCertified": 6,
+      "projectionWork": 76428,
+      "subsetChecks": 466,
+      "groupChecks": 7970,
+      "auditComparisons": 300461,
+      "actualTrainingHits": 0,
+      "onlineHits": 9,
+      "origins": {
+        "ternary_transfer": 5,
+        "mixed_skew": 3,
+        "mixed_uniform": 1
+      },
+      "maxGap": 1.35785536159601
+    },
+    "scenarios": [
+      {
+        "lambda": 0.001,
+        "R": 10,
+        "c": {
+          "seed": 4970.526041509338,
+          "certSeedFallback": 4963.983775333992,
+          "all": 5100,
+          "adaptive": 4813.143000027354
+        }
+      },
+      {
+        "lambda": 0.001,
+        "R": 100,
+        "c": {
+          "seed": 49548.37241509338,
+          "certSeedFallback": 47661.754753339905,
+          "all": 51000,
+          "adaptive": 47037.138000273546
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 10,
+        "c": {
+          "seed": 5127.414041509339,
+          "certSeedFallback": 6942.066775333992,
+          "all": 5100,
+          "adaptive": 5907.435000027354
+        }
+      },
+      {
+        "lambda": 0.01,
+        "R": 100,
+        "c": {
+          "seed": 49705.260415093384,
+          "certSeedFallback": 49639.83775333992,
+          "all": 51000,
+          "adaptive": 48131.43000027355
+        }
+      }
+    ]
+  }
+]
