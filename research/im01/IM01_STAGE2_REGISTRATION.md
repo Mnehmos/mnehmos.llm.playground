@@ -185,3 +185,59 @@ Every Stage-2 model reports, each item separately:
 - construction and verification cost.
 
 **No compression in Stage 2:** capability is established first (owner's Priority 6).
+
+## Addendum 2D-1 — evaluator implementation details (registered before any Level-2 run)
+
+Written after IM-P v2 qualified in 2C and before any Level-2 code was run.
+
+**ROM v2 = ROM v1, unchanged as a prefix, + EXPR module appended.** The 162 v1 instructions stay byte-identical. The
+module calls only the v1 subroutines (NEG, ABS, MULS, DIVMOD) and inline ALU instructions.
+
+**Executor additions (data transport only).**
+
+| instruction | effect |
+|---|---|
+| TOK c, a, ip | reads token number ip of the expression text into two constant tapes (code, argument) |
+| PUSH r / POP d | value stack |
+| LDV d, i / STV i, s | variable environment addressed by index |
+
+**Encoding.** The evaluator needs registers 32–63 and labels above 255, so ROM v2 uses 6-bit register fields and a
+10-bit immediate: 39 bits per instruction for the **whole** ROM, with the v1 prefix re-encoded. The v1 figure of 33
+bits per instruction is kept for comparison.
+
+**SIMD semantics.** One expression per batch. The rows are independent assignments of the variables a, b, c, d. Token
+dispatch is a chain of neural CMP-on-code and BR instructions, uniform across rows because the token tapes are
+identical.
+
+**Exact integer semantics.**
+- Floor division and modulo.
+- LT, EQ and GT return 0 or 1.
+- POW takes a constant exponent k in 0…6.
+- A row is *undefined* if any division by zero occurs anywhere in the evaluation (strict). The flag is OR-accumulated
+  by neural SEL.
+
+**Widths are static.** They depend only on the expression structure and the input width, never on data. A product is
+truncated to w_a + w_b bits, which is exact because the true product fits.
+
+**Level-2 panels.** Rows: 32 assignments per expression; values are uniform W-bit two's complement for W ∈ {8, 16, 32}.
+Constants are integers in −8…15.
+
+| family | contents | panel |
+|---|---|---|
+| F1 | random trees, depth 1–3 | dev, familiar diagnostic |
+| F2 | random trees, depth 4–8 | **held out** |
+| F3 | polynomials of degree ≤ 6 in one or two variables, as sums of c·x^i·y^j terms via POW | **held out** |
+| F4 | LET-bound reuse: let u = e1 in e2(u), depth ≤ 6 | **held out** |
+| F5 | unseen operator combinations: every tree contains a pair from {POW inside MOD, MOD inside POW, comparison inside MUL, ABSDIFF of products} | **held out** |
+
+- **Operators:** ADD, SUB, MUL, DIVQ, MOD, MIN, MAX, ABSDIFF, NEG, ABS, LT, EQ, GT, POW.
+- **Width cap:** expressions with a static width estimate above 256 bits are rejected at generation, for cost reasons.
+  The rejection rate is reported.
+- **Seed ranges:** dev 1xxxx, select 2xxxx, qual 3xxxx.
+- **Qual panel:** 20 expressions per (family, W) for F2–F5, 32 rows each. One use each for **IM-P v3** (ProgrammedCell +
+  ROM v2) and **IM-T v5** (IM-T v4 cell + ROM v2).
+
+**IM05 comparison.** No IM05 records exist in this repository (searched), so it is recorded as *not comparable here*.
+
+**Prediction.** 100% exact on every held-out family and width for both models, with the undefined flag agreeing on
+every row.
