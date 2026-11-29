@@ -1,0 +1,5818 @@
+{
+  "totals": {
+    "1/10": {
+      "cost": {
+        "all": 12360,
+        "seed": 10204.704890061714,
+        "one": 10367.460429328246,
+        "three": 10401.196236944641,
+        "exact": 19733.077583753617,
+        "alloc": 10491.87015707065
+      },
+      "work": {
+        "all": 0,
+        "seed": 208305,
+        "one": 395804,
+        "three": 439251,
+        "exact": 10051596,
+        "alloc": 531866
+      },
+      "exact": 30,
+      "forceUsed": 38,
+      "escalate": 11,
+      "attempts": 259,
+      "accepted": 12,
+      "beatsSeed": 2,
+      "loss": 46
+    },
+    "1/100": {
+      "cost": {
+        "all": 123600,
+        "seed": 100172.30390061717,
+        "one": 100112.36829328246,
+        "three": 100058.70336944639,
+        "exact": 106866.41183753614,
+        "alloc": 99636.69740540773
+      },
+      "work": {
+        "all": 0,
+        "seed": 208305,
+        "one": 395804,
+        "three": 439251,
+        "exact": 10051596,
+        "alloc": 1807623
+      },
+      "exact": 41,
+      "forceUsed": 45,
+      "escalate": 26,
+      "attempts": 303,
+      "accepted": 15,
+      "beatsSeed": 12,
+      "loss": 36
+    },
+    "10/10": {
+      "cost": {
+        "all": 12360,
+        "seed": 12079.449890061716,
+        "one": 13929.696429328244,
+        "three": 14354.455236944634,
+        "exact": 110197.4415837536,
+        "alloc": 13135.476204454155
+      },
+      "work": {
+        "all": 0,
+        "seed": 208305,
+        "one": 395804,
+        "three": 439251,
+        "exact": 10051596,
+        "alloc": 316114
+      },
+      "exact": 26,
+      "forceUsed": 24,
+      "escalate": 0,
+      "attempts": 176,
+      "accepted": 6,
+      "beatsSeed": 0,
+      "loss": 48
+    },
+    "10/100": {
+      "cost": {
+        "all": 123600,
+        "seed": 102047.04890061714,
+        "one": 103674.60429328246,
+        "three": 104011.96236944641,
+        "exact": 197330.7758375361,
+        "alloc": 104918.70157070649
+      },
+      "work": {
+        "all": 0,
+        "seed": 208305,
+        "one": 395804,
+        "three": 439251,
+        "exact": 10051596,
+        "alloc": 531866
+      },
+      "exact": 30,
+      "forceUsed": 38,
+      "escalate": 11,
+      "attempts": 259,
+      "accepted": 12,
+      "beatsSeed": 2,
+      "loss": 46
+    }
+  },
+  "groups": [
+    {
+      "name": "pairs_5_0",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 48,
+      "auditVisits": 432,
+      "uniqueAuditPaths": 96,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 180.625,
+            "one": 181.146,
+            "three": 181.146,
+            "exact": 170.635,
+            "alloc": 181.643
+          },
+          "work": {
+            "all": 0,
+            "seed": 625,
+            "one": 1146,
+            "three": 1146,
+            "exact": 5635,
+            "alloc": 1643
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1800.625,
+            "one": 1801.146,
+            "three": 1801.146,
+            "exact": 1655.635,
+            "alloc": 1656.988
+          },
+          "work": {
+            "all": 0,
+            "seed": 625,
+            "one": 1146,
+            "three": 1146,
+            "exact": 5635,
+            "alloc": 6988
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 186.25,
+            "one": 191.46,
+            "three": 191.46,
+            "exact": 221.35,
+            "alloc": 192.27
+          },
+          "work": {
+            "all": 0,
+            "seed": 625,
+            "one": 1146,
+            "three": 1146,
+            "exact": 5635,
+            "alloc": 1227
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 1,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1806.25,
+            "one": 1811.46,
+            "three": 1811.46,
+            "exact": 1706.35,
+            "alloc": 1816.43
+          },
+          "work": {
+            "all": 0,
+            "seed": 625,
+            "one": 1146,
+            "three": 1146,
+            "exact": 5635,
+            "alloc": 1643
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_5_0",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 108,
+      "auditVisits": 540,
+      "uniqueAuditPaths": 108,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 181.357,
+            "one": 182.446,
+            "three": 182.446,
+            "exact": 191.519,
+            "alloc": 181.369
+          },
+          "work": {
+            "all": 0,
+            "seed": 1357,
+            "one": 2446,
+            "three": 2446,
+            "exact": 11519,
+            "alloc": 1369
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1801.357,
+            "one": 1802.446,
+            "three": 1802.446,
+            "exact": 1811.519,
+            "alloc": 1801.369
+          },
+          "work": {
+            "all": 0,
+            "seed": 1357,
+            "one": 2446,
+            "three": 2446,
+            "exact": 11519,
+            "alloc": 1369
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 193.57,
+            "one": 204.46,
+            "three": 204.46,
+            "exact": 295.19,
+            "alloc": 193.69
+          },
+          "work": {
+            "all": 0,
+            "seed": 1357,
+            "one": 2446,
+            "three": 2446,
+            "exact": 11519,
+            "alloc": 1369
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1813.57,
+            "one": 1824.46,
+            "three": 1824.46,
+            "exact": 1915.19,
+            "alloc": 1813.69
+          },
+          "work": {
+            "all": 0,
+            "seed": 1357,
+            "one": 2446,
+            "three": 2446,
+            "exact": 11519,
+            "alloc": 1369
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_5_0",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 36,
+      "auditVisits": 144,
+      "uniqueAuditPaths": 36,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 120.493,
+            "one": 120.91,
+            "three": 120.91,
+            "exact": 124.691,
+            "alloc": 125.76
+          },
+          "work": {
+            "all": 0,
+            "seed": 493,
+            "one": 910,
+            "three": 910,
+            "exact": 4691,
+            "alloc": 5760
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1200.493,
+            "one": 1200.91,
+            "three": 1200.91,
+            "exact": 1204.691,
+            "alloc": 1205.76
+          },
+          "work": {
+            "all": 0,
+            "seed": 493,
+            "one": 910,
+            "three": 910,
+            "exact": 4691,
+            "alloc": 5760
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 124.93,
+            "one": 129.1,
+            "three": 129.1,
+            "exact": 166.91,
+            "alloc": 132.87
+          },
+          "work": {
+            "all": 0,
+            "seed": 493,
+            "one": 910,
+            "three": 910,
+            "exact": 4691,
+            "alloc": 1287
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1204.93,
+            "one": 1209.1,
+            "three": 1209.1,
+            "exact": 1246.91,
+            "alloc": 1257.6
+          },
+          "work": {
+            "all": 0,
+            "seed": 493,
+            "one": 910,
+            "three": 910,
+            "exact": 4691,
+            "alloc": 5760
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_5_0",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 25,
+      "auditVisits": 98,
+      "uniqueAuditPaths": 25,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 121.14399999999999,
+            "one": 121.458,
+            "three": 121.458,
+            "exact": 124.24499999999999,
+            "alloc": 125.018
+          },
+          "work": {
+            "all": 0,
+            "seed": 344,
+            "one": 658,
+            "three": 658,
+            "exact": 3445,
+            "alloc": 4218
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1208.344,
+            "one": 1208.658,
+            "three": 1208.658,
+            "exact": 1211.445,
+            "alloc": 1212.218
+          },
+          "work": {
+            "all": 0,
+            "seed": 344,
+            "one": 658,
+            "three": 658,
+            "exact": 3445,
+            "alloc": 4218
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 180,
+            "seed": 124.24,
+            "one": 127.38,
+            "three": 127.38,
+            "exact": 155.25,
+            "alloc": 130.05
+          },
+          "work": {
+            "all": 0,
+            "seed": 344,
+            "one": 658,
+            "three": 658,
+            "exact": 3445,
+            "alloc": 925
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1800,
+            "seed": 1211.44,
+            "one": 1214.58,
+            "three": 1214.58,
+            "exact": 1242.45,
+            "alloc": 1250.18
+          },
+          "work": {
+            "all": 0,
+            "seed": 344,
+            "one": 658,
+            "three": 658,
+            "exact": 3445,
+            "alloc": 4218
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_5_1",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 32,
+      "auditVisits": 272,
+      "uniqueAuditPaths": 64,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 178.60153322658127,
+            "one": 178.97553322658126,
+            "three": 178.97553322658126,
+            "exact": 175.78050520416332,
+            "alloc": 179.31253322658125
+          },
+          "work": {
+            "all": 0,
+            "seed": 435,
+            "one": 809,
+            "three": 809,
+            "exact": 3899,
+            "alloc": 1146
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 1782.1003322658125,
+            "one": 1782.4743322658126,
+            "three": 1782.4743322658126,
+            "exact": 1722.7140520416333,
+            "alloc": 1723.6660520416335
+          },
+          "work": {
+            "all": 0,
+            "seed": 435,
+            "one": 809,
+            "three": 809,
+            "exact": 3899,
+            "alloc": 4851
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 182.51653322658126,
+            "one": 186.25653322658127,
+            "three": 186.25653322658127,
+            "exact": 210.87150520416333,
+            "alloc": 185.88653322658126
+          },
+          "work": {
+            "all": 0,
+            "seed": 435,
+            "one": 809,
+            "three": 809,
+            "exact": 3899,
+            "alloc": 772
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 1786.0153322658125,
+            "one": 1789.7553322658125,
+            "three": 1789.7553322658125,
+            "exact": 1757.8050520416334,
+            "alloc": 1793.1253322658126
+          },
+          "work": {
+            "all": 0,
+            "seed": 435,
+            "one": 809,
+            "three": 809,
+            "exact": 3899,
+            "alloc": 1146
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_5_1",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 68,
+      "auditVisits": 672,
+      "uniqueAuditPaths": 136,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 206.99379904875147,
+            "one": 207.5405766944114,
+            "three": 208.2785766944114,
+            "exact": 213.42257669441142,
+            "alloc": 208.97557669441142
+          },
+          "work": {
+            "all": 0,
+            "seed": 885,
+            "one": 1625,
+            "three": 2363,
+            "exact": 7507,
+            "alloc": 3060
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 8,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 2061.9729904875153,
+            "one": 2060.780766944114,
+            "three": 2061.518766944114,
+            "exact": 2066.662766944114,
+            "alloc": 2069.312766944114
+          },
+          "work": {
+            "all": 0,
+            "seed": 885,
+            "one": 1625,
+            "three": 2363,
+            "exact": 7507,
+            "alloc": 10157
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 8,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 214.95879904875147,
+            "one": 222.1655766944114,
+            "three": 229.5455766944114,
+            "exact": 280.9855766944114,
+            "alloc": 222.2955766944114
+          },
+          "work": {
+            "all": 0,
+            "seed": 885,
+            "one": 1625,
+            "three": 2363,
+            "exact": 7507,
+            "alloc": 1638
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 2069.937990487515,
+            "one": 2075.405766944114,
+            "three": 2082.785766944114,
+            "exact": 2134.225766944114,
+            "alloc": 2089.755766944114
+          },
+          "work": {
+            "all": 0,
+            "seed": 885,
+            "one": 1625,
+            "three": 2363,
+            "exact": 7507,
+            "alloc": 3060
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 8,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_5_1",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 24,
+      "auditVisits": 180,
+      "uniqueAuditPaths": 48,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 150.327,
+            "one": 150.627,
+            "three": 150.627,
+            "exact": 148.11728473998295,
+            "alloc": 148.85528473998295
+          },
+          "work": {
+            "all": 0,
+            "seed": 327,
+            "one": 627,
+            "three": 627,
+            "exact": 3275,
+            "alloc": 4013
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 1500.327,
+            "one": 1500.627,
+            "three": 1500.627,
+            "exact": 1451.6978473998297,
+            "alloc": 1452.4358473998295
+          },
+          "work": {
+            "all": 0,
+            "seed": 327,
+            "one": 627,
+            "three": 627,
+            "exact": 3275,
+            "alloc": 4013
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 153.27,
+            "one": 156.27,
+            "three": 156.27,
+            "exact": 177.59228473998294,
+            "alloc": 158.84
+          },
+          "work": {
+            "all": 0,
+            "seed": 327,
+            "one": 627,
+            "three": 627,
+            "exact": 3275,
+            "alloc": 884
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 1503.27,
+            "one": 1506.27,
+            "three": 1506.27,
+            "exact": 1481.1728473998296,
+            "alloc": 1488.5528473998297
+          },
+          "work": {
+            "all": 0,
+            "seed": 327,
+            "one": 627,
+            "three": 627,
+            "exact": 3275,
+            "alloc": 4013
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "name": "latent_5_1",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 22,
+      "auditVisits": 155,
+      "uniqueAuditPaths": 44,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 119.44401484230056,
+            "one": 119.73701484230055,
+            "three": 119.73701484230055,
+            "exact": 120.36121521335807,
+            "alloc": 121.07321521335807
+          },
+          "work": {
+            "all": 0,
+            "seed": 316,
+            "one": 609,
+            "three": 609,
+            "exact": 3005,
+            "alloc": 3717
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 1191.5961484230056,
+            "one": 1191.8891484230055,
+            "three": 1191.8891484230055,
+            "exact": 1176.5671521335807,
+            "alloc": 1177.2791521335807
+          },
+          "work": {
+            "all": 0,
+            "seed": 316,
+            "one": 609,
+            "three": 609,
+            "exact": 3005,
+            "alloc": 3717
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 210,
+            "seed": 122.28801484230056,
+            "one": 125.21801484230056,
+            "three": 125.21801484230056,
+            "exact": 147.40621521335808,
+            "alloc": 127.58801484230057
+          },
+          "work": {
+            "all": 0,
+            "seed": 316,
+            "one": 609,
+            "three": 609,
+            "exact": 3005,
+            "alloc": 846
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2100,
+            "seed": 1194.4401484230057,
+            "one": 1197.3701484230055,
+            "three": 1197.3701484230055,
+            "exact": 1203.6121521335806,
+            "alloc": 1210.7321521335807
+          },
+          "work": {
+            "all": 0,
+            "seed": 316,
+            "one": 609,
+            "three": 609,
+            "exact": 3005,
+            "alloc": 3717
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_5_2",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 48,
+      "auditVisits": 192,
+      "uniqueAuditPaths": 48,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 115.658,
+            "one": 116.231,
+            "three": 116.231,
+            "exact": 120.635,
+            "alloc": 116.155
+          },
+          "work": {
+            "all": 0,
+            "seed": 658,
+            "one": 1231,
+            "three": 1231,
+            "exact": 5635,
+            "alloc": 1155
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 1150.658,
+            "one": 1151.231,
+            "three": 1151.231,
+            "exact": 1155.635,
+            "alloc": 1151.155
+          },
+          "work": {
+            "all": 0,
+            "seed": 658,
+            "one": 1231,
+            "three": 1231,
+            "exact": 5635,
+            "alloc": 1155
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 121.58,
+            "one": 127.31,
+            "three": 127.31,
+            "exact": 171.35,
+            "alloc": 126.55
+          },
+          "work": {
+            "all": 0,
+            "seed": 658,
+            "one": 1231,
+            "three": 1231,
+            "exact": 5635,
+            "alloc": 1155
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 1156.58,
+            "one": 1162.31,
+            "three": 1162.31,
+            "exact": 1206.35,
+            "alloc": 1161.55
+          },
+          "work": {
+            "all": 0,
+            "seed": 658,
+            "one": 1231,
+            "three": 1231,
+            "exact": 5635,
+            "alloc": 1155
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_5_2",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 101,
+      "auditVisits": 498,
+      "uniqueAuditPaths": 101,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 167.15358415841587,
+            "one": 168.24458415841585,
+            "three": 168.24458415841585,
+            "exact": 176.71958415841584,
+            "alloc": 168.25658415841585
+          },
+          "work": {
+            "all": 0,
+            "seed": 1312,
+            "one": 2403,
+            "three": 2403,
+            "exact": 10878,
+            "alloc": 2415
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 1659.7278415841583,
+            "one": 1660.8188415841585,
+            "three": 1660.8188415841585,
+            "exact": 1669.2938415841584,
+            "alloc": 1661.8458415841585
+          },
+          "work": {
+            "all": 0,
+            "seed": 1312,
+            "one": 2403,
+            "three": 2403,
+            "exact": 10878,
+            "alloc": 3430
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 178.96158415841586,
+            "one": 189.87158415841586,
+            "three": 189.87158415841586,
+            "exact": 274.6215841584159,
+            "alloc": 179.09158415841586
+          },
+          "work": {
+            "all": 0,
+            "seed": 1312,
+            "one": 2403,
+            "three": 2403,
+            "exact": 10878,
+            "alloc": 1325
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 1671.5358415841583,
+            "one": 1682.4458415841584,
+            "three": 1682.4458415841584,
+            "exact": 1767.1958415841584,
+            "alloc": 1682.5658415841585
+          },
+          "work": {
+            "all": 0,
+            "seed": 1312,
+            "one": 2403,
+            "three": 2403,
+            "exact": 10878,
+            "alloc": 2415
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_5_2",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 36,
+      "auditVisits": 126,
+      "uniqueAuditPaths": 36,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 85.514,
+            "one": 85.985,
+            "three": 85.985,
+            "exact": 89.691,
+            "alloc": 90.835
+          },
+          "work": {
+            "all": 0,
+            "seed": 514,
+            "one": 985,
+            "three": 985,
+            "exact": 4691,
+            "alloc": 5835
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 850.514,
+            "one": 850.985,
+            "three": 850.985,
+            "exact": 854.691,
+            "alloc": 855.835
+          },
+          "work": {
+            "all": 0,
+            "seed": 514,
+            "one": 985,
+            "three": 985,
+            "exact": 4691,
+            "alloc": 5835
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 90.14,
+            "one": 94.85,
+            "three": 94.85,
+            "exact": 131.91,
+            "alloc": 98.62
+          },
+          "work": {
+            "all": 0,
+            "seed": 514,
+            "one": 985,
+            "three": 985,
+            "exact": 4691,
+            "alloc": 1362
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 855.14,
+            "one": 859.85,
+            "three": 859.85,
+            "exact": 896.91,
+            "alloc": 908.35
+          },
+          "work": {
+            "all": 0,
+            "seed": 514,
+            "one": 985,
+            "three": 985,
+            "exact": 4691,
+            "alloc": 5835
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_5_2",
+      "k": 5,
+      "novel": true,
+      "groups": 1,
+      "targets": 24,
+      "auditVisits": 87,
+      "uniqueAuditPaths": 24,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 100.75866666666667,
+            "one": 101.07066666666667,
+            "three": 101.07066666666667,
+            "exact": 103.76366666666667,
+            "alloc": 104.52866666666667
+          },
+          "work": {
+            "all": 0,
+            "seed": 342,
+            "one": 654,
+            "three": 654,
+            "exact": 3347,
+            "alloc": 4112
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 1004.5086666666666,
+            "one": 1004.8206666666666,
+            "three": 1004.8206666666666,
+            "exact": 1007.5136666666666,
+            "alloc": 1008.2786666666666
+          },
+          "work": {
+            "all": 0,
+            "seed": 342,
+            "one": 654,
+            "three": 654,
+            "exact": 3347,
+            "alloc": 4112
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 170,
+            "seed": 103.83666666666667,
+            "one": 106.95666666666668,
+            "three": 106.95666666666668,
+            "exact": 133.88666666666666,
+            "alloc": 109.52666666666667
+          },
+          "work": {
+            "all": 0,
+            "seed": 342,
+            "one": 654,
+            "three": 654,
+            "exact": 3347,
+            "alloc": 911
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 1700,
+            "seed": 1007.5866666666666,
+            "one": 1010.7066666666666,
+            "three": 1010.7066666666666,
+            "exact": 1037.6366666666665,
+            "alloc": 1045.2866666666666
+          },
+          "work": {
+            "all": 0,
+            "seed": 342,
+            "one": 654,
+            "three": 654,
+            "exact": 3347,
+            "alloc": 4112
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_6_0",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 64,
+      "auditVisits": 288,
+      "uniqueAuditPaths": 64,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 151.027,
+            "one": 151.97,
+            "three": 151.97,
+            "exact": 167.028,
+            "alloc": 151.815
+          },
+          "work": {
+            "all": 0,
+            "seed": 1027,
+            "one": 1970,
+            "three": 1970,
+            "exact": 17028,
+            "alloc": 1815
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 1501.027,
+            "one": 1501.97,
+            "three": 1501.97,
+            "exact": 1517.028,
+            "alloc": 1501.815
+          },
+          "work": {
+            "all": 0,
+            "seed": 1027,
+            "one": 1970,
+            "three": 1970,
+            "exact": 17028,
+            "alloc": 1815
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 160.27,
+            "one": 169.7,
+            "three": 169.7,
+            "exact": 320.28,
+            "alloc": 168.15
+          },
+          "work": {
+            "all": 0,
+            "seed": 1027,
+            "one": 1970,
+            "three": 1970,
+            "exact": 17028,
+            "alloc": 1815
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 1510.27,
+            "one": 1519.7,
+            "three": 1519.7,
+            "exact": 1670.28,
+            "alloc": 1518.15
+          },
+          "work": {
+            "all": 0,
+            "seed": 1027,
+            "one": 1970,
+            "three": 1970,
+            "exact": 17028,
+            "alloc": 1815
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_6_0",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 212,
+      "auditVisits": 1268,
+      "uniqueAuditPaths": 212,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 241.85624528301886,
+            "one": 244.58924528301887,
+            "three": 244.58924528301887,
+            "exact": 288.57924528301885,
+            "alloc": 242.77124528301889
+          },
+          "work": {
+            "all": 0,
+            "seed": 3177,
+            "one": 5910,
+            "three": 5910,
+            "exact": 49900,
+            "alloc": 4092
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 2,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 2389.969452830189,
+            "one": 2392.7024528301886,
+            "three": 2392.7024528301886,
+            "exact": 2436.692452830189,
+            "alloc": 2395.266452830189
+          },
+          "work": {
+            "all": 0,
+            "seed": 3177,
+            "one": 5910,
+            "three": 5910,
+            "exact": 49900,
+            "alloc": 8474
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 270.44924528301885,
+            "one": 297.7792452830189,
+            "three": 297.7792452830189,
+            "exact": 737.6792452830189,
+            "alloc": 270.5992452830189
+          },
+          "work": {
+            "all": 0,
+            "seed": 3177,
+            "one": 5910,
+            "three": 5910,
+            "exact": 49900,
+            "alloc": 3192
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 2418.5624528301887,
+            "one": 2445.8924528301886,
+            "three": 2445.8924528301886,
+            "exact": 2885.7924528301887,
+            "alloc": 2427.712452830189
+          },
+          "work": {
+            "all": 0,
+            "seed": 3177,
+            "one": 5910,
+            "three": 5910,
+            "exact": 49900,
+            "alloc": 4092
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 2,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_6_0",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 72,
+      "auditVisits": 324,
+      "uniqueAuditPaths": 72,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 146.163,
+            "one": 147.23,
+            "three": 147.23,
+            "exact": 164.868,
+            "alloc": 167.476
+          },
+          "work": {
+            "all": 0,
+            "seed": 1163,
+            "one": 2230,
+            "three": 2230,
+            "exact": 19868,
+            "alloc": 22476
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 1451.163,
+            "one": 1452.23,
+            "three": 1452.23,
+            "exact": 1469.868,
+            "alloc": 1472.476
+          },
+          "work": {
+            "all": 0,
+            "seed": 1163,
+            "one": 2230,
+            "three": 2230,
+            "exact": 19868,
+            "alloc": 22476
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 156.63,
+            "one": 167.3,
+            "three": 167.3,
+            "exact": 343.68,
+            "alloc": 176.14
+          },
+          "work": {
+            "all": 0,
+            "seed": 1163,
+            "one": 2230,
+            "three": 2230,
+            "exact": 19868,
+            "alloc": 3114
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 1461.63,
+            "one": 1472.3,
+            "three": 1472.3,
+            "exact": 1648.68,
+            "alloc": 1674.76
+          },
+          "work": {
+            "all": 0,
+            "seed": 1163,
+            "one": 2230,
+            "three": 2230,
+            "exact": 19868,
+            "alloc": 22476
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_6_0",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 43,
+      "auditVisits": 176,
+      "uniqueAuditPaths": 43,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 120.02332558139535,
+            "one": 120.71132558139536,
+            "three": 120.71132558139536,
+            "exact": 132.04732558139534,
+            "alloc": 133.68932558139534
+          },
+          "work": {
+            "all": 0,
+            "seed": 721,
+            "one": 1409,
+            "three": 1409,
+            "exact": 12745,
+            "alloc": 14387
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 1193.7442558139535,
+            "one": 1194.4322558139536,
+            "three": 1194.4322558139536,
+            "exact": 1205.7682558139534,
+            "alloc": 1207.4102558139534
+          },
+          "work": {
+            "all": 0,
+            "seed": 721,
+            "one": 1409,
+            "three": 1409,
+            "exact": 12745,
+            "alloc": 14387
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 240,
+            "seed": 126.51232558139534,
+            "one": 133.39232558139534,
+            "three": 133.39232558139534,
+            "exact": 246.75232558139535,
+            "alloc": 138.75232558139535
+          },
+          "work": {
+            "all": 0,
+            "seed": 721,
+            "one": 1409,
+            "three": 1409,
+            "exact": 12745,
+            "alloc": 1945
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2400,
+            "seed": 1200.2332558139535,
+            "one": 1207.1132558139534,
+            "three": 1207.1132558139534,
+            "exact": 1320.4732558139535,
+            "alloc": 1336.8932558139536
+          },
+          "work": {
+            "all": 0,
+            "seed": 721,
+            "one": 1409,
+            "three": 1409,
+            "exact": 12745,
+            "alloc": 14387
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_6_1",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 64,
+      "auditVisits": 608,
+      "uniqueAuditPaths": 128,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 178.82024691358026,
+            "one": 179.71124691358025,
+            "three": 179.71124691358025,
+            "exact": 179.4138024691358,
+            "alloc": 180.49924691358027
+          },
+          "work": {
+            "all": 0,
+            "seed": 990,
+            "one": 1881,
+            "three": 1881,
+            "exact": 17028,
+            "alloc": 2669
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 1779.2924691358025,
+            "one": 1780.1834691358026,
+            "three": 1780.1834691358026,
+            "exact": 1640.886024691358,
+            "alloc": 1643.105024691358
+          },
+          "work": {
+            "all": 0,
+            "seed": 990,
+            "one": 1881,
+            "three": 1881,
+            "exact": 17028,
+            "alloc": 19247
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 187.73024691358026,
+            "one": 196.64024691358026,
+            "three": 196.64024691358026,
+            "exact": 332.66580246913577,
+            "alloc": 195.61024691358026
+          },
+          "work": {
+            "all": 0,
+            "seed": 990,
+            "one": 1881,
+            "three": 1881,
+            "exact": 17028,
+            "alloc": 1778
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 1788.2024691358026,
+            "one": 1797.1124691358025,
+            "three": 1797.1124691358025,
+            "exact": 1794.138024691358,
+            "alloc": 1804.9924691358026
+          },
+          "work": {
+            "all": 0,
+            "seed": 990,
+            "one": 1881,
+            "three": 1881,
+            "exact": 17028,
+            "alloc": 2669
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_6_1",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 206,
+      "auditVisits": 2461,
+      "uniqueAuditPaths": 412,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 222.68537214016797,
+            "one": 222.69966068153298,
+            "three": 225.30066068153297,
+            "exact": 265.754660681533,
+            "alloc": 225.31466068153296
+          },
+          "work": {
+            "all": 0,
+            "seed": 3030,
+            "one": 5615,
+            "three": 8216,
+            "exact": 48670,
+            "alloc": 8230
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 2199.58372140168,
+            "one": 2176.4616068153296,
+            "three": 2179.0626068153297,
+            "exact": 2219.51660681533,
+            "alloc": 2181.55460681533
+          },
+          "work": {
+            "all": 0,
+            "seed": 3030,
+            "one": 5615,
+            "three": 8216,
+            "exact": 48670,
+            "alloc": 10708
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 249.95537214016798,
+            "one": 273.23466068153294,
+            "three": 299.244660681533,
+            "exact": 703.784660681533,
+            "alloc": 250.10537214016796
+          },
+          "work": {
+            "all": 0,
+            "seed": 3030,
+            "one": 5615,
+            "three": 8216,
+            "exact": 48670,
+            "alloc": 3045
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 2226.85372140168,
+            "one": 2226.99660681533,
+            "three": 2253.0066068153296,
+            "exact": 2657.5466068153296,
+            "alloc": 2253.14660681533
+          },
+          "work": {
+            "all": 0,
+            "seed": 3030,
+            "one": 5615,
+            "three": 8216,
+            "exact": 48670,
+            "alloc": 8230
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_6_1",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 72,
+      "auditVisits": 360,
+      "uniqueAuditPaths": 72,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 151.154,
+            "one": 152.227,
+            "three": 152.227,
+            "exact": 169.868,
+            "alloc": 172.473
+          },
+          "work": {
+            "all": 0,
+            "seed": 1154,
+            "one": 2227,
+            "three": 2227,
+            "exact": 19868,
+            "alloc": 22473
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 1501.154,
+            "one": 1502.227,
+            "three": 1502.227,
+            "exact": 1519.868,
+            "alloc": 1522.473
+          },
+          "work": {
+            "all": 0,
+            "seed": 1154,
+            "one": 2227,
+            "three": 2227,
+            "exact": 19868,
+            "alloc": 22473
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 161.54,
+            "one": 172.27,
+            "three": 172.27,
+            "exact": 348.68,
+            "alloc": 181.11
+          },
+          "work": {
+            "all": 0,
+            "seed": 1154,
+            "one": 2227,
+            "three": 2227,
+            "exact": 19868,
+            "alloc": 3111
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 1511.54,
+            "one": 1522.27,
+            "three": 1522.27,
+            "exact": 1698.68,
+            "alloc": 1724.73
+          },
+          "work": {
+            "all": 0,
+            "seed": 1154,
+            "one": 2227,
+            "three": 2227,
+            "exact": 19868,
+            "alloc": 22473
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_6_1",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 69,
+      "auditVisits": 1276,
+      "uniqueAuditPaths": 276,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 175.92928607918262,
+            "one": 168.57110983397192,
+            "three": 161.5457356321839,
+            "exact": 176.5477356321839,
+            "alloc": 162.3937356321839
+          },
+          "work": {
+            "all": 0,
+            "seed": 1057,
+            "one": 2013,
+            "three": 4017,
+            "exact": 19019,
+            "alloc": 4865
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 15,
+          "accepted": 4,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 1749.7798607918264,
+            "one": 1667.594098339719,
+            "three": 1579.3043563218391,
+            "exact": 1594.306356321839,
+            "alloc": 1598.686356321839
+          },
+          "work": {
+            "all": 0,
+            "seed": 1057,
+            "one": 2013,
+            "three": 4017,
+            "exact": 19019,
+            "alloc": 23399
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 15,
+          "accepted": 4,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 220,
+            "seed": 185.44228607918262,
+            "one": 186.6881098339719,
+            "three": 197.6987356321839,
+            "exact": 347.7187356321839,
+            "alloc": 195.6381864623244
+          },
+          "work": {
+            "all": 0,
+            "seed": 1057,
+            "one": 2013,
+            "three": 4017,
+            "exact": 19019,
+            "alloc": 3590
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 9,
+          "accepted": 2,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2200,
+            "seed": 1759.2928607918263,
+            "one": 1685.7110983397192,
+            "three": 1615.4573563218391,
+            "exact": 1765.4773563218391,
+            "alloc": 1623.9373563218392
+          },
+          "work": {
+            "all": 0,
+            "seed": 1057,
+            "one": 2013,
+            "three": 4017,
+            "exact": 19019,
+            "alloc": 4865
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 15,
+          "accepted": 4,
+          "beatsSeed": 1,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "name": "pairs_6_2",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 64,
+      "auditVisits": 672,
+      "uniqueAuditPaths": 128,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 270.966,
+            "one": 271.803,
+            "three": 271.803,
+            "exact": 242.028,
+            "alloc": 272.591
+          },
+          "work": {
+            "all": 0,
+            "seed": 966,
+            "one": 1803,
+            "three": 1803,
+            "exact": 17028,
+            "alloc": 2591
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2700.966,
+            "one": 2701.803,
+            "three": 2701.803,
+            "exact": 2267.028,
+            "alloc": 2269.169
+          },
+          "work": {
+            "all": 0,
+            "seed": 966,
+            "one": 1803,
+            "three": 1803,
+            "exact": 17028,
+            "alloc": 19169
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 279.66,
+            "one": 288.03,
+            "three": 288.03,
+            "exact": 395.28,
+            "alloc": 295.91
+          },
+          "work": {
+            "all": 0,
+            "seed": 966,
+            "one": 1803,
+            "three": 1803,
+            "exact": 17028,
+            "alloc": 2591
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2709.66,
+            "one": 2718.03,
+            "three": 2718.03,
+            "exact": 2420.28,
+            "alloc": 2725.91
+          },
+          "work": {
+            "all": 0,
+            "seed": 966,
+            "one": 1803,
+            "three": 1803,
+            "exact": 17028,
+            "alloc": 2591
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_6_2",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 187,
+      "auditVisits": 3330,
+      "uniqueAuditPaths": 561,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 272.36166844919785,
+            "one": 273.10286631016044,
+            "three": 275.3928663101604,
+            "exact": 308.5567914438503,
+            "alloc": 277.6568663101604
+          },
+          "work": {
+            "all": 0,
+            "seed": 2736,
+            "one": 5028,
+            "three": 7318,
+            "exact": 44760,
+            "alloc": 9582
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2698.9926844919787,
+            "one": 2685.776663101604,
+            "three": 2688.0666631016043,
+            "exact": 2682.727914438503,
+            "alloc": 2690.9989144385027
+          },
+          "work": {
+            "all": 0,
+            "seed": 2736,
+            "one": 5028,
+            "three": 7318,
+            "exact": 44760,
+            "alloc": 53031
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 296.9856684491979,
+            "one": 318.35486631016045,
+            "three": 341.2548663101604,
+            "exact": 711.3967914438504,
+            "alloc": 304.83566844919784
+          },
+          "work": {
+            "all": 0,
+            "seed": 2736,
+            "one": 5028,
+            "three": 7318,
+            "exact": 44760,
+            "alloc": 3521
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 2,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2723.616684491979,
+            "one": 2731.0286631016043,
+            "three": 2753.928663101604,
+            "exact": 3085.5679144385026,
+            "alloc": 2776.568663101604
+          },
+          "work": {
+            "all": 0,
+            "seed": 2736,
+            "one": 5028,
+            "three": 7318,
+            "exact": 44760,
+            "alloc": 9582
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_6_2",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 72,
+      "auditVisits": 360,
+      "uniqueAuditPaths": 72,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 201.126,
+            "one": 202.151,
+            "three": 202.151,
+            "exact": 219.868,
+            "alloc": 222.397
+          },
+          "work": {
+            "all": 0,
+            "seed": 1126,
+            "one": 2151,
+            "three": 2151,
+            "exact": 19868,
+            "alloc": 22397
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2001.126,
+            "one": 2002.151,
+            "three": 2002.151,
+            "exact": 2019.868,
+            "alloc": 2022.397
+          },
+          "work": {
+            "all": 0,
+            "seed": 1126,
+            "one": 2151,
+            "three": 2151,
+            "exact": 19868,
+            "alloc": 22397
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 211.26,
+            "one": 221.51,
+            "three": 221.51,
+            "exact": 398.68,
+            "alloc": 230.35
+          },
+          "work": {
+            "all": 0,
+            "seed": 1126,
+            "one": 2151,
+            "three": 2151,
+            "exact": 19868,
+            "alloc": 3035
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2011.26,
+            "one": 2021.51,
+            "three": 2021.51,
+            "exact": 2198.68,
+            "alloc": 2223.97
+          },
+          "work": {
+            "all": 0,
+            "seed": 1126,
+            "one": 2151,
+            "three": 2151,
+            "exact": 19868,
+            "alloc": 22397
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_6_2",
+      "k": 6,
+      "novel": true,
+      "groups": 1,
+      "targets": 50,
+      "auditVisits": 487,
+      "uniqueAuditPaths": 100,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 201.97699999999998,
+            "one": 202.099,
+            "three": 202.819,
+            "exact": 215.04399999999998,
+            "alloc": 217.531
+          },
+          "work": {
+            "all": 0,
+            "seed": 777,
+            "one": 1499,
+            "three": 2219,
+            "exact": 14444,
+            "alloc": 16931
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2012.777,
+            "one": 2007.499,
+            "three": 2008.219,
+            "exact": 2020.444,
+            "alloc": 2022.931
+          },
+          "work": {
+            "all": 0,
+            "seed": 777,
+            "one": 1499,
+            "three": 2219,
+            "exact": 14444,
+            "alloc": 16931
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 270,
+            "seed": 208.97,
+            "one": 215.59,
+            "three": 222.79,
+            "exact": 345.03999999999996,
+            "alloc": 228.99
+          },
+          "work": {
+            "all": 0,
+            "seed": 777,
+            "one": 1499,
+            "three": 2219,
+            "exact": 14444,
+            "alloc": 2839
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2700,
+            "seed": 2019.77,
+            "one": 2020.99,
+            "three": 2028.19,
+            "exact": 2150.44,
+            "alloc": 2175.31
+          },
+          "work": {
+            "all": 0,
+            "seed": 777,
+            "one": 1499,
+            "three": 2219,
+            "exact": 14444,
+            "alloc": 16931
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 10,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_7_0",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 192,
+      "auditVisits": 2304,
+      "uniqueAuditPaths": 384,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 263.262,
+            "one": 266.129,
+            "three": 266.129,
+            "exact": 342.057,
+            "alloc": 268.84
+          },
+          "work": {
+            "all": 0,
+            "seed": 3262,
+            "one": 6129,
+            "three": 6129,
+            "exact": 107057,
+            "alloc": 8840
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2603.262,
+            "one": 2606.129,
+            "three": 2606.129,
+            "exact": 2457.057,
+            "alloc": 2608.84
+          },
+          "work": {
+            "all": 0,
+            "seed": 3262,
+            "one": 6129,
+            "three": 6129,
+            "exact": 107057,
+            "alloc": 8840
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 292.62,
+            "one": 321.29,
+            "three": 321.29,
+            "exact": 1305.57,
+            "alloc": 319.73
+          },
+          "work": {
+            "all": 0,
+            "seed": 3262,
+            "one": 6129,
+            "three": 6129,
+            "exact": 107057,
+            "alloc": 5973
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2632.62,
+            "one": 2661.29,
+            "three": 2661.29,
+            "exact": 3420.5699999999997,
+            "alloc": 2688.4
+          },
+          "work": {
+            "all": 0,
+            "seed": 3262,
+            "one": 6129,
+            "three": 6129,
+            "exact": 107057,
+            "alloc": 8840
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_7_0",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 634,
+      "auditVisits": 13299,
+      "uniqueAuditPaths": 1902,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 290.486,
+            "one": 299.3223627760252,
+            "three": 308.25136277602525,
+            "exact": 603.5877192429023,
+            "alloc": 290.503
+          },
+          "work": {
+            "all": 0,
+            "seed": 10486,
+            "one": 19417,
+            "three": 28346,
+            "exact": 324471,
+            "alloc": 10503
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2810.486,
+            "one": 2818.4706277602522,
+            "three": 2827.3996277602523,
+            "exact": 3115.638192429022,
+            "alloc": 2827.4156277602524
+          },
+          "work": {
+            "all": 0,
+            "seed": 10486,
+            "one": 19417,
+            "three": 28346,
+            "exact": 324471,
+            "alloc": 28362
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 12,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 384.86,
+            "one": 474.07536277602526,
+            "three": 563.3653627760252,
+            "exact": 3523.826719242902,
+            "alloc": 385.03
+          },
+          "work": {
+            "all": 0,
+            "seed": 10486,
+            "one": 19417,
+            "three": 28346,
+            "exact": 324471,
+            "alloc": 10503
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2904.86,
+            "one": 2993.2236277602524,
+            "three": 3082.5136277602523,
+            "exact": 6035.877192429022,
+            "alloc": 2905.03
+          },
+          "work": {
+            "all": 0,
+            "seed": 10486,
+            "one": 19417,
+            "three": 28346,
+            "exact": 324471,
+            "alloc": 10503
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_7_0",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 216,
+      "auditVisits": 1296,
+      "uniqueAuditPaths": 216,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 223.654,
+            "one": 227.005,
+            "three": 227.005,
+            "exact": 346.077,
+            "alloc": 230.052
+          },
+          "work": {
+            "all": 0,
+            "seed": 3654,
+            "one": 7005,
+            "three": 7005,
+            "exact": 126077,
+            "alloc": 10052
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2203.654,
+            "one": 2207.005,
+            "three": 2207.005,
+            "exact": 2326.077,
+            "alloc": 2334.399
+          },
+          "work": {
+            "all": 0,
+            "seed": 3654,
+            "one": 7005,
+            "three": 7005,
+            "exact": 126077,
+            "alloc": 134399
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 256.54,
+            "one": 290.05,
+            "three": 290.05,
+            "exact": 1480.77,
+            "alloc": 290.21
+          },
+          "work": {
+            "all": 0,
+            "seed": 3654,
+            "one": 7005,
+            "three": 7005,
+            "exact": 126077,
+            "alloc": 7021
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2236.54,
+            "one": 2270.05,
+            "three": 2270.05,
+            "exact": 3460.77,
+            "alloc": 2300.52
+          },
+          "work": {
+            "all": 0,
+            "seed": 3654,
+            "one": 7005,
+            "three": 7005,
+            "exact": 126077,
+            "alloc": 10052
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_7_0",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 132,
+      "auditVisits": 2970,
+      "uniqueAuditPaths": 528,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 202.89630303030305,
+            "one": 199.0009393939394,
+            "three": 202.83312121212123,
+            "exact": 270.67672727272725,
+            "alloc": 204.7041212121212
+          },
+          "work": {
+            "all": 0,
+            "seed": 2366,
+            "one": 4607,
+            "three": 9121,
+            "exact": 80904,
+            "alloc": 10992
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 18,
+          "accepted": 3,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2007.6690303030302,
+            "one": 1948.546393939394,
+            "three": 1946.242212121212,
+            "exact": 1978.6312727272727,
+            "alloc": 1988.5652727272727
+          },
+          "work": {
+            "all": 0,
+            "seed": 2366,
+            "one": 4607,
+            "three": 9121,
+            "exact": 80904,
+            "alloc": 90838
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 18,
+          "accepted": 3,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 224.19030303030303,
+            "one": 240.4639393939394,
+            "three": 284.9221212121212,
+            "exact": 998.8127272727272,
+            "alloc": 267.9639393939394
+          },
+          "work": {
+            "all": 0,
+            "seed": 2366,
+            "one": 4607,
+            "three": 9121,
+            "exact": 80904,
+            "alloc": 7357
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 9,
+          "accepted": 2,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2028.9630303030303,
+            "one": 1990.009393939394,
+            "three": 2028.331212121212,
+            "exact": 2706.767272727273,
+            "alloc": 2047.041212121212
+          },
+          "work": {
+            "all": 0,
+            "seed": 2366,
+            "one": 4607,
+            "three": 9121,
+            "exact": 80904,
+            "alloc": 10992
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 18,
+          "accepted": 3,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_7_1",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 128,
+      "auditVisits": 1600,
+      "uniqueAuditPaths": 256,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 282.183,
+            "one": 284.11,
+            "three": 284.11,
+            "exact": 322.34006801171495,
+            "alloc": 285.925
+          },
+          "work": {
+            "all": 0,
+            "seed": 2183,
+            "one": 4110,
+            "three": 4110,
+            "exact": 72973,
+            "alloc": 5925
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2802.183,
+            "one": 2804.11,
+            "three": 2804.11,
+            "exact": 2566.6436801171494,
+            "alloc": 2571.5426801171493
+          },
+          "work": {
+            "all": 0,
+            "seed": 2183,
+            "one": 4110,
+            "three": 4110,
+            "exact": 72973,
+            "alloc": 77872
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 301.83,
+            "one": 321.1,
+            "three": 321.1,
+            "exact": 979.097068011715,
+            "alloc": 319.98
+          },
+          "work": {
+            "all": 0,
+            "seed": 2183,
+            "one": 4110,
+            "three": 4110,
+            "exact": 72973,
+            "alloc": 3998
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2821.83,
+            "one": 2841.1,
+            "three": 2841.1,
+            "exact": 3223.4006801171495,
+            "alloc": 2859.25
+          },
+          "work": {
+            "all": 0,
+            "seed": 2183,
+            "one": 4110,
+            "three": 4110,
+            "exact": 72973,
+            "alloc": 5925
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_7_1",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 403,
+      "auditVisits": 2792,
+      "uniqueAuditPaths": 403,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 282.34507609793644,
+            "one": 288.17907609793644,
+            "three": 288.17907609793644,
+            "exact": 485.4900760979364,
+            "alloc": 288.1950760979364
+          },
+          "work": {
+            "all": 0,
+            "seed": 6783,
+            "one": 12617,
+            "three": 12617,
+            "exact": 209928,
+            "alloc": 12633
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2762.403760979364,
+            "one": 2768.2377609793643,
+            "three": 2768.2377609793643,
+            "exact": 2965.548760979364,
+            "alloc": 2773.9027609793643
+          },
+          "work": {
+            "all": 0,
+            "seed": 6783,
+            "one": 12617,
+            "three": 12617,
+            "exact": 209928,
+            "alloc": 18282
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 343.3920760979364,
+            "one": 401.73207609793644,
+            "three": 401.73207609793644,
+            "exact": 2374.8420760979366,
+            "alloc": 343.5620760979364
+          },
+          "work": {
+            "all": 0,
+            "seed": 6783,
+            "one": 12617,
+            "three": 12617,
+            "exact": 209928,
+            "alloc": 6800
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2823.450760979364,
+            "one": 2881.790760979364,
+            "three": 2881.790760979364,
+            "exact": 4854.900760979364,
+            "alloc": 2881.950760979364
+          },
+          "work": {
+            "all": 0,
+            "seed": 6783,
+            "one": 12617,
+            "three": 12617,
+            "exact": 209928,
+            "alloc": 12633
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_7_1",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 144,
+      "auditVisits": 1656,
+      "uniqueAuditPaths": 288,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 212.567,
+            "one": 214.962,
+            "three": 214.962,
+            "exact": 280.38878290993074,
+            "alloc": 217.001
+          },
+          "work": {
+            "all": 0,
+            "seed": 2567,
+            "one": 4962,
+            "three": 4962,
+            "exact": 86021,
+            "alloc": 7001
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2102.567,
+            "one": 2104.962,
+            "three": 2104.962,
+            "exact": 2029.6988290993072,
+            "alloc": 2035.5458290993072
+          },
+          "work": {
+            "all": 0,
+            "seed": 2567,
+            "one": 4962,
+            "three": 4962,
+            "exact": 86021,
+            "alloc": 91868
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 1,
+          "loss": 0
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 235.67000000000002,
+            "one": 259.62,
+            "three": 259.62,
+            "exact": 1054.5777829099306,
+            "alloc": 280.01
+          },
+          "work": {
+            "all": 0,
+            "seed": 2567,
+            "one": 4962,
+            "three": 4962,
+            "exact": 86021,
+            "alloc": 7001
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2125.67,
+            "one": 2149.62,
+            "three": 2149.62,
+            "exact": 2803.887829099307,
+            "alloc": 2170.01
+          },
+          "work": {
+            "all": 0,
+            "seed": 2567,
+            "one": 4962,
+            "three": 4962,
+            "exact": 86021,
+            "alloc": 7001
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_7_1",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 133,
+      "auditVisits": 2295,
+      "uniqueAuditPaths": 399,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 205.4321555930643,
+            "one": 207.21640570814793,
+            "three": 209.38840570814793,
+            "exact": 275.1102964554243,
+            "alloc": 211.27340570814792
+          },
+          "work": {
+            "all": 0,
+            "seed": 2374,
+            "one": 4548,
+            "three": 6720,
+            "exact": 79106,
+            "alloc": 8605
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 12,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2032.955555930643,
+            "one": 2031.2320570814793,
+            "three": 2033.4040570814793,
+            "exact": 2039.1489645542426,
+            "alloc": 2046.6879645542426
+          },
+          "work": {
+            "all": 0,
+            "seed": 2374,
+            "one": 4548,
+            "three": 6720,
+            "exact": 79106,
+            "alloc": 86645
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 12,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 226.7981555930643,
+            "one": 248.14840570814792,
+            "three": 269.8684057081479,
+            "exact": 987.0642964554243,
+            "alloc": 254.2381555930643
+          },
+          "work": {
+            "all": 0,
+            "seed": 2374,
+            "one": 4548,
+            "three": 6720,
+            "exact": 79106,
+            "alloc": 5118
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 3,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2054.3215559306427,
+            "one": 2072.1640570814793,
+            "three": 2093.884057081479,
+            "exact": 2751.1029645542426,
+            "alloc": 2112.7340570814795
+          },
+          "work": {
+            "all": 0,
+            "seed": 2374,
+            "one": 4548,
+            "three": 6720,
+            "exact": 79106,
+            "alloc": 8605
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 12,
+          "accepted": 1,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_7_2",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 192,
+      "auditVisits": 2208,
+      "uniqueAuditPaths": 384,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 218.413,
+            "one": 221.531,
+            "three": 221.531,
+            "exact": 317.057,
+            "alloc": 221.124
+          },
+          "work": {
+            "all": 0,
+            "seed": 3413,
+            "one": 6531,
+            "three": 6531,
+            "exact": 107057,
+            "alloc": 6124
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2153.413,
+            "one": 2156.531,
+            "three": 2156.531,
+            "exact": 2207.057,
+            "alloc": 2159.242
+          },
+          "work": {
+            "all": 0,
+            "seed": 3413,
+            "one": 6531,
+            "three": 6531,
+            "exact": 107057,
+            "alloc": 9242
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 249.13,
+            "one": 280.31,
+            "three": 280.31,
+            "exact": 1280.57,
+            "alloc": 280.47
+          },
+          "work": {
+            "all": 0,
+            "seed": 3413,
+            "one": 6531,
+            "three": 6531,
+            "exact": 107057,
+            "alloc": 6547
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2184.13,
+            "one": 2215.31,
+            "three": 2215.31,
+            "exact": 3170.5699999999997,
+            "alloc": 2211.24
+          },
+          "work": {
+            "all": 0,
+            "seed": 3413,
+            "one": 6531,
+            "three": 6531,
+            "exact": 107057,
+            "alloc": 6124
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_7_2",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 596,
+      "auditVisits": 4120,
+      "uniqueAuditPaths": 596,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 284.0361744966443,
+            "one": 292.8711744966443,
+            "three": 292.8711744966443,
+            "exact": 580.7851744966442,
+            "alloc": 289.1501744966443
+          },
+          "work": {
+            "all": 0,
+            "seed": 10110,
+            "one": 18945,
+            "three": 18945,
+            "exact": 306859,
+            "alloc": 15224
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2749.371744966443,
+            "one": 2758.2067449664432,
+            "three": 2758.2067449664432,
+            "exact": 3046.120744966443,
+            "alloc": 2766.573744966443
+          },
+          "work": {
+            "all": 0,
+            "seed": 10110,
+            "one": 18945,
+            "three": 18945,
+            "exact": 306859,
+            "alloc": 27312
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 375.02617449664433,
+            "one": 463.3761744966443,
+            "three": 463.3761744966443,
+            "exact": 3342.5161744966445,
+            "alloc": 375.1961744966443
+          },
+          "work": {
+            "all": 0,
+            "seed": 10110,
+            "one": 18945,
+            "three": 18945,
+            "exact": 306859,
+            "alloc": 10127
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2840.361744966443,
+            "one": 2928.711744966443,
+            "three": 2928.711744966443,
+            "exact": 5807.851744966443,
+            "alloc": 2891.501744966443
+          },
+          "work": {
+            "all": 0,
+            "seed": 10110,
+            "one": 18945,
+            "three": 18945,
+            "exact": 306859,
+            "alloc": 15224
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_7_2",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 216,
+      "auditVisits": 2484,
+      "uniqueAuditPaths": 432,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 213.869,
+            "one": 217.371,
+            "three": 217.371,
+            "exact": 331.077,
+            "alloc": 220.418
+          },
+          "work": {
+            "all": 0,
+            "seed": 3869,
+            "one": 7371,
+            "three": 7371,
+            "exact": 126077,
+            "alloc": 10418
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2103.869,
+            "one": 2107.371,
+            "three": 2107.371,
+            "exact": 2176.077,
+            "alloc": 2184.765
+          },
+          "work": {
+            "all": 0,
+            "seed": 3869,
+            "one": 7371,
+            "three": 7371,
+            "exact": 126077,
+            "alloc": 134765
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 248.69,
+            "one": 283.71,
+            "three": 283.71,
+            "exact": 1465.77,
+            "alloc": 283.87
+          },
+          "work": {
+            "all": 0,
+            "seed": 3869,
+            "one": 7371,
+            "three": 7371,
+            "exact": 126077,
+            "alloc": 7387
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2138.69,
+            "one": 2173.71,
+            "three": 2173.71,
+            "exact": 3310.77,
+            "alloc": 2204.18
+          },
+          "work": {
+            "all": 0,
+            "seed": 3869,
+            "one": 7371,
+            "three": 7371,
+            "exact": 126077,
+            "alloc": 10418
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_7_2",
+      "k": 7,
+      "novel": true,
+      "groups": 1,
+      "targets": 143,
+      "auditVisits": 792,
+      "uniqueAuditPaths": 143,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 206.84466433566433,
+            "one": 209.16066433566434,
+            "three": 209.16066433566434,
+            "exact": 290.8426643356644,
+            "alloc": 211.18566433566434
+          },
+          "work": {
+            "all": 0,
+            "seed": 2509,
+            "one": 4825,
+            "three": 4825,
+            "exact": 86507,
+            "alloc": 6850
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2045.8656433566434,
+            "one": 2048.1816433566432,
+            "three": 2048.1816433566432,
+            "exact": 2129.8636433566435,
+            "alloc": 2135.567643356643
+          },
+          "work": {
+            "all": 0,
+            "seed": 2509,
+            "one": 4825,
+            "three": 4825,
+            "exact": 86507,
+            "alloc": 92211
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 280,
+            "seed": 229.42566433566435,
+            "one": 252.58566433566435,
+            "three": 252.58566433566435,
+            "exact": 1069.4056643356644,
+            "alloc": 255.77566433566435
+          },
+          "work": {
+            "all": 0,
+            "seed": 2509,
+            "one": 4825,
+            "three": 4825,
+            "exact": 86507,
+            "alloc": 5144
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 2,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 2800,
+            "seed": 2068.4466433566436,
+            "one": 2091.6066433566434,
+            "three": 2091.6066433566434,
+            "exact": 2908.4266433566436,
+            "alloc": 2111.8566433566434
+          },
+          "work": {
+            "all": 0,
+            "seed": 2509,
+            "one": 4825,
+            "three": 4825,
+            "exact": 86507,
+            "alloc": 6850
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_8_0",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 256,
+      "auditVisits": 3328,
+      "uniqueAuditPaths": 512,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 240.08,
+            "one": 244.799,
+            "three": 244.799,
+            "exact": 538.506,
+            "alloc": 247.157
+          },
+          "work": {
+            "all": 0,
+            "seed": 5080,
+            "one": 9799,
+            "three": 9799,
+            "exact": 318506,
+            "alloc": 12157
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 2355.08,
+            "one": 2359.799,
+            "three": 2359.799,
+            "exact": 2518.506,
+            "alloc": 2363.921
+          },
+          "work": {
+            "all": 0,
+            "seed": 5080,
+            "one": 9799,
+            "three": 9799,
+            "exact": 318506,
+            "alloc": 13921
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 285.8,
+            "one": 332.99,
+            "three": 332.99,
+            "exact": 3405.06,
+            "alloc": 333.17
+          },
+          "work": {
+            "all": 0,
+            "seed": 5080,
+            "one": 9799,
+            "three": 9799,
+            "exact": 318506,
+            "alloc": 9817
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 2400.8,
+            "one": 2447.99,
+            "three": 2447.99,
+            "exact": 5385.0599999999995,
+            "alloc": 2471.57
+          },
+          "work": {
+            "all": 0,
+            "seed": 5080,
+            "one": 9799,
+            "three": 9799,
+            "exact": 318506,
+            "alloc": 12157
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 5,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_8_0",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 1263,
+      "auditVisits": 10071,
+      "uniqueAuditPaths": 1263,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 322.078692003167,
+            "one": 343.1966920031671,
+            "three": 343.1966920031671,
+            "exact": 1722.1516920031672,
+            "alloc": 322.097692003167
+          },
+          "work": {
+            "all": 0,
+            "seed": 23876,
+            "one": 44994,
+            "three": 44994,
+            "exact": 1423949,
+            "alloc": 23895
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 3005.902920031671,
+            "one": 3027.020920031671,
+            "three": 3027.020920031671,
+            "exact": 4405.975920031671,
+            "alloc": 3022.5999200316705
+          },
+          "work": {
+            "all": 0,
+            "seed": 23876,
+            "one": 44994,
+            "three": 44994,
+            "exact": 1423949,
+            "alloc": 40573
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 6,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 536.962692003167,
+            "one": 748.142692003167,
+            "three": 748.142692003167,
+            "exact": 14537.692692003167,
+            "alloc": 537.152692003167
+          },
+          "work": {
+            "all": 0,
+            "seed": 23876,
+            "one": 44994,
+            "three": 44994,
+            "exact": 1423949,
+            "alloc": 23895
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 3220.786920031671,
+            "one": 3431.9669200316707,
+            "three": 3431.9669200316707,
+            "exact": 17221.51692003167,
+            "alloc": 3220.9769200316705
+          },
+          "work": {
+            "all": 0,
+            "seed": 23876,
+            "one": 44994,
+            "three": 44994,
+            "exact": 1423949,
+            "alloc": 23895
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_8_0",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 432,
+      "auditVisits": 2808,
+      "uniqueAuditPaths": 432,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 208.704,
+            "one": 216.927,
+            "three": 216.927,
+            "exact": 744.686,
+            "alloc": 223.865
+          },
+          "work": {
+            "all": 0,
+            "seed": 8704,
+            "one": 16927,
+            "three": 16927,
+            "exact": 544686,
+            "alloc": 23865
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 2008.704,
+            "one": 2016.927,
+            "three": 2016.927,
+            "exact": 2544.686,
+            "alloc": 2023.865
+          },
+          "work": {
+            "all": 0,
+            "seed": 8704,
+            "one": 16927,
+            "three": 16927,
+            "exact": 544686,
+            "alloc": 23865
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 287.04,
+            "one": 369.27,
+            "three": 369.27,
+            "exact": 5646.86,
+            "alloc": 369.45
+          },
+          "work": {
+            "all": 0,
+            "seed": 8704,
+            "one": 16927,
+            "three": 16927,
+            "exact": 544686,
+            "alloc": 16945
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 2087.04,
+            "one": 2169.27,
+            "three": 2169.27,
+            "exact": 7446.86,
+            "alloc": 2238.65
+          },
+          "work": {
+            "all": 0,
+            "seed": 8704,
+            "one": 16927,
+            "three": 16927,
+            "exact": 544686,
+            "alloc": 23865
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_8_0",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 272,
+      "auditVisits": 1768,
+      "uniqueAuditPaths": 272,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 236.59076470588235,
+            "one": 241.48076470588234,
+            "three": 241.48076470588234,
+            "exact": 583.3237647058824,
+            "alloc": 245.85876470588235
+          },
+          "work": {
+            "all": 0,
+            "seed": 5304,
+            "one": 10194,
+            "three": 10194,
+            "exact": 352037,
+            "alloc": 14572
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 2318.1716470588235,
+            "one": 2323.0616470588234,
+            "three": 2323.0616470588234,
+            "exact": 2664.9046470588232,
+            "alloc": 2327.4396470588235
+          },
+          "work": {
+            "all": 0,
+            "seed": 5304,
+            "one": 10194,
+            "three": 10194,
+            "exact": 352037,
+            "alloc": 14572
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 300,
+            "seed": 284.32676470588234,
+            "one": 333.2267647058824,
+            "three": 333.2267647058824,
+            "exact": 3751.6567647058823,
+            "alloc": 333.4067647058823
+          },
+          "work": {
+            "all": 0,
+            "seed": 5304,
+            "one": 10194,
+            "three": 10194,
+            "exact": 352037,
+            "alloc": 10212
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3000,
+            "seed": 2365.9076470588234,
+            "one": 2414.8076470588235,
+            "three": 2414.8076470588235,
+            "exact": 5833.237647058823,
+            "alloc": 2458.587647058823
+          },
+          "work": {
+            "all": 0,
+            "seed": 5304,
+            "one": 10194,
+            "three": 10194,
+            "exact": 352037,
+            "alloc": 14572
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_8_1",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 256,
+      "auditVisits": 1536,
+      "uniqueAuditPaths": 256,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 218.78134985778138,
+            "one": 223.71634985778138,
+            "three": 223.71634985778138,
+            "exact": 532.1053498577813,
+            "alloc": 222.9033498577814
+          },
+          "work": {
+            "all": 0,
+            "seed": 5182,
+            "one": 10117,
+            "three": 10117,
+            "exact": 318506,
+            "alloc": 9304
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 2141.175498577814,
+            "one": 2146.1104985778143,
+            "three": 2146.1104985778143,
+            "exact": 2454.499498577814,
+            "alloc": 2145.297498577814
+          },
+          "work": {
+            "all": 0,
+            "seed": 5182,
+            "one": 10117,
+            "three": 10117,
+            "exact": 318506,
+            "alloc": 9304
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 265.4193498577814,
+            "one": 314.7693498577814,
+            "three": 314.7693498577814,
+            "exact": 3398.6593498577813,
+            "alloc": 314.9493498577814
+          },
+          "work": {
+            "all": 0,
+            "seed": 5182,
+            "one": 10117,
+            "three": 10117,
+            "exact": 318506,
+            "alloc": 10135
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 2187.8134985778142,
+            "one": 2237.163498577814,
+            "three": 2237.163498577814,
+            "exact": 5321.053498577814,
+            "alloc": 2229.033498577814
+          },
+          "work": {
+            "all": 0,
+            "seed": 5182,
+            "one": 10117,
+            "three": 10117,
+            "exact": 318506,
+            "alloc": 9304
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_8_1",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 1218,
+      "auditVisits": 9666,
+      "uniqueAuditPaths": 1218,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 338.8020493449923,
+            "one": 359.56504934499236,
+            "three": 359.56504934499236,
+            "exact": 1692.7320493449922,
+            "alloc": 348.94504934499236
+          },
+          "work": {
+            "all": 0,
+            "seed": 23188,
+            "one": 43951,
+            "three": 43951,
+            "exact": 1377118,
+            "alloc": 33331
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 3179.328493449924,
+            "one": 3200.0914934499237,
+            "three": 3200.0914934499237,
+            "exact": 4533.258493449924,
+            "alloc": 3219.605493449924
+          },
+          "work": {
+            "all": 0,
+            "seed": 23188,
+            "one": 43951,
+            "three": 43951,
+            "exact": 1377118,
+            "alloc": 63465
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 547.4940493449924,
+            "one": 755.1240493449923,
+            "three": 755.1240493449923,
+            "exact": 14086.794049344993,
+            "alloc": 547.6840493449923
+          },
+          "work": {
+            "all": 0,
+            "seed": 23188,
+            "one": 43951,
+            "three": 43951,
+            "exact": 1377118,
+            "alloc": 23207
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 3388.020493449924,
+            "one": 3595.6504934499235,
+            "three": 3595.6504934499235,
+            "exact": 16927.320493449923,
+            "alloc": 3489.4504934499237
+          },
+          "work": {
+            "all": 0,
+            "seed": 23188,
+            "one": 43951,
+            "three": 43951,
+            "exact": 1377118,
+            "alloc": 33331
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_8_1",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 432,
+      "auditVisits": 2808,
+      "uniqueAuditPaths": 432,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 228.78654681647942,
+            "one": 237.2195468164794,
+            "three": 237.2195468164794,
+            "exact": 764.6485468164794,
+            "alloc": 244.1575468164794
+          },
+          "work": {
+            "all": 0,
+            "seed": 8824,
+            "one": 17257,
+            "three": 17257,
+            "exact": 544686,
+            "alloc": 24195
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 2208.449468164794,
+            "one": 2216.882468164794,
+            "three": 2216.882468164794,
+            "exact": 2744.311468164794,
+            "alloc": 2223.820468164794
+          },
+          "work": {
+            "all": 0,
+            "seed": 8824,
+            "one": 17257,
+            "three": 17257,
+            "exact": 544686,
+            "alloc": 24195
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 308.2025468164794,
+            "one": 392.5325468164794,
+            "three": 392.5325468164794,
+            "exact": 5666.822546816479,
+            "alloc": 392.7125468164794
+          },
+          "work": {
+            "all": 0,
+            "seed": 8824,
+            "one": 17257,
+            "three": 17257,
+            "exact": 544686,
+            "alloc": 17275
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 2287.8654681647936,
+            "one": 2372.195468164794,
+            "three": 2372.195468164794,
+            "exact": 7646.485468164794,
+            "alloc": 2441.5754681647936
+          },
+          "work": {
+            "all": 0,
+            "seed": 8824,
+            "one": 17257,
+            "three": 17257,
+            "exact": 544686,
+            "alloc": 24195
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_8_1",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 419,
+      "auditVisits": 2727,
+      "uniqueAuditPaths": 419,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 246.42670910631887,
+            "one": 254.19570910631887,
+            "three": 254.19570910631887,
+            "exact": 756.8897091063188,
+            "alloc": 260.9257091063189
+          },
+          "work": {
+            "all": 0,
+            "seed": 8296,
+            "one": 16065,
+            "three": 16065,
+            "exact": 518759,
+            "alloc": 22795
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 2389.6030910631885,
+            "one": 2397.3720910631887,
+            "three": 2397.3720910631887,
+            "exact": 2900.0660910631887,
+            "alloc": 2404.1020910631887
+          },
+          "work": {
+            "all": 0,
+            "seed": 8296,
+            "one": 16065,
+            "three": 16065,
+            "exact": 518759,
+            "alloc": 22795
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 320,
+            "seed": 321.09070910631885,
+            "one": 398.7807091063189,
+            "three": 398.7807091063189,
+            "exact": 5425.720709106319,
+            "alloc": 398.96070910631886
+          },
+          "work": {
+            "all": 0,
+            "seed": 8296,
+            "one": 16065,
+            "three": 16065,
+            "exact": 518759,
+            "alloc": 16083
+          },
+          "exact": 1,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3200,
+            "seed": 2464.2670910631887,
+            "one": 2541.9570910631887,
+            "three": 2541.9570910631887,
+            "exact": 7568.897091063189,
+            "alloc": 2609.2570910631885
+          },
+          "work": {
+            "all": 0,
+            "seed": 8296,
+            "one": 16065,
+            "three": 16065,
+            "exact": 518759,
+            "alloc": 22795
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "pairs_8_2",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 256,
+      "auditVisits": 3328,
+      "uniqueAuditPaths": 512,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 289.924,
+            "one": 294.405,
+            "three": 294.405,
+            "exact": 568.506,
+            "alloc": 298.527
+          },
+          "work": {
+            "all": 0,
+            "seed": 4924,
+            "one": 9405,
+            "three": 9405,
+            "exact": 318506,
+            "alloc": 13527
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 2854.924,
+            "one": 2859.405,
+            "three": 2859.405,
+            "exact": 2818.506,
+            "alloc": 2863.527
+          },
+          "work": {
+            "all": 0,
+            "seed": 4924,
+            "one": 9405,
+            "three": 9405,
+            "exact": 318506,
+            "alloc": 13527
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 334.24,
+            "one": 379.05,
+            "three": 379.05,
+            "exact": 3435.06,
+            "alloc": 379.23
+          },
+          "work": {
+            "all": 0,
+            "seed": 4924,
+            "one": 9405,
+            "three": 9405,
+            "exact": 318506,
+            "alloc": 9423
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 2899.24,
+            "one": 2944.05,
+            "three": 2944.05,
+            "exact": 5685.0599999999995,
+            "alloc": 2985.27
+          },
+          "work": {
+            "all": 0,
+            "seed": 4924,
+            "one": 9405,
+            "three": 9405,
+            "exact": 318506,
+            "alloc": 13527
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "nearfull_8_2",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 1177,
+      "auditVisits": 28021,
+      "uniqueAuditPaths": 3531,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 361.55216057774,
+            "one": 376.03336278674595,
+            "three": 395.51236278674594,
+            "exact": 1668.3601495327102,
+            "alloc": 371.19316057774
+          },
+          "work": {
+            "all": 0,
+            "seed": 21909,
+            "one": 41284,
+            "three": 60763,
+            "exact": 1334248,
+            "alloc": 31550
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 3418.3406057774005,
+            "one": 3388.7776278674596,
+            "three": 3408.2566278674594,
+            "exact": 4675.369495327102,
+            "alloc": 3427.1146278674596
+          },
+          "work": {
+            "all": 0,
+            "seed": 21909,
+            "one": 41284,
+            "three": 60763,
+            "exact": 1334248,
+            "alloc": 79621
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 14,
+          "accepted": 2,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 558.73316057774,
+            "one": 747.5893627867459,
+            "three": 942.379362786746,
+            "exact": 13676.59214953271,
+            "alloc": 558.92316057774
+          },
+          "work": {
+            "all": 0,
+            "seed": 21909,
+            "one": 41284,
+            "three": 60763,
+            "exact": 1334248,
+            "alloc": 21928
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 0,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 3615.5216057774005,
+            "one": 3760.3336278674597,
+            "three": 3955.1236278674596,
+            "exact": 16683.6014953271,
+            "alloc": 3711.9316057774004
+          },
+          "work": {
+            "all": 0,
+            "seed": 21909,
+            "one": 41284,
+            "three": 60763,
+            "exact": 1334248,
+            "alloc": 31550
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 4,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "modular_8_2",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 432,
+      "auditVisits": 5832,
+      "uniqueAuditPaths": 864,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 288.212,
+            "one": 295.841,
+            "three": 295.841,
+            "exact": 804.686,
+            "alloc": 302.779
+          },
+          "work": {
+            "all": 0,
+            "seed": 8212,
+            "one": 15841,
+            "three": 15841,
+            "exact": 544686,
+            "alloc": 22779
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 2808.212,
+            "one": 2815.841,
+            "three": 2815.841,
+            "exact": 3144.686,
+            "alloc": 2822.779
+          },
+          "work": {
+            "all": 0,
+            "seed": 8212,
+            "one": 15841,
+            "three": 15841,
+            "exact": 544686,
+            "alloc": 22779
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 362.12,
+            "one": 438.40999999999997,
+            "three": 438.40999999999997,
+            "exact": 5706.86,
+            "alloc": 438.59000000000003
+          },
+          "work": {
+            "all": 0,
+            "seed": 8212,
+            "one": 15841,
+            "three": 15841,
+            "exact": 544686,
+            "alloc": 15859
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 2882.12,
+            "one": 2958.41,
+            "three": 2958.41,
+            "exact": 8046.86,
+            "alloc": 3027.79
+          },
+          "work": {
+            "all": 0,
+            "seed": 8212,
+            "one": 15841,
+            "three": 15841,
+            "exact": 544686,
+            "alloc": 22779
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    },
+    {
+      "name": "latent_8_2",
+      "k": 8,
+      "novel": true,
+      "groups": 1,
+      "targets": 293,
+      "auditVisits": 3838,
+      "uniqueAuditPaths": 586,
+      "sums": [
+        {
+          "L": 1,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 276.61950170648464,
+            "one": 281.9855017064847,
+            "three": 281.9855017064847,
+            "exact": 621.8084197952219,
+            "alloc": 286.6995017064847
+          },
+          "work": {
+            "all": 0,
+            "seed": 5698,
+            "one": 11064,
+            "three": 11064,
+            "exact": 375119,
+            "alloc": 15778
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 1,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 2714.9130170648464,
+            "one": 2720.2790170648464,
+            "three": 2720.2790170648464,
+            "exact": 2842.0131979522184,
+            "alloc": 2855.152197952218
+          },
+          "work": {
+            "all": 0,
+            "seed": 5698,
+            "one": 11064,
+            "three": 11064,
+            "exact": 375119,
+            "alloc": 388258
+          },
+          "exact": 1,
+          "forceUsed": 1,
+          "escalate": 1,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 10,
+          "cost": {
+            "all": 340,
+            "seed": 327.9015017064847,
+            "one": 381.56150170648465,
+            "three": 381.56150170648465,
+            "exact": 3997.879419795222,
+            "alloc": 381.74150170648466
+          },
+          "work": {
+            "all": 0,
+            "seed": 5698,
+            "one": 11064,
+            "three": 11064,
+            "exact": 375119,
+            "alloc": 11082
+          },
+          "exact": 0,
+          "forceUsed": 0,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        },
+        {
+          "L": 10,
+          "R": 100,
+          "cost": {
+            "all": 3400,
+            "seed": 2766.1950170648465,
+            "one": 2819.8550170648464,
+            "three": 2819.8550170648464,
+            "exact": 6218.084197952218,
+            "alloc": 2866.9950170648467
+          },
+          "work": {
+            "all": 0,
+            "seed": 5698,
+            "one": 11064,
+            "three": 11064,
+            "exact": 375119,
+            "alloc": 15778
+          },
+          "exact": 0,
+          "forceUsed": 1,
+          "escalate": 0,
+          "attempts": 7,
+          "accepted": 0,
+          "beatsSeed": 0,
+          "loss": 1
+        }
+      ]
+    }
+  ]
+}
