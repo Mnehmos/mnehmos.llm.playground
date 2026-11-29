@@ -77,12 +77,12 @@ Earlier versions are unchanged.
 
 | | IM-P (programmed) | IM-T (trained) | IM-H (hybrid) |
 |---|---|---|---|
-| current version | **v3** = ProgrammedCell + ROM v2 | **v5** = IM-T v2 cell + projection + ROM v2 | **v2** = IM-H v1 cell + projection; Stage-1 microcode, no ROM |
+| current version | **v3** = ProgrammedCell + ROM v2 | **v5** = IM-T v2 cell + projection + ROM v2 | **v4** = IM-H v1 cell + projection (v2) + ROM v2. v3 = the same cell + ROM v1 |
 | cell | 915 bits (4-bit integers) | 52,416 bits (fp32), 1,638 parameters | 11,936 bits, 373 parameters, plus a parameter-free core |
 | codebook | none | 9 × 2 fp32 = 576 bits | 9 × 3 = 864 bits |
 | all-length certificate | E (exact closure) | E (product automaton) under both the original and the corrected alphabet | **E under the corrected constant-c alphabet (2A-C)**; fails under the original over-broad alphabet |
-| Level-1 qual (18 ops) | v1 (microcode) and **v2 (ROM)**: exact | v2 (microcode), **v3** (microcode + projection) and **v4 (ROM)**: exact | v1 failed; **v2: qualified, all 18 ops × every cell exact (2A-C)** |
-| Level-2 qual (expressions) | **v3: exact, 0 / 7,680 failures** | **v5: exact, 0 / 7,680 failures** | not attempted, because IM-H has no ROM version yet |
+| Level-1 qual (18 ops) | v1 (microcode) and **v2 (ROM)**: exact | v2 (microcode), **v3** (microcode + projection) and **v4 (ROM)**: exact | v1 failed; **v2 (microcode) and v3 (ROM): qualified, all 18 ops × every cell exact** |
+| Level-2 qual (expressions) | **v3: exact, 0 / 7,680 failures** | **v5: exact, 0 / 7,680 failures** | **v4: exact, 0 / 7,680 failures** (addendum 2C/2D-H) |
 
 **Lineage rules.**
 - **Earlier versions:** every earlier version is kept byte-identical, with its checkpoint, optimizer record and
@@ -369,6 +369,16 @@ first).
 
 ---
 
+## 7b. Addendum 2C/2D-H: the hybrid through the native ROM
+
+| | Level-1 qual (ROM v1) | Level-2 qual (ROM v2) |
+|---|---|---|
+| **IM-H v3** (IM-H v2 projected cell + ROM v1) | **qualified: 18 ops × every cell exact** | — |
+| **IM-H v4** (the same cell + ROM v2) | inherited (unchanged prefix) | **exact, 0 / 7,680 failures** |
+
+All three paradigms (programmed, trained and hybrid) now run the **same in-model programs** exactly, at Level 1 and at
+Level 2. **Prediction (both exact): met.**
+
 ## 8. Registered predictions: ledger
 
 | # | prediction | outcome |
@@ -385,6 +395,7 @@ first).
 | 2D | exact on every held-out family and width | **yes**: IM-P v3 and IM-T v5 |
 | 2E-P1 to P4 | 16/16; ≥ 14; ≥ 5/8 abstain; 16/16 | **no, no, yes, yes** |
 | 2F | 0/N | **yes**: 0/30 |
+| 2C/2D-H | IM-H v3 and v4 exact | **yes**, both |
 
 ---
 
@@ -435,7 +446,7 @@ first).
 
 ## 12. Next (Stage 3, to be registered)
 
-1. **IM-H ROM version.** IM-H v2 qualified, so run Level-1 and Level-2 through the ROM, as IM-H v3.
+1. **IM-H ROM versions: done in Stage 2** (addendum 2C/2D-H). IM-H v3 qualified on Level-1 and IM-H v4 was exact on Level-2.
 2. **Robustness certificate.** Use ε-boxes around the codes for the projected models.
 3. **Learned strategy generation.** Turn the constructors (b, c) into a learned proposal distribution, trained on
    construction traces. Construction itself stays verified by neural execution.
