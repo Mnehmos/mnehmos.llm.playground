@@ -1,0 +1,35 @@
+// Registered U05.4: exact ridge candidate update, learned ordering, and bounded preflight.
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length, dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),clip=x=>Math.max(-4,Math.min(4,x)), mse=(p,y)=>avg(p.map((x,i)=>(x-y[i])**2));
+function inverse(A){let n=A.length,B=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]);for(let i=0;i<n;i++){let k=i;for(let j=i+1;j<n;j++)if(Math.abs(B[j][i])>Math.abs(B[k][i]))k=j;[B[k],B[i]]=[B[i],B[k]];let s=B[i][i];if(!Number.isFinite(s)||Math.abs(s)<1e-14)throw Error('singular');for(let j=i;j<2*n;j++)B[i][j]/=s;for(let k=0;k<n;k++)if(k!==i){let q=B[k][i];for(let j=i;j<2*n;j++)B[k][j]-=q*B[i][j]}}return B.map(r=>r.slice(n))}
+const mv=(A,x)=>A.map(r=>dot(r,x));
+function descriptors(p,y,base,reuse,id){return [1,mse(base,y)-mse(p,y),Math.sqrt(avg(p.map(x=>x*x))),+reuse,+(id==='T307'),+(id==='H6301')]}
+function learn(history){let rows=[];for(let H of history)for(let k=0;k<4;k++){let y=H.labels.map(r=>r[k]),base=H.records.find(r=>r.k===k&&r.bank==='zero').candidates[0].pred;for(let b of ['reuse','random'])for(let c of H.records.find(r=>r.k===k&&r.bank===b).candidates){let f=descriptors(c.pred.slice(0,16),y.slice(0,16),base.slice(0,16),b==='reuse',H.id),target=mse(base.slice(16,32),y.slice(16,32))-mse(c.pred.slice(16,32),y.slice(16,32));rows.push({id:H.id,k,bank:b,i:c.i,f,target})}}
+ let A=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>+(i===j)+rows.reduce((s,r)=>s+r.f[i]*r.f[j],0))),b=Array.from({length:6},(_,i)=>rows.reduce((s,r)=>s+r.f[i]*r.target,0));return {coef:mv(inverse(A),b),rows}}
+function run(C,w,P,H,sibling,history){
+ let start=Date.now(),p=C.panels03(),used=new Set([...p.train,...p.cal,...p.exam].map(r=>r.t.join(',')));for(let t of [...H.rows,...sibling.trainTokens,...sibling.calTokens,...sibling.examTokens])used.add(t.join(','));
+ let seed=650041;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed}function shuffle(a){a=a.filter(r=>!used.has(r.t.join(',')));for(let i=a.length-1;i>0;i--){let j=rnd()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+ let all=C.allRows(),rows=[...shuffle(all.fam).slice(0,136),...shuffle(all.un).slice(0,64)];
+ let prim=P.fits.filter(f=>f.tag.startsWith('primitive')).map(f=>f.b),old=P.ends.reuse,en=P.extraNormalization.reuse,selected=Array.from({length:4},(_,k)=>{let r=H.records.find(r=>r.k===k&&r.bank==='reuse');return r.candidates[r.selected]});
+ function state(r){let z=C.baseState(w,r),x=Array.from(z.r,(v,i)=>(v-P.normalization[i].mu)/P.normalization[i].sd),u=dot([...x,1],prim[0]),v=dot([...x,1],prim[1]),a=(clip(u)*clip(v)-en.mu)/en.sd,prior=old.map(b=>dot([...x,a,1],b)),f=[clip(u)*clip(v),clip(prior[0])**2,clip(prior[1])*clip(u),clip(prior[1])*clip(v)],next=selected.map(c=>dot([...x,(f[c.i]-c.mu)/c.sd,1],c.b));return {x,u,v,prior,next,old:C.argmax(z.old)}}
+ let before=H.rows.map(t=>state({t})),X=rows.map(state),hist=before.reduce((s,q,i)=>s+q.next.reduce((a,v,j)=>a+Number(v!==selected[j].pred[i]),0),0);if(hist)throw Error('historical score mismatch '+hist);
+ let dirs=Array.from({length:4},()=>Array.from({length:2},()=>Array.from({length:64},()=>rnd()>=2147483648?1/8:-1/8)));
+ let raw=[X.map(()=>0),...Array.from({length:4},(_,j)=>X.map(q=>clip(q.next[j]))),...dirs.map(([a,b])=>X.map(q=>clip(dot(q.x,a))*clip(dot(q.x,b))))],fs=raw.map(z=>{let mu=avg(z.slice(0,24)),sd=Math.max(1e-8,Math.sqrt(avg(z.slice(0,24).map(v=>(v-mu)**2))));return {mu,sd,z:z.map(v=>(v-mu)/sd)}});
+ let labels=rows.map(r=>{let t=r.t,rev=t[1]>=16,m=rev?t[3]:t[0],mu=(rev?t[4]:t[1])-13,a=rev?t[0]:t[3],au=(rev?t[1]:t[4])-16,M=m*[1,5,8][mu]%13,A=a*[1,2,7][au]%13,S=[1,11,6][t[6]-19],u=!!(M%2),v=!!(A%2),s=!!(S%2);return [S===1?u!==v:u&&v,+u + +v + +s===1,!u||S===1,v===(S===1),!!((M*A)%13%2),Math.abs(M-A)>=5,M+A>=13,M<A?u:v].map(v=>v?1:-1)});
+ let F=X.map(q=>[...q.x,1]),tr=F.slice(0,24),K=tr.map((a,i)=>tr.map((b,j)=>dot(a,b)+ +(i===j))),Ki=inverse(K),trainZ=fs.map(f=>f.z.slice(0,24)),Vs=trainZ.map(z=>mv(Ki,z)),den=trainZ.map((z,i)=>1+dot(z,Vs[i])),L=learn(history),records=[],maxParity=0;
+ function coeff(alpha,s){let b=Array.from({length:65},(_,j)=>tr.reduce((a,r,i)=>a+r[j]*alpha[i],0));return [...b.slice(0,64),s,b[64]]}
+ function predict(c,i){let r=X[i].x,b=c.b;return dot(r,b.slice(0,64))+fs[c.i].z[i]*b[64]+b[65]}
+ function metric(pred,y,s,e){let a=pred.slice(s,e),b=y.slice(s,e),pos=b.filter(v=>v===1).length,neg=b.length-pos,tp=a.filter((v,i)=>v>=0&&b[i]===1).length,tn=a.filter((v,i)=>v<0&&b[i]===-1).length;return {n:b.length,pos,correct:tp+tn,balanced:pos&&neg?(tp/pos+tn/neg)/2:null,mse:mse(a,b)}}
+ for(let k=0;k<8;k++){let y=labels.map(r=>r[k]),yt=y.slice(0,24),alpha=mv(Ki,yt),cands=fs.map((f,i)=>{let s=dot(trainZ[i],alpha)/den[i],a=alpha.map((v,j)=>v-Vs[i][j]*s),c={i,b:coeff(a,s),mu:f.mu,sd:f.sd,pen:i===0?0:.02};c.train=Array.from({length:24},(_,j)=>predict(c,j));return c});
+ if(k===0)for(let c of cands){let z=trainZ[c.i],K2=K.map((r,i)=>r.map((v,j)=>v+z[i]*z[j])),a=mv(inverse(K2),yt),b=coeff(a,dot(z,a)),q={...c,b};for(let i=0;i<200;i++)maxParity=Math.max(maxParity,Math.abs(predict(c,i)-predict(q,i)))}
+ let b=cands[0].train,desc=cands.map(c=>descriptors(c.train,yt,b,c.i<=4,H.id)),ids=[1,2,3,4,5,6,7,8],by=(f)=>[...ids].sort((a,b)=>f(b)-f(a)||a-b),prog=by(i=>desc[i][1]),trained=by(i=>dot(L.coef,desc[i])),hybrid=by(i=>-prog.indexOf(i)-trained.indexOf(i)),orders={natural:ids,programmed:prog,trained,hybrid};
+ function decide(order,prune){let best=Infinity,chosen=0,slots=0,trace=[];for(let id of [0,...order]){let c=cands[id],sum=48*c.pen,n=0;for(let j=24;j<72;j++){let e=predict(c,j)-y[j];sum+=e*e;n++;slots++;if(prune&&sum>best+1e-10)break}let complete=n===48;if(complete&&(sum<best||(sum===best&&id<chosen))){best=sum;chosen=id}trace.push({id,n,lower:sum/48,complete})}return {chosen,score:best/48,slots,trace}}
+ let decisions={exhaustive:decide(ids,false)};for(let [name,order] of Object.entries(orders))decisions['early_'+name]=decide(order,true);for(let name of ['programmed','trained','hybrid'])decisions['direct_'+name]=decide([orders[name][0]],false);decisions.fixed=decide([1],false);decisions.zero=decide([],false);
+ for(let c of cands){c.pred=Array.from({length:200},(_,i)=>predict(c,i));c.cal=metric(c.pred,y,24,72);c.familiar=metric(c.pred,y,72,136);c.unseen=metric(c.pred,y,136,200);c.held=metric(c.pred,y,72,200)}
+ for(let d of Object.values(decisions)){let c=cands[d.chosen];d.held=c.held;d.unseen=c.unseen;d.calRegret=d.score-decisions.exhaustive.score}
+ records.push({k,desc,orders,decisions,cands});
+ }
+ if(maxParity>1e-8)throw Error('dual mismatch '+maxParity);
+ let after=H.rows.map(t=>state({t})),changes=before.reduce((s,q,i)=>s+Number(q.old!==after[i].old)+Number(q.u!==after[i].u)+Number(q.v!==after[i].v)+q.prior.reduce((a,v,j)=>a+Number(v!==after[i].prior[j]),0)+q.next.reduce((a,v,j)=>a+Number(v!==after[i].next[j]),0),0);
+ return {id:H.id,ms:Date.now()-start,forwardRows:520,historicalScoreMismatches:hist,retentionChanges:changes,fullDualMaxPredictionError:maxParity,selector:L,dirs,rows:rows.map(r=>r.t),labels,featureNorm:fs.map(({mu,sd})=>({mu,sd})),records};
+}
+if(typeof module!=='undefined')module.exports={run,learn};
