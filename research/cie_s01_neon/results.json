@@ -1,0 +1,32 @@
+{
+  "circle_intervals": 160400,
+  "circle_min_error": 0.25,
+  "anchored_preservation_checks": 109098,
+  "tight_witnesses": 1331,
+  "resource_composition_checks": 5625,
+  "fiber_checks": 2401,
+  "affine_rank_checks": 600,
+  "fork_matrix": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "paired_t_power_n10": {
+    "0.3": 0.06540781653077514,
+    "0.5": 0.1654013220236383,
+    "0.8": 0.43147600848148177,
+    "1.0": 0.638948603460427
+  },
+  "minimum_n_80pct": {
+    "0.3": 115,
+    "0.5": 43,
+    "0.8": 19,
+    "1.0": 13
+  },
+  "scope": "finite checks and model-based power calculation; no neural training or RSI qualification"
+}
