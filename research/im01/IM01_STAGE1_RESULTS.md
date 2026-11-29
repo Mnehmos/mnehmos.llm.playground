@@ -25,16 +25,16 @@
 
 | | IM-P (programmed) | IM-T (trained) | IM-H (hybrid) |
 |---|---|---|---|
-| canonical version | **v1**: exact construction | **v2** (Stage 1b): (h, m) = (32, 2), 2-layer MLP cell, seed 1 | **none qualified** |
-| cell parameters (total / trainable / nonzero) | 281 / 0 / **89** | 1,638 / 1,638 / 1,637 | — (best control: 373 trainable) |
+| canonical version | **v1**: exact construction | **v2** (Stage 1b): (h, m) = (32, 2), 2-layer MLP cell, seed 1 | **v1** (Stage 1c): h_r = 16, seed 3. Canonical but **not qualified** |
+| cell parameters (total / trainable / nonzero) | 281 / 0 / **89** | 1,638 / 1,638 / 1,637 | 373 / 373 / 373, plus a parameter-free programmed core |
 | weight precision | **4-bit signed integers** (exact) | fp32 | — |
-| **encoded cell size** | **915 bits** (sparse) / 1,124 (dense) | **52,416 bits** | — (control: 11,936 bits) |
+| **encoded cell size** | **915 bits** (sparse) / 1,124 (dense) | **52,416 bits** | 11,936 bits |
 | state | 3 (carry, LT, GT), exact binary | 2, continuous (tanh) | — |
 | multiply-accumulates per cell evaluation | 256 | 1,568 | — |
 | construction cost | 0 training; weights written from the algorithm | 8,000 Adam steps, 16.4 M cell evaluations, 17.6 s CPU (one seed). The sweep that found it: 18 IM-T-1b runs | — |
-| qualification (one-time `qual` panel) | **all 18 operations × all cells exact** | **all 18 operations × all cells exact** | — |
+| qualification (one-time `qual` panel) | **all 18 operations × all cells exact** | **all 18 operations × all cells exact** | **fails**: exact through 8 bits, then rare errors (for example 254/256 at 16-bit MUL, 254/256 at 1,024-bit ADD, 184/256 at 256-bit MUL) |
 | all-length certificate | **yes**: exact discrete closure for all 4 opcodes (2, 2, 3 and 1 states) | **no**: reachable states too diffuse for contraction boxes (spread > 0.2); one CMP case not sign-definite | — |
-| seed reliability (select panel) | n/a | 2 of 3 seeds at (32, 2) | — |
+| seed reliability (select panel) | n/a | 2 of 3 seeds at (32, 2) | 1 of 3 at h_r = 16 and at 24 (Stage 1c, fresh seeds) |
 
 **Shared by all paradigms (identical by design in Stage 1):**
 - **Controller:** the microcode plus tape primitives, **6,274 bytes** minified, about 50,192 bits.
@@ -219,6 +219,37 @@ No bound on cell *parameters* is established. These are not global minima.
    propose a stricter description-length measure.
 4. **Agent N:** re-train IM-T-1b (32, 2) at 3 new seeds in another PyTorch version, and report seed reliability.
 
+
+## 12. Stage 1c (canonical IM-H; registration §9)
+
+**Sweep** (h_r ∈ {16, 24, 32}, fresh seeds 3–5, all signs, 8,000 steps; select panel): qualifying seeds were
+16 → 1/3, 24 → 1/3, 32 → 0/3.
+- **Prediction 1 (≥ 2/3 at some width): not supported.**
+- By the registered rule the canonical IM-H is h_r = 16, seed 3, with 373 trainable parameters, and it is seed-fragile.
+
+**One-time qualification: NOT QUALIFIED.**
+- Exact on all exhaustive 4- and 8-bit cells.
+- Rare errors from 16 bits on, growing with length: 1–2 per 256 at 16–64 bits, 10–72 per 256 at 256-bit MUL and
+  MODMUL, 2 per 256 at 1,024-bit ADD.
+- No all-length certificate.
+
+**Interpretation.** A small per-step error rate accumulates over long passes and over the many passes of multiplication
+and division. This is the D2 mechanism (a gain-1 exact core fed approximate inputs). It does matter at long lengths,
+although the registered saturating remedy (v2) failed earlier, during training.
+- Stage-1b prediction 3's conclusion is refined: **D1 explains the short-length Stage-1 failure; D2 explains the
+  long-length residual errors.**
+- **Prediction 2 (fewer trainable parameters than IM-T): supported in size, 373 vs 1,638, but without qualification.**
+
+**Canonical status after Stage 1.**
+
+| model | version | status |
+|---|---|---|
+| IM-P | v1 | qualified; all-length certificate on passes |
+| IM-T | v2 | qualified; uncertified; seed-fragile |
+| IM-H | v1 | canonical; not qualified |
+
+All three lineages are persistent, and the next stages continue them.
+
 ## 10. Plain-language synthesis (KISS; 170 words)
 
 We built three tiny "calculator brains" that do arithmetic one binary digit at a time, the way people add on paper,
@@ -227,7 +258,7 @@ the tiny network which passes to make; all the actual arithmetic happens inside 
 only 89 non-zero numbers inside (915 bits). It correctly adds, subtracts, compares, multiplies and divides numbers of any
 length, and we can prove it for adding and comparing. The learned one also got everything right, up to numbers 1,024
 digits long, after seeing numbers of only 7 digits. But it needed about 57 times more storage, only worked for 2 of 3
-random starts, and we could not prove it always works. The mixed one did not yet succeed reliably. We also proved that
+random starts, and we could not prove it always works. The mixed one used 4.4 times fewer learned numbers than the learned one, but made rare mistakes on very long numbers. We also proved that
 no fixed-size single-pass network can multiply arbitrarily long numbers, and confirmed it.
 
 ## 11. Social summary (about 280 characters)
