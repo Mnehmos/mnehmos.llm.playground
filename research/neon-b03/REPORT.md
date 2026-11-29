@@ -1,0 +1,27 @@
+# NEON-B03 independent verification
+Stacked on NEON-B01 PR #148. Executed locally with Python/NumPy/SciPy, seed 20261129: 300 random-polynomial LP solves, 3 explicit witness solves, 72 conditioning conditions, 400 finite-field tasks × 3 matched discovery arms (1200 runs). Full executable source, raw results and hashes are supplied separately in neon_b03_reproduction.zip. This PR preserves the report, not the binary archive. Source SHA256 de8254f01a2ba8b60c2a0c5317a3dc3c28f0ffdb45ff7b51f321c9b50ab2aaa3; results SHA256 f0c7076cf889d74451104087c2b6c499b2b406fd04997faf99c156dbe8c38573.
+
+## Proof audit
+- C1: finite-row existence iff rank<D, uniqueness up to scale iff rank=D-1. m>=D necessary for nontrivial rank-deficiency screening, not unique recovery under a known-family assumption (m=D-1 may suffice). No sample threshold alone certifies extrapolation. A true recurrence and nonzero leading coefficient throughout future steps, plus r initial values, imply unique forward evaluation by induction. For general rational A/B, first-order recurrence uses coefficients A(x)B(x+1), A(x+1)B(x); degree may exceed one. Over finite fields, formal nonzero operators may act as zero, e.g. S^p-1 on F_p.
+- C2: fixed monic multiple LP is valid; S^s L0 is feasible so optimum cannot increase. L0=S^2-S+1 has norm3; L=(S+1)L0=S^3+1 has norm2. Optimality: evaluation at a unit-modulus root implies nonleading coefficient absolute sum >=1. However f(n)=(-1)^n satisfies Lf=0 while L0 f=3(-1)^n. Thus raw noise-band optimization does NOT guarantee improved discrimination; it can add exact false accepts. Robust per-row rejection requires |Lf|>2 delta ||L||_1. For variable coefficients, noise band is delta sum_j |p_j(x)|. Retain original verifier or constrain countermodel discrimination. Numerical LP solutions are not independently exact certificates.
+- C3: O(m D^2) arithmetic per dense tall schema solve; independent of prior expression count only for fixed K,m,D and appropriate arithmetic model. Exact cache lookup can be expected O(1) in M with hashing, not necessarily linear. Economic identity is conditional on complete costs; no profitability theorem without cost and demand assumptions.
+- C4: D>m guarantees nontrivial nullspace, not D>=m. At equality full rank possible, e.g. r=1,d=0, observations [1,0,1] yield identity. Underparameterized or overparameterized finite screen can still fail on unseen spikes. Nullity is not acceptance.
+- C5: doubly exponential sequence nonholonomic over characteristic zero by growth contradiction: divide by leading p_r and f(n+r-1), remaining ratios <=1 and rational coefficients polynomially bounded, while f(n+r)/f(n+r-1) grows doubly exponentially. Not a finite-field or finite-grid theorem. Nonlinear shift relation f(n+1)=f(n)^2 is exact.
+- Noisy design matrix perturbation bound: ||E||_2 <= ||E||_F <= delta sqrt((r+1) sum_{t,i}|x_t|^(2i)). Weyl gives a necessary singular-value threshold under a genuine null vector. Small singular value is not sufficient for a common bounded noise vector (rows share observations). Basis and row scaling affect noise calibration. Bounded search failure is abstention, not global nonholonomicity.
+
+## Actual numerical results
+100 monic random integer coefficient polynomials, orders 2–4, slack 1/2/3: strict improvements 41/67/73; median ratios 1.0000/0.91515/0.90693; minimum 0.66667/0.49778/0.49639. No increases. Three witness solves validate norm2. Floating solutions, not rigorous exact optimality certificates for all 100.
+
+On x=0..23, degree8 polynomial feature condition numbers: raw monomials 3.3175e11, normalized monomials 519.405, Chebyshev 2.079. For factorial design matrix r=2,d=8 raw unscaled numerical rank4 vs row-scaled Chebyshev rank11 (true rank11 after dividing by n!, polynomial span degree<=10). Row-scaled effective nonzero condition raw 5.405e9 vs Chebyshev 129.3. Conditional diagnostics, not universally stable.
+
+400 tasks over F1000003, 24 training anchors, 12 validation anchors, held forecast indices39..50; supplied r=1..3,d=0..2, exact modular elimination and nullity1 gate. Each arm: 100/100 constant coefficient, 100/100 rational/factorial, 100/100 variable coefficient G3 held forecasts exact; 50/50 random controls abstained, 50/50 deliberately held spikes falsely accepted. Factorial sequence repeated; not 400 unique functions. No real double-exponential benchmark. Schema arm reorders supplied grid by historical acceptance; exact cache keyed by observed prefix, not globally certified expression identity.
+
+| Arm | checks | acquisition ms | cache hits |
+|---|---:|---:|---:|
+| cold | 1632 | 133.652 | 0 |
+| schema | 1315 | 120.389 | 0 |
+| exact cache | 1475 | 124.567 | 59 |
+
+G3 checks cold600/schema210; constant-coefficient cold232/schema397; adverse cold500/schema600. Timing one exploratory pass, rotated arms, includes matrix assembly, validation, lookup/update; excludes generation, oracle, held forecast, LP and memory/native lifecycle. No full economic inequality closure, integrated noisy pipeline, supplied-template comparison or native training. Prior B01 adversarial 0/100 correctly qualified does not mean 100 rejected (47 false accepts reported). NEON-B02 and Universal-10 not independently recovered in this checkpoint.
+
+Next: nonlinear shifted-output relational discovery, initial-condition/branch certificates, discrimination-constrained LP and held-family lifecycle cost tests. No unrestricted generalization, autonomous primitive expansion, or RSI promotion.
