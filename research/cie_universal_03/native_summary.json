@@ -1,0 +1,498 @@
+{
+  "models": 24,
+  "counts": {
+    "enc": 7296,
+    "solves": 96,
+    "metric": 6579,
+    "probe": 157896,
+    "derivatives": 9216,
+    "calRows": 364176,
+    "examRows": 129024
+  },
+  "clock": {
+    "encode": 80282,
+    "fit": 5056,
+    "matching": 63634,
+    "derivative": 1888,
+    "calibration": 6475,
+    "exam": 17215
+  },
+  "types": {
+    "T": {
+      "n": 12,
+      "full": {
+        "shift": {
+          "new_only": [
+            1262,
+            168,
+            1262,
+            717,
+            1536,
+            12
+          ],
+          "joint": [
+            1262,
+            168,
+            1262,
+            717,
+            1536,
+            12
+          ],
+          "shared": [
+            1262,
+            168,
+            1262,
+            721,
+            1536,
+            12
+          ],
+          "destructive": [
+            1262,
+            168,
+            61,
+            721,
+            1536,
+            0
+          ]
+        },
+        "alien": {
+          "new_only": [
+            1262,
+            84,
+            1262,
+            120,
+            1536,
+            9
+          ],
+          "joint": [
+            1262,
+            84,
+            1262,
+            120,
+            1536,
+            9
+          ],
+          "shared": [
+            1262,
+            84,
+            1261,
+            120,
+            1536,
+            8
+          ],
+          "destructive": [
+            1262,
+            84,
+            73,
+            120,
+            1536,
+            0
+          ]
+        }
+      }
+    },
+    "P": {
+      "n": 4,
+      "full": {
+        "shift": {
+          "new_only": [
+            512,
+            56,
+            512,
+            512,
+            512,
+            4
+          ],
+          "joint": [
+            512,
+            56,
+            512,
+            512,
+            512,
+            4
+          ],
+          "shared": [
+            512,
+            56,
+            317,
+            312,
+            512,
+            0
+          ],
+          "destructive": [
+            512,
+            56,
+            23,
+            312,
+            512,
+            0
+          ]
+        },
+        "alien": {
+          "new_only": [
+            512,
+            28,
+            512,
+            62,
+            512,
+            4
+          ],
+          "joint": [
+            512,
+            28,
+            512,
+            62,
+            512,
+            4
+          ],
+          "shared": [
+            512,
+            28,
+            159,
+            33,
+            512,
+            0
+          ],
+          "destructive": [
+            512,
+            28,
+            0,
+            33,
+            512,
+            0
+          ]
+        }
+      }
+    },
+    "H": {
+      "n": 4,
+      "full": {
+        "shift": {
+          "new_only": [
+            512,
+            56,
+            512,
+            379,
+            512,
+            4
+          ],
+          "joint": [
+            512,
+            56,
+            512,
+            379,
+            512,
+            4
+          ],
+          "shared": [
+            512,
+            56,
+            512,
+            351,
+            512,
+            4
+          ],
+          "destructive": [
+            512,
+            56,
+            9,
+            351,
+            512,
+            0
+          ]
+        },
+        "alien": {
+          "new_only": [
+            512,
+            28,
+            512,
+            76,
+            512,
+            4
+          ],
+          "joint": [
+            512,
+            28,
+            512,
+            76,
+            512,
+            4
+          ],
+          "shared": [
+            512,
+            28,
+            512,
+            63,
+            512,
+            4
+          ],
+          "destructive": [
+            512,
+            28,
+            17,
+            63,
+            512,
+            0
+          ]
+        }
+      }
+    },
+    "HT": {
+      "n": 4,
+      "full": {
+        "shift": {
+          "new_only": [
+            477,
+            56,
+            477,
+            301,
+            512,
+            4
+          ],
+          "joint": [
+            477,
+            56,
+            477,
+            301,
+            512,
+            4
+          ],
+          "shared": [
+            477,
+            56,
+            470,
+            294,
+            512,
+            1
+          ],
+          "destructive": [
+            477,
+            56,
+            10,
+            294,
+            512,
+            0
+          ]
+        },
+        "alien": {
+          "new_only": [
+            477,
+            28,
+            477,
+            66,
+            512,
+            4
+          ],
+          "joint": [
+            477,
+            28,
+            477,
+            66,
+            512,
+            4
+          ],
+          "shared": [
+            477,
+            28,
+            465,
+            61,
+            512,
+            0
+          ],
+          "destructive": [
+            477,
+            28,
+            23,
+            61,
+            512,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "metrics": {
+    "parameter": {
+      "n": 192,
+      "total": 192,
+      "beneficial": 106,
+      "cross": 85,
+      "maeCal": {
+        "first": 0.1559721800312425,
+        "second": 0.08429576540831697
+      },
+      "maeHeld": {
+        "first": 0.33028154713535607,
+        "second": 0.2639239134493513,
+        "rollout": 0.1816272845301986
+      },
+      "medianAbsCal": {
+        "first": 0.0467996414101723,
+        "second": 0.0035585936985758765
+      },
+      "groups": 48,
+      "selection": {
+        "first": {
+          "meanGain": 0.27932096394752953,
+          "meanRegret": 0.42537050221734324,
+          "negative": 22,
+          "positive": 24
+        },
+        "second": {
+          "meanGain": 0.39322766537990655,
+          "meanRegret": 0.3114638007849662,
+          "negative": 14,
+          "positive": 27
+        },
+        "rollout": {
+          "meanGain": 0.4081154757180583,
+          "meanRegret": 0.29657599044681454,
+          "negative": 13,
+          "positive": 27
+        }
+      }
+    },
+    "output": {
+      "n": 192,
+      "total": 192,
+      "beneficial": 119,
+      "cross": 69,
+      "maeCal": {
+        "first": 0.4057634134453622,
+        "second": 0.09223428831008433
+      },
+      "maeHeld": {
+        "first": 0.5389685124437639,
+        "second": 0.223473543242236,
+        "rollout": 0.13573509518070823
+      },
+      "medianAbsCal": {
+        "first": 0.05524563798892773,
+        "second": 0.004534726894498468
+      },
+      "groups": 48,
+      "selection": {
+        "first": {
+          "meanGain": 0.08583689814381912,
+          "meanRegret": 0.25693699073056303,
+          "negative": 18,
+          "positive": 28
+        },
+        "second": {
+          "meanGain": 0.32713921162536935,
+          "meanRegret": 0.015634677249012897,
+          "negative": 8,
+          "positive": 38
+        },
+        "rollout": {
+          "meanGain": 0.33057962774118366,
+          "meanRegret": 0.012194261133198625,
+          "negative": 8,
+          "positive": 38
+        }
+      }
+    },
+    "hidden": {
+      "n": 96,
+      "total": 192,
+      "beneficial": 33,
+      "cross": 94,
+      "maeCal": {
+        "first": 99.09759595436714,
+        "second": 97.15812879767316
+      },
+      "maeHeld": {
+        "first": 92.43081322804863,
+        "second": 90.37205634197846,
+        "rollout": 7.51026441076808
+      },
+      "medianAbsCal": {
+        "first": 0.8352459768244258,
+        "second": 0.15234275140533082
+      },
+      "groups": 48,
+      "selection": {
+        "first": {
+          "meanGain": -0.7025834610161764,
+          "meanRegret": 1.015386001442768,
+          "negative": 21,
+          "positive": 21
+        },
+        "second": {
+          "meanGain": 0.2752312828806973,
+          "meanRegret": 0.037571257545894514,
+          "negative": 10,
+          "positive": 21
+        },
+        "rollout": {
+          "meanGain": 0.2716262579484477,
+          "meanRegret": 0.041176282478144054,
+          "negative": 10,
+          "positive": 20
+        }
+      }
+    },
+    "dependency": {
+      "n": 178,
+      "total": 192,
+      "beneficial": 113,
+      "cross": 62,
+      "maeCal": {
+        "first": 0.13150393379398986,
+        "second": 0.037038382328615456
+      },
+      "maeHeld": {
+        "first": 0.23956018000674142,
+        "second": 0.14653045621954597,
+        "rollout": 0.11032410418660786
+      },
+      "medianAbsCal": {
+        "first": 0.02916229995420563,
+        "second": 0.0013129537611928296
+      },
+      "groups": 48,
+      "selection": {
+        "first": {
+          "meanGain": 0.22929641000230191,
+          "meanRegret": 0.12766024609095541,
+          "negative": 18,
+          "positive": 28
+        },
+        "second": {
+          "meanGain": 0.31350610317453886,
+          "meanRegret": 0.04345055291871852,
+          "negative": 10,
+          "positive": 36
+        },
+        "rollout": {
+          "meanGain": 0.3138187926001516,
+          "meanRegret": 0.043137863493105784,
+          "negative": 10,
+          "positive": 35
+        }
+      }
+    }
+  },
+  "crossings": {
+    "none": {
+      "n": 348,
+      "meanAbsFirst": 0.2442246031678416,
+      "meanAbsSecond": 0.056980805691131065,
+      "medianFirst": 0.05995072300697833,
+      "medianSecond": 0.004632005733918365,
+      "secondBetter": 348
+    },
+    "crossed": {
+      "n": 310,
+      "meanAbsFirst": 30.837548335095732,
+      "meanAbsSecond": 30.154314988917836,
+      "medianFirst": 0.047225345924160195,
+      "medianSecond": 0.0064078553406659786,
+      "secondBetter": 302
+    }
+  },
+  "tasks": {},
+  "matches": 658,
+  "total": 768,
+  "beneficial": 371
+}
