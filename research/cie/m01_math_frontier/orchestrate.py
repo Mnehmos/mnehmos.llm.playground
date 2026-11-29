@@ -1,0 +1,112 @@
+"""Run a registered phase: a queue of (train -> score interpolate -> score
+extrapolate) jobs, --parallel at a time, one Torch thread each.
+
+  python orchestrate.py --phase grid|p1|p2|p3 [--parallel 4]
+
+Each job is idempotent (skipped if its outputs exist) and writes everything
+under runs/<run_id>/.  Extrapolation is scored exactly once per finished run,
+after training, from the final checkpoint (no checkpoint selection).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REG = json.load(open(os.path.join(HERE, "registered_plan.json")))
+PY = sys.executable
+
+
+def lr_for(arm, size, lr_ref):
+    """Registered LR transfer: lr = lr*(0.5M) * sqrt(d_0.5M / d_size)."""
+    from model import LADDER
+    base = arm[0]
+    d = LADDER[size][base][0]
+    d_ref = LADDER["0.5M"][base][0]
+    return lr_ref * math.sqrt(d_ref / d)
+
+
+def steps_for(arm, size, K, cpu_s):
+    key = f"{arm}|{size}|K{K if arm.startswith('L') else 1}"
+    ex_s = REG["throughput_train_ex_per_cpu_s"][key]
+    return max(1, int(cpu_s * ex_s / 64))
+
+
+def run(cmd, log):
+    with open(log, "a") as f:
+        f.write("$ " + " ".join(cmd) + "\n"); f.flush()
+        r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
+    return r.returncode
+
+
+def job(j):
+    rd = os.path.join(HERE, "runs", j["id"])
+    os.makedirs(rd, exist_ok=True)
+    log = os.path.join(rd, "stdout.log")
+    t0 = time.time()
+    if not os.path.exists(os.path.join(rd, "summary.json")):
+        cmd = [PY, "train.py", "--arm", j["arm"], "--size", j["size"], "--K", str(j["K"]),
+               "--seed", str(j["seed"]), "--lr", repr(j["lr"]), "--steps", str(j["steps"]),
+               "--run_dir", rd, "--ckpt_every", str(j.get("ckpt_every", 100))]
+        rc = run(cmd, log)
+        if rc != 0:
+            return dict(j, status=f"train_failed rc={rc}")
+    ck = json.load(open(os.path.join(rd, "summary.json")))["final_ckpt"]
+    for split, start, n in j["scores"]:
+        out = os.path.join(rd, f"score_{split}_{start}_{n}.json")
+        if os.path.exists(out):
+            continue
+        preds = out.replace(".json", ".preds.jsonl")
+        rc = run([PY, "evaluate.py", "--ckpt", ck, "--split", split, "--start", str(start),
+                  "--per_module", str(n), "--out", out, "--preds", preds], log)
+        if rc != 0:
+            return dict(j, status=f"eval_failed {split} rc={rc}")
+    return dict(j, status="ok", wall_s=round(time.time() - t0))
+
+
+def build(phase):
+    P = REG["phases"][phase]
+    jobs = []
+    for spec in P["jobs"]:
+        arm, size, seed = spec["arm"], spec["size"], spec["seed"]
+        K = spec.get("K", REG.get("selected", {}).get("K", 8)) if arm.startswith("L") else 1
+        if "lr" in spec:
+            lr = spec["lr"]
+        else:
+            lr = lr_for(arm, size, REG["selected"]["lr_ref"][arm[0]])
+        steps = steps_for(arm, size, K, P["cpu_s"])
+        jid = f"{phase}_{arm.replace('+', 'p')}_{size}_K{K}_lr{lr:.2e}_s{seed}"
+        jobs.append(dict(id=jid, arm=arm, size=size, K=K, seed=seed, lr=lr, steps=steps,
+                         scores=P["scores"], ckpt_every=P.get("ckpt_every", 100)))
+    return jobs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--phase", required=True)
+    ap.add_argument("--parallel", type=int, default=4)
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    jobs = build(a.phase)
+    # longest first for packing
+    jobs.sort(key=lambda j: -REG["phases"][a.phase]["cpu_s"] - (0 if j["arm"][0] == "T" else 1))
+    for j in jobs:
+        print(json.dumps({k: j[k] for k in ("id", "steps", "lr")}), flush=True)
+    if a.dry:
+        return
+    os.environ["OMP_NUM_THREADS"] = "1"
+    with ThreadPoolExecutor(a.parallel) as ex:
+        for r in ex.map(job, jobs):
+            print(json.dumps(dict(id=r["id"], status=r["status"], wall_s=r.get("wall_s"))), flush=True)
+            with open(os.path.join(HERE, "runs", "ledger.jsonl"), "a") as f:
+                f.write(json.dumps(dict(phase=a.phase, **r)) + "\n")
+
+
+if __name__ == "__main__":
+    main()
