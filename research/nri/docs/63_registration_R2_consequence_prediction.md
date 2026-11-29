@@ -115,3 +115,16 @@ learners, with every learner reported.
   4 × 2,000 steps plus 4 × 500. An estimated 1–2 CPU-hours.
 - **Outputs:** `runs/r2/` (per-action JSON, learner manifests and hashes, H checkpoints with optimiser state);
   `sci/r2.py`. Results go in doc 64.
+
+## 63.9 Correction before execution (found while implementing; no outcome computed)
+
+Prediction 1 as written is degenerate: p3 *is* the calibration-panel response, so ρ(p3, calibration response) = 1 by
+definition.
+
+The intended within-panel validity check, as in S15, is restated:
+- **first-order Taylor (p1, p2) predicts the actual calibration-panel loss change, with median ρ ≥ 0.9 at
+  r = 0.02 in every type.**
+
+To support it, every action also records the actual cross-entropy change on the train, calibration and exam panels.
+The accuracy-based ΔJ remains the primary consequence for predictions 2–5. Taylor predictors are scored as predicted
+loss *decrease*.
