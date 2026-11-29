@@ -410,6 +410,48 @@ outcome should localise the obstruction").
 
 Items 6 and 8 can start immediately in this repository. Items 1–5 and 7 need the owner to make the archives available.
 
+## 8A. Addendum: CDC-B12 (PR #52) and CDC-C12 (PR #53), reviewed 28 November 2026
+
+**Evidence tier: T.** Each PR adds a single Markdown file (40 and 33 lines) recording results and archive hashes.
+Every artifact was "attached to the conversation" because the Library rejected all uploads. Nothing below is verified
+against data. Where the owner-relayed summary and the PR text differ, **the PR text is used** and the difference is
+noted.
+
+### B12 — persistent development of one B10 lineage
+
+| claim | status | finding |
+|---|---|---|
+| Six acquisitions plus one consolidation in one persistent model; 162,864/162,864 per precision | T, OK† | A single parent lineage (32002), so n = 1. Three of the six acquisitions are fitted native consumers drawn from a **supplied** feature and gate family. "Bounded constructive procedure, not unrestricted learning" (PR text) is the correct description. |
+| Active-neuron consolidation creates usable capacity | T, OK† | This is the first native instance of the consolidate-then-acquire cycle that P07 called open, and it is worth replicating. Qualifications: classification is preserved but logits move by up to 54.3; the gate family is supplied; one lineage. C12 shows calibration-based retirement failing in rare nuisance contexts. Before this counts as a certificate, B12 must state whether its 162,864-decision grid covers **every** nuisance context of the finite domain, or only the same kind of sample. |
+| "Developmental policy modification … improved subsequent acquisition" (4/6 vs 0/6) | T, **X** | The 0 → 4 gain comes from **adding acquired operations to the vocabulary**, which is knowledge accumulation (P12 level 2). The order change is not dominant: old-first solves 1, newest-first 4, and old-first uniquely solves one goal. The six follow-up goals are largely compositions of the *newly acquired* operations (squares of min, max, midpoint and difference), so a newest-first ordering is favoured by construction. This is not level-3 evidence. |
+| Protected learning retains; unrestricted AdamW destroys | T, OK† | The comparison is protected versus naive. Before it says anything about continual learning methods, it needs the standard baselines: rehearsal/replay, EWC, OGD/GPM and lower learning rates or more steps. Unrestricted AdamW at learning rate 1e-4 losing about 86% of old decisions in 40 updates is extreme enough that the optimiser configuration (weight decay, warmup, reset coefficients) should be reported. |
+| Bitwise AND deferred | T, OK | A correct abstention, preserved as a negative result. |
+
+### C12 — diagnosis, reorganisation, selection and mechanism improvement
+
+| claim | status | finding |
+|---|---|---|
+| Diagnosis 285/309; mixed conditioning + interference 0/24 | T, OK† | Constructed panel with supplied probes, as stated. The 0/24 failure (the obstruction corrupts its own measurement) is an important negative. |
+| 24 indistinguishable world pairs | — | **Verified.** For G = F + (a−u)(b−v) mod 7, observed only where a = u or b = v, the two functions agree on the 13 observed cells and differ on all 36 others (24 × 36 = 864). This is a sound and useful witness that abstention is necessary. |
+| Calibration-based retirement fails in rare nuisance contexts; guard rolls back | T, OK | An important negative, consistent with P08. The "15 + 14 slots" initially qualified, then the 15-slot candidate failed 4/8,448 decisions. |
+| Certificate selection 104/136 at 17% less work than exhaustive | T, OK† | Conditional replay of recorded observation sequences, not causal intervention (as stated). |
+| Adaptive schedule selection | T, **X (omitted in summary)** | The PR records adaptive **5/48** versus frozen **8/48** (reuse-active 16/48), and **6 false acceptances** over 432 trajectories. The relayed summary gives neither figure. |
+| "Improve a mathematical discovery mechanism — demonstrated" (inverse constraint search) | T, **X** | (i) The inverse method was designed by the **researcher agent**; the system's stage policy selected it from supplied alternatives. Under P12 that is external model-assisted research plus bounded selection, not the system improving its mechanism. (ii) Qualification is unchanged (33/36 both arms); the gain is work and time only. (iii) **Charging the recorded one-time proposal cost (0.645 s) makes it a net loss on the registered panel:** savings of 0.360 s (cold cache) or 0.206 s (adaptive run) over 36 contexts, break-even at about 65–112 contexts. The rewrite is a verified, exactness-preserving *efficiency* improvement whose amortisation has not been shown. |
+| Second-level rewrite (packed index) slower on later families | T, OK | The correct negative. It is the selection-on-noise / distribution-shift failure predicted in §3: chosen on a 0.074 s gap that reversed on later families, with timing replication unreported. |
+| Eleven sequential external registry acquisitions; rollback | T, OK† | Procedures accumulate in an **external** registry over an unchanged native model: knowledge accumulation with a safety guard. No native learning, as stated. |
+
+### Effect on the audit's conclusions
+
+- **Levels.** B12 and C12 add level-1 and level-2 evidence, a native consolidation-then-acquisition instance, a
+  correctly failed level-4 attempt, and useful negatives (retirement under nuisance contexts, mixed-fault diagnosis).
+- **No verified level-3 result yet.** The candidate (inverse search) was researcher-designed, did not change success
+  rates, and has not recovered its proposal cost on the registered panel.
+- **The roadmap is unchanged:**
+  - R2 (consequence prediction) is still the gate;
+  - C12's failed second level is direct evidence for §3's attribution requirements;
+  - B12's consolidation should be replicated across ≥ 3 lineages, with an exhaustive nuisance-context certificate,
+    before it is used as a building block for R4.
+
 ## 9. Recommended manuscript changes (not yet applied; awaiting owner review)
 
 - **All papers:** give every number its evidence tier; separate the abstract claims backed by V/R evidence from those
