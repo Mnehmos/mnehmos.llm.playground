@@ -233,9 +233,11 @@ Greedy exact accuracy:
 **Mechanism** (greedy trace, seed 0). The policy writes R2 ← b − 0 and then idles with SHR into unused registers. It
 answers "b", which is right when a = 1 or b = 0. That is common at n = 2 and rare at larger n. The policy never selects
 SEL on the multiplier bit, the step shift-and-add needs.
+The other seeds learned the same kind of shortcut. On the four n = 4 probes (a·b = 21, 10, 195, 0), seed 1 also
+answers b (7, 2, 13, 0), and seed 2 answers 0, 2, 0, 0.
 
-**Reproducibility.** The rerun with saved policies reproduced seed 0's curve and evaluation exactly; seeds 1 and 2:
-[PENDING]. First-run records are in `runs/stage2/2cl_v1/`.
+**Reproducibility.** The rerun with saved policies reproduced **all 3 seeds'** curves and evaluations exactly. First-run
+records are in `runs/stage2/2cl_v1/`; policies are in `stage2cl_policy_seed*.pt`.
 
 **What this does not show.** This is one method (REINFORCE, sparse reward), not every method. Curricula,
 demonstrations, search or dense rewards were not tried.
