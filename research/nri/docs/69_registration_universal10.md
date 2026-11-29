@@ -184,3 +184,61 @@ query the original network on **any** input (outputs only, no labels), and this 
 
 **Observed prompts.** These arms observe almost the entire domain, so the "unobserved" identity is computed over the
 few never-sampled prompts and is reported as such.
+
+## 69.8 Stage 2: persistent developmental lineages (registered before execution; informed by Stage 1 and 1b results seen so far)
+
+**Lineages.**
+- **Primary:** the actual **T_mass_only_307** with its historical AdamW state at step 6,000.
+- **Secondary:** H_6301 (with its historical decoder state) and P_C (constructed; no optimizer history).
+- No substitution: each lineage starts from the stored parent bytes recorded in the Universal-02 manifest.
+
+**Curriculum.** Four new functions, each on its own new interface, acquired in sequence:
+
+| task | function |
+|---|---|
+| G1 | M·A + S |
+| G2 | M + A·S |
+| G3 | M·S + A |
+| G4 | (M − A)·S |
+
+All are mod 13. Training uses 1,536 prompts of D_new; development uses the other 512. No examination quantity is
+visible.
+
+**Branches at every stage** (isolated, from the committed state):
+
+| branch | description |
+|---|---|
+| `head` | readout only |
+| `distill` | native in-place; complete-domain self-distillation of **every existing interface** (original W_U and all earlier heads); continues the committed optimizer moments |
+| `reclaim` | dead native units that were not used before, freed and reused as a block writing into the null space of all earlier readouts |
+| `expand` | 64 new units in that null space |
+
+**Registered commit rule** (supervisor-visible quantities only: complete-domain output identity against the committed
+state, which uses outputs, not labels; and development accuracy):
+1. Commit the first branch in the economic order head → distill → reclaim → expand that has preservation exactly 1.0
+   and development accuracy ≥ 0.90.
+2. Otherwise commit the safe branch with the best development accuracy, if it beats `head` by ≥ 0.05.
+3. Otherwise abstain to the readout.
+
+**Saved per stage:** the checkpoint (native, heads, blocks, optimizer state), its SHA256 and the lineage record.
+
+**Examination per stage** (independent of the commit rule where labels are involved):
+- new-task accuracy on the 5,302 familiar prompts outside D_new and on all 1,776 unseen renderings;
+- chain exactness against ground truth;
+- identity of the original function and of every earlier function on the complete domain. Identity uses the same
+  outputs the supervisor checks, so it is not independent; it is reported as a certificate, not a test.
+
+**Predictions.**
+1. **G1 commits.** On G1, T_mass_only_307 and H_6301 commit `distill` with identity 1.0. P_C commits `reclaim`.
+2. **Persistent preservation.** In the primary lineage, the original function's identity and every earlier acquired
+   function's identity stay 1.0 at every committed stage.
+3. **Accumulated capability improves acquisition (F, exploratory).** For G2–G4, readout accessibility before
+   development is higher than the parent's accessibility for the same task. The measure is development accuracy of a
+   least-squares readout.
+4. **Capacity shrinks.** The null-space dimension available to expansion and reclamation falls by up to 13 per acquired
+   head (64 minus the readout rank). Committed growth or reclamation therefore becomes infeasible after about 3–4 heads.
+5. **No false commits.** Every committed branch's examined new-task familiar accuracy is within 0.03 of its development
+   accuracy.
+
+**Not claimed.** No autonomous improvement of the developmental mechanism itself. The commit rule is programmed. Any
+improvement across stages is in the learner's capabilities, not in the supervisor's algorithm.
