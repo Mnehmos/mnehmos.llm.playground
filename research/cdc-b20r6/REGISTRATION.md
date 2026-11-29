@@ -1,0 +1,1 @@
+Test cold, lazy basis, eager basis and second-request admission on independently generated finite transition tables (permutation, many-to-one, random, constant), sparse/dense masks and low/high reuse. Fixed seeds, exact outputs, four repetitions, charge setup. Prove online admission bound in equal evaluation-cost model; no native claim.
