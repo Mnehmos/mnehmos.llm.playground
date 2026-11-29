@@ -1,0 +1,17 @@
+# NEON-C01.V1 — Independent Agent C verification
+
+Based on C38 PR #145. Historical executable archive unavailable; new native C++ bounded Boolean workloads, not a replay. 176 workload conditions, 938790 aggregate map entries, four modes, 3520 randomized timed runs; all cost maps match and every witness checked for semantics and tree cost. Independent brute syntax enumeration: 182784 trees, 4096 cost checks. S3 pair orbit audit: 6400 pairs, 13056 double cosets, 208 inversion checks. Query dominance: 2704 partition pairs, 86528 subsets.
+
+Mathematics: C1 biconditional not valid as stated. A terminal a and unary identity f, with a~f(a) but f^2(a) singleton, has noncongruent equivalence yet all semantic minima preserved. Correct sufficient conditions: compositional semantics, semantic-refining congruence, terminal coverage, attained minima, monotone compositional tree cost, well-founded increasing construction. Orbit action additionally needs relative alignments; cost invariance alone not sufficient for DP optimality. C2 pair-orbit bijection proven; coset coverage sufficient but not necessary for a particular operator (constant/projection). Commutative same-orbit inversion is well-defined. K-ary generalization is simultaneous H1 action on product G/Hi (i>=2). C3 proven for deterministic finite hypotheses and worst-case cardinality on every subset, not arbitrary economic objectives. Transposition-only discovery misses cyclic subgroups; finite probes require structural assumptions. Reconstruction O(expanded tree size), not depth. Economic break-even iff delta>0 and N>F/delta; first integer floor(F/delta)+1. Evaluation reduction not necessary in general.
+
+Primary 72 replacement maps: B1 6.189587 ms, M1 20.541795 ms, eager DC control 23.261284 ms, automatic group M2 21.935363 ms (sums of task medians). Evaluations 462968->49014; M1 0/72 wins. Setup is largest overhead. Small heldout 50 B1/M2 4.681412/15.355613 ms. Six scaling cases n=4, bounds 11–15: B1/M1 63.858970/36.224400 ms; M1 5/6 wins. Heavy heldout 24: B1/M1/eager/M2 156.768100/105.872138/117.862742/105.884745 ms, M1/M2 each 15/24 wins. One repeated grammar per test split; exclusion leaves conclusions unchanged. No absolute crossover claimed. No arithmetic, RSS, persistent neural or historical replay. New eager control not historical B2. Automatic symmetry search enumerates candidate permutations under known pointwise/additive assumptions, no supplied group tables, not open-class discovery.
+
+Retrospective qualification-only gate: small F=200.792175 ms, delta=-0.218691 ms; no finite horizon. Heavy F=1619.96038 ms, delta=1.719873 ms, plug-in horizon 942 tasks, approximate one-sided t lower bound -0.049385 ms; no conservative promotion. Heldout raw gain 50.883355 ms, net after pilot -1569.077025 ms. No positive lifecycle or recursive improvement claim. Next: structural preflight and reduction of future qualification costs.
+
+Full source/results archive provided separately. SHA256:
+- verify.cpp f47a0a048c0721040ebd175588614a813518c148020e2283ab006ec7f05271c3
+- analyze.py 4d87779ba778f948764b47cec40a2482a7cd080ea9a8bd977a742b48529d8c20
+- timings.csv 8ebc295a5cad78df807345b664777863ba6a793a80709aaaa584389e4998e326
+- grammars.csv 9ae154ac9335b8d1688df90620932ee76d75e9f59589ad9cb44188d0e4bf2550
+- brute_reference.csv b61ab8307eae436dc10320af0852726d9f90a3a5a45b74c00b076a745fbc24ee
+- summary.json 35c3d87a8730827432be3142df6c45468af67925fa97223cfb7060a5231ef862
