@@ -247,4 +247,5 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(w) as ex:
             for n in ex.map(run_one, U3.LEARNERS): print("match", n, flush=True)
     elif cmd == "analyse":
+        torch.set_num_threads(1)
         r = analyse(); print(json.dumps(r["summary"], indent=0)[:3000]); print(r["unmatched"], r["V_group_max_abs_d_old"])
