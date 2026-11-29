@@ -15,6 +15,10 @@ N_EXPR = {"F1": 10, "F2": 20, "F3": 20, "F4": 20, "F5": 20}; ROWS = 32
 
 def make():
     if which == "P": return CE.ProgrammedCell(), "IM-P", 3, "IM-P.v2.pt"
+    if which == "H":
+        sdh = torch.load(MOD / "IM-H.v2.pt"); bh = RS.make_cell("H1c", 16, 3)
+        bh.load_state_dict({k[5:]: v for k, v in sdh.items() if k.startswith("base.")})
+        return PJ.ProjectedCell(bh, sdh["codebook"]), "IM-H", 4, "IM-H.v3.pt"
     sd3 = torch.load(MOD / "IM-T.v3.pt"); base = RS.make_cell("T1b", (32, 2), 0)
     base.load_state_dict({k[5:]: v for k, v in sd3.items() if k.startswith("base.")})
     return PJ.ProjectedCell(base, sd3["codebook"]), "IM-T", 5, "IM-T.v4.pt"

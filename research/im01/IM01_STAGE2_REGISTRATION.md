@@ -425,3 +425,14 @@ the corrected alphabet.
 
 **Prediction.** IM-H v2 certifies under the corrected language, because the reported counterexample is unreachable,
 and it then qualifies.
+
+## Addendum 2C/2D-H: hybrid through the native ROM (registered before any run)
+
+Written after IM-H v2 qualified (2A-C).
+
+| version | definition | qual panel | protocol |
+|---|---|---|---|
+| **IM-H v3** | the IM-H v2 projected cell + ROM v1 | one Level-1 qual use | identical to IM-P v2 and IM-T v4 (2C) |
+| **IM-H v4** | the same cell + ROM v2 | one Level-2 qual use | identical to `run_stage2d.py` |
+
+**Prediction.** Both are exact, because the cell is certified and the ROM programs are shared.
