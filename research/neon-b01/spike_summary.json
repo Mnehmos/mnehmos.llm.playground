@@ -1,0 +1,886 @@
+[
+  {
+    "m": 0,
+    "by": {
+      "fixed8/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 7488,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 169
+      },
+      "fixed8/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 36
+      },
+      "fixed8/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 400,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "fixed8/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 416,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "adaptive/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 5472,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 223
+      },
+      "adaptive/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 59
+      },
+      "adaptive/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 370,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 14
+      },
+      "adaptive/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 304,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 13
+      },
+      "preflight/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 5472,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 150
+      },
+      "preflight/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "preflight/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 304,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "preflight-always/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 5680,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 109
+      },
+      "preflight-always/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 33
+      },
+      "preflight-always/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-always/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 336,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 12
+      },
+      "preflight-gated/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 5596,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 124
+      },
+      "preflight-gated/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "preflight-gated/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-gated/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 304,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 6
+      },
+      "preflight-certified/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 6012,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 151
+      },
+      "preflight-certified/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 37
+      },
+      "preflight-certified/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 12
+      },
+      "preflight-certified/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 334,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      }
+    }
+  },
+  {
+    "m": 8,
+    "by": {
+      "fixed8/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 9792,
+        "fresh": 2304,
+        "gateFail": 0,
+        "ms": 178
+      },
+      "fixed8/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 31
+      },
+      "fixed8/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 400,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "fixed8/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 544,
+        "fresh": 128,
+        "gateFail": 0,
+        "ms": 11
+      },
+      "adaptive/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 7776,
+        "fresh": 2304,
+        "gateFail": 0,
+        "ms": 229
+      },
+      "adaptive/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 52
+      },
+      "adaptive/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 370,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 15
+      },
+      "adaptive/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 432,
+        "fresh": 128,
+        "gateFail": 0,
+        "ms": 13
+      },
+      "preflight/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 7776,
+        "fresh": 2304,
+        "gateFail": 0,
+        "ms": 165
+      },
+      "preflight/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "preflight/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 432,
+        "fresh": 128,
+        "gateFail": 0,
+        "ms": 11
+      },
+      "preflight-always/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 7984,
+        "fresh": 2304,
+        "gateFail": 0,
+        "ms": 130
+      },
+      "preflight-always/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 35
+      },
+      "preflight-always/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 11
+      },
+      "preflight-always/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 464,
+        "fresh": 128,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "preflight-gated/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 7900,
+        "fresh": 2304,
+        "gateFail": 0,
+        "ms": 147
+      },
+      "preflight-gated/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 35
+      },
+      "preflight-gated/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-gated/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 432,
+        "fresh": 128,
+        "gateFail": 0,
+        "ms": 7
+      },
+      "preflight-certified/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 8316,
+        "fresh": 2304,
+        "gateFail": 0,
+        "ms": 178
+      },
+      "preflight-certified/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 35
+      },
+      "preflight-certified/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-certified/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 462,
+        "fresh": 128,
+        "gateFail": 0,
+        "ms": 10
+      }
+    }
+  },
+  {
+    "m": 32,
+    "by": {
+      "fixed8/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 16704,
+        "fresh": 9216,
+        "gateFail": 0,
+        "ms": 258
+      },
+      "fixed8/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 33
+      },
+      "fixed8/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 400,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "fixed8/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 928,
+        "fresh": 512,
+        "gateFail": 0,
+        "ms": 16
+      },
+      "adaptive/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 14688,
+        "fresh": 9216,
+        "gateFail": 0,
+        "ms": 329
+      },
+      "adaptive/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 50
+      },
+      "adaptive/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 370,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 17
+      },
+      "adaptive/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 816,
+        "fresh": 512,
+        "gateFail": 0,
+        "ms": 17
+      },
+      "preflight/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 14688,
+        "fresh": 9216,
+        "gateFail": 0,
+        "ms": 249
+      },
+      "preflight/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 30
+      },
+      "preflight/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 8
+      },
+      "preflight/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 816,
+        "fresh": 512,
+        "gateFail": 0,
+        "ms": 14
+      },
+      "preflight-always/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 14896,
+        "fresh": 9216,
+        "gateFail": 0,
+        "ms": 229
+      },
+      "preflight-always/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 32
+      },
+      "preflight-always/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-always/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 848,
+        "fresh": 512,
+        "gateFail": 0,
+        "ms": 16
+      },
+      "preflight-gated/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 14812,
+        "fresh": 9216,
+        "gateFail": 0,
+        "ms": 220
+      },
+      "preflight-gated/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 35
+      },
+      "preflight-gated/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-gated/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 816,
+        "fresh": 512,
+        "gateFail": 0,
+        "ms": 13
+      },
+      "preflight-certified/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 15228,
+        "fresh": 9216,
+        "gateFail": 0,
+        "ms": 263
+      },
+      "preflight-certified/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 35
+      },
+      "preflight-certified/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight-certified/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 846,
+        "fresh": 512,
+        "gateFail": 0,
+        "ms": 15
+      }
+    }
+  },
+  {
+    "m": 128,
+    "by": {
+      "fixed8/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 44352,
+        "fresh": 36864,
+        "gateFail": 0,
+        "ms": 622
+      },
+      "fixed8/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "fixed8/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 400,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "fixed8/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 2464,
+        "fresh": 2048,
+        "gateFail": 0,
+        "ms": 37
+      },
+      "adaptive/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 42336,
+        "fresh": 36864,
+        "gateFail": 0,
+        "ms": 664
+      },
+      "adaptive/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 49
+      },
+      "adaptive/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 370,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 15
+      },
+      "adaptive/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 2352,
+        "fresh": 2048,
+        "gateFail": 0,
+        "ms": 35
+      },
+      "preflight/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 42336,
+        "fresh": 36864,
+        "gateFail": 0,
+        "ms": 593
+      },
+      "preflight/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 32
+      },
+      "preflight/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 9
+      },
+      "preflight/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 2352,
+        "fresh": 2048,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "preflight-always/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 42544,
+        "fresh": 36864,
+        "gateFail": 0,
+        "ms": 569
+      },
+      "preflight-always/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 33
+      },
+      "preflight-always/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 10
+      },
+      "preflight-always/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 2384,
+        "fresh": 2048,
+        "gateFail": 0,
+        "ms": 33
+      },
+      "preflight-gated/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 42460,
+        "fresh": 36864,
+        "gateFail": 0,
+        "ms": 569
+      },
+      "preflight-gated/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "preflight-gated/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 8
+      },
+      "preflight-gated/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 2352,
+        "fresh": 2048,
+        "gateFail": 0,
+        "ms": 33
+      },
+      "preflight-certified/sparse": {
+        "n": 288,
+        "exact": 288,
+        "false": 0,
+        "queries": 42876,
+        "fresh": 36864,
+        "gateFail": 0,
+        "ms": 600
+      },
+      "preflight-certified/alias": {
+        "n": 32,
+        "exact": 0,
+        "false": 0,
+        "queries": 832,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 34
+      },
+      "preflight-certified/outside": {
+        "n": 16,
+        "exact": 0,
+        "false": 0,
+        "queries": 374,
+        "fresh": 0,
+        "gateFail": 0,
+        "ms": 8
+      },
+      "preflight-certified/spike": {
+        "n": 16,
+        "exact": 0,
+        "false": 16,
+        "queries": 2382,
+        "fresh": 2048,
+        "gateFail": 0,
+        "ms": 38
+      }
+    }
+  }
+]
