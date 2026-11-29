@@ -1,0 +1,553 @@
+{
+ "IM-H.v2": {
+  "certificate_fixed_c": {
+   "ADD": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 8,
+      "worst_output_margin": 1.5592180490493774,
+      "worst_projection_ratio": 1.002685308456421
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 8,
+      "worst_output_margin": 1.5411794185638428,
+      "worst_projection_ratio": 1.003507137298584
+     }
+    }
+   },
+   "SUB": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 6,
+      "worst_output_margin": 1.670922040939331,
+      "worst_projection_ratio": 1.0184251070022583
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 5,
+      "worst_output_margin": 0.9538176655769348,
+      "worst_projection_ratio": 1.2745146751403809
+     }
+    }
+   },
+   "CMP": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 5,
+      "worst_output_margin": 5.837862491607666,
+      "worst_projection_ratio": 1.0412323474884033
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 5,
+      "worst_output_margin": 3.3705248832702637,
+      "worst_projection_ratio": 1.0405882596969604
+     }
+    }
+   },
+   "SEL": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 5,
+      "worst_output_margin": 5.475836277008057,
+      "worst_projection_ratio": 1.0018669366836548
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 4,
+      "worst_output_margin": 7.531442642211914,
+      "worst_projection_ratio": 1.0041203498840332
+     }
+    }
+   }
+  },
+  "certified": true,
+  "qualification": {
+   "ADD|exh4": [
+    256,
+    256
+   ],
+   "SUB|exh4": [
+    256,
+    256
+   ],
+   "NEG|exh4": [
+    256,
+    256
+   ],
+   "ABS|exh4": [
+    256,
+    256
+   ],
+   "ABSDIFF|exh4": [
+    256,
+    256
+   ],
+   "LT|exh4": [
+    256,
+    256
+   ],
+   "EQ|exh4": [
+    256,
+    256
+   ],
+   "GT|exh4": [
+    256,
+    256
+   ],
+   "MIN|exh4": [
+    256,
+    256
+   ],
+   "MAX|exh4": [
+    256,
+    256
+   ],
+   "SEL|exh4": [
+    256,
+    256
+   ],
+   "MUL|exh4": [
+    256,
+    256
+   ],
+   "DIVQ|exh4": [
+    256,
+    256
+   ],
+   "DIVR|exh4": [
+    256,
+    256
+   ],
+   "EXACTDIV|exh4": [
+    256,
+    256
+   ],
+   "MOD|exh4": [
+    256,
+    256
+   ],
+   "MODADD|exh4": [
+    1792,
+    1792
+   ],
+   "MODMUL|exh4": [
+    1792,
+    1792
+   ],
+   "ADD|exh8": [
+    65536,
+    65536
+   ],
+   "SUB|exh8": [
+    65536,
+    65536
+   ],
+   "NEG|exh8": [
+    65536,
+    65536
+   ],
+   "ABS|exh8": [
+    65536,
+    65536
+   ],
+   "ABSDIFF|exh8": [
+    65536,
+    65536
+   ],
+   "LT|exh8": [
+    65536,
+    65536
+   ],
+   "EQ|exh8": [
+    65536,
+    65536
+   ],
+   "GT|exh8": [
+    65536,
+    65536
+   ],
+   "MIN|exh8": [
+    65536,
+    65536
+   ],
+   "MAX|exh8": [
+    65536,
+    65536
+   ],
+   "SEL|exh8": [
+    65536,
+    65536
+   ],
+   "MUL|exh8": [
+    65536,
+    65536
+   ],
+   "DIVQ|exh8": [
+    65536,
+    65536
+   ],
+   "DIVR|exh8": [
+    65536,
+    65536
+   ],
+   "EXACTDIV|exh8": [
+    65536,
+    65536
+   ],
+   "MOD|exh8": [
+    65536,
+    65536
+   ],
+   "MODADD|exh8": [
+    65536,
+    65536
+   ],
+   "MODMUL|exh8": [
+    65536,
+    65536
+   ],
+   "ADD|16": [
+    256,
+    256
+   ],
+   "SUB|16": [
+    256,
+    256
+   ],
+   "NEG|16": [
+    256,
+    256
+   ],
+   "ABS|16": [
+    256,
+    256
+   ],
+   "ABSDIFF|16": [
+    256,
+    256
+   ],
+   "LT|16": [
+    256,
+    256
+   ],
+   "EQ|16": [
+    256,
+    256
+   ],
+   "GT|16": [
+    256,
+    256
+   ],
+   "MIN|16": [
+    256,
+    256
+   ],
+   "MAX|16": [
+    256,
+    256
+   ],
+   "SEL|16": [
+    256,
+    256
+   ],
+   "MUL|16": [
+    256,
+    256
+   ],
+   "DIVQ|16": [
+    256,
+    256
+   ],
+   "DIVR|16": [
+    256,
+    256
+   ],
+   "EXACTDIV|16": [
+    256,
+    256
+   ],
+   "MOD|16": [
+    256,
+    256
+   ],
+   "MODADD|16": [
+    256,
+    256
+   ],
+   "MODMUL|16": [
+    256,
+    256
+   ],
+   "ADD|64": [
+    256,
+    256
+   ],
+   "SUB|64": [
+    256,
+    256
+   ],
+   "NEG|64": [
+    256,
+    256
+   ],
+   "ABS|64": [
+    256,
+    256
+   ],
+   "ABSDIFF|64": [
+    256,
+    256
+   ],
+   "LT|64": [
+    256,
+    256
+   ],
+   "EQ|64": [
+    256,
+    256
+   ],
+   "GT|64": [
+    256,
+    256
+   ],
+   "MIN|64": [
+    256,
+    256
+   ],
+   "MAX|64": [
+    256,
+    256
+   ],
+   "SEL|64": [
+    256,
+    256
+   ],
+   "MUL|64": [
+    256,
+    256
+   ],
+   "DIVQ|64": [
+    256,
+    256
+   ],
+   "DIVR|64": [
+    256,
+    256
+   ],
+   "EXACTDIV|64": [
+    256,
+    256
+   ],
+   "MOD|64": [
+    256,
+    256
+   ],
+   "MODADD|64": [
+    256,
+    256
+   ],
+   "MODMUL|64": [
+    256,
+    256
+   ],
+   "ADD|256": [
+    256,
+    256
+   ],
+   "SUB|256": [
+    256,
+    256
+   ],
+   "NEG|256": [
+    256,
+    256
+   ],
+   "ABS|256": [
+    256,
+    256
+   ],
+   "ABSDIFF|256": [
+    256,
+    256
+   ],
+   "LT|256": [
+    256,
+    256
+   ],
+   "EQ|256": [
+    256,
+    256
+   ],
+   "GT|256": [
+    256,
+    256
+   ],
+   "MIN|256": [
+    256,
+    256
+   ],
+   "MAX|256": [
+    256,
+    256
+   ],
+   "SEL|256": [
+    256,
+    256
+   ],
+   "MUL|256": [
+    256,
+    256
+   ],
+   "DIVQ|256": [
+    256,
+    256
+   ],
+   "DIVR|256": [
+    256,
+    256
+   ],
+   "EXACTDIV|256": [
+    256,
+    256
+   ],
+   "MOD|256": [
+    256,
+    256
+   ],
+   "MODADD|256": [
+    256,
+    256
+   ],
+   "MODMUL|256": [
+    256,
+    256
+   ],
+   "ADD|1024": [
+    256,
+    256
+   ],
+   "SUB|1024": [
+    256,
+    256
+   ],
+   "LT|1024": [
+    256,
+    256
+   ],
+   "EQ|1024": [
+    256,
+    256
+   ],
+   "GT|1024": [
+    256,
+    256
+   ],
+   "SEL|1024": [
+    256,
+    256
+   ],
+   "_qualified": true,
+   "_seconds": 444.67585468292236
+  },
+  "qual_seconds": 444.67587971687317
+ },
+ "IM-T.v3": {
+  "certificate_fixed_c": {
+   "ADD": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 6,
+      "worst_output_margin": 11.34184455871582,
+      "worst_projection_ratio": 1.0285263061523438
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 5,
+      "worst_output_margin": 10.725630760192871,
+      "worst_projection_ratio": 1.026123285293579
+     }
+    }
+   },
+   "SUB": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 6,
+      "worst_output_margin": 11.797876358032227,
+      "worst_projection_ratio": 1.0377696752548218
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 7,
+      "worst_output_margin": 11.496720314025879,
+      "worst_projection_ratio": 1.1529386043548584
+     }
+    }
+   },
+   "CMP": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 6,
+      "worst_output_margin": 10.35926342010498,
+      "worst_projection_ratio": 1.1161736249923706
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 7,
+      "worst_output_margin": 10.155814170837402,
+      "worst_projection_ratio": 1.1174514293670654
+     }
+    }
+   },
+   "SEL": {
+    "certified": true,
+    "by_c": {
+     "0": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 2,
+      "worst_output_margin": 11.381453514099121,
+      "worst_projection_ratio": 1.316274642944336
+     },
+     "1": {
+      "certified": true,
+      "reason": "",
+      "reachable_pairs": 4,
+      "worst_output_margin": 11.622633934020996,
+      "worst_projection_ratio": 1.2767910957336426
+     }
+    }
+   }
+  },
+  "certified": true
+ }
+}

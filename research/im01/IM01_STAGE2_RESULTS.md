@@ -47,8 +47,8 @@ Earlier versions are unchanged.
    9 stored points made its arithmetic cell provably correct for numbers of any length. The resulting model (IM-T v3)
    passed the full examination with no training.
 2. **The hybrid model's failure was mostly in our proof, not in the network.** IM-H v2 had appeared to fail, but the
-   proof was checking inputs the machine never produces. Corrected, the certificate proves it exact. It also had a
-   [PENDING: IM-H v2 qualification outcome] on the full examination.
+   proof was checking inputs the machine never produces. Corrected, the certificate proves it exact. It then **passed the full examination**, which closes the long-length errors the hybrid had in
+   Stage 1.
 3. **The procedures now live inside the model.** All 18 operations (add through modular multiplication) are now
    programs inside the model: 162 instructions, 5,346 bits. They run on the cell, and the programmed and trained
    models pass the full examination this way. The mathematical-procedure share of the programmed model fell from 98% to
@@ -81,7 +81,7 @@ Earlier versions are unchanged.
 | cell | 915 bits (4-bit integers) | 52,416 bits (fp32), 1,638 parameters | 11,936 bits, 373 parameters, plus a parameter-free core |
 | codebook | none | 9 × 2 fp32 = 576 bits | 9 × 3 = 864 bits |
 | all-length certificate | E (exact closure) | E (product automaton) under both the original and the corrected alphabet | **E under the corrected constant-c alphabet (2A-C)**; fails under the original over-broad alphabet |
-| Level-1 qual (18 ops) | v1 (microcode) and **v2 (ROM)**: exact | v2 (microcode), **v3** (microcode + projection) and **v4 (ROM)**: exact | v1 failed; **v2: [PENDING]** |
+| Level-1 qual (18 ops) | v1 (microcode) and **v2 (ROM)**: exact | v2 (microcode), **v3** (microcode + projection) and **v4 (ROM)**: exact | v1 failed; **v2: qualified, all 18 ops × every cell exact (2A-C)** |
 | Level-2 qual (expressions) | **v3: exact, 0 / 7,680 failures** | **v5: [PENDING]** | not attempted, because IM-H has no ROM version yet |
 
 **Lineage rules.**
@@ -146,7 +146,7 @@ holds only for the right input language.
 | **IM-H v2** | E | **E** | E | E | 0.95 (SUB, c = 1) | **1.003** |
 | IM-T v3 (re-check) | E | E | E | E | 10.2 | 1.026 |
 
-**IM-H v2 qualification** (its first and only use of the qual panel): **[PENDING]**.
+**IM-H v2 qualification** (its first and only use of the qual panel): **qualified, with all 18 operations × every cell exact.** This closes the Stage-1c long-length errors (for example 184/256 at 256-bit MUL).
 
 **Lesson for auditors.** An exact certificate is exact *relative to an input language*. Our first certificate
 over-approximated that language and reported a counterexample that cannot occur. We caught it only because the repair
@@ -372,10 +372,10 @@ first).
 | # | prediction | outcome |
 |---|---|---|
 | 2A-P1 | IM-T and IM-H both certify E | IM-T yes. IM-H **no** under the original alphabet; **yes** under the corrected alphabet (2A-C) |
-| 2A-P2 | both qualify | IM-T **yes**; IM-H [PENDING] |
+| 2A-P2 | both qualify | IM-T **yes**; IM-H **yes**, after the 2A-C correction |
 | 2A-P3 | codebook ≤ 8 codes | **no**: 9, because the initial state is its own code |
 | 2A-R | repair certifies within 8 rounds | **no**: premise flawed (see 2A-C) |
-| 2A-C | IM-H v2 certifies under constant c, then qualifies | certifies: **yes**. Qualifies: [PENDING] |
+| 2A-C | IM-H v2 certifies under constant c, then qualifies | **yes**, both |
 | 2C-P1 | 18 ops qualify through the ROM | **yes**, for IM-P v2 and IM-T v4 |
 | 2C-P2 | ROM ≤ 5,000 bits | **no**: 5,346 |
 | 2C-P3 | mathematical-procedure share ≤ 60% | **yes**: 11.2% |
@@ -433,7 +433,7 @@ first).
 
 ## 12. Next (Stage 3, to be registered)
 
-1. **IM-H ROM version.** If IM-H v2 qualifies, run Level-1 and Level-2 through the ROM, as IM-H v3.
+1. **IM-H ROM version.** IM-H v2 qualified, so run Level-1 and Level-2 through the ROM, as IM-H v3.
 2. **Robustness certificate.** Use ε-boxes around the codes for the projected models.
 3. **Learned strategy generation.** Turn the constructors (b, c) into a learned proposal distribution, trained on
    construction traces. Construction itself stays verified by neural execution.
