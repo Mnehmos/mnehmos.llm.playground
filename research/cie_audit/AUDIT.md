@@ -354,7 +354,7 @@ is "an unchanged external optimiser applied repeatedly", which P12 itself exclud
     - learned predictors fitted on trained networks, which transfer poorly to the other types.
   - **Confounds:**
     - the relative step size is unmatched in its functional effect across types;
-    - no action improved a programmed or hybrid network.
+    - the registered consequence is capped at zero headroom for all P/H learners (doc 64 §64.8), so P/H were scored only on damage.
   - **Not yet met:** a predictor cheaper than executing the action. R6 remains gated.
   - **Proposed next:** R2b, with functional step calibration, a second-order predictor and the further action
     families (doc 64 §64.6).

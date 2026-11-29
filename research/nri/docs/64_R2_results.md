@@ -17,6 +17,22 @@ execution.
 - No population claim is made.
 - No network type is claimed to be superior. Each result is a property of these networks under this action family.
 
+> **Correction (§64.8, added after doc 64 was first committed).** The registered consequence has a **structural
+> ceiling**, which I missed in the design (doc 63) and in the first write-up.
+>
+> - **Why it is capped.** o2 (add-one) asks the **same output head** to produce F + 1 on the same prompts that o1 asks
+>   to produce F. Each prompt can be correct under at most one map, so acc_old + acc_new ≤ 1. This holds in all
+>   1,152 records. Under o1, J = acc_old ≤ 1.
+> - **Who is affected.** Every learner already at exam accuracy 1.000 has **zero headroom**, so ΔJ ≤ 0 is forced.
+>   That covers all P, all H and T `mass_only` 307/311: 10 of 24 learners.
+> - **Consequences.**
+>   - "No action improved a P or H network" is an artefact of the design, not a finding about those networks.
+>   - The P/H/T comparison mixes learners that can only be damaged with learners that can also gain.
+>   - The anti-alignment of loss-based predictors under o2 is implied by the contradictory objective itself.
+> - **What survives.** Statements about predicting *damage magnitude*, Taylor validity on the loss, and learned
+>   predictors' transfer are unaffected. Universal-02 (doc 65) uses a separate output interface for the new map, so
+>   preservation and acquisition are not logically exclusive.
+
 ## 64.1 Construction validation (§63.6): all checks passed
 
 - **P:** all 4 learners are exact on all 9,126 prompts.
@@ -227,7 +243,7 @@ medians.
 **Not established:**
 - That programmed or hybrid networks are *more predictable*. The P > T gap is confounded with unequal functional
   step size and T's floor in consolidation, and it reverses for acquisition at r = 0.1.
-- That any action *improves* P or H networks under this action family. None did.
+- That any action *improves* P or H networks under this action family. None did, but none could (§64.8): their ΔJ is capped at 0.
 - That p3 is affordable: it is an executed rollout per candidate, which costs as much as taking the action on a second
   panel.
 - Any population claim, or any claim about recurrent, self-modifying or procedural learners. Those were omitted; see
@@ -255,3 +271,43 @@ Recommended next registration (R2b):
   them changes the P p3 median from 0.97 to 0.94.
 - **Exploratory status.** §64.5 is post hoc and exploratory. It was computed after the registered results were seen,
   and is labelled as such wherever it is cited.
+
+## 64.8 Correction: the consequence is capped by construction
+
+This error was found while designing Universal-02, after doc 64 had been committed. No result value changes; what
+changes is the interpretation.
+
+**Why the outcome is capped.**
+- Under o2, a developmental action trains the original output head toward (F + 1) mod 13 on prompts whose original
+  target is F. A prediction cannot equal both, so for every prompt [correct_old] + [correct_new] ≤ 1.
+- Therefore J_o2 = acc_old + acc_new ≤ 1, and J_o1 = acc_old ≤ 1. The headroom is 1 − J_base.
+
+Verified in `runs/r2/actions/*.json`: across 1,152 action records there are 0 violations of acc_old + acc_new ≤ 1.
+
+| learners | headroom under o2 at baseline |
+|---|---|
+| P_C, P_C_R1, P_L, P_L_R1, H_6301–6304, T_mass_only_307, T_mass_only_311 | **0.000** (ΔJ ≤ 0 forced) |
+| HT_6301–6304 | 0.004–0.088 |
+| other T | 0.019–0.375 |
+
+**Consequences for §64.2–§64.6.**
+1. "No action improved a P or H network" (§64.4, §64.6) is **forced by the design**, not observed behaviour. It is
+   withdrawn as a finding.
+2. **For zero-headroom learners, p3's transfer ρ measures how well it ranks damage.** Damage is panel-general, so
+   transfer is expected to be high. The P/H versus T comparison (prediction 2) therefore compares damage ranking with a
+   mixture of damage and gain ranking. This is a **second confound**, in addition to the functional step size
+   (§64.5). Prediction 2's "clear" verdict stands numerically, but it carries no information about whether
+   construction type affects predictability.
+3. **The anti-alignment of loss-based predictors with ΔJ under o2 (§64.4) follows from the contradictory objective.**
+   Reducing add-one loss on the shared head necessarily removes old-task correctness. The warning about loss-based
+   scoring of developmental actions holds only when the new objective conflicts with the old one, which this design
+   imposed. It is narrowed accordingly.
+4. **Unaffected:**
+   - the Taylor results (they concern loss changes, not capped accuracies);
+   - the learned-predictor transfer asymmetry;
+   - the per-cell sensitivity readings about functional step size;
+   - the H → T release finding (§64.1).
+
+**Design lesson (applied in doc 65).** A developmental task that is meant to test preservation together with
+plasticity needs an output interface, or a task cue, under which old and new targets are **jointly satisfiable**.
+Otherwise preservation and acquisition are zero-sum by construction, and no supervisor can achieve both.

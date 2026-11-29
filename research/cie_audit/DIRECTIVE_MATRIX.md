@@ -37,7 +37,7 @@ This matrix records the current coverage, and the omissions and their reasons. I
 | acquisition economics | ✓ (Gap 01, replayed) | ✓ (VIII costs) | ✓ (VIII) | — | — | Gap 01 is procedural/sparse-pursuit, not a neural learner. |
 | **consequence prediction** | S15 (T, replayed) | **R2** | **R2** | **R2** (released H) | **R2:** programmed, trained and hybrid predictors | **Done (doc 64).** p3 transfers in all types; Taylor fails outside T acquisition; learned predictors fitted on T transfer poorly; type ordering confounded. |
 | learned / programmed / hybrid optimisation | partial (Gap 01 B: missing) | — | — | — | **R2 predictors** | The Gap 01 B archives (frozen learned controllers) are not uploaded. |
-| autonomous / recursive improvement | — | — | — | — | — | Gated on R2 (audit §7). R2 criterion met only by an executed rollout (p3), not by any cheaper predictor; no action improved P or H networks. Not attempted. |
+| autonomous / recursive improvement | — | — | — | — | — | Gated on R2 (audit §7). R2 criterion met only by an executed rollout (p3), not by any cheaper predictor; the R2 outcome is capped for P/H (doc 64 §64.8). Not attempted. |
 
 **Categories omitted from R2, with reasons.**
 - **Recurrent native networks:** no matched-task recurrent learner exists locally (S02/S03 and B08–B12 archives are

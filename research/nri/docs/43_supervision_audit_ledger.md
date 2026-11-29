@@ -191,6 +191,7 @@ were seen, and that every post-hoc change is labelled.
 | 79 | R2 (doc 63) executed as registered; §63.9 pre-execution correction of prediction 1 (degenerate as written) | A | pre | — | doc 63 §63.9 |
 | 80 | R2 predictions: 1 (Taylor within-panel ≥ 0.9) **not supported** in P/H/HT, T only on p2; 2 P > T supported and clear, "H/HT in between" not supported; 3 supported; 4 supported; 5 **not supported** (T's o1 is a floor effect) | A | post | reported | doc 64 §64.3 |
 | 81 | Post hoc (not registered): matched relative step is unmatched functionally across types; P > T reverses for acquisition at r = 0.1 (clear); pooled Taylor ρ for T inflated by pooling objectives; `rho()` scores constant inputs as 0 | A | post | labelled exploratory | doc 64 §64.5, §64.7 |
+| 82 | R2 design error found after doc 64: o2 shares the output head with o1, so acc_old + acc_new ≤ 1 (0 violations in 1,152 records); 10/24 learners have zero headroom and ΔJ ≤ 0 is forced. "No action improved P/H" withdrawn; prediction 2 additionally confounded; loss anti-alignment narrowed to conflicting objectives | A | post | corrected in place, original text kept | doc 64 §64.8 |
 
 ## Ledger after Phase VIII
 
