@@ -1,0 +1,1 @@
+Compare cold backward with singleton preimage basis, eager and lazy, on actual B20 48 and B19 96 targets. Four alternating repetitions, exact candidate equality, charge initialization, count primitive evaluations and OR operations, typed array bytes. No blind generalization claim.
