@@ -64,3 +64,6 @@ The full standalone package is 137,565 bytes of file payload before ZIP compress
 ## Open qualification
 
 Reliable native unseen generalization across seeds; autonomous representation/decomposition discovery; calibration and cost-aware intervention control; discovery outside supplied families; actual Lean kernel qualification; independent external reproductions. See [roadmap](ROADMAP.md).
+
+
+- **CIE-M01 v2 (branch evidence, Phase 0 partial):** [official generator recovery and local execution blockers](cie/m01_math_frontier/v2/RESULTS.md). Pinned upstream source vendored; no model qualification or frontier claimed. Supersedes but does not alter draft #155.
