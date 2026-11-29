@@ -97,5 +97,17 @@ for seed in [int(x) for x in sys.argv[1:]]:
         if it % 100 == 0:
             curve.append([it, float(r.mean())]); print(seed, it, f"{float(r.mean()):.3f}", f"{time.time()-t0:.0f}s", flush=True)
     res[f"seed{seed}"] = dict(curve=curve, greedy_eval=evaluate(pol, seed), seconds=time.time() - t0)
+    torch.save(pol.state_dict(), OUT / f"stage2cl_policy_seed{seed}.pt")
+    trace = []                                             # greedy program on 4 instances at n=4 (actions as names)
+    with torch.no_grad():
+        a, b = [3, 5, 15, 9], [7, 2, 13, 0]; Rg = init_regs(a, b, 4); hdn = torch.zeros(4, 64); prev = torch.zeros(4, len(OPS) + 3 * NR)
+        alive = torch.ones(4, dtype=torch.bool)
+        for t in range(20):
+            lg, hdn = pol(torch.cat([observe(Rg), prev], 1), hdn); act = torch.stack([l.argmax(-1) for l in lg], 1)
+            trace.append([f"{OPS[int(x[0])]} R{int(x[1])},R{int(x[2])},R{int(x[3])}" if al else "-" for x, al in zip(act, alive)])
+            Rg = apply(Rg, act, alive); alive = alive & (act[:, 0] != OPS.index("HALT"))
+            prev = torch.cat([nn.functional.one_hot(act[:, 0], len(OPS))] + [nn.functional.one_hot(act[:, i], NR) for i in (1, 2, 3)], 1).float()
+            if not alive.any(): break
+    res[f"seed{seed}"]["greedy_trace_n4"] = dict(a=a, b=b, steps=trace, outputs=BN.from_bits(Rg[:, 2]))
     print(seed, res[f"seed{seed}"]["greedy_eval"], flush=True)
     OUT.mkdir(parents=True, exist_ok=True); (OUT / f"stage2cl_seed{seed}.json").write_text(json.dumps(res, indent=1))
