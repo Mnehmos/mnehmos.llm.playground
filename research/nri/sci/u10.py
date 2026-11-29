@@ -40,7 +40,8 @@ REFRESH = 25
 AGREE, EPS_KL = 0.995, 0.02
 ARMS = ["unres", "head", "expand", "reclaim", "replay", "prevent", "cproj_buf", "cproj_broad", "cproj_design",
         "cproj_active", "cproj_relax", "cproj_nogate"]
-ARMS_1B = ["distill_dom", "distill_dom_gate"]   # Stage 1b (doc 69 §69.7), registered after partial Stage 1 results
+ARMS_1B = ["distill_dom", "distill_dom_gate"]
+ARMS_FIX = ["reclaim_fixed"]   # correction of `reclaim` (doc 70 §70.7): native weights excluded from the optimizer   # Stage 1b (doc 69 §69.7), registered after partial Stage 1 results
 
 
 # ------------------------------------------------------------------ panels and observation sets
@@ -196,11 +197,18 @@ def run_one(job):
                 jac_refresh=0, proj=0, retract=0, obs_queries=0, commits=0, reverts=0, extra_params=P * m.d, sup_seconds=0.0)
     observed = set()
     # structure
-    if arm in ("head", "expand", "reclaim"):
+    if arm in ("head", "expand", "reclaim", "reclaim_fixed"):
         for p in m.parameters(): p.requires_grad_(False)
     dead = []
     if arm == "expand":
         dev.add_units(U2.N_NEW_UNITS, SEED); cost["extra_params"] += U2.N_NEW_UNITS * (2 * m.d + 1)
+    if arm == "reclaim_fixed":
+        # certified-dead native units (zero on the complete domain) stay dead and untouched; their slots are reused by a
+        # same-size block whose outputs are projected into null(W_U). Native weights are not in the optimizer at all.
+        with torch.no_grad():
+            h = m.resid_pre_mlp(tok, torch.zeros_like(tok)); z = F.relu(m.W_in(h))
+            dead = torch.nonzero(z.max(0).values == 0).flatten().tolist()
+        if dead: dev.add_units(len(dead), SEED)
     if arm == "reclaim":
         with torch.no_grad():
             h = m.resid_pre_mlp(tok, torch.zeros_like(tok)); z = F.relu(m.W_in(h))
@@ -408,7 +416,7 @@ if __name__ == "__main__":
             for n in ex.map(diagnose_one, LEARNERS): print("diag", n, flush=True)
     elif cmd == "run":
         only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
-        arms_ = ARMS_1B if "--stage1b" in sys.argv else ARMS
+        arms_ = ARMS_1B if "--stage1b" in sys.argv else ARMS_FIX if "--fix" in sys.argv else ARMS
         if "--seed" in sys.argv:   # Stage 1b-R seed replication: separate output directory, distill_dom only
             SEED = int(sys.argv[sys.argv.index("--seed") + 1]); OUT = OUT.parent / f"u10_seed{SEED}"; arms_ = ["distill_dom"]
         jobs = [(n, a) for a in arms_ for n in LEARNERS if only is None or a in only]
