@@ -89,3 +89,45 @@ def certify_product(cell):
         out[opn] = dict(certified=ok, reason=why, reachable_pairs=len(seen), reachable_codes=len(codes),
                         worst_output_margin=worst_logit, worst_projection_ratio=worst_gap)
     return out
+
+
+@torch.no_grad()
+def certify_product_fixed_c(cell):
+    """Addendum 2A-C: same product BFS as certify_product, but the cond bit c is CONSTANT along each tape (the machine's
+    real input language: c = 0 for ADD/SUB/CMP, a fixed per-instance bit for SEL). Run once for each c in {0, 1}.
+    Exact (necessary and sufficient) for constant-c tapes."""
+    out = {}
+    for opn in OPCODES:
+        R = REF[opn]; ohot = onehot(opn, 1); res = {}
+        for c in (0, 1):
+            def step(sv, a, b, f, l):
+                return cell.step(ohot, torch.tensor([float(a)]), torch.tensor([float(b)]), torch.tensor([float(c)]),
+                                 torch.tensor([float(f)]), torch.tensor([float(l)]), sv[None])
+            start = ((tuple(cell.init_state(1)[0].tolist()), R["init"]), 1)
+            seen = set(); frontier = [start]; ok = True; why = ""; worst = float("inf"); gap = float("inf")
+            while frontier and ok:
+                key = frontier.pop()
+                if key in seen: continue
+                seen.add(key); (code, rs), first = key; sv = torch.tensor(code)
+                for a in (0, 1):
+                    for b in (0, 1):
+                        for l in (0, 1):
+                            ns, o_ref, cls = ref_step(opn, rs, a, b, c, first, l)
+                            logit, cl, sn = step(sv, a, b, first, l)
+                            if opn in ("ADD", "SUB", "SEL"):
+                                worst = min(worst, float(logit[0]) * (1 if o_ref else -1))
+                                if (float(logit[0]) > 0) != bool(o_ref): ok, why = False, f"out {rs} a{a}b{b}c{c} f{first} l{l}"
+                            if opn == "CMP" and l:
+                                j = ["LT", "EQ", "GT"].index(cls)
+                                worst = min(worst, float(cl[0, j] - max(cl[0, i] for i in range(3) if i != j)))
+                                if int(cl[0].argmax()) != j: ok, why = False, f"cmp {rs} a{a}b{b}c{c} f{first}"
+                            if not l:
+                                frontier.append(((tuple(sn[0].tolist()), ns), 0))
+                                if hasattr(cell, "codebook"):
+                                    raw = cell.base.step(ohot, torch.tensor([float(a)]), torch.tensor([float(b)]), torch.tensor([float(c)]),
+                                                         torch.tensor([float(first)]), torch.tensor([float(l)]), sv[None])[2]
+                                    d = torch.cdist(raw, cell.codebook)[0].sort().values
+                                    gap = min(gap, float(d[1] / max(float(d[0]), 1e-12)))
+            res[c] = dict(certified=ok, reason=why, reachable_pairs=len(seen), worst_output_margin=worst, worst_projection_ratio=gap)
+        out[opn] = dict(certified=all(r["certified"] for r in res.values()), by_c=res)
+    return out
