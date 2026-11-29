@@ -1,0 +1,19 @@
+# CIE Supplemental-02 — Observation-driven adaptive computational interfaces
+
+Exploratory checkpoint, 2026-11-29. The full executable package (source, raw results, locally specified protocols, actual historical attention checkpoints and six continued endpoints) was produced separately in the research conversation. This PR records the result and limitations only; it is not a complete reproduction package.
+
+## Findings
+
+A persistent programmed two-coordinate core with fitted sparse readouts acquired 11/12 targets in each of nine adaptive lineage seeds (201–209 across three exploratory iterations). The solver received numerical labels, with a supplied bounded feature grammar. Constant-sequence observations recovered projection directions (2,-3), (-3,2), and (4,1). Two tasks reused incumbent features without adding descriptors. Median was not committed. All five original programmed outputs and acquired outputs retained zero measured drift.
+
+Final cached-screen seeds 207–209: adaptive 33/36 targets, unscreened progressive 33/36, full dictionary 31/36. Collision screening excluded 18/43 stage fits, reducing least-squares calls from 216 to 109 per lineage (including constant probes). Scalar materializations 529029 vs 456960. Mean process CPU 0.182s cached, 0.094s unscreened, 0.090s full dictionary. Earlier exhaustive screening required 1830671 materializations and 0.237s mean CPU. Initial random-pair screening excluded nothing. Cached and exhaustive screens agreed on all 36 tasks on the same final seeds. Screening did not reduce total acquisition cost here. Labels and observation costs matter; collisions are tolerance-based finite witnesses, not formal impossibility proofs.
+
+Each adaptive endpoint stored 14 top-level feature descriptors and 34 readout slots (including intercepts), plus an implicit scalar dependency. Sixteen outputs used 18 non-negligible readout coefficients. A transient bank of up to 173 candidates was enumerated; uncommitted candidates are not retired active neurons. The shared graph and scalar-cache execution were requalified across lengths 8,16,128,256; largest observed oracle error ~5.33e-15. Causal scalar-feature patch matched predicted readout effect. At length 256, median CPU across three seed medians was 2.41ms streamed vs 3.30ms naive for 512 sequences, with ~2.16MB traced peak allocations. Full token caching cost ~13.69MB. Sequence-level effective rank ~5–6. Dense compiled map allocated 240 coefficient slots; sparse storage and execution must be distinguished.
+
+## Historical neural continuation
+
+Actual Atto-inspired attention checkpoints 101/102, stage2 replay=True, and saved optimizer states restored; original files unchanged. Added 300 readout parameters to 1181 original parameters. Each arm continued 100 AdamW updates/task for 12 tasks. Frozen, unprotected, replay respectively: final length-8 new-task mean MAE 0.543,0.756,0.399; length-256 0.879,1.162,0.744; mean seed maximum original-output drift 0,1.449,0.322. Replay reduces interference but does not eliminate it. Frozen original outputs remain stable; earlier new readout rows can drift under shared optimizer weight decay. Programmed solver takes raw input coordinates and is not an autonomous neural reorganization. No cross-paradigm budget matching.
+
+## Next checkpoint
+
+Train and qualify a cost-sensitive supervisor to choose screening, fitting, additional queries or abstention on unfamiliar task families with expensive interventions. Charge all observations, search, execution, retention and verification. Compare programmed, learned and hybrid policies with matched budgets; include the complete universal ADS matrix and recurrent/self-modifying conditions. No claims of arbitrary procedure discovery, unrestricted plasticity, formal generalization, or RSI. Original NeuML weights not executed. This is an exploratory research checkpoint requiring independent replication.
