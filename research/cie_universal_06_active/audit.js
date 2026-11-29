@@ -1,0 +1,6 @@
+// Independent exhaustive 3x3 partial-table check of the actual preview code.
+function audit(graph){
+let cases=0,consistent=0,checks=0,errors=0;function bip(t){let e=Array.from({length:3},()=>[]);for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)for(let k=0;k<3;k++)if(t[i*3+k]>=0&&t[j*3+k]>=0&&t[i*3+k]!==t[j*3+k]){e[i].push(j);e[j].push(i);break}let c=[-1,-1,-1];for(let i=0;i<3;i++)if(c[i]<0){c[i]=0;let q=[i];while(q.length){let a=q.pop();for(let b of e[a]){if(c[b]===c[a])return false;if(c[b]<0){c[b]=1-c[a];q.push(b)}}}}return true}
+for(let n=0;n<3**9;n++){cases++;let z=n,t=[];for(let j=0;j<9;j++){t.push(z%3-1);z=Math.floor(z/3)}if(!bip(t))continue;consistent++;let c={traversals:0,edges:0,probes:0},g=graph(3,3,c);for(let j=0;j<9;j++)if(t[j]>=0&&!g.insert(Math.floor(j/3),j%3,t[j]))throw Error('insertion');for(let j=0;j<9;j++)if(t[j]<0)for(let y=0;y<2;y++){let q=t.slice();q[j]=y;checks++;if(g.preview(Math.floor(j/3),j%3,y)[0]===bip(q))errors++}}
+return {cases,consistent,checks,errors}}
+if(typeof module!=='undefined')module.exports={audit};
