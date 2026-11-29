@@ -1,0 +1,237 @@
+{
+ "model": "IM-H.v4",
+ "parent": "IM-H.v3.pt",
+ "rom_instructions": 339,
+ "rom_bits": 13221,
+ "bits_per_instruction": 39,
+ "heldout_exact": true,
+ "results": {
+  "F1|8": {
+   "correct": 320,
+   "n": 320,
+   "undefined_rows": 32,
+   "rejected_for_width": 0,
+   "depth_range": [
+    1,
+    3
+   ],
+   "instructions_per_expr": 387.0,
+   "cell_evals_per_row": 2421.73125,
+   "branch_passes_per_expr": 64.1,
+   "seconds": 3.5367090702056885,
+   "panel": "dev"
+  },
+  "F1|16": {
+   "correct": 320,
+   "n": 320,
+   "undefined_rows": 0,
+   "rejected_for_width": 0,
+   "depth_range": [
+    1,
+    3
+   ],
+   "instructions_per_expr": 248.1,
+   "cell_evals_per_row": 1624.15,
+   "branch_passes_per_expr": 40.8,
+   "seconds": 2.4009432792663574,
+   "panel": "dev"
+  },
+  "F1|32": {
+   "correct": 320,
+   "n": 320,
+   "undefined_rows": 0,
+   "rejected_for_width": 0,
+   "depth_range": [
+    1,
+    3
+   ],
+   "instructions_per_expr": 604.0,
+   "cell_evals_per_row": 7697.875,
+   "branch_passes_per_expr": 81.2,
+   "seconds": 9.34887146949768,
+   "panel": "dev"
+  },
+  "F2|8": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 142,
+   "rejected_for_width": 0,
+   "depth_range": [
+    4,
+    8
+   ],
+   "instructions_per_expr": 2033.55,
+   "cell_evals_per_row": 18740.859375,
+   "branch_passes_per_expr": 313.15,
+   "seconds": 48.62277841567993,
+   "panel": "qual"
+  },
+  "F2|16": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 135,
+   "rejected_for_width": 0,
+   "depth_range": [
+    4,
+    8
+   ],
+   "instructions_per_expr": 2085.8,
+   "cell_evals_per_row": 18446.55,
+   "branch_passes_per_expr": 329.6,
+   "seconds": 47.407445192337036,
+   "panel": "qual"
+  },
+  "F2|32": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 195,
+   "rejected_for_width": 1,
+   "depth_range": [
+    4,
+    8
+   ],
+   "instructions_per_expr": 3386.85,
+   "cell_evals_per_row": 60488.825,
+   "branch_passes_per_expr": 458.8,
+   "seconds": 150.4185492992401,
+   "panel": "qual"
+  },
+  "F3|8": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 0,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    7
+   ],
+   "instructions_per_expr": 4703.3,
+   "cell_evals_per_row": 74946.778125,
+   "branch_passes_per_expr": 611.45,
+   "seconds": 183.85298418998718,
+   "panel": "qual"
+  },
+  "F3|16": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 0,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    7
+   ],
+   "instructions_per_expr": 7490.75,
+   "cell_evals_per_row": 219475.409375,
+   "branch_passes_per_expr": 1001.15,
+   "seconds": 515.1715037822723,
+   "panel": "qual"
+  },
+  "F3|32": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 0,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    7
+   ],
+   "instructions_per_expr": 12502.4,
+   "cell_evals_per_row": 780203.040625,
+   "branch_passes_per_expr": 1718.05,
+   "seconds": 1798.094475030899,
+   "panel": "qual"
+  },
+  "F4|8": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 80,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    7
+   ],
+   "instructions_per_expr": 1464.65,
+   "cell_evals_per_row": 16703.209375,
+   "branch_passes_per_expr": 225.15,
+   "seconds": 43.538907289505005,
+   "panel": "qual"
+  },
+  "F4|16": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 64,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    6
+   ],
+   "instructions_per_expr": 1186.25,
+   "cell_evals_per_row": 10452.6375,
+   "branch_passes_per_expr": 185.4,
+   "seconds": 28.179694890975952,
+   "panel": "qual"
+  },
+  "F4|32": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 59,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    7
+   ],
+   "instructions_per_expr": 1777.4,
+   "cell_evals_per_row": 29123.35,
+   "branch_passes_per_expr": 254.4,
+   "seconds": 74.74076080322266,
+   "panel": "qual"
+  },
+  "F5|8": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 111,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    5
+   ],
+   "instructions_per_expr": 1295.5,
+   "cell_evals_per_row": 10378.346875,
+   "branch_passes_per_expr": 182.55,
+   "seconds": 27.545458555221558,
+   "panel": "qual"
+  },
+  "F5|16": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 115,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    5
+   ],
+   "instructions_per_expr": 1580.65,
+   "cell_evals_per_row": 21105.071875,
+   "branch_passes_per_expr": 220.55,
+   "seconds": 54.25248694419861,
+   "panel": "qual"
+  },
+  "F5|32": {
+   "correct": 640,
+   "n": 640,
+   "undefined_rows": 90,
+   "rejected_for_width": 0,
+   "depth_range": [
+    3,
+    5
+   ],
+   "instructions_per_expr": 1942.1,
+   "cell_evals_per_row": 29929.11875,
+   "branch_passes_per_expr": 260.7,
+   "seconds": 73.32649803161621,
+   "panel": "qual"
+  }
+ },
+ "failures": [],
+ "n_failures": 0
+}
