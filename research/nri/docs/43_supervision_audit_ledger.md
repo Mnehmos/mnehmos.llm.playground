@@ -196,6 +196,7 @@ were seen, and that every post-hoc change is labelled.
 | 84 | Universal-02 registered (doc 65) before outcomes; one validation-detail correction during the sweep (aux head, not type embedding, lacks moments), no outcome read | A | pre | corrected in place | doc 65 §65.7 |
 | 85 | Universal-02 predictions: 1 partial (destruction 18/18; acquisition fails T/P); 2 substance supported, threshold crossed in 4/8 cells; 3 partial (H 4/4, P 2/4, HT 1/4, T 0/6; generalisation clear); 4 not supported (probe too weak); 5 not supported; 6 refit yes / GPM no; 7 numerically yes but `gpm_supplied` = fixed protection; 8 schedule comparison degenerate at final state, post hoc time-averaged reported; detection not supported; 9 supported at ceiling; 10 supported | A | post | reported | doc 66 §66.3 |
 | 86 | Design errors found in analysis: refit schedules identical at final state by construction (learner never trains through maintained readout); one-hot LS probe below threshold at t = 0 on intact networks (invalid detection signal and upper reference) | A | post | reported, post hoc measures labelled | doc 66 §66.6 |
+| 87 | Universal-02 joint count misreported as 7 (static `expand` only); actual 10 = 7 static + 3 progressive (`expand_prog`: P_C, P_C_R1, H_6301). Stronger criterion (also new unseen ≥ 0.90): 3/384. Exact (real-arithmetic) vs float32 numerical preservation distinguished; bitwise logit identity not established | A | post | corrected in place, original text kept | doc 66 §66.7 |
 
 ## Ledger after Phase VIII
 

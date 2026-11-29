@@ -22,6 +22,12 @@ Universal-01's polynomial endpoints were unavailable (doc 65 §65.0) and are not
 All comparisons are descriptive, over 4–6 learners per type. No population claim is made, and no claim that any
 network type is superior.
 
+> **Correction (§66.7, added at the start of Universal-03; the original text below is kept).** The joint-success count
+> is **10 of 384 runs, not 7.** There were 7 static-expansion (`expand`) successes and 3 progressive-expansion
+> (`expand_prog`) successes (P_C, P_C_R1, H_6301), all recorded in `analysis.json`. Static and total counts are
+> separated in §66.7. Exact versus numerical preservation, and familiar versus unfamiliar acquisition, are separated
+> there too.
+
 ## 66.1 Central result
 
 > **Joint preservation and plasticity was achieved only by structural expansion, never by active supervision of a
@@ -306,3 +312,48 @@ So historical optimizer state is part of the learner's developmental condition. 
 - logit-target probes;
 - a learner that trains through the maintained readout, so that schedule matters;
 - the Universal-01 polynomial arm, once its 3.6 MB source archive is supplied.
+
+## 66.7 Corrections to the record (Universal-03 Part A)
+
+These corrections were recomputed from `runs/u2/analysis.json`. No run was re-executed and no value changed.
+
+**1. Joint-success count.** The original text says "7 of 384 runs met the joint criterion. All 7 were `expand`". That
+is wrong: 10 runs met it.
+
+| arm | joint successes | learners |
+|---|---|---|
+| static expansion (`expand`) | 7 | H_6301–6304, P_C, P_C_R1, HT_6303 |
+| progressive expansion (`expand_prog`) | **3** | P_C, P_C_R1, H_6301 |
+| **total expansion** | **10** | |
+| any other arm | 0 | |
+
+The §66.2 table shows the `expand_prog` cells correctly (P 2/4, H 1/4). Only the summary sentences miscounted. The
+qualitative conclusion stands: every joint success used structural expansion.
+
+**2. Familiar-input qualification versus unfamiliar-input acquisition.** The registered joint criterion requires
+new-task accuracy of at least 0.90 on **familiar** inputs only.
+
+| measure | runs |
+|---|---|
+| new familiar accuracy ≥ 0.90 | 108 / 384 |
+| new **unseen** accuracy ≥ 0.90 | **5** / 384 |
+| joint criterion **plus** new unseen ≥ 0.90 (stronger criterion) | **3** / 384: H_6301, H_6303, H_6304 (`expand`; 0.934, 0.932, 0.900) |
+
+The other 7 joint successes acquired G on familiar renderings but generalised it to unseen renderings at only
+0.73–0.88. **Unfamiliar-input acquisition is therefore largely unsolved** even where the joint criterion was met.
+Universal-03 registers the stronger criterion prospectively.
+
+**3. Exact mathematical versus finite-precision numerical preservation.**
+- **What is exact in real arithmetic.** For `head`, `head_ls`, `expand`, `expand_prog` and the P/H `gpm_supplied`
+  runs, old outputs are preserved exactly in real arithmetic. In the first two, the old parameters and computation are
+  untouched. In `expand`, the new units' outputs lie in null(W_U).
+- **What happens in float32.**
+  - The `expand` null-space projection is computed in float32 (`pinv`). The relative change in old logits is at most
+    9e-7 (validation, doc 65 §65.7), not zero.
+  - Sealed old accuracy equals baseline exactly on both panels in all 78 such runs.
+  - Per-prompt sealed predictions were not stored, so bitwise logit identity is **not established**. "Exact" in doc 66
+    means exact in real arithmetic, with argmax-preserving numerical behaviour observed on the sealed panels.
+- **Everywhere else** (refit, transport, replay, EWC, GPM) preservation is approximate by design.
+
+**4. R2 incompatible-output correction.** Doc 64 §64.8 is preserved unchanged. PR #61 independently confirms it: P/H
+networks with perfect old accuracy have zero headroom under a shared single output.
