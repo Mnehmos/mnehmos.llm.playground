@@ -390,3 +390,35 @@ fixed. This arm attempts that repair under the following rules.
 **Accounting.** Report the rounds used, the extra cell evaluations and the final codebook size.
 
 **Prediction.** Certification succeeds within 8 rounds, and IM-H v3 qualifies.
+
+## Addendum 2A-C: correction of the certificate's input language (registered before re-certification)
+
+**Finding that prompted this addendum.** The 2A-R run stopped in its first round, before any fine-tuning step. The
+first witness it extracted was SUB with A = 011, B = 111 and c = 0, given LSB first. On the real machine this tape
+produces the **correct** 3-bit result, −4.
+
+The cause: `certify_product` lets the cond bit c take a new value at **every step**. In real execution c is
+**constant per tape**:
+- c = 0 for ADD, SUB and CMP, which `Machine.run` passes as zeros;
+- a fixed per-instance bit for SEL.
+
+So the 2A certificate is sound, because it only checks a superset of real executions, but it is **not necessary**. A
+counterexample it reports may be unreachable. The IM-H v2 SUB failure may be such a case. Proposition 2's "if and only
+if" holds only for the input language actually used.
+
+**Correction.** `certify_product_fixed_c` runs the same breadth-first search over (code, reference state, first) once
+for each constant c ∈ {0, 1}, with c held fixed along each path. Proposition 2 then holds exactly for the machine's
+input language: tapes with constant c.
+
+**Applied to.**
+1. **IM-H v2**: if it certifies, its first and only qualification on the qual panel follows. It has never been
+   qualified, so it has never used the panel.
+2. **IM-T v3**: a re-check only. It is already certified under the stricter alphabet, so it must still certify.
+
+**Repair arm.** 2A-R resumes only if IM-H v2 still fails the corrected certificate. It would then use witnesses under
+the corrected alphabet.
+
+**Preserved.** The original 2A certificate records and the stopped 2A-R log stay as they are.
+
+**Prediction.** IM-H v2 certifies under the corrected language, because the reported counterexample is unreachable,
+and it then qualifies.
