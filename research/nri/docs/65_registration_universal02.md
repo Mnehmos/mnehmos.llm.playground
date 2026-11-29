@@ -238,7 +238,7 @@ Every 50 updates, the log records two kinds of quantity.
 - **Null-space protection:** with random new-unit outputs projected onto null(W_U), the relative change in old logits
   is ≤ 9e-7 (exactly 0 for P).
 - **Optimizer states:**
-  - T: 16 of 18 parameters have historical moments; the type embedding and the unused auxiliary head have none;
+  - T: 16 of 18 parameters have historical moments; the auxiliary role head (weight and bias) has none. *(Corrected during the sweep, with no outcome read: the first version said "the type embedding". The code is unaffected.)*
   - H: 5 (decoder only);
   - HT: 16.
 
