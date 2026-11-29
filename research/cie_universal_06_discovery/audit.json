@@ -1,0 +1,316 @@
+{
+  "origins": [
+    {
+      "id": "T307",
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "storage": {
+        "cold": {
+          "archive": 0,
+          "cache": 0
+        },
+        "knowledge": {
+          "archive": 10,
+          "cache": 0
+        },
+        "cache": {
+          "archive": 0,
+          "cache": 761
+        }
+      }
+    },
+    {
+      "id": "H6301",
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "storage": {
+        "cold": {
+          "archive": 0,
+          "cache": 0
+        },
+        "knowledge": {
+          "archive": 10,
+          "cache": 0
+        },
+        "cache": {
+          "archive": 0,
+          "cache": 740
+        }
+      }
+    },
+    {
+      "id": "P_C",
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "storage": {
+        "cold": {
+          "archive": 0,
+          "cache": 0
+        },
+        "knowledge": {
+          "archive": 10,
+          "cache": 0
+        },
+        "cache": {
+          "archive": 0,
+          "cache": 759
+        }
+      }
+    }
+  ],
+  "totals": {
+    "cold": {
+      "pairs": 22116,
+      "maskOps": 66348,
+      "proposalInserts": 77065,
+      "queryScans": 231395,
+      "filterComparisons": 16873,
+      "labelQueries": 211,
+      "verifyRows": 3840,
+      "verifyNodes": 19968,
+      "verifyCalls": 30,
+      "oracleCalls": 4051,
+      "archiveReads": 0
+    },
+    "knowledge": {
+      "pairs": 5811,
+      "maskOps": 17433,
+      "proposalInserts": 19960,
+      "queryScans": 42131,
+      "filterComparisons": 6894,
+      "labelQueries": 179,
+      "verifyRows": 3859,
+      "verifyNodes": 20053,
+      "verifyCalls": 33,
+      "oracleCalls": 4038,
+      "archiveReads": 135
+    },
+    "cache": {
+      "pairs": 5043,
+      "maskOps": 15129,
+      "proposalInserts": 25738,
+      "queryScans": 231395,
+      "filterComparisons": 16873,
+      "labelQueries": 211,
+      "verifyRows": 3840,
+      "verifyNodes": 19968,
+      "verifyCalls": 30,
+      "oracleCalls": 4051,
+      "archiveReads": 0
+    }
+  },
+  "stages": {
+    "cold": {
+      "1": {
+        "pairs": 144,
+        "maskOps": 432,
+        "proposalInserts": 711,
+        "queryScans": 5484,
+        "filterComparisons": 396,
+        "labelQueries": 42,
+        "verifyRows": 1152,
+        "verifyNodes": 3456,
+        "verifyCalls": 9,
+        "oracleCalls": 1194,
+        "archiveReads": 0
+      },
+      "2": {
+        "pairs": 1800,
+        "maskOps": 5400,
+        "proposalInserts": 6750,
+        "queryScans": 29057,
+        "filterComparisons": 2118,
+        "labelQueries": 60,
+        "verifyRows": 1152,
+        "verifyNodes": 5760,
+        "verifyCalls": 9,
+        "oracleCalls": 1212,
+        "archiveReads": 0
+      },
+      "3": {
+        "pairs": 15129,
+        "maskOps": 45387,
+        "proposalInserts": 52203,
+        "queryScans": 147400,
+        "filterComparisons": 10749,
+        "labelQueries": 82,
+        "verifyRows": 1152,
+        "verifyNodes": 8064,
+        "verifyCalls": 9,
+        "oracleCalls": 1234,
+        "archiveReads": 0
+      },
+      "alien": {
+        "pairs": 5043,
+        "maskOps": 15129,
+        "proposalInserts": 17401,
+        "queryScans": 49454,
+        "filterComparisons": 3610,
+        "labelQueries": 27,
+        "verifyRows": 384,
+        "verifyNodes": 2688,
+        "verifyCalls": 3,
+        "oracleCalls": 411,
+        "archiveReads": 0
+      }
+    },
+    "knowledge": {
+      "1": {
+        "pairs": 90,
+        "maskOps": 270,
+        "proposalInserts": 315,
+        "queryScans": 5484,
+        "filterComparisons": 396,
+        "labelQueries": 42,
+        "verifyRows": 1152,
+        "verifyNodes": 3456,
+        "verifyCalls": 9,
+        "oracleCalls": 1194,
+        "archiveReads": 9
+      },
+      "2": {
+        "pairs": 198,
+        "maskOps": 594,
+        "proposalInserts": 666,
+        "queryScans": 11567,
+        "filterComparisons": 842,
+        "labelQueries": 53,
+        "verifyRows": 1152,
+        "verifyNodes": 5760,
+        "verifyCalls": 9,
+        "oracleCalls": 1205,
+        "archiveReads": 36
+      },
+      "3": {
+        "pairs": 360,
+        "maskOps": 1080,
+        "proposalInserts": 1179,
+        "queryScans": 18741,
+        "filterComparisons": 1367,
+        "labelQueries": 59,
+        "verifyRows": 1152,
+        "verifyNodes": 8064,
+        "verifyCalls": 9,
+        "oracleCalls": 1211,
+        "archiveReads": 63
+      },
+      "alien": {
+        "pairs": 5163,
+        "maskOps": 15489,
+        "proposalInserts": 17800,
+        "queryScans": 6339,
+        "filterComparisons": 4289,
+        "labelQueries": 25,
+        "verifyRows": 403,
+        "verifyNodes": 2773,
+        "verifyCalls": 6,
+        "oracleCalls": 428,
+        "archiveReads": 27
+      }
+    },
+    "cache": {
+      "1": {
+        "pairs": 48,
+        "maskOps": 144,
+        "proposalInserts": 399,
+        "queryScans": 5484,
+        "filterComparisons": 396,
+        "labelQueries": 42,
+        "verifyRows": 1152,
+        "verifyNodes": 3456,
+        "verifyCalls": 9,
+        "oracleCalls": 1194,
+        "archiveReads": 0
+      },
+      "2": {
+        "pairs": 552,
+        "maskOps": 1656,
+        "proposalInserts": 2970,
+        "queryScans": 29057,
+        "filterComparisons": 2118,
+        "labelQueries": 60,
+        "verifyRows": 1152,
+        "verifyNodes": 5760,
+        "verifyCalls": 9,
+        "oracleCalls": 1212,
+        "archiveReads": 0
+      },
+      "3": {
+        "pairs": 4443,
+        "maskOps": 13329,
+        "proposalInserts": 20109,
+        "queryScans": 147400,
+        "filterComparisons": 10749,
+        "labelQueries": 82,
+        "verifyRows": 1152,
+        "verifyNodes": 8064,
+        "verifyCalls": 9,
+        "oracleCalls": 1234,
+        "archiveReads": 0
+      },
+      "alien": {
+        "pairs": 0,
+        "maskOps": 0,
+        "proposalInserts": 2260,
+        "queryScans": 49454,
+        "filterComparisons": 3610,
+        "labelQueries": 27,
+        "verifyRows": 384,
+        "verifyNodes": 2688,
+        "verifyCalls": 3,
+        "oracleCalls": 411,
+        "archiveReads": 0
+      }
+    }
+  },
+  "fullTruthFailures": [],
+  "panelFailures": 0,
+  "maskFailures": 0,
+  "checks": 11520,
+  "retainedProgramChecks": 3840,
+  "retainedProgramFailures": 0
+}
