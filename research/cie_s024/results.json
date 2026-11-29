@@ -1,0 +1,86 @@
+{
+  "local": {
+    "economic_grid_cases": 20736,
+    "ratio_not_necessary": 534,
+    "ratio_not_sufficient": 896,
+    "equal_cost_cases": 1728,
+    "selector_identity_cases": 115248,
+    "selector_regret_cases": 194481,
+    "stochastic_bound_cases": 625,
+    "detour_upper_bounds": [
+      3.3137084989847603,
+      3.182597878074528,
+      3.151724907429256,
+      3.1441183852459043,
+      3.142223629942457,
+      3.1417503691689666,
+      3.141632080703182
+    ],
+    "adamw": {
+      "version": "2.10.0+cpu",
+      "zero_grad_max_delta": 0.007689582446681165,
+      "none_grad_max_delta": 0,
+      "excluded_max_delta": 0
+    },
+    "elapsed_seconds": 1.4037373409998963
+  },
+  "archive": {
+    "sha256": "27d20c3bfa28f33f2169af97a3bc5bf95cc2c6dbcad9b36b28c73aca92dd414a",
+    "bytes": 533391,
+    "members_crc_checked": 344,
+    "run_rows": 306,
+    "base_rows": 270,
+    "ungated_diverged": [
+      17,
+      18
+    ],
+    "fixed_reclaim_zero_logit_diff": [
+      18,
+      18
+    ],
+    "old_reclaim_min_identity": 0.7581635117530823,
+    "old_reclaim_max_logit_diff": 26.64954948425293,
+    "hybrid_exact_prediction_by_seed": [
+      4,
+      3,
+      4
+    ],
+    "hybrid_exact_logits_by_seed": [
+      0,
+      0,
+      0
+    ],
+    "endpoint_exact_with_logged_intermediate_drift_by_seed": [
+      4,
+      3,
+      4
+    ],
+    "lineage_stages": 12,
+    "qualified_first_stage": 2,
+    "qualified_later_stages": 0,
+    "null_dimensions": [
+      51,
+      38,
+      25,
+      12
+    ],
+    "listed_checkpoint_paths": 12,
+    "archive_checkpoint_files": 0,
+    "selector_archived_summary": {
+      "median_regret": [
+        0.072621742884318,
+        0.03197776774565381
+      ],
+      "joint": [
+        6,
+        8
+      ],
+      "wall_seconds": [
+        1572.167016506195,
+        782.7916815280914
+      ],
+      "diagnosis_seconds": 79.78750801086426
+    }
+  },
+  "scope": "Local Python executed; archive decompressed and row metrics recomputed through connector JavaScript, Python archive reproducer syntax-checked but not run. Selector summary read from historical analysis, not rederived. No historical tensor replay or G5."
+}
