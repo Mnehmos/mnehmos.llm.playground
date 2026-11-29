@@ -1,0 +1,26 @@
+{
+ "model": "IM-T",
+ "version": 1,
+ "stage": "IM01 Stage 1",
+ "state_sha256": "02f5f94760326da4b8accbaee795fe4ad660cb84a6dbfe835d9a9f3383789928",
+ "cell_class": "TrainedCell",
+ "file_sha256": "02fc23ec179e0298c1cd8394b87af7da67a3567a73acdd4f6e61e596973fb719",
+ "selection": {
+  "rule": "smallest qualifying at >=1 seed (SEED-FRAGILE)",
+  "record": {
+   "kind": "T",
+   "cfg": [
+    16,
+    4
+   ],
+   "seed": 2,
+   "train": {
+    "steps": 4000,
+    "batch": 512,
+    "lr": 0.003,
+    "cell_evals": 8215040,
+    "seconds": 9.61764669418335
+   }
+  }
+ }
+}
