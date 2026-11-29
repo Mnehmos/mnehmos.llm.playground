@@ -1,0 +1,76 @@
+{
+ "args": {
+  "arm": "T",
+  "size": "0.1M",
+  "K": 8,
+  "seed": 0,
+  "lr": 0.00141,
+  "steps": 1585,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "runs/smoke_T_0.1M",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 3,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "T",
+  "d_model": 48,
+  "n_layer": 4,
+  "n_loop": 1,
+  "n_head": 2,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 117936,
+ "torch": "2.4.1+cu121",
+ "warmup": 47,
+ "steps_done": 1585,
+ "diverged": false,
+ "train_cpu_s": 170.1,
+ "train_wall_s": 170.6,
+ "eval_cpu_s": 7.3,
+ "examples_seen": 101440,
+ "tokens_seen": 7622943,
+ "final_ckpt": "/home/user/m01_ckpt/smoke_T_0.1M/final.pt",
+ "ckpt_manifest": [
+  {
+   "step": 1000,
+   "path": "/home/user/m01_ckpt/smoke_T_0.1M/step0001000.pt",
+   "sha256": "fbbfd3aff26d3b5c6b572cbf60eb2d719ab38def2f3281cead0400995983450c"
+  },
+  {
+   "step": 1300,
+   "path": "/home/user/m01_ckpt/smoke_T_0.1M/step0001300.pt",
+   "sha256": "533860f9134a59d9267cad7b040ea1b2279807c3bb32dcc7043e8a8a506b8ea1"
+  },
+  {
+   "step": 1400,
+   "path": "/home/user/m01_ckpt/smoke_T_0.1M/step0001400.pt",
+   "sha256": "a291369c9ab57894d7a22c023c85bac1a843417f109517d618cf9f7aadaac8c5"
+  },
+  {
+   "step": 1500,
+   "path": "/home/user/m01_ckpt/smoke_T_0.1M/step0001500.pt",
+   "sha256": "70503191a2478739b24354534d10f72689143ba5f21d624139d847178002c02a"
+  },
+  {
+   "step": 1585,
+   "path": "/home/user/m01_ckpt/smoke_T_0.1M/step0001585.pt",
+   "sha256": "f919c75d4b64c1f507e031bbc49c95d6253ed391ac763f16eef1ece3088200a6"
+  },
+  {
+   "step": 1585,
+   "path": "/home/user/m01_ckpt/smoke_T_0.1M/final.pt",
+   "sha256": "82af7a8be5a0cd209c3b39432bf87eb25b345f1276175df8d14b5698c1af7068"
+  }
+ ]
+}

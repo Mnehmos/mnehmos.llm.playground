@@ -19,7 +19,14 @@
   "L+D|2M|K4": 33.04,
   "L+D|8M|K4": 6.97
  },
- "selected": {},
+ "selected": {
+  "lr_ref": {
+   "T": 0.003,
+   "L": 0.001
+  },
+  "K": 4,
+  "grid_rule": "max interp items 0-199; ties smaller lr then K=8"
+ },
  "phases": {
   "grid": {
    "cpu_s": 900,

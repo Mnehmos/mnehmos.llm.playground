@@ -1,7 +1,7 @@
 """Registered selection rules (interpolation only).
 
-  python select.py grid  -> writes selected.lr_ref / selected.K into registered_plan.json
-  python select.py p3    -> writes Phase 3 jobs into registered_plan.json
+  python selection.py grid  -> writes selected.lr_ref / selected.K into registered_plan.json
+  python selection.py p3    -> writes Phase 3 jobs into registered_plan.json
 
 Neither rule ever reads an extrapolation score.
 """

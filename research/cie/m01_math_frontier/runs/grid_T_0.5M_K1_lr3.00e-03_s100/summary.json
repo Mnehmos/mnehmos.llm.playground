@@ -1,0 +1,86 @@
+{
+ "args": {
+  "arm": "T",
+  "size": "0.5M",
+  "K": 1,
+  "seed": 100,
+  "lr": 0.003,
+  "steps": 3269,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/grid_T_0.5M_K1_lr3.00e-03_s100",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 10,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "T",
+  "d_model": 96,
+  "n_layer": 4,
+  "n_loop": 1,
+  "n_head": 3,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 457056,
+ "torch": "2.4.1+cu121",
+ "warmup": 98,
+ "steps_done": 3269,
+ "diverged": false,
+ "train_cpu_s": 833.1,
+ "train_wall_s": 835.2,
+ "eval_cpu_s": 30.8,
+ "examples_seen": 209216,
+ "tokens_seen": 15729760,
+ "final_ckpt": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/final.pt",
+ "ckpt_manifest": [
+  {
+   "step": 1000,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0001000.pt",
+   "sha256": "a278eef2a4dc0db8597b1872892cf9610330c67e4d45f7b022d98b588c36a57c"
+  },
+  {
+   "step": 2000,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0002000.pt",
+   "sha256": "1dd529ae3e92bdb829766d3e8a1d8a5cf676b57794a813d352204bd9046319e1"
+  },
+  {
+   "step": 2900,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0002900.pt",
+   "sha256": "cee3466046faab686970d6a5f58ac86788febe10e04a2a77073b65d5439a2936"
+  },
+  {
+   "step": 3000,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0003000.pt",
+   "sha256": "354ff753944a07cd3e9610e16c0ff8d4ac20b62a277d81f6e9b94cb0ffc22d4e"
+  },
+  {
+   "step": 3100,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0003100.pt",
+   "sha256": "1b05c70425a07cfccea3e19f63a4b3c9731166a0b9b01c31869aa768b9b051b7"
+  },
+  {
+   "step": 3200,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0003200.pt",
+   "sha256": "b2e527b379bdc0ce6cfbe23f953f7c19c3b9c55977444b777eb1308728fa0d99"
+  },
+  {
+   "step": 3269,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/step0003269.pt",
+   "sha256": "b861c94c86212741581b4404b2c1cd2096fc2837db929ebfedd27090919b1132"
+  },
+  {
+   "step": 3269,
+   "path": "/home/user/m01_ckpt/grid_T_0.5M_K1_lr3.00e-03_s100/final.pt",
+   "sha256": "6576e9a1e1f2789c027eebc01c3330a26388e7ea3ffb3b0ef7e2b9e1d66bd3fd"
+  }
+ ]
+}

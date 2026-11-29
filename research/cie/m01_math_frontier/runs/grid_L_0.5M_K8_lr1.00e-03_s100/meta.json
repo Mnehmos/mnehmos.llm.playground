@@ -1,0 +1,36 @@
+{
+ "args": {
+  "arm": "L",
+  "size": "0.5M",
+  "K": 8,
+  "seed": 100,
+  "lr": 0.001,
+  "steps": 711,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/grid_L_0.5M_K8_lr1.00e-03_s100",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 10,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "L",
+  "d_model": 192,
+  "n_layer": 1,
+  "n_loop": 8,
+  "n_head": 6,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 464256,
+ "torch": "2.4.1+cu121",
+ "warmup": 21
+}

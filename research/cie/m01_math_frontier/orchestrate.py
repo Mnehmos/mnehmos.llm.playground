@@ -53,7 +53,7 @@ def job(j):
     if not os.path.exists(os.path.join(rd, "summary.json")):
         cmd = [PY, "train.py", "--arm", j["arm"], "--size", j["size"], "--K", str(j["K"]),
                "--seed", str(j["seed"]), "--lr", repr(j["lr"]), "--steps", str(j["steps"]),
-               "--run_dir", rd, "--ckpt_every", str(j.get("ckpt_every", 100))]
+               "--run_dir", rd, "--ckpt_every", str(j.get("ckpt_every", 100)), "--evals", "5"]
         rc = run(cmd, log)
         if rc != 0:
             return dict(j, status=f"train_failed rc={rc}")
@@ -93,9 +93,15 @@ def main():
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    jobs = build(a.phase)
-    # longest first for packing
-    jobs.sort(key=lambda j: -REG["phases"][a.phase]["cpu_s"] - (0 if j["arm"][0] == "T" else 1))
+    phases = a.phase.split(",")
+    jobs = []
+    for ph in phases:
+        for j in build(ph):
+            j["phase"] = ph
+            jobs.append(j)
+    # L runs decode slowest: start them first for packing (8M first)
+    order = {"8M": 0, "2M": 1, "0.5M": 2, "0.1M": 3}
+    jobs.sort(key=lambda j: (0 if j["arm"][0] == "L" else 1, order[j["size"]]))
     for j in jobs:
         print(json.dumps({k: j[k] for k in ("id", "steps", "lr")}), flush=True)
     if a.dry:
@@ -105,7 +111,7 @@ def main():
         for r in ex.map(job, jobs):
             print(json.dumps(dict(id=r["id"], status=r["status"], wall_s=r.get("wall_s"))), flush=True)
             with open(os.path.join(HERE, "runs", "ledger.jsonl"), "a") as f:
-                f.write(json.dumps(dict(phase=a.phase, **r)) + "\n")
+                f.write(json.dumps(r) + "\n")
 
 
 if __name__ == "__main__":

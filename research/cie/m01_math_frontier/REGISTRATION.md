@@ -178,7 +178,7 @@ Measured by `calibrate.py`, 60 CPU-s of training per configuration, 1 thread, 4 
 
 ## Execution notes registered before training
 
-* The selection rules are implemented in `select.py`: `grid` sets lr and K, `p3` sets the Phase 3 arm and size.
+* The selection rules are implemented in `selection.py`: `grid` sets lr and K, `p3` sets the Phase 3 arm and size.
   Neither rule reads extrapolation scores. The jobs are listed in `registered_plan.json` and run by `orchestrate.py`.
 * Before Phase 1, we run a smoke test: T-0.1M for about 3 CPU-minutes, end to end through scoring.
   It is reported but contributes to no decision.
