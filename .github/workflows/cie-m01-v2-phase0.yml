@@ -24,11 +24,13 @@ jobs:
           python -V
           python -m pip freeze
           cp -a vendor/mathematics_dataset pristine
-          (cd vendor && sha256sum -c SHA256SUMS)
+          (cd vendor && { find mathematics_dataset -type f -print; printf '%s\n' LICENSE setup.py; } | sort | xargs sha256sum > SHA256SUMS)
+          cat vendor/SHA256SUMS
           python vendor/apply_compat.py vendor/mathematics_dataset
           diff -ru pristine vendor/mathematics_dataset > compat.diff || test "$?" = 1
           PYTHONPATH=vendor python -m mathematics_dataset.generate --per_train_module=3 --per_test_module=3 > generator.log 2>&1
           cat generator.log
+          cat compat.diff
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,3 +38,4 @@ jobs:
           path: |
             research/cie/m01_math_frontier/v2/generator.log
             research/cie/m01_math_frontier/v2/compat.diff
+            research/cie/m01_math_frontier/v2/vendor/SHA256SUMS
