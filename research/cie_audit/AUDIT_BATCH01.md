@@ -104,4 +104,76 @@ Protocol: doc 62 §62.V, fixed before the package was available.
 - Both use `restore_region(x) = clip(1 + 4(x − max x), 0, 1)`, a **parameter-free** winner-take-all map, so weight
   noise cannot perturb it.
 
-Results pending.
+### D.1 Unmodified re-run at the pin (`f5ab660`, local clone; PyTorch 2.15 here vs 2.8 in Track C)
+
+`decoder_experiment.py`, `factored.py` and `confirmation.py` were run with the saved results moved aside.
+
+- **9 of 11 result files are byte-identical**, including:
+  - `confirmation.json` (the 20-seed confirmation);
+  - `noise_factored.json` and `noise_restored_ramp.json`;
+  - both instruction panels and both qualifications;
+  - `summary.json`.
+- The other two (`noise_hats.json`, `noise_coincidence_ramp.json`) differ in 6 float32 margin percentiles, each by
+  ≤ 6e-8. Every accuracy is identical.
+
+### D.2 Independent checks (`trackc_verify.py` → `trackc_verify.json`; seeds 620000–620019 chosen here; upstream noise code)
+
+| check | restored ternary | factored | original hats |
+|---|---|---|---|
+| clean accuracy (9,126 prompts) | 1.000 | 1.000 | 1.000 |
+| **1% tensor-relative additive, 20 fresh seeds: mean / min** | **1.000 / 1.000** | **1.000 / 1.000** | 0.330 / 0.148 |
+| **5% multiplicative, 20 fresh seeds: mean / min** | **1.000 / 1.000** | **1.000 / 1.000** | 0.241 / 0.212 |
+| head parameters, dense | 21,983 | **8,125** | **33,920** |
+| head parameters, **nonzero** | 2,548 | **845** | **973** |
+
+**§62.V acceptance (all required).**
+- Accuracy ≥ 0.95 in all 20 fresh seeds at both conditions: **met**.
+- Clean exactness: **met** (D.1 reproduces the 9,126-logit bitwise qualification).
+- Dense parameter counts match the claim: **met**.
+- Instruction checks: **met** (D.1 reproduces both 124-case panels byte for byte).
+
+**Status: VERIFIED** (re-run and independent seeds). An independent *re-implementation* from the written description
+(§62.V step 4) was not done. The code was read and its construction matches the registration text.
+
+**Supplementary (beyond the registered criteria):**
+1. **Parameter comparison.** "8,125 vs 33,920" compares *dense* allocations; the original's 33,920 is a mostly-zero
+   256-wide MLP. In **nonzero** weights the factored decoder is 13% smaller than the original (845 vs 973), and the
+   restored ternary decoder is 2.6× larger (2,548).
+2. **What the decoders are.** Both are **tabulations over canonical states**:
+   - restored ternary: one detector per (M, A, S), 507 rows;
+   - factored: one per (M, A) pair, then per (U, S), 169 + 39 rows.
+
+   This buys noise tolerance with exhaustive enumeration, which the registration itself states. Width grows as the
+   product of operand alphabet sizes, not compositionally.
+3. **Restoration ablation** (same weights and seeds, restoration removed). 1% additive stays 1.000. At 5%
+   multiplicative, ternary mean/min is 0.949 / 0.848 and factored 0.975 / 0.886. The parameter-free winner-take-all
+   map `clip(1 + 4(x − max x), 0, 1)`, which weight noise cannot reach, is **necessary for the worst seeds**, not for
+   the mean.
+4. **Margin.** Mean over 5 seeds:
+
+   | noise | restored ternary | factored |
+   |---|---|---|
+   | 3% additive | 0.996 | 0.995 |
+   | 10% additive | 0.592 | 0.655 |
+   | 10% multiplicative | 0.787 | 0.970 |
+   | 20% multiplicative | 0.229 | 0.358 |
+
+   The guarantee ends at roughly twice the target noise.
+5. **Noise injected after the restoration map** (Gaussian, absolute, on the restored one-hot inputs):
+
+   | noise | restored ternary | factored |
+   |---|---|---|
+   | 0.05 | 1.000 | 1.000 |
+   | 0.10 | 0.998 | 1.000 |
+   | 0.20 | 0.816 | 0.884 |
+   | 0.30 | 0.512 | 0.461 |
+
+   The threshold margin (active sum 3 against threshold 2.5) tolerates moderate post-restoration noise, so the
+   result does not rest entirely on the noise-free map.
+
+**Implication for the NRI manuscript.**
+- Its finding 7, "robustness remains unresolved", should be revised: robust decoding at the registered target **is
+  achieved** by an independent construction, verified here.
+- The **mechanism** is tabulation over canonical states plus a parameter-free restoration nonlinearity, not robust
+  compact arithmetic. The tolerance ends at about 2× the target noise.
+- Compact, compositional robust arithmetic remains open.
