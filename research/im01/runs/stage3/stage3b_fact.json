@@ -1,0 +1,97 @@
+{
+ "target": "fact",
+ "control": false,
+ "attempts": [
+  {
+   "schema": "S1",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 1)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 5,
+   "cell_evals": 0,
+   "seconds": 0.0005078315734863281
+  },
+  {
+   "schema": "S2",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 1)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 4,
+   "cell_evals": 0,
+   "seconds": 0.00025534629821777344
+  },
+  {
+   "schema": "S3",
+   "accepted": true,
+   "c": [
+    "NUM",
+    1
+   ],
+   "g": [
+    "MUL",
+    [
+     "VAR",
+     0
+    ],
+    [
+     "VAR",
+     2
+    ]
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 1)",
+     "g": "('MUL', ('VAR', 0), ('VAR', 2))",
+     "verified_on": 32,
+     "mismatches": 0,
+     "verify_cell_evals": 43777184
+    }
+   ],
+   "queries": 52,
+   "candidates": 173,
+   "cell_evals": 1930584,
+   "seconds": 65.72140383720398,
+   "rom_added": 40
+  }
+ ],
+ "accepted_schema": "S3",
+ "c": "('NUM', 1)",
+ "g": "('MUL', ('VAR', 0), ('VAR', 2))",
+ "heldout": {
+  "IM-P.v3|6": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 11062539.5,
+   "seconds": 637.4893369674683
+  },
+  "IM-T.v5|6": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 11062539.5,
+   "seconds": 1210.4239993095398
+  }
+ },
+ "rom_instructions_added": 40,
+ "abstained": false
+}
