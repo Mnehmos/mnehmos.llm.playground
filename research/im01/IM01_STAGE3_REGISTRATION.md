@@ -269,3 +269,29 @@ degenerate in 3B, is re-run under this rule. All other 3B results stand.
 
 **Prediction.** A genuine recurrence is accepted, for example S3 with g = x + 2n − 1 or an equivalent, and it is exact
 held-out.
+
+## 3A-V. Confirmation queries before acceptance (registered after 3D, before any 3A-V run)
+
+**Finding that prompted it.** In 3D, isqrt(|a|) was returned on 0 queries: it was the only pool program consistent
+with the 4 seed examples. Held-out it scored 131/256.
+
+Uniqueness inside the version space implies correctness only when the target lies inside the space. Without any
+check, a target that lies **outside** the space can be "identified" spuriously.
+
+**Rule.** After the version space shrinks to one program, the system issues **k = 4 confirmation queries**:
+- at random unrevealed probes, drawn with `random.Random(seed=44000 + target index)`;
+- counted against the query budget.
+
+The candidate is accepted only if it matches all 4. Otherwise the system **abstains**: once the version space is
+empty, no pool program can fit.
+
+**Applied to.**
+1. **3A-1:** the saved pools and the same targets, so this costs only queries.
+2. **3D:** the pool is rebuilt deterministically from the same inputs.
+
+**Held-out execution.** As in 3A-1 and 3D.
+
+**Predictions.**
+1. 3A-1: the active arm's 16/16 correct constructions and 8/8 abstentions are unchanged.
+2. 3D: isqrt(|a|) becomes an abstention, and the other results are unchanged.
+3. Cost: 4 extra queries per constructed target.
