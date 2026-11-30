@@ -1,4 +1,4 @@
-# CIE-IM01 Stage 3: results (3A, 3B/3C)
+# CIE-IM01 Stage 3: results (3A, 3B/3C, 3B-R, 3D, 3A-V)
 
 ## Provenance
 
@@ -182,9 +182,73 @@ recursive value x. n² is the example. A stricter acceptance rule, requiring g t
 3. **Size limits.** (a·b) mod m needs a step function of size 9. Active queries and observation-guided inversion
    (2E-c) could reach it more cheaply than enumeration.
 
+## 3B-R. Stricter acceptance: "g must contain x" (negative)
+
+**The rule, and how it was satisfied.** The rule was registered to exclude degenerate recursions.
+
+**What happened on n².**
+- **Under S2:** the system returned **g = max(x, b·b)**. Here x = (a mod b)² ≤ b², so g ≡ b²: the rule is satisfied
+  *syntactically*, but the recursion is still degenerate *semantically*.
+- **Held-out:** exact, at every width.
+- **Prediction** (a genuine recurrence is found): **not met.**
+
+**A methodological note made along the way.** Observational-equivalence deduplication collapses degenerate and genuine
+programs that share a value vector. The rule therefore needed deduplication keyed on (value vector, contains-x), now
+implemented as `construct.enumerate_pool(flag_var=…)`.
+
+**Lesson.** Acceptance rules about *structure* must be **semantic**: for example, the output must change when x is
+perturbed on the observed rows. A syntactic rule invites exactly this kind of gaming.
+
+## 3D. Discovered procedures as construction primitives
+
+**Set-up.**
+- **New grammar** G⁺ = G + {GCD, POPC}. Both primitives are the 3B procedures, unmodified, executed natively and
+  neurally inside candidate evaluation.
+- **Pool:** size ≤ 5, with 2,248 distinct programs. GCD and POPC applications took 1.4 × 10¹⁰ procedure cell
+  evaluations.
+- **Constructor:** active queries.
+- **Held-out runs:** the constructed program is compiled to native code with CALLs to the procedures, on IM-P v3 and
+  IM-T v5.
+
+| target | before (2E / 3A-1, grammar G) | **3D (G⁺, as registered)** | 3D + confirmation (3A-V) |
+|---|---|---|---|
+| gcd(\|a\|,\|b\|) | abstain | **GCD(a, b)**, 2 queries, exact | confirmed, 6 queries, exact |
+| popcount(\|a\|) | abstain | **POPC(a)**, 4 queries, exact | confirmed, exact |
+| gcd(\|a\|,\|b\|) mod m | n/a | **MOD(GCD(a, b), m)**, exact | confirmed, exact |
+| popcount(\|a\|) + popcount(\|b\|) | n/a | **POPC(a) + POPC(b)**, exact | confirmed, exact |
+| gcd(\|a\|, m) | n/a | **GCD(a, m)**, exact | confirmed, exact |
+| popcount(\|a·b\|) | n/a | **POPC(a·b)**, exact | confirmed, exact |
+| max(gcd, popc(b)) | n/a | abstain: the target has **size 6**, over the size-5 limit (a registration miscount) | abstain |
+| a xor b, a//2, Collatz (controls) | abstain | abstain | abstain |
+| **isqrt(\|a\|)** (control) | abstain | **spurious**: POPC(a − POPC(m)), returned on **0 queries**, 131/256 held-out | **abstain** (confirmation failed) |
+
+**Predictions.**
+1. 7/7 constructed: **not met**, 6/7. The 7th exceeded the registered size limit.
+2. Controls 4/4 abstain: **not met**, 3/4, because of the isqrt spurious construction.
+3. Median queries ≤ 6: **met**, at 1.5.
+
+**What it shows.** Procedures discovered in 3B are **reusable knowledge**. They extend what the constructor can
+express, so targets that had to be refused before are now built and executed exactly. Each discovered procedure is
+called natively, on both the programmed and the trained cell.
+
+## 3A-V. Confirmation queries before acceptance
+
+**Rule.** Once the version space holds a single program, it must also match 4 random unrevealed probes before it is
+accepted.
+
+| | result | predicted |
+|---|---|---|
+| 3A-1 | unchanged: 16/16 correct, 0 spurious, 8/8 outside abstentions | **met** |
+| 3D | **isqrt becomes an abstention**; all 6 correct constructions are unchanged | **met** |
+| cost | exactly 4 extra queries per accepted target | **met** |
+
+**The general point.** Uniqueness inside a hypothesis space is evidence of correctness only if the target is in that
+space. Confirmation on fresh observations is the system's own check on that assumption.
+
 ## Next (to be registered)
 
-**3D: unfamiliar families.** The discovered procedures (gcd, popcount, multiplication) are added as **new
-primitives** of the construction grammar. The registered targets are the 2E outside-grammar targets that the
-primitives make reachable: gcd(|a|, |b|), popcount(|a|), and compositions such as gcd(a, b) mod m. Construction would
-use active queries (3A-1), with the stricter acceptance rule.
+1. **A semantic acceptance rule** for recursions (from 3B-R).
+2. **Schema search:** a small grammar of loop templates, using the same falsification loop.
+3. **Two-state recursions:** Fibonacci and ⌊b/3⌋.
+4. **Larger step functions:** (a·b) mod m, reached by guided inversion.
+5. **Competition track (3F):** a formal problem language, and a labelled human-translated diagnostic subset.
