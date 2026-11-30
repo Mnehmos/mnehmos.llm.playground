@@ -1,0 +1,101 @@
+{
+ "args": {
+  "arm": "L",
+  "size": "0.1M",
+  "K": 4,
+  "seed": 0,
+  "lr": 0.0014142135623730952,
+  "steps": 6920,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_L_0.1M_K4_lr1.41e-03_s0",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 5,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "L",
+  "d_model": 96,
+  "n_layer": 1,
+  "n_loop": 4,
+  "n_head": 3,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 121536,
+ "torch": "2.4.1+cu121",
+ "warmup": 207,
+ "steps_done": 6920,
+ "diverged": false,
+ "train_cpu_s": 1765.5,
+ "train_wall_s": 1768.6,
+ "eval_cpu_s": 15.6,
+ "examples_seen": 442880,
+ "tokens_seen": 33308267,
+ "final_ckpt": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/final.pt",
+ "ckpt_manifest": [
+  {
+   "step": 1000,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0001000.pt",
+   "sha256": "f1c60e12cd0323232f2f924fa5b82a1174987e757a3c088ad934fa50853be77e"
+  },
+  {
+   "step": 2000,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0002000.pt",
+   "sha256": "d1adf5e356d9b8f1d768fbda560a0af469888b02e59b20c91ddcefeeae856486"
+  },
+  {
+   "step": 3000,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0003000.pt",
+   "sha256": "3e233caa9669eae42abc6bcaeca1c8c8472178e950981daf3249e80f80b616f9"
+  },
+  {
+   "step": 4000,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0004000.pt",
+   "sha256": "7506a9ff4c817f48e7cc492640981d4e8f1df4bc058830e63b8a7d167ec3fe9d"
+  },
+  {
+   "step": 5000,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0005000.pt",
+   "sha256": "9b778b362de5c21b5dac57718320ad49fee6fa157db5dbe9431c4ef8e3fe4647"
+  },
+  {
+   "step": 6000,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0006000.pt",
+   "sha256": "7327ba462fe76d1667587b8cf62fc346fb7d93ddc0168d4930aa582767baca22"
+  },
+  {
+   "step": 6700,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0006700.pt",
+   "sha256": "bf07578af2068144572f9e9a196bb499860150d82069f6e2562d15091e7025f9"
+  },
+  {
+   "step": 6800,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0006800.pt",
+   "sha256": "7d8a04538e3001bf702a264e188965e1bd4815cd336d6b5b5e34ba6daf0fe621"
+  },
+  {
+   "step": 6900,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0006900.pt",
+   "sha256": "4a9e745748f8e4f4249fa714df36f243401d52af1a04a78bd2b0efea0d03610f"
+  },
+  {
+   "step": 6920,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/step0006920.pt",
+   "sha256": "d5c7152ec8e8cf0ef8df0693e1b64d67ce9236ce5e5f6517c0152aadf3792950"
+  },
+  {
+   "step": 6920,
+   "path": "/home/user/m01_ckpt/p1_L_0.1M_K4_lr1.41e-03_s0/final.pt",
+   "sha256": "4fe925b156c33111b64ec30279b9e6576e5fb5e11b3e1dcd65eb8fb0909a9015"
+  }
+ ]
+}

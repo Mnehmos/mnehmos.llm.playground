@@ -1,0 +1,120 @@
+| Comparison | Size | A seeds (ext) | B seeds (ext) | mean A − mean B | spread A | spread B | Outcome |
+|---|---|---|---|---|---|---|---|
+| L vs T | 0.1M | 0.0171, 0.0171 | 0.0554, 0.0352 | -0.0282 | 0.0000 | 0.0202 | T wins |
+| L vs T | 0.5M | 0.0127, 0.0112 | 0.0194, 0.0196 | -0.0075 | 0.0015 | 0.0002 | T wins |
+| L vs T | 2M | 0.0088, 0.0027 | 0.0144, 0.0098 | -0.0064 | 0.0061 | 0.0046 | T wins |
+| L vs T | 8M | 0.0125, 0.0100 | 0.0147, 0.0089 | -0.0005 | 0.0025 | 0.0059 | tie |
+| T+D vs T | 2M | 0.0121, 0.0088 | 0.0144, 0.0098 | -0.0016 | 0.0033 | 0.0046 | tie |
+| T+D vs T | 8M | 0.0175, 0.0145 | 0.0147, 0.0089 | +0.0042 | 0.0029 | 0.0059 | T+D wins |
+| L+D vs L | 2M | 0.0081, 0.0097 | 0.0088, 0.0027 | +0.0032 | 0.0017 | 0.0061 | L+D wins |
+| L+D vs L | 8M | 0.0073, 0.0089 | 0.0125, 0.0100 | -0.0032 | 0.0017 | 0.0025 | L wins |
+{'H1': 'refuted', 'H1_counts': {'L_wins': 0, 'T_wins': 3, 'ties': 1, 'missing': 0}, 'H2_T': 'inconclusive', 'H2_L': 'inconclusive'}
+
+### extrapolate (15 modules, 2,000 questions each, seeds: s10, s11, s12)
+
+| Module | s10 | s11 | s12 | mean |
+|---|---|---|---|---|
+| **algebra__polynomial_roots_big** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| **arithmetic__add_or_sub_big** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| arithmetic__add_sub_multiple_longer | 0.0020 | 0.0015 | 0.0015 | 0.0017 |
+| **arithmetic__div_big** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| arithmetic__mixed_longer | 0.0025 | 0.0005 | 0.0005 | 0.0012 |
+| **arithmetic__mul_big** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| arithmetic__mul_div_multiple_longer | 0.0000 | 0.0000 | 0.0005 | 0.0002 |
+| comparison__closest_more | 0.0520 | 0.0820 | 0.0450 | 0.0597 |
+| comparison__kth_biggest_more | 0.0085 | 0.0210 | 0.0130 | 0.0142 |
+| **comparison__sort_more** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| measurement__conversion | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| numbers__place_value_big | 0.0815 | 0.0885 | 0.0940 | 0.0880 |
+| numbers__round_number_big | 0.0010 | 0.0015 | 0.0010 | 0.0012 |
+| probability__swr_p_level_set_more_samples | 0.0005 | 0.0015 | 0.0000 | 0.0007 |
+| probability__swr_p_sequence_more_samples | 0.0005 | 0.0020 | 0.0020 | 0.0015 |
+| **mean over modules** | 0.0099 | 0.0132 | 0.0105 | 0.0112 |
+
+### interpolate (56 modules, 2,000 questions each, seeds: s10, s11, s12)
+
+| Module | s10 | s11 | s12 | mean |
+|---|---|---|---|---|
+| algebra__linear_1d | 0.0075 | 0.0105 | 0.0080 | 0.0087 |
+| algebra__linear_1d_composed | 0.0805 | 0.0750 | 0.0755 | 0.0770 |
+| algebra__linear_2d | 0.0630 | 0.0600 | 0.0645 | 0.0625 |
+| algebra__linear_2d_composed | 0.0920 | 0.0885 | 0.0830 | 0.0878 |
+| **algebra__polynomial_roots** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| algebra__polynomial_roots_composed | 0.0070 | 0.0060 | 0.0085 | 0.0072 |
+| **algebra__sequence_next_term** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| **algebra__sequence_nth_term** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| **arithmetic__add_or_sub** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| **arithmetic__add_or_sub_in_base** (weakest 5) | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| arithmetic__add_sub_multiple | 0.0110 | 0.0125 | 0.0075 | 0.0103 |
+| arithmetic__div | 0.0035 | 0.0000 | 0.0015 | 0.0017 |
+| arithmetic__mixed | 0.0030 | 0.0020 | 0.0030 | 0.0027 |
+| arithmetic__mul | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| arithmetic__mul_div_multiple | 0.0035 | 0.0005 | 0.0015 | 0.0018 |
+| arithmetic__nearest_integer_root | 0.0130 | 0.0145 | 0.0120 | 0.0132 |
+| arithmetic__simplify_surd | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| calculus__differentiate | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| calculus__differentiate_composed | 0.0010 | 0.0015 | 0.0000 | 0.0008 |
+| comparison__closest | 0.1440 | 0.1360 | 0.1480 | 0.1427 |
+| comparison__closest_composed | 0.1920 | 0.1915 | 0.1840 | 0.1892 |
+| comparison__kth_biggest | 0.1135 | 0.1120 | 0.1105 | 0.1120 |
+| comparison__kth_biggest_composed | 0.1625 | 0.1645 | 0.1540 | 0.1603 |
+| comparison__pair | 0.2935 | 0.2575 | 0.2895 | 0.2802 |
+| comparison__pair_composed | 0.3470 | 0.3045 | 0.3435 | 0.3317 |
+| comparison__sort | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| comparison__sort_composed | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| measurement__conversion | 0.0005 | 0.0000 | 0.0000 | 0.0002 |
+| measurement__time | 0.0005 | 0.0005 | 0.0005 | 0.0005 |
+| numbers__base_conversion | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| numbers__div_remainder | 0.0170 | 0.0160 | 0.0130 | 0.0153 |
+| numbers__div_remainder_composed | 0.0430 | 0.0410 | 0.0585 | 0.0475 |
+| numbers__gcd | 0.0345 | 0.0270 | 0.0255 | 0.0290 |
+| numbers__gcd_composed | 0.0485 | 0.0455 | 0.0445 | 0.0462 |
+| numbers__is_factor | 0.5000 | 0.5080 | 0.4905 | 0.4995 |
+| numbers__is_factor_composed | 0.4970 | 0.5125 | 0.4950 | 0.5015 |
+| numbers__is_prime | 0.4985 | 0.4980 | 0.5020 | 0.4995 |
+| numbers__is_prime_composed | 0.5140 | 0.4900 | 0.5065 | 0.5035 |
+| numbers__lcm | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| numbers__lcm_composed | 0.0145 | 0.0165 | 0.0190 | 0.0167 |
+| numbers__list_prime_factors | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| numbers__list_prime_factors_composed | 0.0145 | 0.0140 | 0.0100 | 0.0128 |
+| numbers__place_value | 0.1215 | 0.1410 | 0.1115 | 0.1247 |
+| numbers__place_value_composed | 0.1045 | 0.1040 | 0.0970 | 0.1018 |
+| numbers__round_number | 0.0020 | 0.0030 | 0.0015 | 0.0022 |
+| numbers__round_number_composed | 0.0125 | 0.0045 | 0.0060 | 0.0077 |
+| polynomials__add | 0.0015 | 0.0020 | 0.0055 | 0.0030 |
+| polynomials__coefficient_named | 0.0440 | 0.0465 | 0.0420 | 0.0442 |
+| polynomials__collect | 0.0020 | 0.0030 | 0.0070 | 0.0040 |
+| polynomials__compose | 0.0025 | 0.0010 | 0.0015 | 0.0017 |
+| polynomials__evaluate | 0.0125 | 0.0110 | 0.0125 | 0.0120 |
+| polynomials__evaluate_composed | 0.0330 | 0.0250 | 0.0305 | 0.0295 |
+| polynomials__expand | 0.0005 | 0.0000 | 0.0005 | 0.0003 |
+| polynomials__simplify_power | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| probability__swr_p_level_set | 0.0040 | 0.0085 | 0.0075 | 0.0067 |
+| probability__swr_p_sequence | 0.0050 | 0.0060 | 0.0050 | 0.0053 |
+| **mean over modules** | 0.0726 | 0.0707 | 0.0712 | 0.0715 |
+
+Interpolation on items 1,000–1,999 only (never used for any choice): p3_T_8M_K1_lr1.50e-03_s10: 0.0738, p3_T_8M_K1_lr1.50e-03_s11: 0.0706, p3_T_8M_K1_lr1.50e-03_s12: 0.0712
+| # | Type | Module | Question | Answer | Prediction |
+|---|---|---|---|---|---|
+| 1 | carry | numbers__place_value_big | What is the hundred billions digit of 746263123597? | `7` | `1` |
+| 2 | decimal | numbers__round_number_big | Round -0.0508498136279 to three decimal places. | `-0.051` | `-0.00000001` |
+| 3 | decimal | arithmetic__mul_big | What is -0.5 times 16638093841? | `-8319046920.5` | `-100.0000000001` |
+| 4 | decimal | arithmetic__mul_big | Calculate -57772454*30. | `-1733173620` | `-111116.4` |
+| 5 | decimal | numbers__round_number_big | Round -3.80203156725 to five decimal places. | `-3.80203` | `-0.0000001` |
+| 6 | decimal | arithmetic__add_or_sub_big | Calculate 969867276.6338 + 2.04. | `969867278.6738` | `11999.886` |
+| 7 | format | comparison__kth_biggest_more | Which is the second biggest value?  (a) -3/2  (b) 1  (c) -1/11  (d) 2  (e) 4  (f) -0.1  (g) 45  (h) 0  (i) 6 | `i` | `1` |
+| 8 | length | arithmetic__mul_div_multiple_longer | What is the value of (3/9*-1*534/(-445))/(2/(-12))*((-30)/4)/(-3)? | `-6` | `-10` |
+| 9 | length | arithmetic__add_or_sub_big | 34086570026+125.9 | `34086570151.9` | `10111228.4` |
+| 10 | length | algebra__polynomial_roots_big | Factor -j**3/6 - 53634803*j**2/2 + 3110819415*j/2 - 135320656747/6. | `-(j - 29)**2*(j + 160904467)/6` | `-2*(j - 1)*(j + 1)**2/3` |
+| 11 | length | arithmetic__add_or_sub_big | Add together -144273920371 and -6675390. | `-144280595761` | `-11191696` |
+| 12 | length | probability__swr_p_level_set_more_samples | Five letters picked without replacement from {a: 9, m: 4}. Give prob of picking 4 m and 1 a. | `1/143` | `1/11` |
+| 13 | length | comparison__closest_more | Which is the closest to 0.4?  (a) -3  (b) -1/2  (c) 5  (d) -300  (e) -1  (f) 0.03  (g) 25  (h) -3/4 | `f` | `-1/3` |
+| 14 | length | probability__swr_p_level_set_more_samples | Calculate prob of picking 1 y and 4 l when five letters picked without replacement from {y: 5, l: 7}. | `175/792` | `1/11` |
+| 15 | length | algebra__polynomial_roots_big | Factor 668*k**3 + 3361474*k**2 + 4249199080*k + 51119011400. | `2*(k + 2510)**2*(334*k + 4057)` | `(k - 111)*(k + 1)*(k + 1)*(k + ` |
+| 16 | length | probability__swr_p_sequence_more_samples | Five letters picked without replacement from dlggggglg. Give prob of sequence lggld. | `1/252` | `1/11` |
+| 17 | length | arithmetic__mul_div_multiple_longer | What is the value of (21/(-70)*-5*(-140)/6)/(((-70)/(-245))/((-9)/(252/(-40)))*(-10)/(-2))? | `-35` | `-1` |
+| 18 | length | arithmetic__div_big | What is 267 divided by -24511931? | `-267/24511931` | `-1/111111` |
+| 19 | length | numbers__round_number_big | Round 8450422.06612 to the nearest 1000. | `8450000` | `1000000000` |
+| 20 | other | comparison__closest_more | Which is the nearest to 10/117?  (a) 0  (b) 1/4  (c) -1/5  (d) 23  (e) 2  (f) -1/3  (g) -14 | `a` | `c` |
+
+Counts: carry 1, decimal 5, format 1, length 12, other 1. Total wrong extrapolation answers for seed 10: 29703.

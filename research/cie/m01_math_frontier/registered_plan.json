@@ -1,0 +1,303 @@
+{
+ "throughput_train_ex_per_cpu_s": {
+  "T|0.1M|K1": 563.67,
+  "T|0.5M|K1": 232.49,
+  "T|2M|K1": 100.83,
+  "T|8M|K1": 31.68,
+  "L|0.1M|K8": 126.52,
+  "L|0.5M|K8": 50.61,
+  "L|2M|K8": 13.5,
+  "L|8M|K8": 3.0,
+  "L|0.1M|K4": 246.05,
+  "L|0.5M|K4": 95.05,
+  "L|2M|K4": 31.7,
+  "L|8M|K4": 6.98,
+  "T+D|2M|K1": 98.74,
+  "T+D|8M|K1": 31.89,
+  "L+D|2M|K8": 14.22,
+  "L+D|8M|K8": 2.94,
+  "L+D|2M|K4": 33.04,
+  "L+D|8M|K4": 6.97
+ },
+ "selected": {
+  "lr_ref": {
+   "T": 0.003,
+   "L": 0.001
+  },
+  "K": 4,
+  "grid_rule": "max interp items 0-199; ties smaller lr then K=8"
+ },
+ "phases": {
+  "grid": {
+   "cpu_s": 900,
+   "scores": [
+    [
+     "interpolate",
+     0,
+     200
+    ]
+   ],
+   "jobs": [
+    {
+     "arm": "T",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.0003
+    },
+    {
+     "arm": "T",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.001
+    },
+    {
+     "arm": "T",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.003
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.0003,
+     "K": 4
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.001,
+     "K": 4
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.003,
+     "K": 4
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.0003,
+     "K": 8
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.001,
+     "K": 8
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 100,
+     "lr": 0.003,
+     "K": 8
+    }
+   ]
+  },
+  "p1": {
+   "cpu_s": 1800,
+   "scores": [
+    [
+     "interpolate",
+     0,
+     1000
+    ],
+    [
+     "extrapolate",
+     0,
+     1000
+    ]
+   ],
+   "jobs": [
+    {
+     "arm": "T",
+     "size": "0.1M",
+     "seed": 0
+    },
+    {
+     "arm": "T",
+     "size": "0.1M",
+     "seed": 1
+    },
+    {
+     "arm": "L",
+     "size": "0.1M",
+     "seed": 0
+    },
+    {
+     "arm": "L",
+     "size": "0.1M",
+     "seed": 1
+    },
+    {
+     "arm": "T",
+     "size": "0.5M",
+     "seed": 0
+    },
+    {
+     "arm": "T",
+     "size": "0.5M",
+     "seed": 1
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 0
+    },
+    {
+     "arm": "L",
+     "size": "0.5M",
+     "seed": 1
+    },
+    {
+     "arm": "T",
+     "size": "2M",
+     "seed": 0
+    },
+    {
+     "arm": "T",
+     "size": "2M",
+     "seed": 1
+    },
+    {
+     "arm": "L",
+     "size": "2M",
+     "seed": 0
+    },
+    {
+     "arm": "L",
+     "size": "2M",
+     "seed": 1
+    },
+    {
+     "arm": "T",
+     "size": "8M",
+     "seed": 0
+    },
+    {
+     "arm": "T",
+     "size": "8M",
+     "seed": 1
+    },
+    {
+     "arm": "L",
+     "size": "8M",
+     "seed": 0
+    },
+    {
+     "arm": "L",
+     "size": "8M",
+     "seed": 1
+    }
+   ]
+  },
+  "p2": {
+   "cpu_s": 1800,
+   "scores": [
+    [
+     "interpolate",
+     0,
+     1000
+    ],
+    [
+     "extrapolate",
+     0,
+     1000
+    ]
+   ],
+   "jobs": [
+    {
+     "arm": "T+D",
+     "size": "2M",
+     "seed": 0
+    },
+    {
+     "arm": "T+D",
+     "size": "2M",
+     "seed": 1
+    },
+    {
+     "arm": "L+D",
+     "size": "2M",
+     "seed": 0
+    },
+    {
+     "arm": "L+D",
+     "size": "2M",
+     "seed": 1
+    },
+    {
+     "arm": "T+D",
+     "size": "8M",
+     "seed": 0
+    },
+    {
+     "arm": "T+D",
+     "size": "8M",
+     "seed": 1
+    },
+    {
+     "arm": "L+D",
+     "size": "8M",
+     "seed": 0
+    },
+    {
+     "arm": "L+D",
+     "size": "8M",
+     "seed": 1
+    }
+   ]
+  },
+  "p3": {
+   "cpu_s": 7200,
+   "ckpt_every": 500,
+   "scores": [
+    [
+     "interpolate",
+     0,
+     2000
+    ],
+    [
+     "extrapolate",
+     0,
+     2000
+    ]
+   ],
+   "jobs": [
+    {
+     "arm": "T",
+     "size": "8M",
+     "seed": 10
+    },
+    {
+     "arm": "T",
+     "size": "8M",
+     "seed": 11
+    },
+    {
+     "arm": "T",
+     "size": "8M",
+     "seed": 12
+    }
+   ]
+  }
+ },
+ "phase3_choice": {
+  "arm": "T",
+  "size": "8M",
+  "interp_means_8M": {
+   "L": 0.06529464285714286,
+   "T": 0.068,
+   "L+D": 0.05053571428571428,
+   "T+D": 0.06758035714285715
+  },
+  "decode_q_per_cpu_s": 47.12736177123518,
+  "exam_cpu_s": 3013.1115908693114
+ }
+}

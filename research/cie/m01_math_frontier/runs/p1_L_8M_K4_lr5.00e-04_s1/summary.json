@@ -1,0 +1,61 @@
+{
+ "args": {
+  "arm": "L",
+  "size": "8M",
+  "K": 4,
+  "seed": 1,
+  "lr": 0.0005,
+  "steps": 196,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_L_8M_K4_lr5.00e-04_s1",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 5,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "L",
+  "d_model": 768,
+  "n_layer": 1,
+  "n_loop": 4,
+  "n_head": 24,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 7165440,
+ "torch": "2.4.1+cu121",
+ "warmup": 5,
+ "steps_done": 196,
+ "diverged": false,
+ "train_cpu_s": 1234.3,
+ "train_wall_s": 1239.5,
+ "eval_cpu_s": 289.1,
+ "examples_seen": 12544,
+ "tokens_seen": 945290,
+ "final_ckpt": "/home/user/m01_ckpt/p1_L_8M_K4_lr5.00e-04_s1/final.pt",
+ "ckpt_manifest": [
+  {
+   "step": 100,
+   "path": "/home/user/m01_ckpt/p1_L_8M_K4_lr5.00e-04_s1/step0000100.pt",
+   "sha256": "dab5f4803143a5dfa1e15e97edfc4e0ec597879cafbafe55b564ec42df9948c9"
+  },
+  {
+   "step": 196,
+   "path": "/home/user/m01_ckpt/p1_L_8M_K4_lr5.00e-04_s1/step0000196.pt",
+   "sha256": "c55ebcab39fc03006c58f279f8efe2187098084d2a7158eb9973f1264baacfd9"
+  },
+  {
+   "step": 196,
+   "path": "/home/user/m01_ckpt/p1_L_8M_K4_lr5.00e-04_s1/final.pt",
+   "sha256": "b014347bbd0b05d3da32297df8d989ecd0d0fcc58488c89db9011f2fed7e7309"
+  }
+ ]
+}

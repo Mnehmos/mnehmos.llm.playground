@@ -20,6 +20,8 @@ The [CPU reproducibility report](https://github.com/Mnehmos/mnehmos.llm.playgrou
 
 The [causal authority branch](https://github.com/Mnehmos/mnehmos.llm.playground/tree/d34aa61cb5826b5287380ad96f33af96ad219bf9) investigates maintaining control of installed computations under continued optimization. Read the branch and [PR #30](https://github.com/Mnehmos/mnehmos.llm.playground/pull/30) before drawing broader conclusions; manuscript approval and independent replication are separate.
 
+[CIE-M01, mathematics capability per parameter](cie/m01_math_frontier/RESULTS.md) (branch `claude/cie-m01-math-frontier-zo34zz`, draft PR) trains char-level decoder-only models from scratch on a DeepMind Mathematics Dataset regeneration on a 4-core CPU. At equal parameters and equal CPU time, the registered recurrence hypothesis was refuted: plain transformer > looped block at 3 of 4 sizes, 0.1M–8M. The digit-index hypothesis was inconclusive. The Phase 3 winner, T at 8M (3 seeds), scored 0.0112 mean extrapolation and 0.0715 interpolation, about half of which comes from chance-level True/False modules. Under the fixed budget the best extrapolation came from the smallest model, so the frontier is compute-limited. Scale is far below the paper's, and the paper's figures are unverified.
+
 ## Archive-only research
 
 These are summaries of the retained experimental reports. They are not claims that all code/checkpoints are present on main. Exact archive names and available SHA-256 hashes appear in [ARTIFACTS.md](ARTIFACTS.md).

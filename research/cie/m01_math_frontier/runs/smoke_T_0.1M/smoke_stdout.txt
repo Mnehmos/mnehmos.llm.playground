@@ -1,0 +1,8 @@
+[train] T 0.1M K=1 seed=0 lr=0.00141 params=117936 steps=1585
+[train] step 528/1585 loss 1.8160 panel_interp 0.0804 cpu 55s
+[train] step 1057/1585 loss 1.8108 panel_interp 0.0429 cpu 111s
+[train] step 1585/1585 loss 1.6256 panel_interp 0.0571 cpu 170s
+[train] done step=1585 train_cpu=170s examples=101440 diverged=False
+[eval] interpolate start=0 n=5600 mean=0.0668 wall=15.9s
+[eval] extrapolate start=0 n=1500 mean=0.0060 wall=4.8s
+real 3m24.231s  user 3m22.675s  sys 0m2.079s

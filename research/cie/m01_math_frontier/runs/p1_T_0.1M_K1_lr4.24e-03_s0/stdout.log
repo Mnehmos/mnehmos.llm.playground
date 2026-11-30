@@ -1,0 +1,12 @@
+$ /home/user/.venv-md/bin/python train.py --arm T --size 0.1M --K 1 --seed 0 --lr 0.004242640687119286 --steps 15853 --run_dir /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_0.1M_K1_lr4.24e-03_s0 --ckpt_every 100 --evals 5
+[train] T 0.1M K=1 seed=0 lr=0.004242640687119286 params=117936 steps=15853
+[train] step 3171/15853 loss 1.4192 panel_interp 0.0768 cpu 383s
+[train] step 6341/15853 loss 1.2651 panel_interp 0.0643 cpu 786s
+[train] step 9512/15853 loss 1.2259 panel_interp 0.0964 cpu 1150s
+[train] step 12682/15853 loss 1.2129 panel_interp 0.1411 cpu 1525s
+[train] step 15853/15853 loss 0.8874 panel_interp 0.1161 cpu 1898s
+[train] done step=15853 train_cpu=1898s examples=1014592 diverged=False
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p1_T_0.1M_K1_lr4.24e-03_s0/final.pt --split interpolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_0.1M_K1_lr4.24e-03_s0/score_interpolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_0.1M_K1_lr4.24e-03_s0/score_interpolate_0_1000.preds.jsonl
+[eval] interpolate start=0 n=56000 mean=0.1243 wall=95.9s
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p1_T_0.1M_K1_lr4.24e-03_s0/final.pt --split extrapolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_0.1M_K1_lr4.24e-03_s0/score_extrapolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_0.1M_K1_lr4.24e-03_s0/score_extrapolate_0_1000.preds.jsonl
+[eval] extrapolate start=0 n=15000 mean=0.0554 wall=32.0s

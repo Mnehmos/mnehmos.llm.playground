@@ -1,0 +1,14 @@
+$ /home/user/.venv-md/bin/python train.py --arm L+D --size 8M --K 4 --seed 0 --lr 0.0005 --steps 196 --run_dir /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0 --ckpt_every 100 --evals 5
+[train] L+D 8M K=4 seed=0 lr=0.0005 params=7214592 steps=196
+[train] step 39/196 loss 2.5168 panel_interp 0.0036 cpu 253s
+[train] step 78/196 loss 2.4315 panel_interp 0.0000 cpu 490s
+[train] step 118/196 loss 2.1607 panel_interp 0.0268 cpu 738s
+[train] step 157/196 loss 1.9664 panel_interp 0.0696 cpu 982s
+[train] step 196/196 loss 1.8686 panel_interp 0.0714 cpu 1229s
+[train] done step=196 train_cpu=1229s examples=12544 diverged=False
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p2_LpD_8M_K4_lr5.00e-04_s0/final.pt --split interpolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_interpolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_interpolate_0_1000.preds.jsonl
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p2_LpD_8M_K4_lr5.00e-04_s0/final.pt --split interpolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_interpolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_interpolate_0_1000.preds.jsonl
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p2_LpD_8M_K4_lr5.00e-04_s0/final.pt --split interpolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_interpolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_interpolate_0_1000.preds.jsonl
+[eval] interpolate start=0 n=56000 mean=0.0620 wall=3643.1s
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p2_LpD_8M_K4_lr5.00e-04_s0/final.pt --split extrapolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_extrapolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_LpD_8M_K4_lr5.00e-04_s0/score_extrapolate_0_1000.preds.jsonl
+[eval] extrapolate start=0 n=15000 mean=0.0073 wall=936.3s
