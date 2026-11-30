@@ -203,3 +203,69 @@ v5**.
 4. At least one target needs a falsification round greater than 1, meaning a counterexample was used.
 5. MUL is discovered, and its compiled procedure is exact at 32-bit b. This would contrast with 2C-L, where
    multiplication was never discovered.
+
+## 3D. Unfamiliar families: discovered procedures as construction primitives (registered before any 3D code)
+
+**Question.** The 2E and 3A-1 constructors correctly abstained on gcd(|a|,|b|) and popcount(|a|), because those targets
+lie outside the grammar G. Once the system has **discovered** procedures, does adding them as primitives make these
+targets, and new compositions of them, constructible? Does that hold without admitting spurious constructions on
+targets that remain outside?
+
+### New primitives, taken from the 3B records without modification
+
+| primitive | definition | built from | native form |
+|---|---|---|---|
+| GCD(u, v) | gcd(\|u\|, \|v\|) | the S2 procedure (c = a, g = x) | neural ABS, then EQW width equalisation, then CALL |
+| POPC(u) | popcount(\|u\|) | the S1 procedure (c = 0, g = x + β) | neural ABS, then CALL |
+
+Both procedures are taken from the 3B records unchanged and compiled to callable ROM subroutines. The callable form
+saves and restores the undefined flag around each call.
+
+### Grammar G⁺
+
+G plus the binary operator GCD and the unary operator POPC.
+
+### Method
+
+The 3A-1 **active-query** constructor:
+- 4 seed inputs plus 72 probe inputs;
+- budget of 12 queries; top-64 split rule.
+
+Pool size is limited to **≤ 5**, for cost: each GCD application runs a full neural procedure. All values are neural.
+Construction runs on the IM-P cell.
+
+### Held-out execution
+
+The constructed program is compiled to native code: the expression compiler plus CALLs to the procedure subroutines.
+It is run by the generic executor on **IM-P v3 and IM-T v5** (cells), with 256 held-out inputs from seeds 3xxxx.
+
+### Targets (11)
+
+**Newly reachable, size ≤ 5 in G⁺:**
+- gcd(|a|,|b|)
+- popcount(|a|)
+- gcd(|a|,|b|) mod m
+- popcount(|a|) + popcount(|b|)
+- gcd(|a|, m)
+- popcount(|a·b|)
+- max(gcd(|a|,|b|), popcount(|b|))
+
+**Still outside G⁺ (controls):**
+- a xor b
+- isqrt(|a|)
+- a//2
+- Collatz step
+
+### Predictions
+
+1. **New targets:** 7/7 constructed and exact held-out on both cells, with 0 spurious constructions.
+2. **Controls:** 4/4 abstain.
+3. **Queries:** a median of ≤ 6.
+
+## 3B-R. Stricter acceptance (registered before the run)
+
+**Rule.** g must contain the recursive variable x, so degenerate recursions are excluded. Only the n² target, which was
+degenerate in 3B, is re-run under this rule. All other 3B results stand.
+
+**Prediction.** A genuine recurrence is accepted, for example S3 with g = x + 2n − 1 or an equivalent, and it is exact
+held-out.
