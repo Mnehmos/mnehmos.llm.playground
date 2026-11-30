@@ -32,12 +32,19 @@ res = dict(pool=dict(generated=gen, distinct=len(items), cell_evals=eng.m.cell_e
 print("pool", res["pool"], flush=True)
 
 
-def active(f):
+CONFIRM = "--confirm" in sys.argv
+
+
+def active(f, ti=0):
     revealed = list(range(NSEED)); q = []
     while True:
         cons = (V[:, revealed] == torch.tensor([f[i] for i in revealed])).all(1).nonzero().flatten()
         if len(cons) == 0: return None, q, "abstain"
-        if len(cons) == 1: return int(cons[0]), q, "unique"
+        if len(cons) == 1:
+            if not CONFIRM: return int(cons[0]), q, "unique"
+            k = int(cons[0]); rng = random.Random(44000 + ti); un = [j for j in range(NSEED, NSEED + NPROBE) if j not in revealed]
+            conf = rng.sample(un, min(4, len(un))); q += conf
+            return (k, q, "unique+confirmed") if all(int(V[k, j]) == f[j] for j in conf) else (None, q, "abstain: confirmation failed")
         if len(q) >= BUDGET: return int(cons[0]), q, "budget"
         top = V[cons[:TOPK]]; un = [j for j in range(NSEED, NSEED + NPROBE) if j not in revealed]
         sc = [len(set(top[:, j].tolist())) for j in un]; j = un[max(range(len(un)), key=lambda k: (sc[k], -k))]
@@ -51,7 +58,7 @@ def load_t():
 
 CELLS = {"IM-P.v3": CE.ProgrammedCell(), "IM-T.v5": load_t()}
 for ti, (name, fn, inside) in enumerate(TARGETS):
-    f = [fn(x, y, z) for x, y, z in inp]; k, q, why = active(f); r = dict(reachable_in_Gplus=inside, queries=len(q), stop=why)
+    f = [fn(x, y, z) for x, y, z in inp]; k, q, why = active(f, ti); r = dict(reachable_in_Gplus=inside, queries=len(q), stop=why)
     if k is not None:
         e = exprs[k]; r.update(expr=repr(e), size=sizes[k], candidates=ords[k])
         ho = draw(33000 + ti, 256); ha, hb, hm = zip(*ho); r["heldout"] = {}
@@ -60,4 +67,4 @@ for ti, (name, fn, inside) in enumerate(TARGETS):
             r["heldout"][cn] = sum(int(u == 0 and g == fn(x, y, z)) for g, u, x, y, z in zip(got, und, ha, hb, hm))
     else: r.update(expr=None, candidates=gen)
     res["targets"][name] = r; print(name, json.dumps(r), flush=True)
-(OUT / "stage3d.json").write_text(json.dumps(res, indent=1, default=str))
+(OUT / ("stage3d_confirm.json" if CONFIRM else "stage3d.json")).write_text(json.dumps(res, indent=1, default=str))
