@@ -1,0 +1,9 @@
+$ /home/user/.venv-md/bin/python train.py --arm T --size 2M --K 1 --seed 1 --lr 0.002121320343559643 --steps 2835 --run_dir /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_2M_K1_lr2.12e-03_s1 --ckpt_every 100 --evals 5
+[train] T 2M K=1 seed=1 lr=0.002121320343559643 params=1798848 steps=2835
+[train] step 567/2835 loss 1.4095 panel_interp 0.0429 cpu 361s
+[train] step 1134/2835 loss 1.3983 panel_interp 0.0750 cpu 719s
+[train] step 1701/2835 loss 1.4653 panel_interp 0.0857 cpu 1087s
+[train] step 2268/2835 loss 1.4402 panel_interp 0.0857 cpu 1460s
+[train] step 2835/2835 loss 1.4267 panel_interp 0.0679 cpu 1842s
+[train] done step=2835 train_cpu=1842s examples=181440 diverged=False
+$ /home/user/.venv-md/bin/python evaluate.py --ckpt /home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/final.pt --split interpolate --start 0 --per_module 1000 --out /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_2M_K1_lr2.12e-03_s1/score_interpolate_0_1000.json --preds /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_2M_K1_lr2.12e-03_s1/score_interpolate_0_1000.preds.jsonl

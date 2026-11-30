@@ -1,0 +1,36 @@
+{
+ "args": {
+  "arm": "T+D",
+  "size": "2M",
+  "K": 1,
+  "seed": 0,
+  "lr": 0.002121320343559643,
+  "steps": 2777,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p2_TpD_2M_K1_lr2.12e-03_s0",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 5,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "T",
+  "d_model": 192,
+  "n_layer": 4,
+  "n_loop": 1,
+  "n_head": 6,
+  "ffn_mult": 4,
+  "digit": true,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 1811136,
+ "torch": "2.4.1+cu121",
+ "warmup": 83
+}

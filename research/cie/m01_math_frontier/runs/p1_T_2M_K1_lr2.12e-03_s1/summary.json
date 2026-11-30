@@ -1,0 +1,81 @@
+{
+ "args": {
+  "arm": "T",
+  "size": "2M",
+  "K": 1,
+  "seed": 1,
+  "lr": 0.002121320343559643,
+  "steps": 2835,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_2M_K1_lr2.12e-03_s1",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 5,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "T",
+  "d_model": 192,
+  "n_layer": 4,
+  "n_loop": 1,
+  "n_head": 6,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 1798848,
+ "torch": "2.4.1+cu121",
+ "warmup": 85,
+ "steps_done": 2835,
+ "diverged": false,
+ "train_cpu_s": 1842.4,
+ "train_wall_s": 1848.3,
+ "eval_cpu_s": 31.0,
+ "examples_seen": 181440,
+ "tokens_seen": 13643352,
+ "final_ckpt": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/final.pt",
+ "ckpt_manifest": [
+  {
+   "step": 1000,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/step0001000.pt",
+   "sha256": "8a3136e98905c9f09fe53dfde431a4acc1a5757af2766e2fcfb59835d2c57f3d"
+  },
+  {
+   "step": 2000,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/step0002000.pt",
+   "sha256": "0770960071c094b0491b9b8cc72c1fd87718f5572a9741cdf3602b701964b585"
+  },
+  {
+   "step": 2600,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/step0002600.pt",
+   "sha256": "3d70fc7f55dbfacee0ef45aa6d67febdea05fe6f480dbcf46df387ed4d3758cb"
+  },
+  {
+   "step": 2700,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/step0002700.pt",
+   "sha256": "fd36c125a21bfc47143fec947850401220d5f21a95282941a33a33d4b050b787"
+  },
+  {
+   "step": 2800,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/step0002800.pt",
+   "sha256": "4e833aec19b3b57af7af0418c25d72b4be4e744d093f14bbf8231f724feb3b39"
+  },
+  {
+   "step": 2835,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/step0002835.pt",
+   "sha256": "ae3346ba50723455bb985911c3c67a567be07d180e10b3b1312b9fa89f354bdb"
+  },
+  {
+   "step": 2835,
+   "path": "/home/user/m01_ckpt/p1_T_2M_K1_lr2.12e-03_s1/final.pt",
+   "sha256": "77b708b732b1eda196935c1b469886988a0a47d05defec9c9e8ff6aafb9dfd8f"
+  }
+ ]
+}

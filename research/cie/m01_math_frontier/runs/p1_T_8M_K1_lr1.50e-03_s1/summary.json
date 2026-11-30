@@ -1,0 +1,71 @@
+{
+ "args": {
+  "arm": "T",
+  "size": "8M",
+  "K": 1,
+  "seed": 1,
+  "lr": 0.0015,
+  "steps": 891,
+  "bs": 64,
+  "warmup_frac": 0.03,
+  "wd": 0.1,
+  "threads": 1,
+  "data": "/home/user/m01_data",
+  "run_dir": "/home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_T_8M_K1_lr1.50e-03_s1",
+  "ckpt_dir": "",
+  "ckpt_every": 100,
+  "keep_every": 1000,
+  "evals": 5,
+  "panel_per_module": 10,
+  "resume": ""
+ },
+ "config": {
+  "arm": "T",
+  "d_model": 384,
+  "n_layer": 4,
+  "n_loop": 1,
+  "n_head": 12,
+  "ffn_mult": 4,
+  "digit": false,
+  "digit_offset_max": 20,
+  "rope_base": 10000.0
+ },
+ "n_params": 7136640,
+ "torch": "2.4.1+cu121",
+ "warmup": 26,
+ "steps_done": 891,
+ "diverged": false,
+ "train_cpu_s": 1815.4,
+ "train_wall_s": 1818.7,
+ "eval_cpu_s": 89.2,
+ "examples_seen": 57024,
+ "tokens_seen": 4289906,
+ "final_ckpt": "/home/user/m01_ckpt/p1_T_8M_K1_lr1.50e-03_s1/final.pt",
+ "ckpt_manifest": [
+  {
+   "step": 600,
+   "path": "/home/user/m01_ckpt/p1_T_8M_K1_lr1.50e-03_s1/step0000600.pt",
+   "sha256": "985c21686d7df7587267f850cc5e3207afbd1b6baf67eadd35a1a5061e8a9c85"
+  },
+  {
+   "step": 700,
+   "path": "/home/user/m01_ckpt/p1_T_8M_K1_lr1.50e-03_s1/step0000700.pt",
+   "sha256": "6e208914cc0c9fcf561f465f459ce34efa2038de366f282a03af4d4b409faed6"
+  },
+  {
+   "step": 800,
+   "path": "/home/user/m01_ckpt/p1_T_8M_K1_lr1.50e-03_s1/step0000800.pt",
+   "sha256": "225cfb42d82c1878fbef16711bcc504f962ab0aef891a95afb695c2adc6a9df3"
+  },
+  {
+   "step": 891,
+   "path": "/home/user/m01_ckpt/p1_T_8M_K1_lr1.50e-03_s1/step0000891.pt",
+   "sha256": "8fff127b1798bd66c2dda09727db686d1a9cbd3406f5726970a93c763dd308a2"
+  },
+  {
+   "step": 891,
+   "path": "/home/user/m01_ckpt/p1_T_8M_K1_lr1.50e-03_s1/final.pt",
+   "sha256": "51e67d5a5fb8572667c3f40ae894295d0dbe76e8eafe7507d0d8037a13f3e2cd"
+  }
+ ]
+}
