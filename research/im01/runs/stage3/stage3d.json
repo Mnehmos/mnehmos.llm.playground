@@ -1,0 +1,129 @@
+{
+ "pool": {
+  "generated": 5494,
+  "distinct": 2248,
+  "cell_evals": 521902336,
+  "procedure_cell_evals": 14449535620,
+  "seconds": 1018.597597360611,
+  "gen_at_size": {
+   "2": 18,
+   "3": 205,
+   "4": 633,
+   "5": 5494
+  }
+ },
+ "targets": {
+  "gcd(|a|,|b|)": {
+   "reachable_in_Gplus": true,
+   "queries": 2,
+   "stop": "unique",
+   "expr": "('GCD', ('VAR', 0), ('VAR', 1))",
+   "size": 3,
+   "candidates": 186,
+   "heldout": {
+    "IM-P.v3": 256,
+    "IM-T.v5": 256
+   }
+  },
+  "popcount(|a|)": {
+   "reachable_in_Gplus": true,
+   "queries": 4,
+   "stop": "unique",
+   "expr": "('POPC', ('VAR', 0))",
+   "size": 2,
+   "candidates": 13,
+   "heldout": {
+    "IM-P.v3": 256,
+    "IM-T.v5": 256
+   }
+  },
+  "gcd(|a|,|b|) mod m": {
+   "reachable_in_Gplus": true,
+   "queries": 1,
+   "stop": "unique",
+   "expr": "('MOD', ('GCD', ('VAR', 0), ('VAR', 1)), ('VAR', 2))",
+   "size": 5,
+   "candidates": 3994,
+   "heldout": {
+    "IM-P.v3": 256,
+    "IM-T.v5": 256
+   }
+  },
+  "popc(a)+popc(b)": {
+   "reachable_in_Gplus": true,
+   "queries": 0,
+   "stop": "unique",
+   "expr": "('ADD', ('POPC', ('VAR', 0)), ('POPC', ('VAR', 1)))",
+   "size": 5,
+   "candidates": 1588,
+   "heldout": {
+    "IM-P.v3": 256,
+    "IM-T.v5": 256
+   }
+  },
+  "gcd(|a|,m)": {
+   "reachable_in_Gplus": true,
+   "queries": 4,
+   "stop": "unique",
+   "expr": "('GCD', ('VAR', 0), ('VAR', 2))",
+   "size": 3,
+   "candidates": 187,
+   "heldout": {
+    "IM-P.v3": 256,
+    "IM-T.v5": 256
+   }
+  },
+  "popcount(|a*b|)": {
+   "reachable_in_Gplus": true,
+   "queries": 0,
+   "stop": "unique",
+   "expr": "('POPC', ('MUL', ('VAR', 0), ('VAR', 1)))",
+   "size": 4,
+   "candidates": 326,
+   "heldout": {
+    "IM-P.v3": 256,
+    "IM-T.v5": 256
+   }
+  },
+  "max(gcd,popc(b))": {
+   "reachable_in_Gplus": true,
+   "queries": 0,
+   "stop": "abstain",
+   "expr": null,
+   "candidates": 5494
+  },
+  "a xor b": {
+   "reachable_in_Gplus": false,
+   "queries": 0,
+   "stop": "abstain",
+   "expr": null,
+   "candidates": 5494
+  },
+  "isqrt(|a|)": {
+   "reachable_in_Gplus": false,
+   "queries": 0,
+   "stop": "unique",
+   "expr": "('POPC', ('SUB', ('VAR', 0), ('POPC', ('VAR', 2))))",
+   "size": 5,
+   "candidates": 974,
+   "heldout": {
+    "IM-P.v3": 131,
+    "IM-T.v5": 131
+   }
+  },
+  "a//2": {
+   "reachable_in_Gplus": false,
+   "queries": 0,
+   "stop": "abstain",
+   "expr": null,
+   "candidates": 5494
+  },
+  "collatz(a)": {
+   "reachable_in_Gplus": false,
+   "queries": 0,
+   "stop": "abstain",
+   "expr": null,
+   "candidates": 5494
+  }
+ }
+}
