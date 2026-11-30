@@ -136,10 +136,12 @@ def chain(schema, a, b, m, cap=8):
     return out
 
 
-def smallest_consistent(engine, cols, y, max_size):
+def smallest_consistent(engine, cols, y, max_size, require_x=False):
     if not y: return None, 0
     LIM = CO.LIM
     if any(abs(v) >= LIM for v in y) or any(abs(v) >= LIM for c in cols.values() for v in c): return None, 0
-    idx, pool, gen = CO.enumerate_pool(engine, None, None, None, max_size, envd=cols, stop_value=tuple(y))
-    hit = idx.get(tuple(y))
+    want = (tuple(y), True) if require_x else tuple(y)
+    idx, pool, gen = CO.enumerate_pool(engine, None, None, None, max_size, envd=cols, stop_value=want,
+                                       flag_var=0 if require_x else None)
+    hit = idx.get(want)
     return (hit[0] if hit else None), gen

@@ -13,7 +13,7 @@ from . import bench as BN
 from .machine import Machine
 
 W = 32; LIM = 1 << 28
-BINOPS = ["ADD", "SUB", "MUL", "MOD", "MIN", "MAX"]; COMM = {"ADD", "MUL", "MIN", "MAX"}
+BINOPS = ["ADD", "SUB", "MUL", "MOD", "MIN", "MAX"]; COMM = {"ADD", "MUL", "MIN", "MAX", "GCD"}
 LEAVES = [("VAR", 0), ("VAR", 1), ("VAR", 2), ("NUM", 0), ("NUM", 1), ("NUM", 2)]
 
 
@@ -48,26 +48,29 @@ class Engine:
         return T, V, ~B
 
 
-def enumerate_pool(engine, a, b, m, max_size, on_new=None, envd=None, stop_value=None):
+def enumerate_pool(engine, a, b, m, max_size, on_new=None, envd=None, stop_value=None, binops=None, unops=None, flag_var=None):
     """Bottom-up enumeration. Returns (index: value-tuple -> (expr, size, ordinal), pool: size -> (exprs, tapes, values),
     total_generated). `ordinal` counts every generated candidate (incl. pruned and duplicates) before the expression."""
     env = envd if envd is not None else {0: a, 1: b, 2: m}; E = len(next(iter(env.values())))
     leaves = [("VAR", k) for k in sorted(env)] + [("NUM", 0), ("NUM", 1), ("NUM", 2)] if envd is not None else LEAVES
     index = {}; pool = {}; gen = 0
+    binops = binops or BINOPS; unops = unops or ["ABS"]
+    key = (lambda v, e: v) if flag_var is None else (lambda v, e: (v, contains_var(e, flag_var)))   # 3B-R: keep x-using programs apart
     def leaf_vals(l): return env[l[1]] if l[0] == "VAR" else [l[1]] * E
     exprs, tapes, vals = [], [], []
     for l in leaves:
         gen += 1; v = tuple(leaf_vals(l))
-        if v in index: continue
-        index[v] = (l, 1, gen); exprs.append(l); tapes.append(BN.to_bits_fast(list(v), W)); vals.append(v)
+        if key(v, l) in index: continue
+        index[key(v, l)] = (l, 1, gen); exprs.append(l); tapes.append(BN.to_bits_fast(list(v), W)); vals.append(v)
         if on_new: on_new(l, v, 1, gen)
     pool[1] = (exprs, torch.stack(tapes), vals)
     for s in range(2, max_size + 1):
         if stop_value is not None and stop_value in index: break       # iterative deepening: stop at the first size that matches
         ne, nt, nv = [], [], []
         jobs = []
-        if s - 1 in pool: jobs.append(("ABS", s - 1, None))
-        for op in BINOPS:
+        for u in unops:
+            if s - 1 in pool: jobs.append((u, s - 1, None))
+        for op in binops:
             for i in range(1, s - 1):
                 j = s - 1 - i
                 if i in pool and j in pool and not (op in COMM and i > j): jobs.append((op, i, j))
@@ -91,9 +94,9 @@ def enumerate_pool(engine, a, b, m, max_size, on_new=None, envd=None, stop_value
                     gen += 1
                     if not okl[q]: continue
                     v = tuple(Vl[q])
-                    if v in index: continue
                     e = (op, Ei[p[0]]) if j is None else (op, Ei[p[0]], pool[j][0][p[1]])
-                    index[v] = (e, s, gen); ne.append(e); nt.append(T[q]); nv.append(v)
+                    if key(v, e) in index: continue
+                    index[key(v, e)] = (e, s, gen); ne.append(e); nt.append(T[q]); nv.append(v)
                     if on_new: on_new(e, v, s, gen)
         if ne: pool[s] = (ne, torch.stack(nt), nv)
         engine.gen_at_size = getattr(engine, 'gen_at_size', {}); engine.gen_at_size[s] = gen
@@ -133,3 +136,9 @@ def guided(engine, pool, index, f, env, max_pool):
             for k, (row, o) in enumerate(zip(V.tolist(), ok.tolist())):
                 if o and tuple(row) == tuple(f): return ("ABS", exprs[k]), extra, s, "O2 abs"
     return None, extra, max_pool, None
+
+
+def contains_var(e, k):
+    if e[0] == "VAR": return e[1] == k
+    if e[0] == "NUM": return False
+    return any(contains_var(c, k) for c in e[1:])

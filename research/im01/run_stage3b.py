@@ -50,7 +50,7 @@ def discover(tname, f, schema, seed):
     cell = CE.ProgrammedCell()
     for rnd in range(1, 5):
         bc, by, bq = DI.base_rows(schema, f, base_in); rc, ry, rq = DI.rows_for(schema, f, rec_in)
-        c, g1 = DI.smallest_consistent(eng, bc, by, 3); g, g2 = DI.smallest_consistent(eng, rc, ry, 7); cand += g1 + g2
+        c, g1 = DI.smallest_consistent(eng, bc, by, 3); g, g2 = DI.smallest_consistent(eng, rc, ry, 7, require_x=REQUIRE_X); cand += g1 + g2
         entry = dict(round=rnd, rows=len(ry), base_rows=len(by), c=repr(c), g=repr(g))
         if c is None or g is None:
             entry["result"] = "no consistent (c, g)"; log.append(entry)
@@ -92,8 +92,9 @@ def heldout(tname, f, schema, c, g, ti):
     return out, len(rom) - 339
 
 
-for tname in sys.argv[1:]:
-    f = T[tname]; ti = list(T).index(tname); res = dict(target=tname, control=tname in CONTROLS, attempts=[])
+REQUIRE_X = "--require-x" in sys.argv
+for tname in [t for t in sys.argv[1:] if not t.startswith("--")]:
+    f = T[tname]; ti = list(T).index(tname); res = dict(target=tname, control=tname in CONTROLS, require_x=REQUIRE_X, attempts=[])
     for si, schema in enumerate(("S1", "S2", "S3")):
         r = discover(tname, f, schema, 10500 + 10 * ti + si); res["attempts"].append(r)
         print(tname, schema, "accepted" if r["accepted"] else "rejected", r.get("c"), r.get("g"), "rounds", len(r["rounds"]), flush=True)
@@ -101,4 +102,4 @@ for tname in sys.argv[1:]:
             res["accepted_schema"] = schema; res["c"] = repr(r["c"]); res["g"] = repr(r["g"])
             res["heldout"], res["rom_instructions_added"] = heldout(tname, f, schema, r["c"], r["g"], ti); break
     res["abstained"] = "accepted_schema" not in res
-    (OUT / f"stage3b_{tname}.json").write_text(json.dumps(res, indent=1, default=str))
+    (OUT / (f"stage3bR_{tname}.json" if REQUIRE_X else f"stage3b_{tname}.json")).write_text(json.dumps(res, indent=1, default=str))
