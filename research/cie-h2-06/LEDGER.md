@@ -1,0 +1,37 @@
+# CIE-H2.06 — Independent audit of NEON-H07
+
+Source: supplied NEON-H07; parent draft PR170, H06 verification and ledger. H07 historical neural results remain reported, not replayed. Rerun mounted H06 verify.py: 102245 capacity, 62208 native and 3960 sharing checks (168413 total), matching prior output. H07 new finite tests use exact rational arithmetic, synthetic grids chosen by auditor, not neural evidence.
+
+## Claim revisions
+- H-27b M-: scarcity monotonicity refuted. H07 discrete example Q=12,11,10,9 gives 0,50,50,0; earlier H06 witness reproduced.
+- H-28 M+ scoped: execute/abstain and expansion/abstain inequalities are pairwise, not sufficient to select globally. Terminal expansion assumes success only on absent state, complete costs, qualified result and specified failure fallback. If multiple equivalent correct procedures exist, use mutually exclusive semantic equivalence classes or latent worlds, not a normalized sum of overlapping correctness probabilities. Observation value = E[best feasible terminal value after observation]-best feasible terminal value now. Optimize over feasible actions *before* selecting; reserve stock, execution, verification, rollback and observation overhead before spending. Empty candidate set supported. Equality permits ties. No global one-step stopping theorem.
+- H-29a M+: abstention advantage is exactly (p_commit-p*)*(U+Lerr) in stated model, and global regret at least that when positive. When observation beats best terminal value, premature execution regret is at least net VOCI. Original expensive-exactness example verified (-6 execution, -1 abstain, -3 contract), assuming expansion not better.
+- H-29b M- general precision upper bound: two exclusive candidates A/B, p=.9/.1, U=Lerr=100, Labs=1, costs 80 and 1. Best terminal value 0 (A), perfect signal allows choosing correct candidate, expected value .9*20+.1*99=27.9. Proposed upper bound 20; observation costing 25 yields +2.9, violating claimed stopping criterion. Bound valid only for fixed candidate/cost or other restrictions ensuring perfect-info payoff <=U-c_exec(h*). General upper bound EVPI = E[max feasible action payoff given latent state]-current max expected payoff (provided same actions, no direct observation effects); for any signal, VOCI<=EVPI.
+- H-30a M+ derivative a.e. for locally integrable weighted density g, classical derivative at continuous endpoints; no claim of universal nonmonotonicity. Nonuniform g(q)=exp(-q), q>=0, q1 fixed, yields OV=(exp(q1)-1)*exp(-Q) strictly decreasing for Q>=q1. Atoms require measure/window, not density derivative. Modal-region sign requires appropriate shape. 
+- H-30b CG: partial-procedure retention q_comp*dB>rent+OV holds only when dB is incremental relative to discard/reconstruct, completion probability and horizon defined, failed completion costs included, and OV is the correct residual continuation opportunity cost not already priced in rent. General retention compare complete continuation values, including irrecoverable information and complementary procedures.
+- H-31 M+ conditional accounting: equal investment B cancels when comparing gross improvements G_disc and G_dir on common baseline. If direct value V_dir is net, G_disc > V_dir+B. Formula N*(dC+dq*(U+Labs)-dc) assumes homogeneous increments and failed qualification replaced by abstention, matched utility and full cost. No causal autonomy or actual recursive improvement shown.
+
+## New H07-A: multistep SCC
+Finite horizon belief-state Bellman: J_d(s)=max{best feasible terminal payoff, max feasible observation a[-c_a+E J_{d-1}(s')], feasible nonterminal expansion branches}. Include budgets and hypothesis provenance in state, J_0=best feasible terminal payoff. Cost of every action and transition included. Two uniform independent hidden bits A,B, answer A xor B; each clue reveals one bit at cost 1. U=10, Lerr=20, Labs=1, exec cost=1. Individually clues leave posterior 1/2, one-step controller abstains at -1. Both clues give exact answer, value 7, gap 8. Thus myopic stopping can fail even with calibrated posteriors. Global regret may scale with utility. Abstention cannot be called unique optimal unless all feasible continuation values strictly below it. 
+
+## New H07-B: bounded negative-tail moment anytime monitor
+Let Z_t integrable adapted, conditional mean mu_t, E[(Z_t^-)^p|F_{t-1}]<=v_t certified for p>1 and predictable v_t. Deterministic clipping thresholds b_t>0; Y_t=clip(Z_t,-b_t,b_t). mu_t >= E[Y_t|F_{t-1}]-v_t/b_t^(p-1), because upper clipping reduces mean and lower clipping excess is bounded by the negative-tail moment. Conditional Hoeffding + union over alpha_t=6alpha/(pi^2 t^2) yields simultaneous lower bound sum mu_s >= sum Y_s - sum v_s/b_s^(p-1) - sqrt(2 log(1/alpha_t) sum b_s^2). No independence or stationarity required. With uniform v and b_t=t^a, 0<a<1/2, average bias and width vanish. Negative-tail moment assumption essential; not future profitability certification or a tested implementation. Distinct from unbounded positive-tail inference; integrability still needed.
+
+## Executed tests
+314400 exact finite comparisons: 61200 execute, 61200 expansion, 183600 one-step contraction, 1200 partial retention and 7200 equal-budget meta comparisons. Separate countermodels: XOR optimal 7 vs myopic -1; precision upper bound 20 vs actual 27.9, net observation gain 2.9; capacity witness 0,50,50,0. Synthetic identities, not evidence of controller generalization. Initial grid accidentally allowed abstention loss greater than error loss while using a restricted perfect-revelation model; corrected to Labs<=Lerr before final run. No historical SCC pools replayed.
+
+## Eleven-problem ledger delta (extends PR170)
+1 Observational identifiability OPEN: mutually exclusive worlds/semantic classes and missing-library distinction, no certified posterior calibration.
+2 Mathematical generalization OPEN: multi-step query interaction proves greedy insufficiency; no out-of-family generalization demonstration.
+3 Hypothesis expansion PARTIAL: pairwise economic boundary, not discovery mechanism.
+4 Accessibility OPEN: observations can jointly unlock an otherwise inaccessible decision, no native proof.
+5 Finite feasibility PARTIAL: feasible-before-argmax and finite Bellman characterization, no efficient solver guarantee.
+6 Preservation OPEN: qualification constraints remain mandatory.
+7 Developmental freedom PARTIAL: capacity weighted-window derivative, partial retention conditional.
+8 Complete developmental economics PARTIAL: H28/H29a/H30a/H31 scoped M+, H29b M-, H30b CG; H09 empirical lifecycle remains open.
+9 Transferable developmental judgment PARTIAL: multi-step observation value and scoped economic monitoring, no transfer.
+10 Persistent native integration OPEN: no neural implementation.
+11 Recursive developmental improvement OPEN: equal-budget accounting only, no causal internally produced upgrade.
+
+## Next
+Matched SCC benchmark: myopic, depth-two, budgeted Bellman, robust ambiguity-aware controller, expansion and direct controls; log all observation costs and failed paths, validate on sealed novel families. Benchmark H07-B under certified tail budgets; calibrate joint posterior over latent worlds including absence and correlated observations. Compare second-order improvements with direct acquisition under matched budgets, repeated developmental generations. Historical H04-H06 caveats remain; no merge requested.
