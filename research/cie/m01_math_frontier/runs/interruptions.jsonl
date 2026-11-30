@@ -2,3 +2,5 @@
 {"id": "p1_L_8M_K4_lr5.00e-04_s1", "note": "machine restart during dev scoring (training complete, summary.json written); scoring rerun from final checkpoint; no score had been written", "t": 1796001636.7166991}
 {"id": "p2_LpD_8M_K4_lr5.00e-04_s0", "note": "machine restart during dev scoring (training complete, summary.json written); scoring rerun from final checkpoint; no score had been written", "t": 1796001636.716706}
 {"id": "p2_LpD_8M_K4_lr5.00e-04_s1", "note": "machine restart during dev scoring (training complete, summary.json written); scoring rerun from final checkpoint; no score had been written", "t": 1796001636.7167099}
+{"event": "OOM kill (memory cgroup) of evaluate.py for p1_L_8M_K4_lr5.00e-04_s0 at batch 256 with 4 concurrent 8M evals; all evals and the running training (p1_L_2M_K4_lr7.07e-04_s0) were stopped; scoring batch changed 256->64 (0/11200 prediction differences verified on grid_T_0.5M lr3e-3); at most 2 concurrent 8M evals; failed ledger line superseded"}
+{"id": "p1_L_2M_K4_lr7.07e-04_s0", "resumed_from": null, "note": "restarted from scratch, no checkpoint"}

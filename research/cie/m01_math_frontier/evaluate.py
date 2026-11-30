@@ -16,7 +16,7 @@ from data import BOS, SEP, encode, decode, load_regime
 from model import MathLM, Config
 
 
-def score(model, pairs_by_module, batch_size=256, return_preds=False):
+def score(model, pairs_by_module, batch_size=64, return_preds=False):
     """pairs_by_module: {module: [(q, a), ...]}.  Greedy decoding; prompts of
     identical length are batched so no padding is ever fed to the model."""
     model.eval()

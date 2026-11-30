@@ -17,6 +17,12 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+import threading
+
+# At most 2 concurrent 8M evaluations: 4 at once exceeded the 15 GB memory cgroup (OOM kill).
+BIG_EVAL = threading.Semaphore(2)
+# CPU slots: one per core; a thread waiting for BIG_EVAL holds no CPU slot.
+CPU = threading.Semaphore(4)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REG = json.load(open(os.path.join(HERE, "registered_plan.json")))
@@ -41,7 +47,8 @@ def steps_for(arm, size, K, cpu_s):
 def run(cmd, log):
     with open(log, "a") as f:
         f.write("$ " + " ".join(cmd) + "\n"); f.flush()
-        r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
+        with CPU:
+            r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
     return r.returncode
 
 
@@ -86,8 +93,13 @@ def job(j):
         if os.path.exists(out):
             continue
         preds = out.replace(".json", ".preds.jsonl")
-        rc = run([PY, "evaluate.py", "--ckpt", ck, "--split", split, "--start", str(start),
-                  "--per_module", str(n), "--out", out, "--preds", preds], log)
+        cmd = [PY, "evaluate.py", "--ckpt", ck, "--split", split, "--start", str(start),
+               "--per_module", str(n), "--out", out, "--preds", preds]
+        if j["size"] == "8M":
+            with BIG_EVAL:
+                rc = run(cmd, log)
+        else:
+            rc = run(cmd, log)
         if rc != 0:
             return dict(j, status=f"eval_failed {split} rc={rc}")
     return dict(j, status="ok", wall_s=round(time.time() - t0))
@@ -130,7 +142,9 @@ def main():
     if a.dry:
         return
     os.environ["OMP_NUM_THREADS"] = "1"
-    with ThreadPoolExecutor(a.parallel) as ex:
+    global CPU
+    CPU = threading.Semaphore(a.parallel)
+    with ThreadPoolExecutor(2 * a.parallel) as ex:
         for r in ex.map(job, jobs):
             print(json.dumps(dict(id=r["id"], status=r["status"], wall_s=r.get("wall_s"))), flush=True)
             with open(os.path.join(HERE, "runs", "ledger.jsonl"), "a") as f:
