@@ -1,2 +1,6 @@
 $ /home/user/.venv-md/bin/python train.py --arm T --size 8M --K 1 --seed 12 --lr 0.0015 --steps 3564 --run_dir /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p3_T_8M_K1_lr1.50e-03_s12 --ckpt_every 500 --evals 5
 [train] T 8M K=1 seed=12 lr=0.0015 params=7136640 steps=3564
+[train] step 713/3564 loss 1.6442 panel_interp 0.0821 cpu 1431s
+[train] step 1426/3564 loss 1.6899 panel_interp 0.0732 cpu 3129s
+[train] step 2138/3564 loss 1.4767 panel_interp 0.0518 cpu 5089s
+[train] step 2851/3564 loss 1.1732 panel_interp 0.0571 cpu 6960s
