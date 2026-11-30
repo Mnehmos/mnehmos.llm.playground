@@ -1,0 +1,28 @@
+{
+ "ckpt": "/home/user/m01_ckpt/p2_LpD_2M_K4_lr7.07e-04_s0/final.pt",
+ "split": "extrapolate",
+ "start": 0,
+ "per_module": 1000,
+ "n_questions": 15000,
+ "mean": 0.008066666666666666,
+ "modules": {
+  "algebra__polynomial_roots_big": 0.0,
+  "arithmetic__add_or_sub_big": 0.0,
+  "arithmetic__add_sub_multiple_longer": 0.003,
+  "arithmetic__div_big": 0.0,
+  "arithmetic__mixed_longer": 0.001,
+  "arithmetic__mul_big": 0.0,
+  "arithmetic__mul_div_multiple_longer": 0.0,
+  "comparison__closest_more": 0.041,
+  "comparison__kth_biggest_more": 0.02,
+  "comparison__sort_more": 0.0,
+  "measurement__conversion": 0.0,
+  "numbers__place_value_big": 0.056,
+  "numbers__round_number_big": 0.0,
+  "probability__swr_p_level_set_more_samples": 0.0,
+  "probability__swr_p_sequence_more_samples": 0.0
+ },
+ "wall_s": 312.5,
+ "cpu_s": 311.9,
+ "threads": 1
+}

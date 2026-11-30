@@ -1,0 +1,6 @@
+$ /home/user/.venv-md/bin/python train.py --arm L --size 0.5M --K 4 --seed 0 --lr 0.001 --steps 2673 --run_dir /home/user/mnehmos.llm.playground/research/cie/m01_math_frontier/runs/p1_L_0.5M_K4_lr1.00e-03_s0 --ckpt_every 100 --evals 5
+[train] L 0.5M K=4 seed=0 lr=0.001 params=464256 steps=2673
+[train] step 535/2673 loss 1.6424 panel_interp 0.0393 cpu 330s
+[train] step 1069/2673 loss 1.6200 panel_interp 0.0518 cpu 673s
+[train] step 1604/2673 loss 1.2036 panel_interp 0.0750 cpu 1033s
+[train] step 2138/2673 loss 1.4036 panel_interp 0.0750 cpu 1378s
