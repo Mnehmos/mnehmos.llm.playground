@@ -54,6 +54,29 @@ def job(j):
         cmd = [PY, "train.py", "--arm", j["arm"], "--size", j["size"], "--K", str(j["K"]),
                "--seed", str(j["seed"]), "--lr", repr(j["lr"]), "--steps", str(j["steps"]),
                "--run_dir", rd, "--ckpt_every", str(j.get("ckpt_every", 100)), "--evals", "5"]
+        # Resume after an interruption (machine restart) from the latest
+        # checkpoint; resume is bit-exact (tests/test_m01.py).  Log lines past the
+        # checkpoint step are moved to log.pre_interrupt.jsonl, and the event is recorded.
+        ckd = os.path.join("/home/user/m01_ckpt", j["id"])
+        cks = sorted(f for f in os.listdir(ckd) if f.startswith("step")) if os.path.isdir(ckd) else []
+        if cks:
+            resume = os.path.join(ckd, cks[-1])
+            rstep = int(cks[-1][4:11])
+            lp = os.path.join(rd, "log.jsonl")
+            if os.path.exists(lp):
+                lines = open(lp).read().splitlines()
+                os.replace(lp, os.path.join(rd, f"log.pre_interrupt_{int(time.time())}.jsonl"))
+                with open(lp, "w") as f:
+                    for l in lines:
+                        if json.loads(l)["step"] <= rstep:
+                            f.write(l + "\n")
+            with open(os.path.join(HERE, "runs", "interruptions.jsonl"), "a") as f:
+                f.write(json.dumps(dict(id=j["id"], resumed_from=resume, step=rstep, t=time.time())) + "\n")
+            cmd += ["--resume", resume]
+        elif os.path.exists(os.path.join(rd, "log.jsonl")):
+            os.replace(os.path.join(rd, "log.jsonl"), os.path.join(rd, f"log.pre_interrupt_{int(time.time())}.jsonl"))
+            with open(os.path.join(HERE, "runs", "interruptions.jsonl"), "a") as f:
+                f.write(json.dumps(dict(id=j["id"], resumed_from=None, note="restarted from scratch, no checkpoint")) + "\n")
         rc = run(cmd, log)
         if rc != 0:
             return dict(j, status=f"train_failed rc={rc}")
