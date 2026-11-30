@@ -1,0 +1,3 @@
+// node shortcut.js path/to/stage2cl_seed2.json
+function shortcut(j){return {traces:[0,1,2].map(i=>{let v=j["seed"+i],t=v.greedy_trace_n4,rows=t.a.map((a,k)=>({a,b:t.b[k],target:a*t.b[k],actual:t.outputs[k]}));return {seed:i,rows,degenerate:rows.filter(z=>z.a===1||z.b===0).map(z=>z.target===z.actual),nondegenerate:rows.filter(z=>z.a>=2&&z.b>=1).map(z=>z.target===z.actual),greedy:v.greedy_eval}}),baseline:[2,3,4,6,8,12,16].map(n=>({n,accuracy:(2*2**n-1)/2**(2*n)}))}}
+console.log(JSON.stringify(shortcut(JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'))),null,2));
