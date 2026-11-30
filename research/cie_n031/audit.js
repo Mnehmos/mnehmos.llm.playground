@@ -1,0 +1,2 @@
+function experiment(){let out=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++)for(let fault=0;fault<2;fault++)for(let stale=0;stale<2;stale++){let s=[a,b];s[fault]^=1;let hint=fault^stale;let valid=x=>x[0]===a&&x[1]===b;let rollback=[a,0],blind=s.slice();blind[hint]^=1;let checked=s.slice(),probes=0;for(let i of [hint,1-hint]){probes++;if(checked[i]!==[a,b][i])checked[i]^=1}out.push({a,b,fault,stale,rollback:valid(rollback),blind:valid(blind),checked:valid(checked),probes})}return out}
+console.log(JSON.stringify(experiment(),null,2));
