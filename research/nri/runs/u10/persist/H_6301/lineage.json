@@ -1,0 +1,314 @@
+{
+ "learner": "H_6301",
+ "parent_sha": "66e62e028f876b6deef633c15e458c54d49c1fa714737a463d94e5a49060bdb6",
+ "stages": [
+  {
+   "stage": 1,
+   "task": "G1",
+   "access_before": 0.572265625,
+   "chosen": "distill",
+   "why": "qualified",
+   "state_sha": "59c0102081294c8e3563b85f3e15b04b3991b5d4fd1bf249fd23d3a6a8e3be57",
+   "branches": {
+    "head": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 8.311504602432251,
+     "preservation": 1.0,
+     "dev": 0.517578125
+    },
+    "distill": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 512000,
+      "bwd": 512000,
+      "obs_queries": 256000,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 41.70978260040283,
+     "preservation": 1.0,
+     "dev": 0.958984375
+    },
+    "reclaim": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": 51,
+      "dead_used": 6
+     },
+     "seconds": 9.87792444229126,
+     "preservation": 1.0,
+     "dev": 0.595703125
+    },
+    "expand": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 9088,
+      "null_dim": 51,
+      "dead_used": 0
+     },
+     "seconds": 9.78755807876587,
+     "preservation": 1.0,
+     "dev": 0.9609375
+    }
+   },
+   "exam": {
+    "identity_0": 1.0,
+    "new_fam": 0.9400226473808289,
+    "new_uns": 0.7466216087341309,
+    "chain_exact": 1.0,
+    "identity_original_vs_parent": 1.0
+   },
+   "ckpt_sha256": "10d8312da2f867f1be35288b75fc49a33119adc088f28e585da403999a59a01c"
+  },
+  {
+   "stage": 2,
+   "task": "G2",
+   "access_before": 0.28125,
+   "chosen": "expand",
+   "why": "best_safe",
+   "state_sha": "c4045200f82e2bba2e95745fe6ae44113d40f208562e02da6765b5d946aa8b3f",
+   "branches": {
+    "head": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 8.359116077423096,
+     "preservation": 1.0,
+     "dev": 0.185546875
+    },
+    "distill": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 512000,
+      "bwd": 512000,
+      "obs_queries": 256000,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 41.364614486694336,
+     "preservation": 0.9766600728034973,
+     "dev": 0.921875
+    },
+    "reclaim": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": 38,
+      "dead_used": 0
+     },
+     "seconds": 7.804088592529297,
+     "preservation": 1.0,
+     "dev": 0.177734375
+    },
+    "expand": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 9088,
+      "null_dim": 38,
+      "dead_used": 0
+     },
+     "seconds": 8.46435809135437,
+     "preservation": 1.0,
+     "dev": 0.716796875
+    }
+   },
+   "exam": {
+    "identity_0": 1.0,
+    "identity_1": 1.0,
+    "new_fam": 0.7029423117637634,
+    "new_uns": 0.4819819927215576,
+    "chain_exact": 1.0,
+    "identity_original_vs_parent": 1.0
+   },
+   "ckpt_sha256": "f7cc6a0a21665b5bfe77914f8fc48f59d2cb5e81a432097ced83d4506a52e82f"
+  },
+  {
+   "stage": 3,
+   "task": "G3",
+   "access_before": 0.328125,
+   "chosen": "expand",
+   "why": "best_safe",
+   "state_sha": "8eca9ef8ca1ceafb843e122eb2218819e854c23a9a673baedaf190865a7c6828",
+   "branches": {
+    "head": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 7.757072448730469,
+     "preservation": 1.0,
+     "dev": 0.314453125
+    },
+    "distill": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 512000,
+      "bwd": 512000,
+      "obs_queries": 256000,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 42.97082829475403,
+     "preservation": 0.9317334890365601,
+     "dev": 0.9140625
+    },
+    "reclaim": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": 25,
+      "dead_used": 0
+     },
+     "seconds": 8.334891080856323,
+     "preservation": 1.0,
+     "dev": 0.30859375
+    },
+    "expand": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 9088,
+      "null_dim": 25,
+      "dead_used": 0
+     },
+     "seconds": 8.729273557662964,
+     "preservation": 1.0,
+     "dev": 0.70703125
+    }
+   },
+   "exam": {
+    "identity_0": 1.0,
+    "identity_1": 1.0,
+    "identity_2": 1.0,
+    "new_fam": 0.6923802495002747,
+    "new_uns": 0.46171170473098755,
+    "chain_exact": 1.0,
+    "identity_original_vs_parent": 1.0
+   },
+   "ckpt_sha256": "cef5a4ccdd82cc4e3a732051044b53eca83a72362115f3872f72d458819409b4"
+  },
+  {
+   "stage": 4,
+   "task": "G4",
+   "access_before": 0.205078125,
+   "chosen": "expand",
+   "why": "best_safe",
+   "state_sha": "04af631090cc313eacca8350f6dbe318cd00276330ad2ea1159e67b3c37d4ac1",
+   "branches": {
+    "head": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 7.507352352142334,
+     "preservation": 1.0,
+     "dev": 0.224609375
+    },
+    "distill": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 512000,
+      "bwd": 512000,
+      "obs_queries": 256000,
+      "extra_params": 832,
+      "null_dim": null,
+      "dead_used": 0
+     },
+     "seconds": 42.63202738761902,
+     "preservation": 0.9317334890365601,
+     "dev": 0.927734375
+    },
+    "reclaim": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 832,
+      "null_dim": 12,
+      "dead_used": 0
+     },
+     "seconds": 9.280702829360962,
+     "preservation": 1.0,
+     "dev": 0.220703125
+    },
+    "expand": {
+     "cost": {
+      "updates": 1000,
+      "fwd": 256000,
+      "bwd": 256000,
+      "obs_queries": 0,
+      "extra_params": 9088,
+      "null_dim": 12,
+      "dead_used": 0
+     },
+     "seconds": 10.420747756958008,
+     "preservation": 1.0,
+     "dev": 0.63671875
+    }
+   },
+   "exam": {
+    "identity_0": 1.0,
+    "identity_1": 1.0,
+    "identity_2": 1.0,
+    "identity_3": 1.0,
+    "new_fam": 0.6537155508995056,
+    "new_uns": 0.4121621549129486,
+    "chain_exact": 1.0,
+    "identity_original_vs_parent": 1.0
+   },
+   "ckpt_sha256": "b770bdd9b53824b5183378d198b283c206fa9e15cd10db455a3bcf903eaa2968"
+  }
+ ],
+ "parent_access": {
+  "G1": 0.572265625,
+  "G2": 0.337890625,
+  "G3": 0.3359375,
+  "G4": 0.291015625
+ }
+}

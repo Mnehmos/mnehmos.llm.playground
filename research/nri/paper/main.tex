@@ -55,8 +55,10 @@ combine existing quantities be learned 3--9$\times$ faster and generalise to wit
 0.00--0.15), while every earlier mechanism is retained bitwise. Structural output ownership guarantees a compiled
 operation's answer for every value of the trainable parameters, including adversarial ones; freezing and
 semantic-preservation losses do not. A mathematical rule recovered post hoc from a learned module and recompiled
-generalises perfectly, but the registered extraction criterion failed. Learning genuinely unfamiliar rules, and
-robustness of constructed networks, remain unresolved.
+generalises perfectly, but the registered extraction criterion failed. Learning genuinely unfamiliar rules remains
+unresolved. Robust decoding at the registered noise target was achieved by an independent construction (Track C,
+verified here), but only by tabulating canonical states with a parameter-free restoration step; compact robust
+arithmetic remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -538,11 +540,20 @@ on familiar data in every condition but did not generalise to withheld operand p
 0.17--0.20 without). The architecture accumulates capabilities that combine what it already has; from these data it
 does not induce a rule outside that span.
 
-\paragraph{7. Robustness remains unresolved.} Spreading attention scores over head dimensions, redundant heads with
-consensus, and balanced minimal gains kept exactness at zero noise but reached at most 0.52 accuracy under 1\%
-multiplicative weight noise (target 0.95; rescaling alone: 0.46). An alternative position-based routing was less
-robust. An independent report (unverified) attributes the residual sensitivity to the arithmetic decoder rather than
-routing.
+\paragraph{7. Robustness: met by tabulation, open for compact arithmetic.} Spreading attention scores over head
+dimensions, redundant heads with consensus, and balanced minimal gains kept exactness at zero noise but reached at most
+0.52 accuracy under 1\% multiplicative weight noise (target 0.95; rescaling alone: 0.46); an alternative
+position-based routing was less robust. An independent study (Track C) located the residual sensitivity in the
+arithmetic decoder and replaced it, keeping the encoder unchanged. We re-ran its code at its source pin (outputs
+byte-identical) and evaluated it on 20 fresh noise seeds: both of its decoders are exact on all 9,126 prompts and
+score 1.000 in every seed at 1\% tensor-relative additive and 5\% multiplicative noise, against 0.33 and 0.24 for the
+original decoder. The mechanism matters. Both decoders tabulate canonical states (507 triples, or 169 operand pairs
+followed by 39 intermediate--unit pairs) and use a parameter-free winner-take-all restoration that weight noise cannot
+perturb; without it the worst of 20 seeds falls to 0.85--0.89 at 5\% multiplicative noise. Tolerance ends near twice
+the target noise (0.79--0.97 at 10\%, 0.23--0.36 at 20\% multiplicative). The often-quoted 8,125 versus 33,920
+parameters compares dense allocations; in nonzero weights the factored decoder (845) is 13\% smaller than the original
+(973) and the triple table (2,548) is larger. Robust decoding is therefore achievable here, at the price of enumeration;
+compact, compositional robust arithmetic remains unresolved.
 
 \paragraph{Reusable compiled operators.} Common-subexpression elimination, lifetime analysis with register reuse
 (exact clears), weight-tied function calls and conditional selection all compile exactly with observable
@@ -610,9 +621,9 @@ the compiler's larger domains are verified on samples. Owner-side verification o
 preserved checkpoint archives is pending at the time of writing.
 The historical per-seed outcomes are exactly reconstructible but not numerically stable (\S\ref{sec:tiers}); their
 developmental and causal analyses describe the observed trajectories, and the prevalence and stability of those
-trajectories are unresolved. Phase VIII results use 2--3 seeds per condition. The unfamiliar-rule and robustness
-problems are open. Results from an independent polynomial-attention study (Track C) are cited as unverified until its
-source revision, implementation and experiments have been checked.
+trajectories are unresolved. Phase VIII results use 2--3 seeds per condition. The unfamiliar-rule problem and
+compact robust arithmetic are open. The Track C decoder results were verified by re-execution at their source pin and
+on fresh noise seeds; an independent re-implementation from the written construction was not performed.
 
 \section*{Hybrid repair}
 Decoder replacement (learned encoder, familiar-fitted linear readouts of the log coordinates, constructed decoder)

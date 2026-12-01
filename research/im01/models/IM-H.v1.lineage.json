@@ -1,0 +1,23 @@
+{
+ "model": "IM-H",
+ "version": 1,
+ "stage": "IM01 Stage 1c",
+ "state_sha256": "f8b9cf06c65abc2c0bab1ba48c117fc5974ac859e56c69f367011a270d5f331f",
+ "cell_class": "HybridCell",
+ "file_sha256": "70d0d6f22325b41ce398c7b700ba4d9f6d83a32776dd1de6ce63a123a1014521",
+ "selection": {
+  "rule": "smallest qualifying at >=1 seed (SEED-FRAGILE)",
+  "record": {
+   "kind": "H1c",
+   "cfg": 16,
+   "seed": 3,
+   "train": {
+    "steps": 8000,
+    "batch": 512,
+    "lr": 0.003,
+    "cell_evals": 16466944,
+    "seconds": 18.247177124023438
+   }
+  }
+ }
+}

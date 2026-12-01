@@ -1,0 +1,256 @@
+{
+ "rows": [
+  {
+   "model": "IM-P.v1 (Stage 1 reference)",
+   "cell_bits": 915,
+   "codebook_bits": 0,
+   "rom_bits": 0,
+   "generic_executor_bytes": 0,
+   "strategy_generator_bytes": 0,
+   "complete_bits": 51107,
+   "shares": {
+    "cell": 0.017903613986342378,
+    "microcode": 0.9820963860136577
+   },
+   "note": "Stage-1 microcode 6274 bytes counted as controller (98%)"
+  },
+  {
+   "model": "IM-P.v2",
+   "cell_bits": 915,
+   "codebook_bits": 0,
+   "rom_bits": 5346,
+   "generic_executor_bytes": 5187,
+   "strategy_generator_bytes": 0,
+   "complete_bits": 47757,
+   "shares": {
+    "cell": 0.019159494943149696,
+    "codebook": 0.0,
+    "rom_math_procedures": 0.11194170488095986,
+    "generic_executor": 0.8688988001758905,
+    "strategy_generator": 0.0
+   },
+   "note": ""
+  },
+  {
+   "model": "IM-T.v4",
+   "cell_bits": 52416,
+   "codebook_bits": 576,
+   "rom_bits": 5346,
+   "generic_executor_bytes": 5187,
+   "strategy_generator_bytes": 0,
+   "complete_bits": 99834,
+   "shares": {
+    "cell": 0.5250315523769458,
+    "codebook": 0.005769577498647756,
+    "rom_math_procedures": 0.05354889115932448,
+    "generic_executor": 0.41564997896508205,
+    "strategy_generator": 0.0
+   },
+   "note": "codebook 9x2 fp32 from IM-T.v3"
+  },
+  {
+   "model": "IM-P.v3",
+   "cell_bits": 915,
+   "codebook_bits": 0,
+   "rom_bits": 13221,
+   "generic_executor_bytes": 8264,
+   "strategy_generator_bytes": 0,
+   "complete_bits": 80248,
+   "shares": {
+    "cell": 0.011402153324693451,
+    "codebook": 0.0,
+    "rom_math_procedures": 0.16475176951450504,
+    "generic_executor": 0.8238460771608015,
+    "strategy_generator": 0.0
+   },
+   "note": "ROM v2 at 39 bits/instruction"
+  },
+  {
+   "model": "IM-T.v5",
+   "cell_bits": 52416,
+   "codebook_bits": 576,
+   "rom_bits": 13221,
+   "generic_executor_bytes": 8264,
+   "strategy_generator_bytes": 0,
+   "complete_bits": 132325,
+   "shares": {
+    "cell": 0.3961156244095976,
+    "codebook": 0.004352918949556017,
+    "rom_math_procedures": 0.09991309276402796,
+    "generic_executor": 0.49961836387681846,
+    "strategy_generator": 0.0
+   },
+   "note": ""
+  },
+  {
+   "model": "IM-P.v3 + construction (2E)",
+   "cell_bits": 915,
+   "codebook_bits": 0,
+   "rom_bits": 13221,
+   "generic_executor_bytes": 8264,
+   "strategy_generator_bytes": 5883,
+   "complete_bits": 127312,
+   "shares": {
+    "cell": 0.0071870679904486616,
+    "codebook": 0.0,
+    "rom_math_procedures": 0.10384724142264673,
+    "generic_executor": 0.5192911901470404,
+    "strategy_generator": 0.3696745004398643
+   },
+   "note": "strategy generator: programmed, counted"
+  }
+ ],
+ "executor_v1_bytes": 5187,
+ "executor_v2_bytes": 8264,
+ "strategy_generator_bytes": 5883,
+ "level1_profile_IM_P_v2": {
+  "ADD|8": {
+   "instructions": 2,
+   "cell_evals_per_instance": 9.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.0008721351623535156
+  },
+  "LT|8": {
+   "instructions": 8,
+   "cell_evals_per_instance": 8.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.0005080699920654297
+  },
+  "MUL|8": {
+   "instructions": 104,
+   "cell_evals_per_instance": 776.25,
+   "passes": 57,
+   "branch_passes": 9,
+   "seconds": 0.038137197494506836
+  },
+  "DIVQ|8": {
+   "instructions": 162,
+   "cell_evals_per_instance": 828.25,
+   "passes": 95,
+   "branch_passes": 9,
+   "seconds": 0.04331803321838379
+  },
+  "MODMUL|8": {
+   "instructions": 380,
+   "cell_evals_per_instance": 2959.0,
+   "passes": 232,
+   "branch_passes": 28,
+   "seconds": 0.16754913330078125
+  },
+  "ADD|64": {
+   "instructions": 2,
+   "cell_evals_per_instance": 65.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.008142948150634766
+  },
+  "LT|64": {
+   "instructions": 8,
+   "cell_evals_per_instance": 64.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.008243799209594727
+  },
+  "MUL|64": {
+   "instructions": 496,
+   "cell_evals_per_instance": 19662.25,
+   "passes": 337,
+   "branch_passes": 65,
+   "seconds": 0.9590797424316406
+  },
+  "DIVQ|64": {
+   "instructions": 778,
+   "cell_evals_per_instance": 16178.25,
+   "passes": 543,
+   "branch_passes": 65,
+   "seconds": 0.7528424263000488
+  },
+  "MODMUL|64": {
+   "instructions": 2004,
+   "cell_evals_per_instance": 78097.0,
+   "passes": 1408,
+   "branch_passes": 196,
+   "seconds": 3.643948793411255
+  }
+ },
+ "level1_profile_IM_T_v4": {
+  "ADD|8": {
+   "instructions": 2,
+   "cell_evals_per_instance": 9.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.0013039112091064453
+  },
+  "LT|8": {
+   "instructions": 8,
+   "cell_evals_per_instance": 8.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.0007691383361816406
+  },
+  "MUL|8": {
+   "instructions": 104,
+   "cell_evals_per_instance": 776.25,
+   "passes": 57,
+   "branch_passes": 9,
+   "seconds": 0.05758070945739746
+  },
+  "DIVQ|8": {
+   "instructions": 162,
+   "cell_evals_per_instance": 828.25,
+   "passes": 95,
+   "branch_passes": 9,
+   "seconds": 0.0628969669342041
+  },
+  "MODMUL|8": {
+   "instructions": 380,
+   "cell_evals_per_instance": 2959.0,
+   "passes": 232,
+   "branch_passes": 28,
+   "seconds": 0.21410036087036133
+  },
+  "ADD|64": {
+   "instructions": 2,
+   "cell_evals_per_instance": 65.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.006674766540527344
+  },
+  "LT|64": {
+   "instructions": 8,
+   "cell_evals_per_instance": 64.0,
+   "passes": 1,
+   "branch_passes": 0,
+   "seconds": 0.006531238555908203
+  },
+  "MUL|64": {
+   "instructions": 496,
+   "cell_evals_per_instance": 19662.25,
+   "passes": 337,
+   "branch_passes": 65,
+   "seconds": 1.3537943363189697
+  },
+  "DIVQ|64": {
+   "instructions": 778,
+   "cell_evals_per_instance": 16178.25,
+   "passes": 543,
+   "branch_passes": 65,
+   "seconds": 1.1094980239868164
+  },
+  "MODMUL|64": {
+   "instructions": 2004,
+   "cell_evals_per_instance": 78097.0,
+   "passes": 1408,
+   "branch_passes": 196,
+   "seconds": 4.915740251541138
+  }
+ },
+ "working_memory": {
+  "registers_v1": 32,
+  "registers_v2": 64,
+  "call_stack_max_depth": 3,
+  "note": "register widths are static functions of operand width; value stack depth <= expression size"
+ }
+}

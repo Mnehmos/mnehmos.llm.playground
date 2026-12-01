@@ -1,0 +1,1424 @@
+{
+ "IM-T_curve": [
+  {
+   "cfg": [
+    4,
+    1
+   ],
+   "bits": 2848,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    4,
+    2
+   ],
+   "bits": 3136,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    4,
+    4
+   ],
+   "bits": 3712,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    8,
+    1
+   ],
+   "bits": 6560,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    8,
+    2
+   ],
+   "bits": 7104,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    8,
+    4
+   ],
+   "bits": 8192,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    16,
+    1
+   ],
+   "bits": 17056,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    16,
+    2
+   ],
+   "bits": 18112,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": [
+    16,
+    4
+   ],
+   "bits": 20224,
+   "n_qual": 1,
+   "n": 3
+  },
+  {
+   "cfg": [
+    32,
+    1
+   ],
+   "bits": 50336,
+   "n_qual": 1,
+   "n": 3
+  },
+  {
+   "cfg": [
+    32,
+    2
+   ],
+   "bits": 52416,
+   "n_qual": 2,
+   "n": 3
+  },
+  {
+   "cfg": [
+    32,
+    4
+   ],
+   "bits": 56576,
+   "n_qual": 0,
+   "n": 3
+  }
+ ],
+ "IM-H_curve": [
+  {
+   "cfg": 4,
+   "bits": 3488,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": 8,
+   "bits": 6304,
+   "n_qual": 0,
+   "n": 3
+  },
+  {
+   "cfg": 16,
+   "bits": 11936,
+   "n_qual": 0,
+   "n": 3
+  }
+ ],
+ "IM-H": {
+  "rule": "none qualified"
+ },
+ "IM-P": {
+  "selection": {
+   "rule": "programmed construction",
+   "record": null
+  },
+  "qualification": {
+   "ADD|exh4": [
+    256,
+    256
+   ],
+   "SUB|exh4": [
+    256,
+    256
+   ],
+   "NEG|exh4": [
+    256,
+    256
+   ],
+   "ABS|exh4": [
+    256,
+    256
+   ],
+   "ABSDIFF|exh4": [
+    256,
+    256
+   ],
+   "LT|exh4": [
+    256,
+    256
+   ],
+   "EQ|exh4": [
+    256,
+    256
+   ],
+   "GT|exh4": [
+    256,
+    256
+   ],
+   "MIN|exh4": [
+    256,
+    256
+   ],
+   "MAX|exh4": [
+    256,
+    256
+   ],
+   "SEL|exh4": [
+    256,
+    256
+   ],
+   "MUL|exh4": [
+    256,
+    256
+   ],
+   "DIVQ|exh4": [
+    256,
+    256
+   ],
+   "DIVR|exh4": [
+    256,
+    256
+   ],
+   "EXACTDIV|exh4": [
+    256,
+    256
+   ],
+   "MOD|exh4": [
+    256,
+    256
+   ],
+   "MODADD|exh4": [
+    1792,
+    1792
+   ],
+   "MODMUL|exh4": [
+    1792,
+    1792
+   ],
+   "ADD|exh8": [
+    65536,
+    65536
+   ],
+   "SUB|exh8": [
+    65536,
+    65536
+   ],
+   "NEG|exh8": [
+    65536,
+    65536
+   ],
+   "ABS|exh8": [
+    65536,
+    65536
+   ],
+   "ABSDIFF|exh8": [
+    65536,
+    65536
+   ],
+   "LT|exh8": [
+    65536,
+    65536
+   ],
+   "EQ|exh8": [
+    65536,
+    65536
+   ],
+   "GT|exh8": [
+    65536,
+    65536
+   ],
+   "MIN|exh8": [
+    65536,
+    65536
+   ],
+   "MAX|exh8": [
+    65536,
+    65536
+   ],
+   "SEL|exh8": [
+    65536,
+    65536
+   ],
+   "MUL|exh8": [
+    65536,
+    65536
+   ],
+   "DIVQ|exh8": [
+    65536,
+    65536
+   ],
+   "DIVR|exh8": [
+    65536,
+    65536
+   ],
+   "EXACTDIV|exh8": [
+    65536,
+    65536
+   ],
+   "MOD|exh8": [
+    65536,
+    65536
+   ],
+   "MODADD|exh8": [
+    65536,
+    65536
+   ],
+   "MODMUL|exh8": [
+    65536,
+    65536
+   ],
+   "ADD|16": [
+    256,
+    256
+   ],
+   "SUB|16": [
+    256,
+    256
+   ],
+   "NEG|16": [
+    256,
+    256
+   ],
+   "ABS|16": [
+    256,
+    256
+   ],
+   "ABSDIFF|16": [
+    256,
+    256
+   ],
+   "LT|16": [
+    256,
+    256
+   ],
+   "EQ|16": [
+    256,
+    256
+   ],
+   "GT|16": [
+    256,
+    256
+   ],
+   "MIN|16": [
+    256,
+    256
+   ],
+   "MAX|16": [
+    256,
+    256
+   ],
+   "SEL|16": [
+    256,
+    256
+   ],
+   "MUL|16": [
+    256,
+    256
+   ],
+   "DIVQ|16": [
+    256,
+    256
+   ],
+   "DIVR|16": [
+    256,
+    256
+   ],
+   "EXACTDIV|16": [
+    256,
+    256
+   ],
+   "MOD|16": [
+    256,
+    256
+   ],
+   "MODADD|16": [
+    256,
+    256
+   ],
+   "MODMUL|16": [
+    256,
+    256
+   ],
+   "ADD|64": [
+    256,
+    256
+   ],
+   "SUB|64": [
+    256,
+    256
+   ],
+   "NEG|64": [
+    256,
+    256
+   ],
+   "ABS|64": [
+    256,
+    256
+   ],
+   "ABSDIFF|64": [
+    256,
+    256
+   ],
+   "LT|64": [
+    256,
+    256
+   ],
+   "EQ|64": [
+    256,
+    256
+   ],
+   "GT|64": [
+    256,
+    256
+   ],
+   "MIN|64": [
+    256,
+    256
+   ],
+   "MAX|64": [
+    256,
+    256
+   ],
+   "SEL|64": [
+    256,
+    256
+   ],
+   "MUL|64": [
+    256,
+    256
+   ],
+   "DIVQ|64": [
+    256,
+    256
+   ],
+   "DIVR|64": [
+    256,
+    256
+   ],
+   "EXACTDIV|64": [
+    256,
+    256
+   ],
+   "MOD|64": [
+    256,
+    256
+   ],
+   "MODADD|64": [
+    256,
+    256
+   ],
+   "MODMUL|64": [
+    256,
+    256
+   ],
+   "ADD|256": [
+    256,
+    256
+   ],
+   "SUB|256": [
+    256,
+    256
+   ],
+   "NEG|256": [
+    256,
+    256
+   ],
+   "ABS|256": [
+    256,
+    256
+   ],
+   "ABSDIFF|256": [
+    256,
+    256
+   ],
+   "LT|256": [
+    256,
+    256
+   ],
+   "EQ|256": [
+    256,
+    256
+   ],
+   "GT|256": [
+    256,
+    256
+   ],
+   "MIN|256": [
+    256,
+    256
+   ],
+   "MAX|256": [
+    256,
+    256
+   ],
+   "SEL|256": [
+    256,
+    256
+   ],
+   "MUL|256": [
+    256,
+    256
+   ],
+   "DIVQ|256": [
+    256,
+    256
+   ],
+   "DIVR|256": [
+    256,
+    256
+   ],
+   "EXACTDIV|256": [
+    256,
+    256
+   ],
+   "MOD|256": [
+    256,
+    256
+   ],
+   "MODADD|256": [
+    256,
+    256
+   ],
+   "MODMUL|256": [
+    256,
+    256
+   ],
+   "ADD|1024": [
+    256,
+    256
+   ],
+   "SUB|1024": [
+    256,
+    256
+   ],
+   "LT|1024": [
+    256,
+    256
+   ],
+   "EQ|1024": [
+    256,
+    256
+   ],
+   "GT|1024": [
+    256,
+    256
+   ],
+   "SEL|1024": [
+    256,
+    256
+   ],
+   "_qualified": true,
+   "_seconds": 203.43194103240967
+  },
+  "certificate": {
+   "ADD": {
+    "certified": true,
+    "type": "E",
+    "eps": 0.0,
+    "reason": "",
+    "n_states": 2
+   },
+   "SUB": {
+    "certified": true,
+    "type": "E",
+    "eps": 0.0,
+    "reason": "",
+    "n_states": 2
+   },
+   "CMP": {
+    "certified": true,
+    "type": "E",
+    "eps": 0.0,
+    "reason": "",
+    "n_states": 3
+   },
+   "SEL": {
+    "certified": true,
+    "type": "E",
+    "eps": 0.0,
+    "reason": "",
+    "n_states": 1
+   },
+   "_seconds": 3.7009851932525635
+  },
+  "params": {
+   "total": 281,
+   "trainable": 0,
+   "fixed": 281,
+   "nonzero": 89,
+   "bits_per_weight": 4,
+   "dense_bits": 1124,
+   "sparse_bits": 915,
+   "encoded_bits": 915
+  },
+  "macs_per_cell_eval": 256,
+  "state_dim": 3,
+  "profile": {
+   "ADD|8": {
+    "cell_evals_per_instance": 9.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0007028579711914062
+   },
+   "SUB|8": {
+    "cell_evals_per_instance": 9.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0005447864532470703
+   },
+   "NEG|8": {
+    "cell_evals_per_instance": 9.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0005009174346923828
+   },
+   "ABS|8": {
+    "cell_evals_per_instance": 18.0,
+    "passes": 2,
+    "seconds_per_batch8": 0.001615285873413086
+   },
+   "ABSDIFF|8": {
+    "cell_evals_per_instance": 29.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.0015964508056640625
+   },
+   "LT|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.00044155120849609375
+   },
+   "EQ|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.00047087669372558594
+   },
+   "GT|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0004184246063232422
+   },
+   "MIN|8": {
+    "cell_evals_per_instance": 24.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.00124359130859375
+   },
+   "MAX|8": {
+    "cell_evals_per_instance": 24.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.0012259483337402344
+   },
+   "SEL|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0004143714904785156
+   },
+   "MUL|8": {
+    "cell_evals_per_instance": 377.0,
+    "passes": 25,
+    "seconds_per_batch8": 0.017764568328857422
+   },
+   "DIVQ|8": {
+    "cell_evals_per_instance": 416.0,
+    "passes": 53,
+    "seconds_per_batch8": 0.020426273345947266
+   },
+   "DIVR|8": {
+    "cell_evals_per_instance": 416.0,
+    "passes": 53,
+    "seconds_per_batch8": 0.020351409912109375
+   },
+   "EXACTDIV|8": {
+    "cell_evals_per_instance": 428.0,
+    "passes": 56,
+    "seconds_per_batch8": 0.02096700668334961
+   },
+   "MOD|8": {
+    "cell_evals_per_instance": 416.0,
+    "passes": 53,
+    "seconds_per_batch8": 0.020292043685913086
+   },
+   "MODADD|8": {
+    "cell_evals_per_instance": 500.0,
+    "passes": 58,
+    "seconds_per_batch8": 0.025809526443481445
+   },
+   "MODMUL|8": {
+    "cell_evals_per_instance": 1684.0,
+    "passes": 114,
+    "seconds_per_batch8": 0.07930159568786621
+   },
+   "ADD|64": {
+    "cell_evals_per_instance": 65.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005349636077880859
+   },
+   "SUB|64": {
+    "cell_evals_per_instance": 65.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005351066589355469
+   },
+   "NEG|64": {
+    "cell_evals_per_instance": 65.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005750179290771484
+   },
+   "ABS|64": {
+    "cell_evals_per_instance": 130.0,
+    "passes": 2,
+    "seconds_per_batch8": 0.008311271667480469
+   },
+   "ABSDIFF|64": {
+    "cell_evals_per_instance": 197.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.011489152908325195
+   },
+   "LT|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005319833755493164
+   },
+   "EQ|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005249738693237305
+   },
+   "GT|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005362033843994141
+   },
+   "MIN|64": {
+    "cell_evals_per_instance": 192.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.011084556579589844
+   },
+   "MAX|64": {
+    "cell_evals_per_instance": 192.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.011095285415649414
+   },
+   "SEL|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005318880081176758
+   },
+   "MUL|64": {
+    "cell_evals_per_instance": 17289.0,
+    "passes": 137,
+    "seconds_per_batch8": 0.8031105995178223
+   },
+   "DIVQ|64": {
+    "cell_evals_per_instance": 13856.0,
+    "passes": 277,
+    "seconds_per_batch8": 0.6864187717437744
+   },
+   "DIVR|64": {
+    "cell_evals_per_instance": 13856.0,
+    "passes": 277,
+    "seconds_per_batch8": 0.7360873222351074
+   },
+   "EXACTDIV|64": {
+    "cell_evals_per_instance": 13924.0,
+    "passes": 280,
+    "seconds_per_batch8": 0.790675163269043
+   },
+   "MOD|64": {
+    "cell_evals_per_instance": 13856.0,
+    "passes": 277,
+    "seconds_per_batch8": 0.9528093338012695
+   },
+   "MODADD|64": {
+    "cell_evals_per_instance": 14332.0,
+    "passes": 282,
+    "seconds_per_batch8": 0.9963951110839844
+   },
+   "MODMUL|64": {
+    "cell_evals_per_instance": 70340.0,
+    "passes": 674,
+    "seconds_per_batch8": 3.944239854812622
+   }
+  },
+  "verification_seconds": 216.34056639671326,
+  "lineage": {
+   "model": "IM-P",
+   "version": 1,
+   "stage": "IM01 Stage 1",
+   "state_sha256": "88a81934aa6094291418844961c15e44ac3b9c5d0a452ec59bd7f23d746aca82",
+   "cell_class": "ProgrammedCell",
+   "file_sha256": "16d4d87ebd1e65028d39be95b9c60f4b093f020d08b451f19fffa8f9ac03e0db",
+   "selection": {
+    "rule": "programmed construction",
+    "record": null
+   }
+  }
+ },
+ "IM-T": {
+  "selection": {
+   "rule": "smallest qualifying at >=1 seed (SEED-FRAGILE)",
+   "record": {
+    "kind": "T",
+    "cfg": [
+     16,
+     4
+    ],
+    "seed": 2,
+    "train": {
+     "steps": 4000,
+     "batch": 512,
+     "lr": 0.003,
+     "cell_evals": 8215040,
+     "seconds": 9.61764669418335
+    }
+   }
+  },
+  "qualification": {
+   "ADD|exh4": [
+    256,
+    256
+   ],
+   "SUB|exh4": [
+    256,
+    256
+   ],
+   "NEG|exh4": [
+    256,
+    256
+   ],
+   "ABS|exh4": [
+    256,
+    256
+   ],
+   "ABSDIFF|exh4": [
+    256,
+    256
+   ],
+   "LT|exh4": [
+    255,
+    256
+   ],
+   "EQ|exh4": [
+    248,
+    256
+   ],
+   "GT|exh4": [
+    249,
+    256
+   ],
+   "MIN|exh4": [
+    256,
+    256
+   ],
+   "MAX|exh4": [
+    256,
+    256
+   ],
+   "SEL|exh4": [
+    256,
+    256
+   ],
+   "MUL|exh4": [
+    256,
+    256
+   ],
+   "DIVQ|exh4": [
+    256,
+    256
+   ],
+   "DIVR|exh4": [
+    256,
+    256
+   ],
+   "EXACTDIV|exh4": [
+    256,
+    256
+   ],
+   "MOD|exh4": [
+    256,
+    256
+   ],
+   "MODADD|exh4": [
+    1792,
+    1792
+   ],
+   "MODMUL|exh4": [
+    1792,
+    1792
+   ],
+   "ADD|exh8": [
+    65536,
+    65536
+   ],
+   "SUB|exh8": [
+    65536,
+    65536
+   ],
+   "NEG|exh8": [
+    65536,
+    65536
+   ],
+   "ABS|exh8": [
+    65536,
+    65536
+   ],
+   "ABSDIFF|exh8": [
+    65536,
+    65536
+   ],
+   "LT|exh8": [
+    65534,
+    65536
+   ],
+   "EQ|exh8": [
+    65408,
+    65536
+   ],
+   "GT|exh8": [
+    65410,
+    65536
+   ],
+   "MIN|exh8": [
+    65536,
+    65536
+   ],
+   "MAX|exh8": [
+    65536,
+    65536
+   ],
+   "SEL|exh8": [
+    65536,
+    65536
+   ],
+   "MUL|exh8": [
+    65536,
+    65536
+   ],
+   "DIVQ|exh8": [
+    65536,
+    65536
+   ],
+   "DIVR|exh8": [
+    65536,
+    65536
+   ],
+   "EXACTDIV|exh8": [
+    65536,
+    65536
+   ],
+   "MOD|exh8": [
+    65536,
+    65536
+   ],
+   "MODADD|exh8": [
+    65536,
+    65536
+   ],
+   "MODMUL|exh8": [
+    65536,
+    65536
+   ],
+   "ADD|16": [
+    256,
+    256
+   ],
+   "SUB|16": [
+    256,
+    256
+   ],
+   "NEG|16": [
+    256,
+    256
+   ],
+   "ABS|16": [
+    256,
+    256
+   ],
+   "ABSDIFF|16": [
+    256,
+    256
+   ],
+   "LT|16": [
+    256,
+    256
+   ],
+   "EQ|16": [
+    256,
+    256
+   ],
+   "GT|16": [
+    256,
+    256
+   ],
+   "MIN|16": [
+    256,
+    256
+   ],
+   "MAX|16": [
+    256,
+    256
+   ],
+   "SEL|16": [
+    256,
+    256
+   ],
+   "MUL|16": [
+    256,
+    256
+   ],
+   "DIVQ|16": [
+    256,
+    256
+   ],
+   "DIVR|16": [
+    256,
+    256
+   ],
+   "EXACTDIV|16": [
+    256,
+    256
+   ],
+   "MOD|16": [
+    256,
+    256
+   ],
+   "MODADD|16": [
+    256,
+    256
+   ],
+   "MODMUL|16": [
+    256,
+    256
+   ],
+   "ADD|64": [
+    256,
+    256
+   ],
+   "SUB|64": [
+    256,
+    256
+   ],
+   "NEG|64": [
+    256,
+    256
+   ],
+   "ABS|64": [
+    256,
+    256
+   ],
+   "ABSDIFF|64": [
+    256,
+    256
+   ],
+   "LT|64": [
+    256,
+    256
+   ],
+   "EQ|64": [
+    256,
+    256
+   ],
+   "GT|64": [
+    256,
+    256
+   ],
+   "MIN|64": [
+    256,
+    256
+   ],
+   "MAX|64": [
+    256,
+    256
+   ],
+   "SEL|64": [
+    256,
+    256
+   ],
+   "MUL|64": [
+    256,
+    256
+   ],
+   "DIVQ|64": [
+    256,
+    256
+   ],
+   "DIVR|64": [
+    256,
+    256
+   ],
+   "EXACTDIV|64": [
+    256,
+    256
+   ],
+   "MOD|64": [
+    256,
+    256
+   ],
+   "MODADD|64": [
+    256,
+    256
+   ],
+   "MODMUL|64": [
+    256,
+    256
+   ],
+   "ADD|256": [
+    256,
+    256
+   ],
+   "SUB|256": [
+    256,
+    256
+   ],
+   "NEG|256": [
+    256,
+    256
+   ],
+   "ABS|256": [
+    256,
+    256
+   ],
+   "ABSDIFF|256": [
+    256,
+    256
+   ],
+   "LT|256": [
+    256,
+    256
+   ],
+   "EQ|256": [
+    256,
+    256
+   ],
+   "GT|256": [
+    256,
+    256
+   ],
+   "MIN|256": [
+    256,
+    256
+   ],
+   "MAX|256": [
+    256,
+    256
+   ],
+   "SEL|256": [
+    256,
+    256
+   ],
+   "MUL|256": [
+    256,
+    256
+   ],
+   "DIVQ|256": [
+    256,
+    256
+   ],
+   "DIVR|256": [
+    256,
+    256
+   ],
+   "EXACTDIV|256": [
+    256,
+    256
+   ],
+   "MOD|256": [
+    256,
+    256
+   ],
+   "MODADD|256": [
+    256,
+    256
+   ],
+   "MODMUL|256": [
+    256,
+    256
+   ],
+   "ADD|1024": [
+    256,
+    256
+   ],
+   "SUB|1024": [
+    256,
+    256
+   ],
+   "LT|1024": [
+    256,
+    256
+   ],
+   "EQ|1024": [
+    256,
+    256
+   ],
+   "GT|1024": [
+    256,
+    256
+   ],
+   "SEL|1024": [
+    256,
+    256
+   ],
+   "_qualified": false,
+   "_seconds": 242.13865661621094
+  },
+  "certificate": {
+   "ADD": {
+    "certified": false,
+    "type": null,
+    "eps": null,
+    "reason": ""
+   },
+   "SUB": {
+    "certified": false,
+    "type": null,
+    "eps": null,
+    "reason": ""
+   },
+   "CMP": {
+    "certified": false,
+    "type": null,
+    "eps": null,
+    "reason": ""
+   },
+   "SEL": {
+    "certified": false,
+    "type": null,
+    "eps": null,
+    "reason": ""
+   },
+   "_seconds": 3.884800672531128
+  },
+  "params": {
+   "total": 632,
+   "trainable": 632,
+   "fixed": 0,
+   "nonzero": 632,
+   "bits_per_weight": 32,
+   "dense_bits": 20224,
+   "sparse_bits": null,
+   "encoded_bits": 20224
+  },
+  "macs_per_cell_eval": 592,
+  "state_dim": 4,
+  "profile": {
+   "ADD|8": {
+    "cell_evals_per_instance": 9.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0048542022705078125
+   },
+   "SUB|8": {
+    "cell_evals_per_instance": 9.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0009541511535644531
+   },
+   "NEG|8": {
+    "cell_evals_per_instance": 9.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0008835792541503906
+   },
+   "ABS|8": {
+    "cell_evals_per_instance": 18.0,
+    "passes": 2,
+    "seconds_per_batch8": 0.0017478466033935547
+   },
+   "ABSDIFF|8": {
+    "cell_evals_per_instance": 29.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.002549409866333008
+   },
+   "LT|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0008571147918701172
+   },
+   "EQ|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0007960796356201172
+   },
+   "GT|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0007927417755126953
+   },
+   "MIN|8": {
+    "cell_evals_per_instance": 24.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.002178668975830078
+   },
+   "MAX|8": {
+    "cell_evals_per_instance": 24.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.0021448135375976562
+   },
+   "SEL|8": {
+    "cell_evals_per_instance": 8.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0007922649383544922
+   },
+   "MUL|8": {
+    "cell_evals_per_instance": 377.0,
+    "passes": 25,
+    "seconds_per_batch8": 0.030895233154296875
+   },
+   "DIVQ|8": {
+    "cell_evals_per_instance": 416.0,
+    "passes": 53,
+    "seconds_per_batch8": 0.03591775894165039
+   },
+   "DIVR|8": {
+    "cell_evals_per_instance": 416.0,
+    "passes": 53,
+    "seconds_per_batch8": 0.03557944297790527
+   },
+   "EXACTDIV|8": {
+    "cell_evals_per_instance": 428.0,
+    "passes": 56,
+    "seconds_per_batch8": 0.03697013854980469
+   },
+   "MOD|8": {
+    "cell_evals_per_instance": 416.0,
+    "passes": 53,
+    "seconds_per_batch8": 0.023010969161987305
+   },
+   "MODADD|8": {
+    "cell_evals_per_instance": 500.0,
+    "passes": 58,
+    "seconds_per_batch8": 0.024938583374023438
+   },
+   "MODMUL|8": {
+    "cell_evals_per_instance": 1684.0,
+    "passes": 114,
+    "seconds_per_batch8": 0.07950973510742188
+   },
+   "ADD|64": {
+    "cell_evals_per_instance": 65.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005383968353271484
+   },
+   "SUB|64": {
+    "cell_evals_per_instance": 65.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005250215530395508
+   },
+   "NEG|64": {
+    "cell_evals_per_instance": 65.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005240201950073242
+   },
+   "ABS|64": {
+    "cell_evals_per_instance": 130.0,
+    "passes": 2,
+    "seconds_per_batch8": 0.008136987686157227
+   },
+   "ABSDIFF|64": {
+    "cell_evals_per_instance": 197.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.01165151596069336
+   },
+   "LT|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005312919616699219
+   },
+   "EQ|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0054187774658203125
+   },
+   "GT|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.0053675174713134766
+   },
+   "MIN|64": {
+    "cell_evals_per_instance": 192.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.011348962783813477
+   },
+   "MAX|64": {
+    "cell_evals_per_instance": 192.0,
+    "passes": 3,
+    "seconds_per_batch8": 0.011400222778320312
+   },
+   "SEL|64": {
+    "cell_evals_per_instance": 64.0,
+    "passes": 1,
+    "seconds_per_batch8": 0.005511760711669922
+   },
+   "MUL|64": {
+    "cell_evals_per_instance": 17289.0,
+    "passes": 137,
+    "seconds_per_batch8": 0.9135828018188477
+   },
+   "DIVQ|64": {
+    "cell_evals_per_instance": 13856.0,
+    "passes": 277,
+    "seconds_per_batch8": 0.6670017242431641
+   },
+   "DIVR|64": {
+    "cell_evals_per_instance": 13856.0,
+    "passes": 277,
+    "seconds_per_batch8": 0.6661782264709473
+   },
+   "EXACTDIV|64": {
+    "cell_evals_per_instance": 13924.0,
+    "passes": 280,
+    "seconds_per_batch8": 0.6661355495452881
+   },
+   "MOD|64": {
+    "cell_evals_per_instance": 13856.0,
+    "passes": 277,
+    "seconds_per_batch8": 0.6616742610931396
+   },
+   "MODADD|64": {
+    "cell_evals_per_instance": 14332.0,
+    "passes": 282,
+    "seconds_per_batch8": 0.69083571434021
+   },
+   "MODMUL|64": {
+    "cell_evals_per_instance": 70340.0,
+    "passes": 674,
+    "seconds_per_batch8": 3.46547794342041
+   }
+  },
+  "verification_seconds": 254.127783536911,
+  "lineage": {
+   "model": "IM-T",
+   "version": 1,
+   "stage": "IM01 Stage 1",
+   "state_sha256": "02f5f94760326da4b8accbaee795fe4ad660cb84a6dbfe835d9a9f3383789928",
+   "cell_class": "TrainedCell",
+   "file_sha256": "02fc23ec179e0298c1cd8394b87af7da67a3567a73acdd4f6e61e596973fb719",
+   "selection": {
+    "rule": "smallest qualifying at >=1 seed (SEED-FRAGILE)",
+    "record": {
+     "kind": "T",
+     "cfg": [
+      16,
+      4
+     ],
+     "seed": 2,
+     "train": {
+      "steps": 4000,
+      "batch": 512,
+      "lr": 0.003,
+      "cell_evals": 8215040,
+      "seconds": 9.61764669418335
+     }
+    }
+   }
+  }
+ },
+ "controller_bytes": 6274
+}

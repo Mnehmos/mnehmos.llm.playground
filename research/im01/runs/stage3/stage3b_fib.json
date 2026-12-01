@@ -1,0 +1,61 @@
+{
+ "target": "fib",
+ "control": true,
+ "attempts": [
+  {
+   "schema": "S1",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 5,
+   "cell_evals": 0,
+   "seconds": 0.0007627010345458984
+  },
+  {
+   "schema": "S2",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 4,
+   "cell_evals": 0,
+   "seconds": 0.0003046989440917969
+  },
+  {
+   "schema": "S3",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 88142,
+   "cell_evals": 1073299208,
+   "seconds": 96.70571994781494
+  }
+ ],
+ "abstained": true
+}

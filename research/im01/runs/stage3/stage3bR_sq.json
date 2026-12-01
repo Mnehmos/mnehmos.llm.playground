@@ -1,0 +1,111 @@
+{
+ "target": "sq",
+ "control": false,
+ "require_x": true,
+ "attempts": [
+  {
+   "schema": "S1",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 134398,
+   "cell_evals": 1647308752,
+   "seconds": 133.47148823738098
+  },
+  {
+   "schema": "S2",
+   "accepted": true,
+   "c": [
+    "NUM",
+    0
+   ],
+   "g": [
+    "MAX",
+    [
+     "VAR",
+     0
+    ],
+    [
+     "MUL",
+     [
+      "VAR",
+      2
+     ],
+     [
+      "VAR",
+      2
+     ]
+    ]
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "('MAX', ('VAR', 0), ('MUL', ('VAR', 2), ('VAR', 2)))",
+     "verified_on": 32,
+     "mismatches": 0,
+     "verify_cell_evals": 1055760
+    }
+   ],
+   "queries": 52,
+   "candidates": 3166,
+   "cell_evals": 38813784,
+   "seconds": 4.863002061843872,
+   "rom_added": 68
+  }
+ ],
+ "accepted_schema": "S2",
+ "c": "('NUM', 0)",
+ "g": "('MAX', ('VAR', 0), ('MUL', ('VAR', 2), ('VAR', 2)))",
+ "heldout": {
+  "IM-P.v3|8": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 32894.0625,
+   "seconds": 2.123030662536621
+  },
+  "IM-T.v5|8": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 32894.0625,
+   "seconds": 4.427356719970703
+  },
+  "IM-P.v3|16": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 138271.8125,
+   "seconds": 8.966238975524902
+  },
+  "IM-T.v5|16": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 138271.8125,
+   "seconds": 16.671149969100952
+  },
+  "IM-P.v3|32": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 744703.3125,
+   "seconds": 45.00366449356079
+  },
+  "IM-T.v5|32": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 744703.3125,
+   "seconds": 84.98757147789001
+  }
+ },
+ "rom_instructions_added": 68,
+ "abstained": false
+}

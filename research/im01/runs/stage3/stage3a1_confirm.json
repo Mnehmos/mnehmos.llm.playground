@@ -1,0 +1,671 @@
+{
+ "pools": {
+  "default": {
+   "generated": 97139,
+   "distinct": 36306,
+   "cell_evals": 11117218212,
+   "seconds": 1325.1972692012787,
+   "gen_at_size": {
+    "2": 12,
+    "3": 170,
+    "4": 336,
+    "5": 3800,
+    "6": 10264,
+    "7": 97139
+   }
+  },
+  "nonzero_b": {
+   "generated": 109142,
+   "distinct": 43283,
+   "cell_evals": 12484800668,
+   "seconds": 1491.2393329143524,
+   "gen_at_size": {
+    "2": 12,
+    "3": 170,
+    "4": 340,
+    "5": 4003,
+    "6": 11042,
+    "7": 109142
+   }
+  }
+ },
+ "targets": {
+  "a+b": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('ADD', ('VAR', 0), ('VAR', 1))",
+    "size": 3,
+    "queries": 8,
+    "query_indices": [
+     30,
+     6,
+     14,
+     10,
+     56,
+     7,
+     5,
+     12
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 16,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('ADD', ('VAR', 0), ('VAR', 1))",
+    "consistent": 4,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "a*b": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MUL', ('VAR', 0), ('VAR', 1))",
+    "size": 3,
+    "queries": 8,
+    "query_indices": [
+     30,
+     6,
+     14,
+     10,
+     42,
+     27,
+     49,
+     23
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 73,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MUL', ('VAR', 0), ('VAR', 1))",
+    "consistent": 4,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "a-b": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('SUB', ('VAR', 0), ('VAR', 1))",
+    "size": 3,
+    "queries": 8,
+    "query_indices": [
+     51,
+     10,
+     14,
+     20,
+     49,
+     56,
+     7,
+     29
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 37,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('SUB', ('VAR', 0), ('VAR', 1))",
+    "consistent": 6,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "max(a,b)": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MAX', ('VAR', 0), ('VAR', 1))",
+    "size": 3,
+    "queries": 11,
+    "query_indices": [
+     30,
+     23,
+     5,
+     13,
+     14,
+     20,
+     33,
+     26,
+     59,
+     17,
+     6
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 151,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MAX', ('VAR', 0), ('VAR', 1))",
+    "consistent": 11,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "abs(a-b)": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('ABS', ('SUB', ('VAR', 0), ('VAR', 1)))",
+    "size": 4,
+    "queries": 6,
+    "query_indices": [
+     23,
+     5,
+     13,
+     8,
+     10,
+     54
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 185,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('ABS', ('SUB', ('VAR', 0), ('VAR', 1)))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "(a+b) mod m": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MOD', ('ADD', ('VAR', 0), ('VAR', 1)), ('VAR', 2))",
+    "size": 5,
+    "queries": 7,
+    "query_indices": [
+     6,
+     9,
+     8,
+     34,
+     48,
+     25,
+     62
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 2543,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MOD', ('ADD', ('VAR', 0), ('VAR', 1)), ('VAR', 2))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "(a*b) mod m": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MOD', ('MUL', ('VAR', 0), ('VAR', 1)), ('VAR', 2))",
+    "size": 5,
+    "queries": 7,
+    "query_indices": [
+     6,
+     10,
+     33,
+     55,
+     30,
+     29,
+     56
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 2765,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MOD', ('MUL', ('VAR', 0), ('VAR', 1)), ('VAR', 2))",
+    "consistent": 2,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "a*a+b": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('ADD', ('VAR', 1), ('MUL', ('VAR', 0), ('VAR', 0)))",
+    "size": 5,
+    "queries": 7,
+    "query_indices": [
+     51,
+     15,
+     5,
+     49,
+     71,
+     68,
+     64
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 528,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('ADD', ('VAR', 1), ('MUL', ('VAR', 0), ('VAR', 0)))",
+    "consistent": 5,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "(a+1)*(b+1)": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MUL', ('ADD', ('VAR', 0), ('NUM', 1)), ('ADD', ('VAR', 1), ('NUM', 1)))",
+    "size": 7,
+    "queries": 4,
+    "query_indices": [
+     51,
+     15,
+     49,
+     18
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 52836,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MUL', ('ADD', ('VAR', 0), ('NUM', 1)), ('ADD', ('VAR', 1), ('NUM', 1)))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "min(a,b)*2": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MUL', ('NUM', 2), ('MIN', ('VAR', 0), ('VAR', 1)))",
+    "size": 5,
+    "queries": 6,
+    "query_indices": [
+     62,
+     14,
+     28,
+     37,
+     44,
+     17
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 2088,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MUL', ('NUM', 2), ('MIN', ('VAR', 0), ('VAR', 1)))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "abs(a)+abs(b)": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('ADD', ('ABS', ('VAR', 0)), ('ABS', ('VAR', 1)))",
+    "size": 5,
+    "queries": 7,
+    "query_indices": [
+     30,
+     5,
+     15,
+     25,
+     42,
+     6,
+     38
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 842,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('ADD', ('ABS', ('VAR', 0)), ('ABS', ('VAR', 1)))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "max(a,b)-min(a,b)": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('ABS', ('SUB', ('VAR', 0), ('VAR', 1)))",
+    "size": 4,
+    "queries": 6,
+    "query_indices": [
+     23,
+     5,
+     29,
+     43,
+     38,
+     15
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 185,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('ABS', ('SUB', ('VAR', 0), ('VAR', 1)))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "(a*a) mod m": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MOD', ('MUL', ('VAR', 0), ('VAR', 0)), ('VAR', 2))",
+    "size": 5,
+    "queries": 9,
+    "query_indices": [
+     13,
+     4,
+     6,
+     15,
+     33,
+     64,
+     26,
+     53,
+     8
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 2759,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MOD', ('MUL', ('VAR', 0), ('VAR', 0)), ('VAR', 2))",
+    "consistent": 2,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "(a-b)*(a+b)": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('SUB', ('MUL', ('VAR', 0), ('VAR', 0)), ('MUL', ('VAR', 1), ('VAR', 1)))",
+    "size": 7,
+    "queries": 4,
+    "query_indices": [
+     70,
+     62,
+     32,
+     8
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 34275,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('SUB', ('MUL', ('VAR', 0), ('VAR', 0)), ('MUL', ('VAR', 1), ('VAR', 1)))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "(a*b+1) mod m": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MOD', ('ADD', ('NUM', 1), ('MUL', ('VAR', 0), ('VAR', 1))), ('VAR', 2))",
+    "size": 7,
+    "queries": 5,
+    "query_indices": [
+     4,
+     13,
+     14,
+     24,
+     71
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 69282,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MOD', ('ADD', ('NUM', 1), ('MUL', ('VAR', 0), ('VAR', 1))), ('VAR', 2))",
+    "consistent": 1,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   }
+  },
+  "max(abs a,abs b) mod m": {
+   "in_grammar": true,
+   "active": {
+    "expr": "('MOD', ('MAX', ('ABS', ('VAR', 0)), ('ABS', ('VAR', 1))), ('VAR', 2))",
+    "size": 7,
+    "queries": 8,
+    "query_indices": [
+     6,
+     13,
+     5,
+     23,
+     40,
+     49,
+     38,
+     42
+    ],
+    "stop": "unique+confirmed",
+    "candidates": 76086,
+    "heldout": {
+     "IM-P.v3": 256,
+     "IM-T.v5": 256
+    }
+   },
+   "passive": {
+    "expr": "('MOD', ('MAX', ('VAR', 1), ('ABS', ('VAR', 0))), ('VAR', 2))",
+    "consistent": 2,
+    "heldout": {
+     "IM-P.v3": 219,
+     "IM-T.v5": 219
+    }
+   }
+  },
+  "a//2": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 0,
+    "query_indices": [],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "a//b": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 1,
+    "query_indices": [
+     4
+    ],
+    "stop": "abstain",
+    "candidates": 109142,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "gcd(|a|,|b|)": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 1,
+    "query_indices": [
+     6
+    ],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "a xor b": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 0,
+    "query_indices": [],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "popcount(|a|)": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 1,
+    "query_indices": [
+     15
+    ],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "isqrt(|a|)": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 0,
+    "query_indices": [],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "a and b": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 0,
+    "query_indices": [],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  },
+  "collatz(a)": {
+   "in_grammar": false,
+   "active": {
+    "expr": null,
+    "size": null,
+    "queries": 0,
+    "query_indices": [],
+    "stop": "abstain",
+    "candidates": 97139,
+    "heldout": null
+   },
+   "passive": {
+    "expr": null,
+    "consistent": 0,
+    "heldout": null
+   }
+  }
+ }
+}

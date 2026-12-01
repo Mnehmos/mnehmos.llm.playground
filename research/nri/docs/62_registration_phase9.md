@@ -231,3 +231,16 @@ training path.
 - Post-hoc analyses are labelled.
 - Bitwise replay of 3 randomly drawn completed runs (seed 62 draw) confirms the fixed-environment tier.
 - Deviations are logged as ledger items 76 and later.
+
+## 62.7 Addendum: Universal Neural Research Directive (29 November 2026; before any Phase IX run)
+
+Phase IX already crosses programmed and trained encoders (CV+ / CV−), installed and absent compiled registers, and
+structural and objective protection. It therefore samples the **P**, **T** and **H** cells of the directive on one
+matched shell.
+
+Added:
+- (a) **Transition arms.** Every CV− REG+ cell is also released (registers made trainable for the last 1,000 steps),
+  recording whether trained development preserves or overwrites a programmed register: **P → trainable**.
+- (b) **Every analysis is reported per network type**, never pooled across types.
+- (c) **Omissions:** recurrent and self-modifying learners (none in matched form), and T → P consolidation (no exact
+  method for these networks). See `research/cie_audit/DIRECTIVE_MATRIX.md`.

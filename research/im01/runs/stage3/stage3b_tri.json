@@ -1,0 +1,97 @@
+{
+ "target": "tri",
+ "control": false,
+ "attempts": [
+  {
+   "schema": "S1",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 128845,
+   "cell_evals": 1579480200,
+   "seconds": 153.17459321022034
+  },
+  {
+   "schema": "S2",
+   "accepted": false,
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "None",
+     "result": "no consistent (c, g)"
+    }
+   ],
+   "queries": 20,
+   "candidates": 62326,
+   "cell_evals": 769824544,
+   "seconds": 58.63617134094238
+  },
+  {
+   "schema": "S3",
+   "accepted": true,
+   "c": [
+    "NUM",
+    0
+   ],
+   "g": [
+    "ADD",
+    [
+     "VAR",
+     0
+    ],
+    [
+     "VAR",
+     2
+    ]
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "rows": 8,
+     "base_rows": 4,
+     "c": "('NUM', 0)",
+     "g": "('ADD', ('VAR', 0), ('VAR', 2))",
+     "verified_on": 32,
+     "mismatches": 0,
+     "verify_cell_evals": 47274
+    }
+   ],
+   "queries": 52,
+   "candidates": 173,
+   "cell_evals": 1930584,
+   "seconds": 0.5643274784088135,
+   "rom_added": 40
+  }
+ ],
+ "accepted_schema": "S3",
+ "c": "('NUM', 0)",
+ "g": "('ADD', ('VAR', 0), ('VAR', 2))",
+ "heldout": {
+  "IM-P.v3|6": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 3505.2890625,
+   "seconds": 0.25385451316833496
+  },
+  "IM-T.v5|6": {
+   "correct": 256,
+   "n": 256,
+   "cell_evals_per_row": 3505.2890625,
+   "seconds": 0.4172511100769043
+  }
+ },
+ "rom_instructions_added": 40,
+ "abstained": false
+}
