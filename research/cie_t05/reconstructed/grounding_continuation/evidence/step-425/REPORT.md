@@ -1,0 +1,5 @@
+# CIE-T05 replay continuation, step 425
+
+Plain atomic-heavy supervision produced 5/72 exact replies on independent constructions, all single-byte. It answered both sides of 1/36 swaps. Original exact replies fell from 17 to 13. The eight-head audit took 13.76 CPU seconds. Steering head 0.3 to the correct byte improved teacher-forced prediction from 8/144 to 18/144 correct bytes. Shifted routing yielded 8/144. Swapping only that head's source values yielded 7/144. Natural routing still put little mass on the target.
+
+A fitted output-map edit in head 0.3 used distinct fitting templates. The weight change and cyclically relabeled control had matched norm 0.18. Both produced two exact replies after the same mixed-length update stream, with grounded losses 3.421 and 3.412. Plain mixed supervision also produced two exact replies and 3.411 entity NLL. The atomic continuation did somewhat better on short exact outputs but worsened grounded-byte loss to 4.418. I selected plain mixed-length supervision for 426–450 to increase exposure to the missing multi-byte operation. I did not apply the fitted edit.
