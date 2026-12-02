@@ -1,0 +1,109 @@
+{
+  "cpu_s": 0.2706739479999998,
+  "resources": {
+    "full_recurrence_examples": 2080,
+    "readout_examples": 5200,
+    "suffix_only_examples": 1040
+  },
+  "tests": {
+    "same_count": {
+      "arms": {
+        "natural_pair": {
+          "expected_delta_mae": [
+            0.7843444347381592,
+            0.9523828625679016
+          ],
+          "mean_abs_delta": [
+            4.237300395965576,
+            9.204792976379395
+          ],
+          "second_direction": 1.0
+        },
+        "prefix_only": {
+          "expected_delta_mae": [
+            0.53553706407547,
+            0.7930189967155457
+          ],
+          "mean_abs_delta": [
+            4.646717548370361,
+            9.685123443603516
+          ],
+          "second_direction": 1.0
+        },
+        "random_prefix": {
+          "expected_delta_mae": [
+            6.056894779205322,
+            26.642004013061523
+          ],
+          "mean_abs_delta": [
+            3.117136240005493,
+            23.58046531677246
+          ],
+          "second_direction": 0.40625
+        },
+        "suffix_replay": {
+          "expected_delta_mae": [
+            0.7843444347381592,
+            0.9523828625679016
+          ],
+          "mean_abs_delta": [
+            4.237300395965576,
+            9.204792976379395
+          ],
+          "second_direction": 1.0
+        }
+      },
+      "pairs": 96
+    },
+    "same_remaining": {
+      "arms": {
+        "natural_pair": {
+          "expected_delta_mae": [
+            0.5124987959861755,
+            0.6467885971069336
+          ],
+          "mean_abs_delta": [
+            0.5124987959861755,
+            2.5744943618774414
+          ],
+          "second_direction": 0.9841101765632629
+        },
+        "prefix_only": {
+          "expected_delta_mae": [
+            0.41043367981910706,
+            0.5623185634613037
+          ],
+          "mean_abs_delta": [
+            2.7508301734924316,
+            5.567005157470703
+          ],
+          "second_direction": 1.0
+        },
+        "random_prefix": {
+          "expected_delta_mae": [
+            3.326279401779175,
+            14.10745620727539
+          ],
+          "mean_abs_delta": [
+            1.843731164932251,
+            12.865426063537598
+          ],
+          "second_direction": 0.48728814721107483
+        },
+        "suffix_replay": {
+          "expected_delta_mae": [
+            0.49326032400131226,
+            0.6968836188316345
+          ],
+          "mean_abs_delta": [
+            2.509287118911743,
+            5.275466442108154
+          ],
+          "second_direction": 1.0
+        }
+      },
+      "pairs": 944
+    }
+  },
+  "wall_s": 0.2706990589999805
+}

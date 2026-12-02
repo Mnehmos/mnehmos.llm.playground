@@ -183,7 +183,8 @@ def causal(run, name, split="dev"):
         for tag, changed in (("natural_pair", donor), ("prefix_only", isolated),
                              ("suffix_replay", recurrence), ("random_prefix", random_prefix)):
             delta = changed - baseline
-            expected = (torch.column_stack((torch.zeros_like(width), 2 * width))
+            expected_first = width if m.remaining_bridge is not None else torch.zeros_like(width)
+            expected = (torch.column_stack((expected_first, 2 * width))
                         if tag in ("prefix_only", "random_prefix") else target)
             if tag == "suffix_replay":
                 expected = torch.column_stack((width, 2*width))
@@ -232,7 +233,11 @@ def rollback(run, name):
     wall, cpu = time.perf_counter(), time.process_time()
     parent = ART / f"{name}.pt"
     before = fingerprint(run.snapshot())
-    run.update((0, 1))
+    readout_only = run.model.remaining_bridge is not None
+    def advance():
+        return run.update_remaining_readout() if readout_only else run.update((0, 1))
+
+    advance()
     control = fingerprint(run.snapshot())
     run.restore(parent)
     assert before == fingerprint(run.snapshot())
@@ -241,7 +246,10 @@ def rollback(run, name):
     with torch.no_grad():
         run.model.embedding.weight.fill_(42)
         run.model.horizons.zero_()
-    run.update((0, 1))
+        if readout_only:
+            run.preconditioner.mul_(2)
+            run.revision_optimizer.param_groups[0]["lr"] *= 3
+    advance()
     torch.rand(11)
     np.random.random(9)
     import random
@@ -249,7 +257,7 @@ def rollback(run, name):
     run.restore(parent)
     restored = fingerprint(run.snapshot())
     assert restored == before
-    run.update((0, 1))
+    advance()
     replay = fingerprint(run.snapshot())
     assert replay == control
     result = {"parent": before, "restored": restored, "control_next_update": control,
