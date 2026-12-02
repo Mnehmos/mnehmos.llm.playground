@@ -1,0 +1,436 @@
+{
+  "exp_c_manifest_sha256": "16dbbf1cdb55f4ca8f64f06a7f54a2268c3b46e461c7a34b4917d8ff05ce082d",
+  "exp_d_manifest_sha256": "9e8b16c4a8d87fa0b7fa422aea153a365fe74026efa206ec9c4d28a2d9f25165",
+  "chk03_sha256": "5f1c565058ddb1d2cc4ba7de69fcee0134b12243d421adf921bd677d56712afd",
+  "chk04_sha256": "57a57f4cc71450f13023a84af158f519803214e43399bf10aa3ca6367485a67c",
+  "exp_c": {
+    "C1_pure_trained": {
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 77416,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "sealed_std": {
+        "n": 120,
+        "free_running_exact": 0.38333333333333336,
+        "prefix_accuracy": 0.475,
+        "value_accuracy": 0.38333333333333336,
+        "per_family": {
+          "math_known": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "math_infer": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "math_ambig": {
+            "n": 30,
+            "exact": 0.6333333333333333,
+            "prefix": 1.0,
+            "value": 0.6333333333333333
+          },
+          "math_unsup": {
+            "n": 30,
+            "exact": 0.9,
+            "prefix": 0.9,
+            "value": 0.9
+          }
+        },
+        "mean_routing_entropy": 0.9488105103373528,
+        "inference_token_steps": 3823
+      },
+      "sealed_para": {
+        "n": 120,
+        "free_running_exact": 0.4166666666666667,
+        "prefix_accuracy": 0.5,
+        "value_accuracy": 0.4166666666666667,
+        "per_family": {
+          "math_known": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "math_infer": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "math_ambig": {
+            "n": 30,
+            "exact": 0.6666666666666666,
+            "prefix": 1.0,
+            "value": 0.6666666666666666
+          },
+          "math_unsup": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 0.950391952196757,
+        "inference_token_steps": 3860
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_c1_pure_trained",
+        "training_examples": 9600,
+        "gradient_updates": 300,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 89.50742349999928,
+        "peak_memory_mb": 0.36016273498535156,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 300
+      }
+    },
+    "C2_canonical_hybrid": {
+      "params": {
+        "stored_parameters": 95751,
+        "trainable_parameters": 90615,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 95751,
+        "nonzero_parameters": 95703,
+        "parameter_bytes": 383004,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 10517,
+        "buffer_bytes": 53128,
+        "persistent_memory_elements": 936,
+        "recurrent_workspace_floats": 1654,
+        "recurrent_workspace_bytes": 6616
+      },
+      "primitive_acquisition_traces": {
+        "dax": {
+          "prompt": "User: A dax of 2 is 5. User: A dax of 4 is 9. User: A dax of 7 is 15. User: What is a dax of 5? Assistant:",
+          "response": "a dax of 5 is 11.",
+          "inferred_params": [
+            2.0,
+            1.0
+          ],
+          "status": "INFERABLE"
+        },
+        "fep": {
+          "prompt": "User: A fep of 2 is 5. User: A fep of 4 is 11. User: A fep of 7 is 20. User: What is a fep of 5? Assistant:",
+          "response": "a fep of 5 is 14.",
+          "inferred_params": [
+            3.0,
+            -1.0
+          ],
+          "status": "INFERABLE"
+        },
+        "blick": {
+          "prompt": "User: A blick of 2 is 6. User: A blick of 4 is 8. User: A blick of 7 is 11. User: What is a blick of 5? Assistant:",
+          "response": "a blick of 5 is 9.",
+          "inferred_params": [
+            1.0,
+            4.0
+          ],
+          "status": "INFERABLE"
+        },
+        "tupa": {
+          "prompt": "User: A tupa of 2 is 1. User: A tupa of 4 is 5. User: A tupa of 7 is 11. User: What is a tupa of 5? Assistant:",
+          "response": "a tupa of 5 is 7.",
+          "inferred_params": [
+            2.0,
+            -3.0
+          ],
+          "status": "INFERABLE"
+        }
+      },
+      "val_select": {
+        "n": 100,
+        "exact_accuracy": 0.85,
+        "routed_math_rate": 1.0,
+        "per_family": {
+          "math_known": {
+            "n": 25,
+            "exact": 1.0
+          },
+          "math_infer": {
+            "n": 25,
+            "exact": 0.68
+          },
+          "math_ambig": {
+            "n": 25,
+            "exact": 0.72
+          },
+          "math_unsup": {
+            "n": 25,
+            "exact": 1.0
+          }
+        }
+      },
+      "sealed_std": {
+        "n": 120,
+        "exact_accuracy": 0.9083333333333333,
+        "routed_math_rate": 1.0,
+        "per_family": {
+          "math_known": {
+            "n": 30,
+            "exact": 1.0
+          },
+          "math_infer": {
+            "n": 30,
+            "exact": 1.0
+          },
+          "math_ambig": {
+            "n": 30,
+            "exact": 0.7
+          },
+          "math_unsup": {
+            "n": 30,
+            "exact": 0.9333333333333333
+          }
+        }
+      },
+      "sealed_para": {
+        "n": 120,
+        "exact_accuracy": 0.8583333333333333,
+        "routed_math_rate": 1.0,
+        "per_family": {
+          "math_known": {
+            "n": 30,
+            "exact": 1.0
+          },
+          "math_infer": {
+            "n": 30,
+            "exact": 0.7666666666666667
+          },
+          "math_ambig": {
+            "n": 30,
+            "exact": 0.7333333333333333
+          },
+          "math_unsup": {
+            "n": 30,
+            "exact": 0.9333333333333333
+          }
+        }
+      },
+      "conversational_retention": {
+        "pre_exact": 0.6933333333333334,
+        "post_exact": 0.6933333333333334,
+        "retention": 1.0,
+        "routed_conv_rate": 0.8266666666666667
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_cd_canonical_hybrid",
+        "training_examples": 17600,
+        "gradient_updates": 550,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 29.944951100000253,
+        "peak_memory_mb": 1.6246318817138672,
+        "model_stats": {
+          "stored_parameters": 95751,
+          "trainable_parameters": 90615,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 95751,
+          "nonzero_parameters": 95703,
+          "parameter_bytes": 383004,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 10517,
+          "buffer_bytes": 53128,
+          "persistent_memory_elements": 936,
+          "recurrent_workspace_floats": 1654,
+          "recurrent_workspace_bytes": 6616
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 550
+      }
+    },
+    "C3_programmed_template_control": {
+      "sealed_std": {
+        "n": 120,
+        "exact_accuracy": 0.925,
+        "per_family": {
+          "math_known": {
+            "n": 30,
+            "exact": 1.0
+          },
+          "math_infer": {
+            "n": 30,
+            "exact": 1.0
+          },
+          "math_ambig": {
+            "n": 30,
+            "exact": 0.7
+          },
+          "math_unsup": {
+            "n": 30,
+            "exact": 1.0
+          }
+        }
+      },
+      "sealed_para": {
+        "n": 120,
+        "exact_accuracy": 0.3416666666666667,
+        "per_family": {
+          "math_known": {
+            "n": 30,
+            "exact": 0.36666666666666664
+          },
+          "math_infer": {
+            "n": 30,
+            "exact": 0.0
+          },
+          "math_ambig": {
+            "n": 30,
+            "exact": 0.0
+          },
+          "math_unsup": {
+            "n": 30,
+            "exact": 1.0
+          }
+        }
+      }
+    }
+  },
+  "exp_d": {
+    "val_select": {
+      "n": 105,
+      "exact_accuracy": 0.9238095238095239,
+      "routed_math_rate": 1.0,
+      "per_family": {
+        "comp_twice": {
+          "n": 15,
+          "exact": 1.0
+        },
+        "comp_nested": {
+          "n": 15,
+          "exact": 0.6
+        },
+        "comp_varbind": {
+          "n": 15,
+          "exact": 1.0
+        },
+        "comp_recur": {
+          "n": 15,
+          "exact": 1.0
+        },
+        "comp_cond": {
+          "n": 15,
+          "exact": 1.0
+        },
+        "comp_explain": {
+          "n": 15,
+          "exact": 0.9333333333333333
+        },
+        "comp_revise": {
+          "n": 15,
+          "exact": 0.9333333333333333
+        }
+      }
+    },
+    "sealed_qual": {
+      "n": 175,
+      "exact_accuracy": 0.9257142857142857,
+      "routed_math_rate": 1.0,
+      "per_family": {
+        "comp_twice": {
+          "n": 25,
+          "exact": 0.72
+        },
+        "comp_nested": {
+          "n": 25,
+          "exact": 0.8
+        },
+        "comp_varbind": {
+          "n": 25,
+          "exact": 1.0
+        },
+        "comp_recur": {
+          "n": 25,
+          "exact": 1.0
+        },
+        "comp_cond": {
+          "n": 25,
+          "exact": 1.0
+        },
+        "comp_explain": {
+          "n": 25,
+          "exact": 0.96
+        },
+        "comp_revise": {
+          "n": 25,
+          "exact": 1.0
+        }
+      }
+    },
+    "causal_ablation_dax": {
+      "ablated": true,
+      "dax_comp_before": 0.7142857142857143,
+      "dax_comp_after": 0.0,
+      "non_dax_comp_before": 0.7222222222222222,
+      "non_dax_comp_after": 0.7222222222222222
+    },
+    "reuse_vs_relearning": {
+      "with_prior_dax_updates": 0,
+      "with_prior_dax_examples": 0,
+      "with_prior_dax_ood_exact": 0.0,
+      "without_dax_updates": 200,
+      "without_dax_examples": 20,
+      "without_dax_id_exact": 0.8,
+      "without_dax_ood_exact": 0.0
+    },
+    "live_revision_propagation": {
+      "query": "User: A wug is the result of applying dax twice. User: What is a wug of 3? Assistant:",
+      "before_revision": "a dax of 3 is 15.",
+      "revision_prompt": "User: A dax of 2 is 7. User: A dax of 4 is 13. User: What is a dax of 5? Assistant:",
+      "revised_params": [
+        3.0,
+        1.0
+      ],
+      "after_revision": "a dax of 3 is 31.",
+      "exact_propagation": false
+    }
+  }
+}

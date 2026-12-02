@@ -1,0 +1,51 @@
+{
+  "chk01_baseline_conventional.pt": {
+    "bytes": 641230,
+    "lineage_step": 1,
+    "parent": null,
+    "sha256": "a099f1df577b1bce53c43d8eaf11d225bfb71f320d7e59915dac281bc8a6db8a",
+    "stored_parameters": 49841
+  },
+  "chk02_canonical_ccsr.pt": {
+    "bytes": 995412,
+    "lineage_step": 2,
+    "parent": "chk01_baseline_conventional.pt",
+    "sha256": "f6d4c6e7ba7c4dc8e948b913467689429f2811d64e54ec38585c8c781a0bdde5",
+    "stored_parameters": 78083
+  },
+  "chk02b_canonical_ccsr.pt": {
+    "bytes": 992455,
+    "lineage_step": 2.5,
+    "parent": "chk02_canonical_ccsr.pt",
+    "sha256": "97feca9bc813e1f5a55adcb3a1e41204a215399e4c81e0a997957b8d24f07723",
+    "stored_parameters": 78083
+  },
+  "chk03_canonical_math.pt": {
+    "bytes": 470049,
+    "lineage_step": 3,
+    "parent": "chk02b_canonical_ccsr.pt",
+    "sha256": "5f1c565058ddb1d2cc4ba7de69fcee0134b12243d421adf921bd677d56712afd",
+    "stored_parameters": 95751
+  },
+  "chk04_canonical_compositional.pt": {
+    "bytes": 470863,
+    "lineage_step": 4,
+    "parent": "chk03_canonical_math.pt",
+    "sha256": "57a57f4cc71450f13023a84af158f519803214e43399bf10aa3ca6367485a67c",
+    "stored_parameters": 95751
+  },
+  "chk05_best_geometry.pt": {
+    "bytes": 994713,
+    "lineage_step": 5,
+    "parent": "chk02b_canonical_ccsr.pt",
+    "sha256": "57e5033aafdb867274dc53aed58b6e70b352219ea5f2057555eb93c3a390ae41",
+    "stored_parameters": 78083
+  },
+  "chk06_canonical_dev_transfer.pt": {
+    "bytes": 388713,
+    "lineage_step": 6,
+    "parent": "chk02b_canonical_ccsr.pt",
+    "sha256": "014929238e65eb1a091776bee15a8dafa0dcf6e8270cbb1be8070f1f47f28f66",
+    "stored_parameters": 78083
+  }
+}

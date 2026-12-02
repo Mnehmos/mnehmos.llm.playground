@@ -1,0 +1,671 @@
+{
+  "arms": {
+    "P2b_learned_ccsr_adaptive": {
+      "arm": "P2b_learned_ccsr_adaptive",
+      "best_val_step": 800,
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": -0.39163936762716633,
+        "prefix_grad_norm": 2.085749387741089,
+        "value_grad_norm": 3.6650850772857666,
+        "prefix_loss": 0.17437507212162018,
+        "value_loss": 0.5838509202003479
+      },
+      "history": [
+        {
+          "step": 100,
+          "lr": 0.003863,
+          "loss": 2.827,
+          "gcos": -0.5718,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.016,
+          "val_value": 0.024,
+          "val_retention": 1.0,
+          "routing_entropy": 1.0289
+        },
+        {
+          "step": 200,
+          "lr": 0.003473,
+          "loss": 1.6123,
+          "gcos": -0.0154,
+          "dev_exact": 0.1,
+          "val_exact": 0.056,
+          "val_prefix": 0.16,
+          "val_value": 0.152,
+          "val_retention": 1.0,
+          "routing_entropy": 0.3592
+        },
+        {
+          "step": 300,
+          "lr": 0.002889,
+          "loss": 0.8848,
+          "gcos": 0.0347,
+          "dev_exact": 0.3333,
+          "val_exact": 0.2,
+          "val_prefix": 0.464,
+          "val_value": 0.352,
+          "val_retention": 0.8571,
+          "routing_entropy": 0.2012
+        },
+        {
+          "step": 400,
+          "lr": 0.0022,
+          "loss": 1.3383,
+          "gcos": -0.697,
+          "dev_exact": 0.2833,
+          "val_exact": 0.12,
+          "val_prefix": 0.616,
+          "val_value": 0.136,
+          "val_retention": 0.4,
+          "routing_entropy": 0.1978
+        },
+        {
+          "step": 500,
+          "lr": 0.001511,
+          "loss": 0.7204,
+          "gcos": -0.217,
+          "dev_exact": 0.5,
+          "val_exact": 0.344,
+          "val_prefix": 0.76,
+          "val_value": 0.368,
+          "val_retention": 0.8,
+          "routing_entropy": 0.1656
+        },
+        {
+          "step": 600,
+          "lr": 0.000927,
+          "loss": 0.7297,
+          "gcos": -0.4022,
+          "dev_exact": 0.6667,
+          "val_exact": 0.496,
+          "val_prefix": 0.936,
+          "val_value": 0.52,
+          "val_retention": 0.8837,
+          "routing_entropy": 0.1421
+        },
+        {
+          "step": 700,
+          "lr": 0.000537,
+          "loss": 0.5595,
+          "gcos": -0.4367,
+          "dev_exact": 0.7333,
+          "val_exact": 0.44,
+          "val_prefix": 0.92,
+          "val_value": 0.456,
+          "val_retention": 0.6935,
+          "routing_entropy": 0.1501
+        },
+        {
+          "step": 800,
+          "lr": 0.0004,
+          "loss": 0.652,
+          "gcos": -0.3916,
+          "dev_exact": 0.7667,
+          "val_exact": 0.504,
+          "val_prefix": 0.952,
+          "val_value": 0.52,
+          "val_retention": 0.9273,
+          "routing_entropy": 0.1209
+        }
+      ],
+      "interventions": [
+        {
+          "step": 300,
+          "observation": "step=300: val_ex=0.200, pref=0.464, val=0.352, gcos=+0.035",
+          "hypothesis": "Negative/near-zero prefix-value gradient cosine after syntax emergence; full-token PCGrad should decouple value updates while preserving prefix.",
+          "proposed_intervention": "fixed_pcgrad_decoupling",
+          "actual_result": {
+            "pre_val": 0.2,
+            "ctrl_val": 0.328,
+            "ctrl_ret": 0.76,
+            "cand_val": 0.256,
+            "cand_ret": 0.68
+          },
+          "decision": "ROLLBACK"
+        },
+        {
+          "step": 400,
+          "observation": "step=400: val_ex=0.120, pref=0.616, val=0.136, gcos=-0.697",
+          "hypothesis": "Negative/near-zero prefix-value gradient cosine after syntax emergence; full-token PCGrad should decouple value updates while preserving prefix.",
+          "proposed_intervention": "fixed_pcgrad_decoupling",
+          "actual_result": {
+            "pre_val": 0.12,
+            "ctrl_val": 0.264,
+            "ctrl_ret": 0.6,
+            "cand_val": 0.264,
+            "cand_ret": 0.0667
+          },
+          "decision": "ROLLBACK"
+        },
+        {
+          "step": 500,
+          "observation": "step=500: val_ex=0.344, pref=0.760, val=0.368, gcos=-0.217",
+          "hypothesis": "Negative/near-zero prefix-value gradient cosine after syntax emergence; full-token PCGrad should decouple value updates while preserving prefix.",
+          "proposed_intervention": "fixed_pcgrad_decoupling",
+          "actual_result": {
+            "pre_val": 0.344,
+            "ctrl_val": 0.448,
+            "ctrl_ret": 0.9302,
+            "cand_val": 0.456,
+            "cand_ret": 0.814
+          },
+          "decision": "ROLLBACK"
+        },
+        {
+          "step": 600,
+          "observation": "step=600: val_ex=0.496, pref=0.936, val=0.520, gcos=-0.402",
+          "hypothesis": "Negative/near-zero prefix-value gradient cosine after syntax emergence; full-token PCGrad should decouple value updates while preserving prefix.",
+          "proposed_intervention": "fixed_pcgrad_decoupling",
+          "actual_result": {
+            "pre_val": 0.496,
+            "ctrl_val": 0.504,
+            "ctrl_ret": 0.8871,
+            "cand_val": 0.376,
+            "cand_ret": 0.5323
+          },
+          "decision": "ROLLBACK"
+        },
+        {
+          "step": 700,
+          "observation": "step=700: val_ex=0.440, pref=0.920, val=0.456, gcos=-0.437",
+          "hypothesis": "Negative/near-zero prefix-value gradient cosine after syntax emergence; full-token PCGrad should decouple value updates while preserving prefix.",
+          "proposed_intervention": "fixed_pcgrad_decoupling",
+          "actual_result": {
+            "pre_val": 0.44,
+            "ctrl_val": 0.448,
+            "ctrl_ret": 0.8182,
+            "cand_val": 0.456,
+            "cand_ret": 0.8909
+          },
+          "decision": "ROLLBACK"
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.504,
+        "prefix_accuracy": 0.952,
+        "value_accuracy": 0.52,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.32,
+            "prefix": 0.92,
+            "value": 0.36
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.84,
+            "prefix": 1.0,
+            "value": 0.84
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.12,
+            "prefix": 1.0,
+            "value": 0.12
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.24,
+            "prefix": 0.84,
+            "value": 0.28
+          }
+        },
+        "mean_routing_entropy": 0.11095841497182846,
+        "inference_token_steps": 3915,
+        "info_presence_probe": 0.28947368264198303,
+        "comp_accessibility_probe": 0.34210526943206787,
+        "availability_vs_use_gap": -0.23052631735801699,
+        "prefix_erasure_gap": -0.05263158679008484,
+        "contextual_binding_accuracy": 0.34285714285714286,
+        "counterfactual_flip_rate": 0.34285714285714286,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 36,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.016671590507030487
+      },
+      "sealed_qual_std": {
+        "n": 150,
+        "free_running_exact": 0.52,
+        "prefix_accuracy": 0.9333333333333333,
+        "value_accuracy": 0.54,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.3,
+            "prefix": 1.0,
+            "value": 0.3
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.7333333333333333,
+            "prefix": 0.9333333333333333,
+            "value": 0.7333333333333333
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.16666666666666666,
+            "prefix": 0.9666666666666667,
+            "value": 0.2
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.4,
+            "prefix": 0.7666666666666667,
+            "value": 0.4666666666666667
+          }
+        },
+        "mean_routing_entropy": 0.11136314829190572,
+        "inference_token_steps": 4705,
+        "info_presence_probe": 0.17777778208255768,
+        "comp_accessibility_probe": 0.17777778208255768,
+        "availability_vs_use_gap": -0.36222221791744236,
+        "prefix_erasure_gap": 0.0,
+        "contextual_binding_accuracy": 0.4,
+        "counterfactual_flip_rate": 0.4,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.016671590507030487
+      },
+      "sealed_qual_adv": {
+        "n": 150,
+        "free_running_exact": 0.43333333333333335,
+        "prefix_accuracy": 0.7333333333333333,
+        "value_accuracy": 0.5,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.5,
+            "prefix": 0.6,
+            "value": 0.6
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.26666666666666666,
+            "prefix": 0.7333333333333333,
+            "value": 0.36666666666666664
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.7333333333333333,
+            "prefix": 0.9333333333333333,
+            "value": 0.7333333333333333
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.26666666666666666,
+            "prefix": 0.6333333333333333,
+            "value": 0.3333333333333333
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.4,
+            "prefix": 0.7666666666666667,
+            "value": 0.4666666666666667
+          }
+        },
+        "mean_routing_entropy": 0.10915059099594752,
+        "inference_token_steps": 4676,
+        "info_presence_probe": 0.15555556118488312,
+        "comp_accessibility_probe": 0.15555556118488312,
+        "availability_vs_use_gap": -0.3444444388151169,
+        "prefix_erasure_gap": 0.0,
+        "contextual_binding_accuracy": 0.4,
+        "counterfactual_flip_rate": 0.4,
+        "native_causal_utilization": 0.975,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.016671590507030487
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2b_P2b_learned_ccsr_adaptive",
+        "training_examples": 25600,
+        "gradient_updates": 800,
+        "diagnostic_passes": 16,
+        "diagnostic_updates": 150,
+        "intervention_updates": 150,
+        "failed_acquisition_updates": 150,
+        "verification_passes": 3,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 492.2216133000002,
+        "peak_memory_mb": 0.49761295318603516,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 583684,
+        "notes": {},
+        "total_all_updates": 1250
+      }
+    },
+    "P2b_fixed_prog_cosine": {
+      "arm": "P2b_fixed_prog_cosine",
+      "best_val_step": 600,
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": -0.6165670561786895,
+        "prefix_grad_norm": 1.8147614002227783,
+        "value_grad_norm": 11.33641529083252,
+        "prefix_loss": 0.10520948469638824,
+        "value_loss": 0.5379344820976257
+      },
+      "history": [
+        {
+          "step": 100,
+          "lr": 0.003759,
+          "loss": 1.9219,
+          "gcos": -0.2972,
+          "dev_exact": 0.1167,
+          "val_exact": 0.056,
+          "val_prefix": 0.456,
+          "val_value": 0.12,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 200,
+          "lr": 0.0031,
+          "loss": 1.7841,
+          "gcos": 0.3322,
+          "dev_exact": 0.1167,
+          "val_exact": 0.0,
+          "val_prefix": 0.768,
+          "val_value": 0.0,
+          "val_retention": 0.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 300,
+          "lr": 0.0022,
+          "loss": 1.4222,
+          "gcos": 0.2473,
+          "dev_exact": 0.2833,
+          "val_exact": 0.16,
+          "val_prefix": 0.848,
+          "val_value": 0.168,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 400,
+          "lr": 0.0013,
+          "loss": 0.8931,
+          "gcos": 0.4426,
+          "dev_exact": 0.45,
+          "val_exact": 0.328,
+          "val_prefix": 0.848,
+          "val_value": 0.4,
+          "val_retention": 0.7,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 500,
+          "lr": 0.000641,
+          "loss": 0.463,
+          "gcos": 0.1017,
+          "dev_exact": 0.7333,
+          "val_exact": 0.552,
+          "val_prefix": 0.896,
+          "val_value": 0.616,
+          "val_retention": 0.9024,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 600,
+          "lr": 0.0004,
+          "loss": 0.3282,
+          "gcos": -0.6166,
+          "dev_exact": 0.8,
+          "val_exact": 0.608,
+          "val_prefix": 0.896,
+          "val_value": 0.688,
+          "val_retention": 0.9565,
+          "routing_entropy": 0.0
+        }
+      ],
+      "interventions": [],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.608,
+        "prefix_accuracy": 0.896,
+        "value_accuracy": 0.688,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.84,
+            "prefix": 1.0,
+            "value": 0.84
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.6,
+            "prefix": 0.96,
+            "value": 0.64
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.32,
+            "prefix": 1.0,
+            "value": 0.32
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.28,
+            "prefix": 0.52,
+            "value": 0.64
+          }
+        },
+        "mean_routing_entropy": 5.526204467969364e-07,
+        "inference_token_steps": 3909,
+        "info_presence_probe": 0.28947368264198303,
+        "comp_accessibility_probe": 0.3684210479259491,
+        "availability_vs_use_gap": -0.3985263173580169,
+        "prefix_erasure_gap": -0.07894736528396606,
+        "contextual_binding_accuracy": 0.6857142857142857,
+        "counterfactual_flip_rate": 0.7428571428571429,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.02534562846024831
+      },
+      "sealed_qual_std": {
+        "n": 150,
+        "free_running_exact": 0.7066666666666667,
+        "prefix_accuracy": 0.8733333333333333,
+        "value_accuracy": 0.8333333333333334,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.8333333333333334,
+            "prefix": 1.0,
+            "value": 0.8333333333333334
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.8333333333333334,
+            "prefix": 1.0,
+            "value": 0.8333333333333334
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.5,
+            "prefix": 1.0,
+            "value": 0.5
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.36666666666666664,
+            "prefix": 0.36666666666666664,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 5.526204461148154e-07,
+        "inference_token_steps": 4706,
+        "info_presence_probe": 0.13333334028720856,
+        "comp_accessibility_probe": 0.20000000298023224,
+        "availability_vs_use_gap": -0.6999999930461248,
+        "prefix_erasure_gap": -0.06666666269302368,
+        "contextual_binding_accuracy": 0.875,
+        "counterfactual_flip_rate": 0.875,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.02534562846024831
+      },
+      "sealed_qual_adv": {
+        "n": 150,
+        "free_running_exact": 0.5466666666666666,
+        "prefix_accuracy": 0.7533333333333333,
+        "value_accuracy": 0.7866666666666666,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.16666666666666666,
+            "prefix": 0.6,
+            "value": 0.5666666666666667
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.8,
+            "prefix": 0.9,
+            "value": 0.9
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.8333333333333334,
+            "prefix": 1.0,
+            "value": 0.8333333333333334
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.5666666666666667,
+            "prefix": 0.9,
+            "value": 0.6333333333333333
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.36666666666666664,
+            "prefix": 0.36666666666666664,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 5.526204461148154e-07,
+        "inference_token_steps": 4676,
+        "info_presence_probe": 0.15555556118488312,
+        "comp_accessibility_probe": 0.17777778208255768,
+        "availability_vs_use_gap": -0.6311111054817835,
+        "prefix_erasure_gap": -0.02222222089767456,
+        "contextual_binding_accuracy": 0.875,
+        "counterfactual_flip_rate": 0.875,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.02534562846024831
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2b_P2b_fixed_prog_cosine",
+        "training_examples": 19200,
+        "gradient_updates": 600,
+        "diagnostic_passes": 12,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 3,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 236.85284599999977,
+        "peak_memory_mb": 0.8280839920043945,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 582876,
+        "notes": {},
+        "total_all_updates": 600
+      }
+    }
+  },
+  "canonical_selected_arm": "P2b_fixed_prog_cosine",
+  "chk02b_sha256": "7ed1b8cfd35cb56260a8a286ce2ff6a35e1ad56a9b223f63dbf0769431e60e57"
+}
