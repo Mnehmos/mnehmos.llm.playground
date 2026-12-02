@@ -131,10 +131,11 @@ def arms(run):
         print(variant, outcomes)
 
 
-def generate_pairs(split, kind, repeats=16):
+def generate_pairs(split, kind, repeats=16, seed=None):
     pairs = [(a, b) for a, b in itertools.combinations(cells(split), 2)
              if (a[0] - a[1] == b[0] - b[1] if kind == "same_remaining" else a[1] == b[1])]
-    rng = np.random.default_rng({"dev": 7620, "test": 7621, "ood": 7622}[split])
+    rng = np.random.default_rng({"dev": 7620, "test": 7621, "ood": 7622}[split]
+                                if seed is None else seed)
     left, right = zip(*(pairs * repeats))
     # Same-count comparisons share the exact suffix. In each comparison the
     # narrower prefix is a subset of the wider prefix's matched nuisance pattern.
