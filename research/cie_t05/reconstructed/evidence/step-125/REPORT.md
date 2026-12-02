@@ -1,0 +1,7 @@
+# CIE-T05 reconstructed lineage, step 125
+
+Targeted routing increased the selected head's relevant source attention at the answer boundary to 2.56 times uniform. Overall validation NLL improved from 2.55355 to 2.46449, while grounded-byte NLL deteriorated from 3.89057 to 4.03399 and exact generation fell from four to three out of 156. The parking example generated " In The t he he t the t t.". Forcing the selected head onto the annotated source worsened loss by 0.00458. The audit took 11.86 process CPU seconds. Weight, optimizer moment and RNG reload matched the accepted sprint.
+
+I tested an output-map edit fitted on grounded answer bytes and a 12-dimensional PCA-based output projection with a subsequent consumer edit. Both used the same curriculum and routing objective as the unmodified routing control. At 12 updates both edits scored 3/156 exact, while the routing control and the expanded-curriculum control each scored 6/156. Grounded NLL was 4.04734 for routing alone, 4.07491 for the repaired consumer, and 4.07765 after projection and repair. The projection is a temporary probe of reclaimable directions. The measured effects did not justify reclaiming them.
+
+I chose the expanded curriculum with ordinary optimization for the next sprint. It matched the routing branch on exact validation and produced better overall and grounded NLL with lower CPU cost. The 2.56× attention result establishes a trainable routing effect, and the grounded metrics show that its downstream benefit did not materialize. The sealed panel remained unused.
