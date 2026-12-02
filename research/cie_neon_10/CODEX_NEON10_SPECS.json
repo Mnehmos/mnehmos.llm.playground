@@ -1,0 +1,93 @@
+{
+  "directive": "CIE-NEON10",
+  "parent_commit": "d6610db",
+  "status": "PROPOSED_FOR_CODEX_NOT_LEAN_VERIFIED",
+  "target_foundation": "CIE_FV02.Foundations",
+  "witness_verifier": "research/cie_neon_10/verify_neon10.py",
+  "neon09_errata_documented": [
+    "NEON09-ERR-1",
+    "NEON09-ERR-2"
+  ],
+  "theorems": [
+    {
+      "id": "NEON10-A1",
+      "investigation": "A",
+      "agents": ["A", "V"],
+      "title": "Endogenous Two-Filter Counterfactual Cost Interval & Passive Identifiability Criterion",
+      "proposed_lean_name": "neon10_A1_endogenous_interval_and_certification",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-A2",
+      "investigation": "A",
+      "agents": ["A", "C", "V"],
+      "title": "Stateful Filter Shadow-Execution Bias & Cache/Branch Censoring",
+      "proposed_lean_name": "neon10_A2_stateful_shadow_bias_witness",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-B1",
+      "investigation": "B",
+      "agents": ["H", "J 2.0", "A"],
+      "title": "Prior-Free Interval Stopping Certificate, EVCI Ceiling & Shadow Dominance",
+      "proposed_lean_name": "neon10_B1_interval_stopping_certificate",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-C1",
+      "investigation": "C",
+      "agents": ["B", "C", "S 2.0"],
+      "title": "Subset DP Validity Conditions, Structural Collapses & State-Dependent Cost Separation",
+      "proposed_lean_name": "neon10_C1_state_dependent_cost_breaks_pure_dp",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-D1",
+      "investigation": "D",
+      "agents": ["B", "C", "S 2.0", "H"],
+      "title": "Five-Level Operator Hierarchy & Zero Expressivity Expansion of Macro Encapsulation",
+      "proposed_lean_name": "neon10_D1_macro_zero_expressivity_expansion",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["Lean.Core"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-E1",
+      "investigation": "E",
+      "agents": ["C", "H", "S 2.0"],
+      "title": "Decision-Sufficient Compression, Negative-Certificate Pruning & Hierarchical Indexing",
+      "proposed_lean_name": "neon10_E1_hierarchical_index_lowers_q_crit",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-F1",
+      "investigation": "F",
+      "agents": ["L", "N", "V"],
+      "title": "Full AdamW 3-Channel Pollution, Pure v_t Metric Warping at beta1=0 & Split-Transaction Learning",
+      "proposed_lean_name": "neon10_F1_pure_vt_pollution_at_beta1_zero",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON10-G1",
+      "investigation": "G",
+      "agents": ["S 2.0", "V", "H", "N"],
+      "title": "Endogenously Observable Recursive Investigative Improvement & Five Impossibility Regimes",
+      "proposed_lean_name": "neon10_G1_recursive_investigative_iff",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    }
+  ]
+}

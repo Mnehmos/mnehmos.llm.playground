@@ -1,0 +1,100 @@
+{
+  "directive": "CIE-NEON10",
+  "parent_commit": "d6610db",
+  "verification_scope": "EXACT_RATIONAL_WITNESS_AND_COUNTEREXAMPLE_CHECK_ONLY (NOT_LEAN_VERIFIED; NOT_EMPIRICAL_EXECUTION)",
+  "modules_checked": 7,
+  "all_passed": true,
+  "results": [
+    {
+      "theorem_id": "NEON10-A1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "prompt_counterexample_J_AB": "3/2",
+      "prompt_counterexample_J_BA_interval": [
+        "5/4",
+        "7/4"
+      ],
+      "identical_passive_telemetry": [
+        "1/2",
+        "1/4"
+      ],
+      "critical_censored_threshold_q_star": "1/2",
+      "passively_certified_A_opt_witness": [
+        "3",
+        "17/4"
+      ],
+      "passively_certified_B_opt_witness": [
+        "17/2",
+        "21/2"
+      ]
+    },
+    {
+      "theorem_id": "NEON10-A2",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "true_counterfactual_B_on_pre_state": false,
+      "biased_post_mutation_B": true
+    },
+    {
+      "theorem_id": "NEON10-B1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "max_upside_U_gap": "1/4",
+      "uniform_prior_EVCI_inf": "1/16",
+      "break_even_horizon_m10_exact": 160,
+      "universal_interval_stop_N30_vs_cost8": [
+        "15/2",
+        "8"
+      ],
+      "randomized_perturbation_waste_factor_at_sA_0.9": "10"
+    },
+    {
+      "theorem_id": "NEON10-C1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "subset_dp_exact_matches_bruteforce": "15/4",
+      "exchangeability_k4_state_collapse": [
+        16,
+        5
+      ],
+      "state_dep_cost_pure_dp_wrong_order": [
+        "13/2",
+        "7"
+      ],
+      "state_dep_cost_true_and_lifted_dp": [
+        "9",
+        "7"
+      ]
+    },
+    {
+      "theorem_ids": [
+        "NEON10-D1",
+        "NEON10-E1"
+      ],
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "macro_q_crit_with_recog_match": "1/4",
+      "negative_cert_net_saving": "14",
+      "q_crit_flat_vs_hierarchical": [
+        "69/164",
+        "16/111"
+      ],
+      "operator_q_quarter_admitted_only_under_hierarchy": true
+    },
+    {
+      "theorem_id": "NEON10-F1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "full_adamw_clean_inc_dot_delta": "-1/5",
+      "full_adamw_polluted_inc_dot_delta": "4/5",
+      "pure_vt_beta1_zero_v_next": [
+        "1",
+        "25/16"
+      ],
+      "pure_vt_beta1_zero_clean_inc_dot_delta": "0",
+      "pure_vt_beta1_zero_polluted_inc_dot_delta": "1/5"
+    },
+    {
+      "theorem_id": "NEON10-G1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "per_task_saving_I1_over_I0": "30",
+      "break_even_T": 5,
+      "net_at_T5_impossibility": "0",
+      "net_at_T8_verified_recursive_gain": "90"
+    }
+  ]
+}
