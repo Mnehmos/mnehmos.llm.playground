@@ -114,6 +114,11 @@ def score(run, split, seed=None):
     else:
         default = {"dev": 100801, "test": 100802, "ood": 100803}[split]
         tokens, targets, coords = panel(split, 35, default if seed is None else seed)
+    return score_panel(run, tokens, targets, coords)
+
+
+@torch.no_grad()
+def score_panel(run, tokens, targets, coords):
     count = len(tokens)
     tokens = tokens.repeat(2, 1)
     targets = targets.repeat(2, 1)
