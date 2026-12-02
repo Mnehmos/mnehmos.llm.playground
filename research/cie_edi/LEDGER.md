@@ -1,0 +1,204 @@
+# CIE-EDI01–04 — Lean 4 theorem ledger (EDI-M01)
+
+Formalization: `research/cie_edi/lean/` (Lean `v4.24.0`, core only, no Mathlib, no
+external dependencies). The original evidence is in `research/cie_edi/handoff/`, a
+byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never writes there.
+
+**Qualification status (checked):**
+- The `lake build` run succeeds: 23 jobs, about 35 s (`lean/logs/build.txt`).
+- There are 0 `sorry`, 0 `admit`, 0 `axiom` declarations, and no `native_decide`,
+  `implemented_by` or `extern`.
+- `#print axioms` was run over all 219 theorems (`lean/logs/axioms.txt`). Each depends on a
+  subset of `{propext, Classical.choice, Quot.sound}`, the standard Lean axioms. None
+  depends on `sorryAx` or `Lean.ofReduceBool`.
+- Direct dependencies of all theorems are listed in `lean/logs/deps.txt`.
+
+## Status legend
+
+| Tag | Meaning |
+|---|---|
+| **P** | Proved: an unconditional universal theorem. |
+| **C** | Conditional guarantee: proved under hypotheses that are stated in the theorem and listed here. |
+| **R** | Refuted: a naive or stronger version of the claim is false. A counterexample is proved in Lean. |
+| **K** | Kernel certificate: a finite fact about the *recorded* checkpoint data, checked by `decide`. |
+| **F** | Refinement: a Lean model is proved equal to a gate-level construction from the Python source. |
+| **E** | Empirical only: supported by the Python run's assertions, not formalized. |
+| **O** | Open: not established. |
+
+---
+
+## 1. NAND threshold, completeness, transition realizability — `O01_Nand.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `neuron_realizes_nand` | The cell `(−1,−1, bias 2, >0)` computes NAND on all binary inputs. |
+| R | `nonstrict_threshold_is_not_nand` | With the threshold `≥0` the same weights give constant 1. Strictness is necessary. |
+| P | `neuron_output_binary` | The cell output is always 0/1. |
+| P | `functional_completeness` | Every `f` that depends only on `x₀..x_{n-1}` is computed by a NAND expression over those variables and the constants. |
+| C | `transition_realizable` | If each next-state bit depends only on `k` state and `m` input bits, a bank of NAND circuits reproduces the abstract trace at every time and for every input stream. |
+
+## 2. Complete semantics and identifiability — `O02_Semantics.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `tt_eq_iff_equiv` | For formulas scoped to `n` variables, equal truth tables ⇔ pointwise equivalence. |
+| P | `identifies_iff_separates` | Observations `O` identify `g` in class `H` iff every `h ∈ H`, `h ≠ g`, disagrees with `g` on some point of `O`. |
+| P | `complete_observation_identifies` | Complete observation identifies relative to every class. |
+| R | `unobserved_point_breaks_identification` | If `H` contains `g` flipped at an unobserved point, `O` does not identify `g`. Relative to *all* functions, only complete observation identifies. |
+| P | `constants_identified_by_one_point` | Relative to the class `{0,1}`, one point suffices. Identifiability is relative to the hypothesis class. |
+
+## 3. Semantic quotient — `O03_Quotient.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `equiv_congr_ctx`, `equiv_nand` | Equivalence is a congruence for every pure context. |
+| C | `cheaper_rep_in_context` | With context-independent additive costs, swapping in an equivalent, no-more-expensive subterm preserves semantics and never raises cost, in every context. |
+| P | `quotient_coverage` | The EDI01 quotient run through `D` covers the semantics of every expression of size `≤ D`, at a layer `≤` its size. |
+| P | `quotient_cheapest` | The kept representative of such a semantics has minimum size. |
+| P | `quotient_layer_unique`, `quotient_seen_sound` | Each semantics is kept on one layer only, and every seen key has a representative. |
+| K | `edi01_quotient_n2`, `edi01_quotient_n3` | The Lean enumerator reproduces the recorded EDI01 rows: `[4,3,3,3,1]`/14 and `[5,6,12,25,31]`/79. |
+| K | `edi01_n2_two_missing` | 2 of the 16 two-input functions (XOR, XNOR) need more than 4 NANDs. |
+
+## 4. Preservation, rejected-state equality — `O04_Preservation.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `txn_rejected` | A rejected transaction leaves the state identical. |
+| C | `interface_invariant` | If the validator only accepts interface-preserving proposals, the interface is invariant over any finite sequence of transactions. |
+| F | `bank_rejected` | EDI02: if no slot is written, the bank is unchanged. |
+| F | `bank_frame` | EDI02: every valid slot with a different key is untouched. Protected interface = all other keys. |
+| F/C | `bank_step_cases`, `bank_uniq_preserved` | Under unique valid keys, a bank step is exactly a finite-map update: no change, replace on a strictly cheaper match, or insert into the first free slot. Uniqueness is preserved. |
+| F | `lessAux_correct` | The MSB-first bit-serial NAND comparator computes unsigned `<`. |
+| F | `xor_four_nand`, `mux_nand` | The 4-NAND XOR and the NAND mux used by the gate library are correct. |
+| E | — | The Hillis–Steele `first` (one-hot first free slot) at gate level: covered by the 1800 EDI02 assertions, not proved. `firstFree` is its specification. |
+
+## 5. Construction — `O05_Construction.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `raw_complete`, `closure_contains_all` | Every finite expression appears in the raw enumeration at the layer equal to its size (structural induction). |
+| P | `raw_sound` | Every enumerated expression is well-scoped and has the size of its layer. |
+
+## 6. Cost optimality (Bellman) — `O06_Bellman.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `bellman_exact` | Closed table + witness-sound pointers + `κ ≥ 1` + entries `< B` ⇒ the table is *exactly* the minimum tree cost, on precisely the semantics with optimum `< B`. |
+| C | `bellman_recurrence`, `bellman_unique` | Under the same hypotheses, the Bellman recurrence holds with equality and the certified table is unique. |
+| R | `zero_cost_cycle_counterexample` | With `κ = 0`, a cyclic, self-justifying all-zero table passes both checks yet is wrong. Positivity is necessary. |
+| C | `overflow_absent` | Semantics with optimum `≥ B` are never valid. An 8-bit cost certifies only optima `≤ 255`. |
+| R | `wraparound_unsound` | Modular (wrap-around) costs break the certificate. Overflow must be flagged, as EDI03 does. |
+| — | (scope) | All of this is **tree** cost. DAG sharing is O14, where `xor_dag_vs_tree` shows 4 < 5. |
+
+## 7. Executable memory (EDI03) — `O07_Memory.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `step_preserves_inv` | Every EDI03 tick preserves semantic addressing, address bounds `< cap`, child validity, and strict cost decrease along child pointers. Needs `op` closed on `[0,cap)`. |
+| P | `no_pointer_cycle`, `follow_rank` | Child pointers strictly decrease cost, so the dependency graph is acyclic. |
+| C | `recon_correct` | Fuel-bounded reconstruction terminates and yields a tree denoting the address, using only genuine leaves, at cost `≤` the stored cost. |
+| C | `stable_reference` | Along any run, a valid address stays valid, its cost never rises, and its reconstruction keeps the same denotation even when the children are rewritten. |
+
+## 8. Termination — `O08_Termination.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `ranking_terminates` | Strict decrease of a natural potential reaches a fixed point within `Φ(s)` steps. |
+| F | `tournament_eq_argmin`, `pick_assoc` | EDI03's pairwise tournament (ties → left) = linear argmin, for any number of rounds. |
+| F | `step3_is_Step` | The deterministic tick refines the relational tick of O7, so all O7 invariants apply. |
+| C | `nowrite_closure` | A no-write tick at `pc` certifies closure **only** for pairs `(pc, j)`. No-change certifies closure under the tested operations, nothing more. |
+| C | `edi03_terminates`, `pot_bound` | Bounded sweep ranking: a no-change sweep occurs within `pot ≤ cap·B` rounds. |
+| C | `edi03_nochange_round_optimal` | From the EDI03 initial state, the table at **every** no-change round (in particular the first, where Python raises `halt`) is the exact min-tree-cost table. |
+| C | `edi03_halted_table_optimal` | Combined O6+O7+O8: such a round exists within `cap·B` rounds. |
+| K | `edi03_n1_optimal`, `edi03_n2_optimal` | The *recorded* halted tables (n = 1, 2) are closed, witness-sound and Bellman-optimal, checked from `results.json` independently of the Python `reference`. |
+| K | `edi03_n2_xor_tree_five` | All 16 functions are present; XOR and XNOR have tree optimum 5. |
+| E | — | Gate-level ripple adder, overflow flags, equality decoder, `changed`/`halt` latches: modelled at the arithmetic/sweep level, checked by the Python run. |
+
+## 9. Adaptive judgment — `O09_Judgment.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `regret_two_eps` | A uniform `ε` estimate ⇒ greedy regret `≤ 2ε` over a finite action set including abstention. |
+| C | `abstention_safety` | Greedy is never `> 2ε` worse than abstaining, and an estimated margin `> 2ε` implies true improvement. |
+| R | `nonuniform_error_unbounded_regret` | Without uniformity (exact on abstention, +101 on one action), regret is 100. |
+| O | — | Whether any *learned* value estimator meets a uniform `ε` bound. No EDI checkpoint contains one. |
+
+## 10. Compositional geometry — `O10_Geometry.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `geometry_hom_and_sufficient` | The lane geometry is a NAND homomorphism and separates exactly the inequivalent formulas. |
+| P | `hom_key_collisions_congruence` | Collisions of a homomorphic key form a congruence. |
+| R | `lossy_collision_not_equivalence` | A lossy key collides `x₀` with `1`. Collision ≠ equivalence. |
+| R | `nonhom_key_not_congruence` | Popcount collisions are not preserved under composition. |
+| P | `counting_lower_bound` | `(n+4)^(2s+1) < 2^(2^n)` ⇒ some `n`-input function needs more than `s` NAND cells (prefix-code counting argument). |
+| P | `sixteen_input_function_needs_7000` | Some 16-input function needs more than 7000 cells. |
+
+## 11. Proof calculus — `O11_ProofCalculus.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `deriv_sound` | refl/symm/trans/congruence/axiom/substitution derivations are sound given valid axioms. |
+| P | `deriv_ctx` | Derivations lift through any context. |
+| C | `matchP_sound`, `tryRules_sound`, `rewrite_sound` | The EDI01 matcher/rewriter with valid rules returns an equivalent, no-larger formula, for any fuel and any width. |
+| P | `local_certificate_global` | EDI04's 4-lane equality certificate = full 2-variable truth table ⇒ the replacement is sound in **every** caller, with arbitrary argument formulas. |
+| R | `partial_local_certificate_unsound` | Three of four lanes is not a certificate. |
+| K | `edi01_rules_sound` | All 19 rules extracted by EDI01 `transfer.py` are valid identities and strictly size-reducing. |
+| K+P | `edi01_transfer_sound` | Therefore rewriting **any** expression (any `n`) with the recorded rules is sound and non-increasing. EDI01 sampled 1000 expressions; this is universal. |
+
+## 12. Transactional editing (EDI04) — `O12_Editing.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `edit_transaction` | Atomic commit or rollback. A commit makes the output an earlier wire with the same Boolean function of the module inputs (validity + preservation + strict address decrease). A rollback leaves the output identical and only sets `done`. |
+| P | `module_fn_of_wtab` | Equal 4-lane tables ⇒ equal functions of the module inputs. |
+| P | `edit_idempotent` | After committing to the earliest equivalent wire, the next transaction finds nothing. This explains the exact 240/240 commit/no-improvement split. |
+| F | `tick_frame`, `chosen_not_done` | The scheduler edits only the chosen, unfinished module. |
+| C | `m2_terminates` | From any invariant state (incl. the EDI04 initial state), the editor halts within 4 ticks. |
+| R | `address_proxy_counterexample` | Committing 6 → 5 (address decrease) *grows* the live cone 1 → 2. The address is only a proxy for cost. |
+| R | `forward_reference_reads_zero` | Without well-formedness, the neural read silently returns 0 for a forward reference. |
+| K | `edi04_trials_correct` | For all 120 recorded trials × 2 modules: the program is well formed, the commit equals the recorded output, it is the earliest 4-lane-equivalent wire, the second transaction rejects, and the live cone strictly shrinks (per trial, not in general). |
+| — | (scope) | EDI04 edits output references of synthetic predicate modules, not operative optimizer logic. |
+
+## 13. Selective observation — `O13_Observation.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `sufficient_iff_separated` | A probe subset is sufficient iff every pair disagreeing on the target is separated by a probe. |
+| P | `sufficient_iff_hits` | Sufficiency = hitting the family of separation sets. |
+| P | `hitting_set_reduces` | Conversely, every hitting-set instance is a sufficiency instance. The two problems are interreducible. |
+| P | `cert_sound` | A pair-by-pair separation certificate proves sufficiency. |
+| P | `acquisition_one_probe`, `proof_cost_pairs_k5` | Acquisition cost (1 probe) and proof cost (10 pairs at `k = 5`) differ. |
+| O | — | NP-hardness itself (a polynomial-time reduction in a complexity model) is not formalized. Only the exact combinatorial equivalence is. |
+
+## 14. Reorganization — `O14_Reorganization.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `evalD_unfold` | Shared-DAG evaluation = evaluation of the unfolded tree (purity). |
+| C | `replace_preserves` | Under dependency integrity, an equal-value node replacement preserves every node's value. |
+| C | `reclaim_preserves` | Reclaiming a set closed under "no live reader" preserves all live nodes. |
+| R | `reclaim_live_dependency_breaks` | Reclaiming a live dependency changes the output. |
+| P | `xor_dag_vs_tree` | XOR: DAG of 4 NANDs vs tree of 5. |
+| P | `lifecycle`, `lifecycle_no_saving` | A reorganization with cost `R` and per-use saving `δ` pays off over `u` uses ⇔ `R ≤ u·δ`. With no saving it never pays off. |
+
+## 15. Abstraction — `O15_Abstraction.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `identity_subst`, `eval_subst` | Universal identities survive every substitution. |
+| C | `table_identity_subst` | An identity checked on the complete table of its `k` formal variables survives every well-typed substitution into any width. |
+| R | `partial_identity_not_stable` | A partially checked identity is not substitution-stable. |
+| — | (scope) | Identities are *discovered* by EDI01 (collisions). The extraction algorithm (`transfer.py`, size-reducing filter) is *supplied*, not discovered. See `CORRESPONDENCE.md`. |
+
+## 16. Hypothesis expansion — `O16_Hypothesis.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `empty_version_space` | With truthful data, an empty version space ⇒ the truth is not in the class (inconsistency relative to the assumption only). |
+| C | `predict_sound` | Truth in class + truthful data ⇒ every non-abstaining prediction is correct. |
+| P | `predict_abstains_on_empty` | An empty version space forces abstention. |
+| P | `expansion_retention` | A confident answer of an expanded class is shared by the whole original version space. |
+| R | `expansion_not_truth` | Expansion restores consistency, not truth: the consistent expanded class confidently mispredicts. |
+
+## 17. Endogenous closure — `O17_Closure.lean`
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `noninterference` | Transition `δ : S → E → H → S` independent of host channel `H` ⇒ identical traces under all host streams, for each environment stream. |
+| P | `trace_equiv_implies_independent` | The converse: trace equality for all host streams ⇒ independence. |
+| P | `trace_determined` | The trace is a function of the initial state and the environment stream. |
+| R | `decision_count_insufficient` | A clock-enable channel with decision count 0 still changes the trace. Decision counts do not establish independence. |
+| F | `edi03_noninterference` | EDI03 `(memory, pc)` tick is closed for the host interface {initialize, clock, observe `halt`}. |
+| P | `realizable_not_efficient` | Some 1-bit next-state function of 16 bits is realizable (O1) but by no formula with `≤ 7000` NAND cells (O10). Realizability ≠ efficiency. |
+| — | (scope) | EDI01 is **not** closed (host enumerates, stores, decides retention). EDI02 is closed for decisions given the candidate stream as environment. EDI04 is closed for edit decisions on host-supplied modules. See `CORRESPONDENCE.md`. |
+
+## Explicitly not claimed
+- No universal compression claim: O10 proves that most functions are incompressible.
+- No unrestricted termination claim: every termination theorem has a finite ranking under stated hypotheses.
+- No autonomous recursive self-improvement: excluded from the assignment. EDI04 edits synthetic predicates only.
+- No claim about any learned estimator (O9 is open).
+- The `K` certificates are facts about the recorded runs only.
