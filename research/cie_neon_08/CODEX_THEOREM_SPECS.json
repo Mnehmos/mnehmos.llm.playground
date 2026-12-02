@@ -1,0 +1,233 @@
+{
+  "directive": "CIE-NEON-08",
+  "status": "PROPOSED_FOR_CODEX_NOT_LEAN_VERIFIED",
+  "target_foundation": "CIE_FV02.Foundations",
+  "witness_verifier": "research/cie_neon_08/verify_neon08.py",
+  "theorem_count": 16,
+  "theorems": [
+    {
+      "id": "NEON08-B1",
+      "investigation": "B",
+      "priority": "HIGHEST",
+      "agents": ["B", "S 2.0", "H"],
+      "title": "Fixed-Repertoire Selection Ceiling & N&S Constructive Escape",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_B1_selection_ceiling_and_escape",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Helper lemmas finMin_le, le_finMin, natCast_pos_of_pos"
+      ]
+    },
+    {
+      "id": "NEON08-B2",
+      "investigation": "B",
+      "priority": "HIGHEST",
+      "agents": ["B", "C", "S 2.0"],
+      "title": "Super-Additive Compositional Capability Emergence & Failure-Invariant Impossibility",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_B2_failure_invariant_collapse",
+      "required_libraries": ["Lean.Core (List.foldl)", "CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Cost/degradation coupling record kappa_12 for N&S emergence biconditional"
+      ]
+    },
+    {
+      "id": "NEON08-B3",
+      "investigation": "B",
+      "priority": "HIGHEST",
+      "agents": ["B", "C", "H"],
+      "title": "Atomic Strategy Factorization & Bundle-Interference Resolution",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_B3_bundle_masking_and_factor_dominance",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "General Fin m Mobius inversion and sequential LOAO optimality under No-Masked-Synergy"
+      ]
+    },
+    {
+      "id": "NEON08-B4",
+      "investigation": "B",
+      "priority": "HIGHEST",
+      "agents": ["B", "S 2.0", "H"],
+      "title": "Second-Order Discovery-Operator Construction & Meta-Amortization Law",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_B4_miss_rate_impossibility",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Heterogeneous per-task finSum amortization over Fin T"
+      ]
+    },
+    {
+      "id": "NEON08-A1",
+      "investigation": "A",
+      "priority": "1",
+      "agents": ["A", "H"],
+      "title": "Five-Tier Epistemic-Decision Lattice & Exponential Query Separation",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_A1_refinement_chain",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Inductive DecisionTree leaf bound b^d and quotient cardinality lower bound"
+      ]
+    },
+    {
+      "id": "NEON08-A2",
+      "investigation": "A",
+      "priority": "1",
+      "agents": ["A", "H", "J 2.0"],
+      "title": "EVDSI Universal Upper Bound & Global Negative-EVOI Stopping Certificate",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_A2_evdsi_stopping_certificate",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Partition-sum reindexing lemma and multi-step adaptive DecisionTree extension"
+      ]
+    },
+    {
+      "id": "NEON08-C1",
+      "investigation": "C",
+      "priority": "CORE",
+      "agents": ["C", "A"],
+      "title": "Strict Automorphism Hierarchy & Cost-Margin Stability Criterion",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_C1_margin_stability",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Subgroup closure proofs Aut_op <= Aut_dec <= Aut_sem on bijection records"
+      ]
+    },
+    {
+      "id": "NEON08-C2",
+      "investigation": "C",
+      "priority": "CORE",
+      "agents": ["C", "H"],
+      "title": "Profitable Representation Transformation & Decision-Sufficient Lossy Quotients",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_C2_transform_amortization",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Pigeonhole bit-width lower bound for lossless vs lossy quotients"
+      ]
+    },
+    {
+      "id": "NEON08-D1",
+      "investigation": "D",
+      "priority": "3",
+      "agents": ["C", "N", "V"],
+      "title": "Six-Way Developmental Obstruction Taxonomy & Pairwise Separations",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_D1_O1_without_O3_witness",
+      "required_libraries": ["CIE_FV02.Foundations", "CIE_FV02.NonlinearPreservation"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Abstract implication lattice O5 -> O3 -> O2 over smooth function interface"
+      ]
+    },
+    {
+      "id": "NEON08-D2",
+      "investigation": "D",
+      "priority": "3",
+      "agents": ["C", "N"],
+      "title": "Coordinate Reparameterization Invariance vs Genuine Accessibility & Feasibility Expansion",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_D2_farkas_invariance_under_reparam",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Adjoint lemma dot(A^T u, v) = dot(u, A v) and matVec_matMul"
+      ]
+    },
+    {
+      "id": "NEON08-D3",
+      "investigation": "D",
+      "priority": "3",
+      "agents": ["C", "L", "N", "V"],
+      "title": "Hard Capacity-Preservation Impossibility & Context-Lifting Escape",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_D3_span_impossibility",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Constructive context-lifted solution theorem on Fin (d + 1)"
+      ]
+    },
+    {
+      "id": "NEON08-E1",
+      "investigation": "E",
+      "priority": "4",
+      "agents": ["A", "L"],
+      "title": "Transport-Bandwidth vs Passive-Orthogonality Paradox",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_E1_hard_mask_irreducible_error",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Partial rank-k < r_req error lower bound (Eckart-Young or diagonal witness)"
+      ]
+    },
+    {
+      "id": "NEON08-E2",
+      "investigation": "E",
+      "priority": "4",
+      "agents": ["A", "C", "H"],
+      "title": "Autonomous Trace-Driven Geometry Discovery & Economic Selection Criterion",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_E2_transport_weight_threshold",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Finite-sample Gramian concentration bound (optional Mathlib extension)"
+      ]
+    },
+    {
+      "id": "NEON08-F1",
+      "investigation": "F",
+      "priority": "5",
+      "agents": ["J 2.0", "H", "V"],
+      "title": "Counterfactual Developmental Justification Under Misspecification & Invariant gamma_pp^2",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_F1_worst_case_justification",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Lemma dot_matVec_orthogonal in CIE_FV02.Foundations"
+      ]
+    },
+    {
+      "id": "NEON08-G1",
+      "investigation": "G",
+      "priority": "CORE",
+      "agents": ["S 2.0", "C", "L", "H"],
+      "title": "Four-Category Knowledge Store & Super-Additive Complementarity Law",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_G1_amplification_iff",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Asymptotic cubic-vs-quadratic congestion turnaround existence lemma"
+      ]
+    },
+    {
+      "id": "NEON08-H1",
+      "investigation": "H",
+      "priority": "6",
+      "agents": ["S 2.0", "V", "H", "N"],
+      "title": "Finite Recursive-Improvement Ceiling & Locked-Verifier Sustainability",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "proposed_lean_name": "neon08_H1_finite_vrdi_ceiling",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true,
+      "unresolved_obligations": [
+        "Coupled 4-condition sustainability predicate and non-interference of V_lock"
+      ]
+    }
+  ]
+}

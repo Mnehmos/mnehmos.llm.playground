@@ -1,0 +1,226 @@
+{
+  "directive": "CIE-NEON-08",
+  "verification_scope": "EXACT_RATIONAL_WITNESS_AND_COUNTEREXAMPLE_CHECK_ONLY (NOT_LEAN_VERIFIED; NOT_EMPIRICAL_NEURAL_EXECUTION)",
+  "total_principal_theorems_checked": 16,
+  "all_passed": true,
+  "results": [
+    {
+      "theorem_id": "NEON08-B1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "best_static_cost": "100",
+      "oracle_cost": "96",
+      "selection_ceiling_delta_V": "4",
+      "exhaustive_net_value": "-6",
+      "constructive_surplus_over_oracle": "26",
+      "break_even_N_exact": "25/6",
+      "counterexample_N4_net_vs_oracle": "-4",
+      "witness_N5_net_vs_oracle": "20"
+    },
+    {
+      "theorem_id": "NEON08-B2",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "sigma1_from_s0": "s1",
+      "sigma2_from_s0": "s0",
+      "composed_sigma2_o_sigma1_from_s0": "s2",
+      "composed_cost": "7",
+      "composed_degradation": "1",
+      "reverse_order_sigma1_o_sigma2": "s1",
+      "commutative_failure_preservation_checked_up_to_len": 4
+    },
+    {
+      "theorem_id": "NEON08-B3",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "S2_empty": [
+        "1/5",
+        "17/20"
+      ],
+      "S3_bundled": [
+        "1/2",
+        "1/20"
+      ],
+      "S4_factored": [
+        "11/50",
+        "1/25"
+      ],
+      "S4_strictly_pareto_dominates_S3": true,
+      "counterexample_forward_greedy_trapped_at": "100",
+      "counterexample_3atom_global_opt": "80",
+      "counterexample_simultaneous_LOAO_4atom": "100",
+      "counterexample_4atom_true_opt": "80"
+    },
+    {
+      "theorem_id": "NEON08-B4",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "invariant_T3_net": "-32",
+      "invariant_T4_net": "24",
+      "out_of_family_p1_T100_net": "-1000",
+      "critical_miss_rate_bound": "7/8"
+    },
+    {
+      "theorem_id": "NEON08-A1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "H_size": 1024,
+      "cost_equivalence_classes": 1024,
+      "decision_equivalence_classes": 2,
+      "binary_query_lower_bound_ID": 10,
+      "binary_query_lower_bound_decision": 1,
+      "parity_counterexample_min_coord_queries": 4
+    },
+    {
+      "theorem_id": "NEON08-A2",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "bayesian_regret_diameter": "5",
+      "single_probe_q1_EVDSI": "-1",
+      "single_probe_q2_EVDSI": "-1",
+      "joint_two_probe_EVDSI": "3",
+      "stopping_bound_oracle_at_c5": "0"
+    },
+    {
+      "theorem_id": "NEON08-C1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "total_semantic_relabelings": 30,
+      "operational_automorphisms": 2,
+      "cost_changing_relabelings": 28,
+      "winner_flips_within_margin": 0,
+      "margin_violation_flips_winner": [
+        "120",
+        "115"
+      ]
+    },
+    {
+      "theorem_id": "NEON08-C2",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "lossless_break_even_N": "10",
+      "lossless_N11_net": "9",
+      "lossy_quotient_states_vs_semantic_states": [
+        3,
+        64
+      ],
+      "downstream_task_collision_witness": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "theorem_id": "NEON08-D1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "O2_without_O1_quad_inc_at_eps": "1/10000",
+      "O1_without_O3_grad_at_half": "3/2",
+      "O1_without_O3_global_escape_at_2": [
+        "0",
+        "9/16"
+      ],
+      "O4_r_safe_lt_ulp": [
+        "1/1000000000",
+        "25/4194304"
+      ]
+    },
+    {
+      "theorem_id": "NEON08-D2",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "farkas_invariant_under_Q": true,
+      "rotated_hessian_exact_diagonal": [
+        [
+          "2000",
+          "0"
+        ],
+        [
+          "0",
+          "4"
+        ]
+      ],
+      "diagonal_precond_kappa_reduction": [
+        "500",
+        "1"
+      ],
+      "consolidation_exact_incumbent_preservation": "0",
+      "reclaimed_pathway_finite_step_new_change": "3/2"
+    },
+    {
+      "theorem_id": "NEON08-D3",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "saturated_rank_X": 2,
+      "saturated_rank_augmented": 3,
+      "context_lifted_exact_solution": [
+        "1",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "theorem_id": "NEON08-E1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "hard_block_mask_transport_rank": 0,
+      "hard_block_mask_irreducible_error_sq": "2",
+      "directed_transport_storage_overlap": "0",
+      "directed_transport_rank": 2,
+      "directed_transport_error_sq": "0"
+    },
+    {
+      "theorem_id": "NEON08-E2",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "naive_orthogonality_scores": {
+        "G_hard": "3",
+        "G_svd": "-4",
+        "G_soft": "-15"
+      },
+      "naive_pick": "G_hard",
+      "economic_scores": {
+        "G_hard": "5",
+        "G_svd": "20",
+        "G_soft": "18"
+      },
+      "economic_ranking": [
+        "G_svd",
+        "G_soft",
+        "G_hard"
+      ]
+    },
+    {
+      "theorem_id": "NEON08-F1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "identical_train_loss_trajectories": [
+        "1",
+        "9/16",
+        "1/4",
+        "1/16",
+        "0"
+      ],
+      "divergent_incumbent_loss_at_T": [
+        "0",
+        "16"
+      ],
+      "gamma_pp_sq_original": "16/25",
+      "gamma_pp_sq_scaled_rotated": "16/25",
+      "invariant_exact_match": true
+    },
+    {
+      "theorem_id": "NEON08-G1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "compositional_complementarity_Gamma_3x3": "81",
+      "bloated_marginal_gain_n7_to_n8": "-97/4"
+    },
+    {
+      "theorem_id": "NEON08-H1",
+      "status": "WITNESS_AND_COUNTEREXAMPLE_VERIFIED",
+      "vrdi_3cycle_efficiency_trajectory": [
+        "1",
+        "3/2",
+        "21/10",
+        "14/5"
+      ],
+      "F1_finite_ceiling_K_max": 6,
+      "F2_verification_erosion_gap": [
+        "1",
+        "0"
+      ],
+      "F5_rising_investigative_cost_first_negative_cycle": 4
+    }
+  ]
+}
