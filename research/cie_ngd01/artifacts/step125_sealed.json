@@ -1,0 +1,233 @@
+{
+  "arms": {
+    "forecast_prototype": {
+      "ood": {
+        "classifier_prediction_rows": 8120,
+        "count": {
+          "accuracy": 0.35172414779663086,
+          "coordinate_mae": 1.4112446308135986,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.8965517282485962,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 2030,
+        "remaining": {
+          "accuracy": 0.24926108121871948,
+          "coordinate_mae": 1.2147725820541382,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.7852216958999634,
+          "shift3_invariance": 1.0
+        }
+      },
+      "test": {
+        "classifier_prediction_rows": 4200,
+        "count": {
+          "accuracy": 0.35428571701049805,
+          "coordinate_mae": 0.924019455909729,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.8819047808647156,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 1050,
+        "remaining": {
+          "accuracy": 0.3276190459728241,
+          "coordinate_mae": 0.6290140748023987,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.8133333325386047,
+          "shift3_invariance": 1.0
+        }
+      },
+      "width4": {
+        "classifier_prediction_rows": 2000,
+        "count": {
+          "accuracy": 0.47600001096725464,
+          "coordinate_mae": 0.6090164184570312,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.8759999871253967,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 500,
+        "remaining": {
+          "accuracy": 0.24799999594688416,
+          "coordinate_mae": 0.807108998298645,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.7319999933242798,
+          "shift3_invariance": 1.0
+        }
+      }
+    },
+    "probe_prototype": {
+      "ood": {
+        "classifier_prediction_rows": 8120,
+        "count": {
+          "accuracy": 0.4807881712913513,
+          "coordinate_mae": 0.5366429686546326,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.9290640354156494,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 2030,
+        "remaining": {
+          "accuracy": 0.24827586114406586,
+          "coordinate_mae": 0.9410147666931152,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.8216748833656311,
+          "shift3_invariance": 1.0
+        }
+      },
+      "test": {
+        "classifier_prediction_rows": 4200,
+        "count": {
+          "accuracy": 0.723809540271759,
+          "coordinate_mae": 0.3607713282108307,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.9352381229400635,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 1050,
+        "remaining": {
+          "accuracy": 0.5047619342803955,
+          "coordinate_mae": 0.4726153016090393,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.7733333110809326,
+          "shift3_invariance": 1.0
+        }
+      },
+      "width4": {
+        "classifier_prediction_rows": 2000,
+        "count": {
+          "accuracy": 0.6359999775886536,
+          "coordinate_mae": 0.4460066854953766,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.9039999842643738,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 500,
+        "remaining": {
+          "accuracy": 0.25600001215934753,
+          "coordinate_mae": 0.7944544553756714,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.8360000252723694,
+          "shift3_invariance": 1.0
+        }
+      }
+    },
+    "probe_random": {
+      "ood": {
+        "classifier_prediction_rows": 8120,
+        "count": {
+          "accuracy": 0.3684729039669037,
+          "coordinate_mae": 0.5366429686546326,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.9556650519371033,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 2030,
+        "remaining": {
+          "accuracy": 0.34384235739707947,
+          "coordinate_mae": 0.9410147666931152,
+          "oracle_accuracy": 0.8453202247619629,
+          "shift1_rotation": 0.706403911113739,
+          "shift3_invariance": 1.0
+        }
+      },
+      "test": {
+        "classifier_prediction_rows": 4200,
+        "count": {
+          "accuracy": 0.6361904740333557,
+          "coordinate_mae": 0.3607713282108307,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.9123809337615967,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 1050,
+        "remaining": {
+          "accuracy": 0.4000000059604645,
+          "coordinate_mae": 0.4726153016090393,
+          "oracle_accuracy": 0.46666666865348816,
+          "shift1_rotation": 0.6761904954910278,
+          "shift3_invariance": 1.0
+        }
+      },
+      "width4": {
+        "classifier_prediction_rows": 2000,
+        "count": {
+          "accuracy": 0.8479999899864197,
+          "coordinate_mae": 0.4460066854953766,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.9200000166893005,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 500,
+        "remaining": {
+          "accuracy": 0.07199999690055847,
+          "coordinate_mae": 0.7944544553756714,
+          "oracle_accuracy": 0.800000011920929,
+          "shift1_rotation": 0.7160000205039978,
+          "shift3_invariance": 1.0
+        }
+      }
+    },
+    "probe_zero": {
+      "ood": {
+        "classifier_prediction_rows": 8120,
+        "count": {
+          "accuracy": 0.4965517222881317,
+          "coordinate_mae": 0.5366429686546326,
+          "oracle_accuracy": 0.9901477694511414,
+          "shift1_rotation": 0.69852215051651,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 2030,
+        "remaining": {
+          "accuracy": 0.23743842542171478,
+          "coordinate_mae": 0.9410147666931152,
+          "oracle_accuracy": 0.8039408922195435,
+          "shift1_rotation": 0.39901477098464966,
+          "shift3_invariance": 1.0
+        }
+      },
+      "test": {
+        "classifier_prediction_rows": 4200,
+        "count": {
+          "accuracy": 0.723809540271759,
+          "coordinate_mae": 0.3607713282108307,
+          "oracle_accuracy": 0.9980952143669128,
+          "shift1_rotation": 0.8266666531562805,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 1050,
+        "remaining": {
+          "accuracy": 0.21904762089252472,
+          "coordinate_mae": 0.4726153016090393,
+          "oracle_accuracy": 0.4704761803150177,
+          "shift1_rotation": 0.4095238149166107,
+          "shift3_invariance": 1.0
+        }
+      },
+      "width4": {
+        "classifier_prediction_rows": 2000,
+        "count": {
+          "accuracy": 0.6039999723434448,
+          "coordinate_mae": 0.4460066854953766,
+          "oracle_accuracy": 1.0,
+          "shift1_rotation": 0.671999990940094,
+          "shift3_invariance": 1.0
+        },
+        "full_forward_examples": 500,
+        "remaining": {
+          "accuracy": 0.4480000138282776,
+          "coordinate_mae": 0.7944544553756714,
+          "oracle_accuracy": 0.800000011920929,
+          "shift1_rotation": 0.3240000009536743,
+          "shift3_invariance": 1.0
+        }
+      }
+    }
+  },
+  "bitwise_incumbents": true,
+  "classifier_prediction_rows": 71600,
+  "cpu_s": 1.904382553,
+  "recurrent_forward_examples": 17900,
+  "wall_s": 1.9077741639998749
+}
