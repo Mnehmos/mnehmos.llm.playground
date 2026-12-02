@@ -1,0 +1,190 @@
+{
+ "rows": [
+  {
+   "cost_histogram": [
+    3,
+    1
+   ],
+   "equals_edi03_recorded_table": true,
+   "equals_independent_closure": true,
+   "functions": 4,
+   "max_cost": 1,
+   "n": 1,
+   "reconstruction_size_equals_cost": true,
+   "resources": {
+    "activations_by_region": {
+     "construct": 31584,
+     "memory": 45056,
+     "schedule": 768
+    },
+    "activations_total": 77408,
+    "persistent_state_bits": 258,
+    "state_bits_by_field": {
+     "changed": 1,
+     "ci": 2,
+     "cj": 2,
+     "closed": 1,
+     "committed": 1,
+     "cost": 32,
+     "cur": 4,
+     "done": 1,
+     "fault": 1,
+     "full_seen": 1,
+     "hit": 1,
+     "inited": 1,
+     "key": 8,
+     "leaf": 4,
+     "loaded": 1,
+     "opt": 8,
+     "orig": 4,
+     "out": 4,
+     "ovf_seen": 1,
+     "pay": 64,
+     "prog": 64,
+     "v": 4,
+     "weights": 48
+    },
+    "stored_coefficients": 3,
+    "transitions": 32,
+    "transitions_by_action": {
+     "construct": 32
+    }
+   },
+   "round_log": [
+    {
+     "blocked_overflow": 0,
+     "closed": 0,
+     "cost_histogram": [
+      3,
+      1
+     ],
+     "full": 0,
+     "matches": 15,
+     "occupancy": 4,
+     "ticks": 16,
+     "writes": 1
+    },
+    {
+     "blocked_overflow": 0,
+     "closed": 1,
+     "cost_histogram": [
+      3,
+      1
+     ],
+     "full": 0,
+     "matches": 16,
+     "occupancy": 4,
+     "ticks": 16,
+     "writes": 0
+    }
+   ],
+   "rounds": 2,
+   "seconds": 0.1,
+   "ticks": 32,
+   "violations": []
+  },
+  {
+   "cost_histogram": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "edi01_n2_layer_sizes": [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "edi01_n2_reproduced": true,
+   "equals_edi03_recorded_table": true,
+   "equals_independent_closure": true,
+   "functions": 16,
+   "max_cost": 5,
+   "n": 2,
+   "reconstruction_size_equals_cost": true,
+   "resources": {
+    "activations_by_region": {
+     "construct": 2043414,
+     "memory": 2916048,
+     "schedule": 11376
+    },
+    "activations_total": 4970838,
+    "persistent_state_bits": 630,
+    "state_bits_by_field": {
+     "changed": 1,
+     "ci": 4,
+     "cj": 4,
+     "closed": 1,
+     "committed": 1,
+     "cost": 128,
+     "cur": 4,
+     "done": 1,
+     "fault": 1,
+     "full_seen": 1,
+     "hit": 1,
+     "inited": 1,
+     "key": 64,
+     "leaf": 16,
+     "loaded": 1,
+     "opt": 8,
+     "orig": 4,
+     "out": 4,
+     "ovf_seen": 1,
+     "pay": 256,
+     "prog": 64,
+     "v": 16,
+     "weights": 48
+    },
+    "stored_coefficients": 3,
+    "transitions": 474,
+    "transitions_by_action": {
+     "construct": 474
+    }
+   },
+   "round_log": [
+    {
+     "blocked_overflow": 0,
+     "closed": 0,
+     "cost_histogram": [
+      4,
+      3,
+      3,
+      3,
+      1,
+      2
+     ],
+     "full": 0,
+     "matches": 206,
+     "occupancy": 16,
+     "ticks": 218,
+     "writes": 12
+    },
+    {
+     "blocked_overflow": 0,
+     "closed": 1,
+     "cost_histogram": [
+      4,
+      3,
+      3,
+      3,
+      1,
+      2
+     ],
+     "full": 0,
+     "matches": 256,
+     "occupancy": 16,
+     "ticks": 256,
+     "writes": 0
+    }
+   ],
+   "rounds": 2,
+   "seconds": 1.9,
+   "ticks": 474,
+   "violations": []
+  }
+ ]
+}

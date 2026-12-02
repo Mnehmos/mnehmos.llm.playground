@@ -1,9 +1,16 @@
 # Architecture changes justified by the proofs
 
-Each change below is derived from a proved theorem or counterexample. These are proposals
-for a future EDI05. None of them is applied to the preserved checkpoints.
+Each change below is derived from a proved theorem or counterexample. None of them is
+applied to the preserved checkpoints.
+
+**Status (EDI05, `edi05/`):** A1, A2, A3, A5, A6 and A7 are implemented in the
+consolidated machine and verified experimentally (`edi05/README.md`). A1 is also proved
+for the model (`E05_LiveEdit.lean`, E5.a–f), and A6 is shipped as the kernel certificates
+C5.a and C5.b (`E05_Certificates.lean`). A4 is measured but not acted on: per-module DAG
+live cost is compared with the tree optimum. A8–A12 remain proposals (EDI06–EDI09).
 
 ### A1. Use the live cone, not the address, as the edit cost (EDI04)
+*(implemented in EDI05: gate-level live-cone sweep; E5.a–f)*
 - **Evidence:** `address_proxy_counterexample` shows that a commit can lower the address while
   raising the live cone. The recorded trials happen to decrease the cone
   (`edi04_trials_correct`), but that is a property of the trial distribution, not of the
@@ -14,6 +21,7 @@ for a future EDI05. None of them is applied to the preserved checkpoints.
   decrease becomes a decrease of *actual* cost.
 
 ### A2. Enforce well-formedness at the read port (EDI04 and any program memory)
+*(implemented in EDI05: load-time well-formedness circuit sets `fault`; E5.e)*
 - **Evidence:** `forward_reference_reads_zero`.
 - **Change:** add a gate-computed `addr < 4+i` check per gate. A violation should raise a
   fault flag instead of reading 0.
@@ -21,6 +29,7 @@ for a future EDI05. None of them is applied to the preserved checkpoints.
   `txn_rejected`).
 
 ### A3. Cost width must be sized to the optimum, and overflow must stay flagged (EDI03)
+*(implemented in EDI05: the adder carry blocks the write; overflow experiment)*
 - **Evidence:**
   - `overflow_absent`: optima `≥ B` vanish from the table.
   - `wraparound_unsound`: wrap-around breaks the certificate.
@@ -40,6 +49,7 @@ for a future EDI05. None of them is applied to the preserved checkpoints.
   (`replace_preserves`) and reclamation (`reclaim_preserves`) rules.
 
 ### A5. Read "no change" only as closure under the operations that were tested
+*(implemented in EDI05: full-round `changed` latch over the occupied prefix)*
 - **Evidence:** `nowrite_closure` covers only the `(pc, j)` pairs that were actually swept.
 - **Change:**
   - Keep the full-round `changed` latch.
@@ -47,6 +57,7 @@ for a future EDI05. None of them is applied to the preserved checkpoints.
   - Halting certifies optimality only together with the witness invariant (O7).
 
 ### A6. Ship certificates with results
+*(implemented in EDI05: certificates C5.a, C5.b)*
 - **Evidence:** `tableCheck_sound`. A recorded table plus its own child pointers is a
   self-contained optimality certificate, checkable in Lean without re-running the machine
   (`edi03_n2_optimal`).
@@ -54,6 +65,7 @@ for a future EDI05. None of them is applied to the preserved checkpoints.
   verify it with `Certificates.lean`.
 
 ### A7. Make the host interface explicit, and do not count decisions
+*(implemented in EDI05: `edi05/HOST_CHANNELS.md`, causal controls)*
 - **Evidence:**
   - `decision_count_insufficient`: an uncounted channel can steer the trace.
   - `noninterference`/`trace_equiv_implies_independent`: closure is *exactly*

@@ -9,3 +9,9 @@ autoImplicit = false
 
 [[lean_lib]]
 name = "EDI"
+
+# EDI05 certificates about the persisted machine state (several minutes of
+# kernel evaluation); build explicitly with `lake build EDI05Cert`.
+[[lean_lib]]
+name = "EDI05Cert"
+roots = ["EDI.E05_Certificates"]

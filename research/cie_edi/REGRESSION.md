@@ -31,13 +31,13 @@ Toolchain: `leanprover/lean4:v4.24.0` (pinned in `lean/lean-toolchain`). There a
 dependencies (`lake-manifest.json` lists none).
 ```bash
 cd research/cie_edi/lean
-lake build                                  # 23 jobs, ~35 s; must end "Build completed successfully"
+lake build                                  # 25 jobs, ~43 s; must end "Build completed successfully"
 lake env lean EDI/Audit.lean > logs/axioms.txt   # every theorem: ⊆ {propext, Classical.choice, Quot.sound}
 lake env lean EDI/Deps.lean                 # direct dependency listing (logs/deps.txt)
 grep -rnE '\bsorry\b|\badmit\b|^axiom |native_decide' EDI/   # must print nothing
 ```
 Acceptance checks:
-- `grep -c "^'" logs/axioms.txt` equals the number of `#print` lines (219).
+- `grep -c "^'" logs/axioms.txt` equals the number of `#print` lines (233).
 - `grep -E "sorryAx|ofReduceBool" logs/axioms.txt` prints nothing.
 
 ## 4. Regenerating certificates from evidence
@@ -51,3 +51,25 @@ lake build EDI.Certificates
 ```
 If the evidence changes, a certificate theorem fails to build rather than silently
 passing.
+
+## 5. EDI05 consolidated machine (`edi05/`)
+The originals are only read: each checkpoint zip is extracted into a temporary directory.
+```bash
+cd research/cie_edi/edi05
+python3 -I regress_originals.py ../handoff/checkpoints results/original_replay.json  # 4/4 byte identical
+for e in gates edi02 edi03 controls main overflow capacity; do python3 -I run.py $e; done
+python3 -I report.py          # must print "ALL PASS"; writes results/summary.json, SHA256SUMS
+sha256sum -c SHA256SUMS
+```
+Kernel certificates about the persisted state (separate target; the store check alone takes
+about 10 min of kernel evaluation):
+```bash
+cd ../lean
+python3 -I scripts/gen_edi05_certificates.py ../edi05/results/edi05_state.npz
+git diff --exit-code EDI/E05CertData.lean   # unchanged state ⇒ unchanged data
+lake build EDI05Cert
+lake env lean EDI/Audit05.lean > logs/axioms05.txt
+```
+If the persisted state changes, `edi05_store_checked` or `edi05_modules_checked` fails to
+build. Each EDI01–04 regression that EDI05 reproduces is listed in `edi05/README.md`
+under "Regression".

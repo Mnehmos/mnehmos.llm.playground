@@ -17,3 +17,5 @@ import EDI.O04_Preservation
 import EDI.O17_Closure
 import EDI.CertData
 import EDI.Certificates
+import EDI.E05_LiveEdit
+import EDI.E05_Sparse

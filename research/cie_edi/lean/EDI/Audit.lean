@@ -240,3 +240,19 @@ open EDI
 #print axioms EDI.trialOK_spec
 #print axioms EDI.edi04_trials_correct
 #print axioms EDI.edi04_trial_count
+-- EDI/E05_LiveEdit.lean
+#print axioms EDI.liveCand_some
+#print axioms EDI.bestLive_some
+#print axioms EDI.bestLive_none
+#print axioms EDI.editL_transaction
+#print axioms EDI.editL_two_step
+#print axioms EDI.editL_cost_mono
+#print axioms EDI.address_proxy_counterexample_fixed
+#print axioms EDI.forward_reference_refused
+#print axioms EDI.editL_vs_edit
+-- EDI/E05_Sparse.lean
+#print axioms EDI.allIn_root
+#print axioms EDI.sparse_lower
+#print axioms EDI.sparse_witness
+#print axioms EDI.sparse_exact_iff
+#print axioms EDI.sparse_sound

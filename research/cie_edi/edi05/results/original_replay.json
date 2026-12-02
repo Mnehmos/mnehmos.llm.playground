@@ -1,0 +1,69 @@
+{
+  "CIE-EDI01-neural-development.zip": {
+    "archive_sha256": "94d6ef0f3724955a706a23027cc3078b050b222bdf58c0757ab80b47a4b59a44",
+    "runs": [
+      {
+        "script": "run.py",
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      {
+        "script": "transfer.py",
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "byte_identical": {
+      "results.json": true,
+      "transfer.json": true
+    },
+    "seconds": 0.6,
+    "ok": true
+  },
+  "CIE-EDI02-recurrent-semantic-memory.zip": {
+    "archive_sha256": "d81dd40e1f662f5bf7d7c6fb72e72ed49de07a6838423ff0ab8824243bf61966",
+    "runs": [
+      {
+        "script": "run.py",
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "byte_identical": {
+      "results.json": true
+    },
+    "seconds": 2.8,
+    "ok": true
+  },
+  "CIE-EDI03-endogenous-construction.zip": {
+    "archive_sha256": "35b12d49de37d1d4543f1a603a7377cb8de39ec82f8ef2e7d9dceb58648d8137",
+    "runs": [
+      {
+        "script": "run.py",
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "byte_identical": {
+      "results.json": true
+    },
+    "seconds": 0.2,
+    "ok": true
+  },
+  "CIE-EDI04-neural-controller-edit.zip": {
+    "archive_sha256": "c567ac53a68560f52fa51cde6e896a9ce3acceb93c8f7afdb77ab05efce4c5c8",
+    "runs": [
+      {
+        "script": "run.py",
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "byte_identical": {
+      "results.json": true
+    },
+    "seconds": 1.3,
+    "ok": true
+  },
+  "all_ok": true
+}
