@@ -1,0 +1,5 @@
+# CIE-T05 replay continuation, step 450
+
+Mixed-length supervision produced 2/72 exact new replies, both single-byte, while original exact replies recovered to 15/156. Fresh entity loss fell from 3.549 to 3.411 and correct bytes rose from 8 to 11 of 144. The correct source intervention in head 0.3 reached 29/144, shifted source reached 9/144, and the paired source-value swap gave 10/144. The larger oracle effect and weak natural swap effect distinguish capacity at the reader from native access.
+
+The 25-update correct and reversed contrastive controls yielded two and three exact replies, respectively. Both generated zero complete multi-byte outputs. Direct route-plus-oracle and distillation also failed to produce multi-byte spans. More span-heavy plain supervision gave 18/144 correct bytes compared with 13 for plain mixed supervision. It tied at two complete replies and lowered NLL relative to the mixed trial, from 4.038 to 3.595. I selected span-heavy plain supervision at this boundary. Its short-run effect was measured against matched update counts.
