@@ -1,0 +1,21 @@
+# Update 75 prospective same-remaining training
+
+Continue the same provisional state from step050_conditioned. The strongest obstruction is first-head contrast error across histories with the same remaining count and different widths. Width change itself is causal and substantial, yet the sum of width and count contributions still varies slightly too much on the same-output pairs.
+
+The Lean decomposition supplies a paired-error objective. Sample 96 histories and one partner per history conditional on remaining count, with a different width when available. Compare 25 updates of Gram-conditioned SGD with three matched losses: same-remaining contrast weight 2, plain pointwise loss, and a shuffled association control with the contrast applied to residuals whose partner is permuted. All arms use the same 192 histories per update, encoder, optimizer, fit labels and frozen second output. Adaptation changes only first-head weights. Forecast exactness, all sampled gradients and state transitions are archived.
+
+Pick the true-pair arm for a new challenge only if it reduces development same-remaining first forecast drift compared with both the frozen parent and plain continuation, while retaining the incumbent error threshold and exact paired second logits. If it loses, record the negative and choose the best development candidate for exploratory measurement without promoting the specific intervention. The challenge draws new nuisance streams for the original held semantic cells (new seeds 97600 for predictions and 97601 for pairs) and evaluates width 4 (all five counts, seed 97602) as a genuinely new width, plus original OOD widths 13 and 14 for comparison. The same-remaining acceptance threshold remains 0.5 events. New challenge histories do not change the fact that the held semantic cells were opened at update 50.
+
+## Update 75 inspection and frozen selection
+
+The genuine paired arm improves same-remaining development drift from 0.5125 to 0.3630 events, compared with 0.4715 plain and 0.4316 shuffled. The pointwise MAE tradeoff is reversed: genuine 0.6991, plain 0.5467 and shuffled 0.4758. The three arms preserve all second-head logits bitwise. The genuine arm meets the pre-registered development selection rule and is selected before opening the fresh challenge. The data supports a targeted invariance effect, while the shuffle is a competitive control for aggregate accuracy.
+
+## Fresh challenge and disposition
+
+The fresh-history panel contains the previously opened held semantic cells. The audit found zero identical token streams against the earlier held prediction panel. Across 688 paired observations, first forecast variation is 0.3475 events and second forecast direction matches the oracle 98.55% of the time. First and second held MAE are 0.611 and 0.711, and the second logits remain bitwise equal to those of the frozen step50 parent. Held second modal exactness is 38.83%, below the fixed 40% gate. Previously unseen width 4 is also weak in modal exactness (24.0% first, 13.25% second), with MAE 0.780 and 1.210. On previously tested widths 13–14, MAE is 1.202 and 1.577. No capability promotion is recorded.
+
+The genuine contrast loss improves the predicted causal property versus both the plain and shuffled training controls. The same comparison shows the price in pointwise accuracy. The selected continuation is the best tested invariance state, and the auxiliary periodic reuse study treats it as provisional. Optimization advances to 75 only once in the selected lineage.
+
+Per arm: 25 matched batches, 4,800 training histories, 2,648 development/contrast predictions. The frozen reference uses 2,648 predictions; the challenge uses 4,136 across the chosen and frozen paths. Full-state rollback after corruption and the unchanged next update passed by content SHA-256. This rollback uses the standard unpaired remaining-count update as the deterministic continuation probe. The source regenerates the registered paired batches from the same sampler state.
+
+Replay with python paired.py investigate, python paired.py challenge --arm genuine, and python intervention.py rollback step075_genuine. Previous raw outputs, controls and the Lean paired decomposition are in the stacked parent.

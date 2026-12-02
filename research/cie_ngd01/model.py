@@ -171,11 +171,21 @@ class Lineage:
 
     def update_remaining_readout(self):
         tokens, targets, _ = self.draw()
+        return self.revise_remaining(tokens, targets)
+
+    def revise_remaining(self, tokens, targets, pairing=None):
         self.model.zero_grad(set_to_none=True)
         with torch.no_grad():
             trace = self.model.encode(tokens)[1]
         output = self.model.forecasts(trace[:, 15], trace[:, -1])[:, 0]
-        loss = ((output - targets[:, 0]) / SCALE).square().mean() / 2
+        residual = (output - targets[:, 0]) / SCALE
+        point_loss = residual.square().mean() / 2
+        loss = point_loss
+        contrast = torch.zeros(())
+        if pairing is not None:
+            n = len(pairing)
+            contrast = (residual[:n] - residual[n:][pairing]).square().mean() / 2
+            loss = point_loss + 2 * contrast
         loss.backward()
         params = self.revision_optimizer.param_groups[0]["params"]
         grads = torch.cat([p.grad.flatten() for p in params])
@@ -190,6 +200,7 @@ class Lineage:
         after = torch.cat([p.detach().flatten() for p in params])
         self.model.zero_grad(set_to_none=True)
         return {"update": self.updates, "loss": float(loss.detach()),
+                "point_loss": float(point_loss.detach()), "contrast_loss": float(contrast.detach()),
                 "raw_gradient_l2": float(grads.norm()),
                 "conditioned_gradient_l2": float(conditioned.norm()),
                 "parameter_delta_l2": float((after - before).norm()),
