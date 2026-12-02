@@ -9,6 +9,14 @@ for the model (`E05_LiveEdit.lean`, E5.a–f), and A6 is shipped as the kernel c
 C5.a and C5.b (`E05_Certificates.lean`). A4 is measured but not acted on: per-module DAG
 live cost is compared with the tree optimum. A8–A12 remain proposals (EDI06–EDI09).
 
+**Status (EDI06, `edi06/`):**
+- A4 is acted on. `dag` registers separate tree cost from the shared witness circuit, and
+  certified reorganization (E6.a–e) brings every module to or below its tree optimum.
+- A9 is partially addressed: reorganization keeps dependency integrity and the original
+  interface. Reclamation is not implemented.
+- New architecture change, justified by P5.4 and P6.1: **cost-layered admission** for
+  sparse stores.
+
 ### A1. Use the live cone, not the address, as the edit cost (EDI04)
 *(implemented in EDI05: gate-level live-cone sweep; E5.a–f)*
 - **Evidence:** `address_proxy_counterexample` shows that a commit can lower the address while

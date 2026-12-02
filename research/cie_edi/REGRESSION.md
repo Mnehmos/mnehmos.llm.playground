@@ -73,3 +73,19 @@ lake env lean EDI/Audit05.lean > logs/axioms05.txt
 If the persisted state changes, `edi05_store_checked` or `edi05_modules_checked` fails to
 build. Each EDI01–04 regression that EDI05 reproduces is listed in `edi05/README.md`
 under "Regression".
+
+## 6. EDI06 (`edi06/`, stacked on EDI05)
+```bash
+cd research/cie_edi/edi06
+for e in regress controls persist main sparse sketch; do python3 -I run.py $e; done
+python3 -I report.py          # must print "ALL PASS" (23 checks)
+sha256sum -c SHA256SUMS
+cd ../lean
+python3 -I scripts/gen_edi06_certificates.py ../edi06/results/edi06_n4_store.npz \
+    ../edi06/results/edi06_n5_store.npz ../edi06/results/edi06_state.npz
+git diff --exit-code EDI/E06CertData.lean
+lake build EDI06Cert && lake env lean EDI/Audit06.lean > logs/axioms06.txt
+```
+`main` reads the persisted EDI05 state (`../edi05/results/edi05_state.npz`, SHA-256
+`79307f21…`). It re-runs the EDI02 and EDI03 regressions through the EDI06 datapaths and
+re-certifies the 488 migrated EDI05 modules (C6.b).

@@ -5,16 +5,17 @@ external dependencies). The original evidence is in `research/cie_edi/handoff/`,
 byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never writes there.
 
 **Qualification status (checked):**
-- The `lake build` run succeeds: 25 jobs, about 43 s from clean (`lean/logs/build.txt`).
+- The `lake build` run succeeds: 29 jobs (`lean/logs/build.txt`) (`lean/logs/build.txt`).
 - There are 0 `sorry`, 0 `admit`, 0 `axiom` declarations, and no `native_decide`,
   `implemented_by` or `extern`.
-- `#print axioms` was run over all 233 theorems (219 for EDI-M01 plus 14 for EDI05) (`lean/logs/axioms.txt`). Each depends on a
+- `#print axioms` was run over all 258 theorems (219 for EDI-M01, 14 for EDI05, 25 for EDI06) (`lean/logs/axioms.txt`). Each depends on a
   subset of `{propext, Classical.choice, Quot.sound}`, the standard Lean axioms. None
   depends on `sorryAx` or `Lean.ofReduceBool`.
 - Direct dependencies of all theorems are listed in `lean/logs/deps.txt`.
 - The EDI05 state certificates build separately: `lake build EDI05Cert` succeeded (18 jobs,
   10 min 21 s, `lean/logs/edi05cert_build.txt`). Their axioms (`lean/logs/axioms05.txt`) are
-  also standard only.
+  also standard only. `lake build EDI06Cert` succeeded (22 jobs, 2 min 34 s,
+  `lean/logs/edi06cert_build.txt`). Its axioms (`lean/logs/axioms06.txt`) are standard only.
 
 ## Status legend
 
@@ -217,6 +218,27 @@ Implementation: `edi05/` (see `edi05/README.md`, `edi05/LEAN_HANDOFF.md`).
 | K | `edi05_modules_checked`, `edi05_modules_correct` (C5.b) | Each of the 488 persisted modules is either an invalid module refused at load and untouched, or in exactly the state `editL` prescribes. |
 | E | (gate level) | The gate-level `first`, popcount, live-cone sweep and pair-sweep coverage match `reference.py` on every run. They are not refined in Lean (P5.1–P5.3 are open). |
 | O | P5.1, P5.2, P5.3 | Slot-indexed to address-indexed refinement, prefix/sweep coverage, and gate-level live-cone refinement (`edi05/LEAN_HANDOFF.md` §2). |
+
+## EDI06 sparse geometry — `E06_Layered.lean`, `E06_Sketch.lean`, `E06_Reorg.lean`, `E06_SparseCert.lean`, `E06_Certificates.lean`
+Implementation: `edi06/` (see `edi06/README.md`, `edi06/LEAN_HANDOFF.md`).
+
+| Status | Theorem | Statement |
+|---|---|---|
+| C | `downward_closed_exact` (P6.1) | A store that is witness-sound, closed relative to itself, holds the leaves and is downward closed in the optimum stores every entry at exactly its optimum. |
+| C | `allIn_of_cheap` | Every tree cheaper than the bound has all its intermediates stored. |
+| C | `lowClosed_tree`, `layered_optimal` (P6.1′), `layered_complete` | Closure below level `T`, plus costs ≤ `T`, implies optimality of every stored cost and completeness below `T`. |
+| P | `sketch_complete`, `sketch_distinct_sound`, `certified_match_exact` | Sketch disagreement soundly refutes equality. A certified match is exactly full equality. |
+| R | `sketch_collision` | Sketch agreement does not imply equality. |
+| P | `collision_lane`, `expand_separates`, `expand_keeps` | A collision exposes an unmasked separating lane. Expanding the mask with it separates the pair permanently. |
+| P | `full_space_needs_all_lanes` | A mask sufficient for the whole function space contains every lane (no universal exact compression). |
+| P | `reorg_cases`, `reorg_preserves`, `reorg_cost`, `reorg_valid` (E6.a–d) | Reorganization transaction semantics, interface preservation, monotone cost, validity. |
+| P | `step_preserves`, `steps_preserve` (E6.e) | Finite sequences of edits and reorganizations preserve the original 4-lane table. |
+| C | `sparseCheck_sound`, `sparseCheck_optimal`, `sparseCheck_complete` | A finite entry-list check implies the hypotheses of P6.1′: exact costs and completeness below `T`, with no address-indexed table. |
+| K | `edi06_n4_checked`, `edi06_n4_leaves`, `edi06_n4_optimal`, `edi06_n4_complete` (C6.a) | The persisted n = 4 sparse store (256 of 65,536 functions) is exact and complete below its level. |
+| K | `edi06_n5_checked`, `edi06_n5_leaves`, `edi06_n5_optimal` (C6.a) | The same for n = 5 (256 of 2³² functions). |
+| K | `edi06_modules_checked`, `edi06_modules_correct` (C6.b) | All 668 persisted modules either preserve the original 4-lane table with no larger live cost, or are faulted and untouched. |
+| E | (gate level) | The sorted level sweep, `dag` registers and reorganization compiler match `reference06.py` on every run. They are not refined in Lean. |
+| O | P6.2, P6.3, P6.4 | Sweep coverage, DAG-register refinement, and the minimal sketch (hitting set). |
 
 ## Explicitly not claimed
 - No universal compression claim: O10 proves that most functions are incompressible.

@@ -1,0 +1,391 @@
+{
+ "rows": [
+  {
+   "audit": {
+    "dag_le_tree_cost": 256,
+    "dag_register_correct": 256,
+    "downward_closed": true,
+    "exact": 256,
+    "inexact": 0,
+    "lane_lower_bound": 8,
+    "lanes": 16,
+    "mask_lanes": 13,
+    "mask_separates_store": true,
+    "missing_below_top": 0,
+    "optimum_unknown": 0,
+    "reconstruction_size_equals_cost": true,
+    "stored": 256,
+    "stored_cost_histogram": [
+     6,
+     10,
+     30,
+     97,
+     113
+    ],
+    "tree_minus_dag_histogram": {
+     "0": 250
+    },
+    "violations": []
+   },
+   "capacity": 256,
+   "construction": {
+    "seconds": 41.8,
+    "ticks": 843
+   },
+   "layered": true,
+   "levels": 3,
+   "n": 4,
+   "resources": {
+    "activations_by_region": {
+     "certify": 1713629,
+     "construct": 105657026,
+     "dag": 291520000,
+     "memory": 48622136,
+     "schedule": 36249
+    },
+    "activations_total": 447549040,
+    "counters": {
+     "certifications": 607,
+     "collisions": 13,
+     "empty_levels": 0,
+     "jstart_fallback": 0
+    },
+    "persistent_state_bits": 78849,
+    "state_bits_by_field": {
+     "changed": 1,
+     "ci": 8,
+     "cj": 8,
+     "closed": 1,
+     "committed": 1,
+     "cost": 2048,
+     "cur": 4,
+     "dag": 2304,
+     "done": 1,
+     "fault": 1,
+     "fresh": 1,
+     "full_seen": 1,
+     "hit": 1,
+     "inited": 1,
+     "key": 4096,
+     "leaf": 256,
+     "loaded": 1,
+     "lvl": 8,
+     "mask": 16,
+     "opt": 8,
+     "orig": 4,
+     "out": 4,
+     "ovf_seen": 1,
+     "pay": 4096,
+     "prog": 64,
+     "prog0": 64,
+     "reach": 65536,
+     "reorg_commit": 1,
+     "reorged": 1,
+     "top": 8,
+     "v": 256,
+     "weights": 48
+    },
+    "stored_coefficients": 3,
+    "transitions": 843,
+    "transitions_by_action": {
+     "construct": 843
+    }
+   }
+  },
+  {
+   "audit": {
+    "dag_le_tree_cost": 128,
+    "dag_register_correct": 128,
+    "downward_closed": true,
+    "exact": 128,
+    "inexact": 0,
+    "lane_lower_bound": 7,
+    "lanes": 16,
+    "mask_lanes": 13,
+    "mask_separates_store": true,
+    "missing_below_top": 0,
+    "optimum_unknown": 0,
+    "reconstruction_size_equals_cost": true,
+    "stored": 128,
+    "stored_cost_histogram": [
+     6,
+     10,
+     30,
+     82
+    ],
+    "tree_minus_dag_histogram": {
+     "0": 122
+    },
+    "violations": []
+   },
+   "capacity": 128,
+   "construction": {
+    "seconds": 10.0,
+    "ticks": 291
+   },
+   "layered": true,
+   "levels": 2,
+   "n": 4,
+   "resources": {
+    "activations_by_region": {
+     "certify": 418192,
+     "construct": 18802352,
+     "dag": 36806912,
+     "memory": 9423394,
+     "schedule": 12513
+    },
+    "activations_total": 65463363,
+    "counters": {
+     "certifications": 184,
+     "collisions": 13,
+     "empty_levels": 0,
+     "jstart_fallback": 0
+    },
+    "persistent_state_bits": 23039,
+    "state_bits_by_field": {
+     "changed": 1,
+     "ci": 7,
+     "cj": 7,
+     "closed": 1,
+     "committed": 1,
+     "cost": 1024,
+     "cur": 4,
+     "dag": 1024,
+     "done": 1,
+     "fault": 1,
+     "fresh": 1,
+     "full_seen": 1,
+     "hit": 1,
+     "inited": 1,
+     "key": 2048,
+     "leaf": 128,
+     "loaded": 1,
+     "lvl": 8,
+     "mask": 16,
+     "opt": 8,
+     "orig": 4,
+     "out": 4,
+     "ovf_seen": 1,
+     "pay": 2048,
+     "prog": 64,
+     "prog0": 64,
+     "reach": 16384,
+     "reorg_commit": 1,
+     "reorged": 1,
+     "top": 8,
+     "v": 128,
+     "weights": 48
+    },
+    "stored_coefficients": 3,
+    "transitions": 291,
+    "transitions_by_action": {
+     "construct": 291
+    }
+   }
+  },
+  {
+   "audit": {
+    "dag_le_tree_cost": 256,
+    "dag_register_correct": 256,
+    "downward_closed": true,
+    "exact": 256,
+    "inexact": 0,
+    "lane_lower_bound": 8,
+    "lanes": 32,
+    "mask_lanes": 27,
+    "mask_separates_store": true,
+    "missing_below_top": 0,
+    "optimum_unknown": 0,
+    "reconstruction_size_equals_cost": true,
+    "stored": 256,
+    "stored_cost_histogram": [
+     7,
+     15,
+     60,
+     174
+    ],
+    "tree_minus_dag_histogram": {
+     "0": 249
+    },
+    "violations": []
+   },
+   "capacity": 256,
+   "construction": {
+    "seconds": 40.6,
+    "ticks": 541
+   },
+   "layered": true,
+   "levels": 2,
+   "n": 5,
+   "resources": {
+    "activations_by_region": {
+     "certify": 2210382,
+     "construct": 89680431,
+     "dag": 290353920,
+     "memory": 56309312,
+     "schedule": 23263
+    },
+    "activations_total": 438577308,
+    "counters": {
+     "certifications": 322,
+     "collisions": 27,
+     "empty_levels": 0,
+     "jstart_fallback": 0
+    },
+    "persistent_state_bits": 82961,
+    "state_bits_by_field": {
+     "changed": 1,
+     "ci": 8,
+     "cj": 8,
+     "closed": 1,
+     "committed": 1,
+     "cost": 2048,
+     "cur": 4,
+     "dag": 2304,
+     "done": 1,
+     "fault": 1,
+     "fresh": 1,
+     "full_seen": 1,
+     "hit": 1,
+     "inited": 1,
+     "key": 8192,
+     "leaf": 256,
+     "loaded": 1,
+     "lvl": 8,
+     "mask": 32,
+     "opt": 8,
+     "orig": 4,
+     "out": 4,
+     "ovf_seen": 1,
+     "pay": 4096,
+     "prog": 64,
+     "prog0": 64,
+     "reach": 65536,
+     "reorg_commit": 1,
+     "reorged": 1,
+     "top": 8,
+     "v": 256,
+     "weights": 48
+    },
+    "stored_coefficients": 3,
+    "transitions": 541,
+    "transitions_by_action": {
+     "construct": 541
+    }
+   }
+  },
+  {
+   "audit": {
+    "dag_le_tree_cost": 256,
+    "dag_register_correct": 6,
+    "exact": 243,
+    "inexact": 4,
+    "lane_lower_bound": 8,
+    "lanes": 16,
+    "mask_lanes": 16,
+    "mask_separates_store": true,
+    "optimum_unknown": 9,
+    "reconstruction_size_equals_cost": true,
+    "stored": 256,
+    "stored_cost_histogram": [
+     6,
+     10,
+     26,
+     52,
+     66,
+     60,
+     27,
+     9
+    ],
+    "tree_minus_dag_histogram": {
+     "1": 10,
+     "2": 26,
+     "3": 52,
+     "4": 66,
+     "5": 60,
+     "6": 27,
+     "7": 9
+    },
+    "violations": []
+   },
+   "capacity": 256,
+   "construction": {
+    "seconds": 736.4,
+    "ticks": 129922
+   },
+   "excess_histogram": {
+    "2": 4
+   },
+   "inexact_vs_true_optimum": 4,
+   "layered": false,
+   "levels": 2,
+   "n": 4,
+   "optimum_search_complete": true,
+   "resources": {
+    "activations_by_region": {
+     "certify": 207254490,
+     "construct": 15903362254,
+     "memory": 5213481124,
+     "schedule": 5586646
+    },
+    "activations_total": 21329684514,
+    "counters": {
+     "certifications": 69456,
+     "collisions": 16,
+     "empty_levels": 0,
+     "jstart_fallback": 0
+    },
+    "persistent_state_bits": 78849,
+    "state_bits_by_field": {
+     "changed": 1,
+     "ci": 8,
+     "cj": 8,
+     "closed": 1,
+     "committed": 1,
+     "cost": 2048,
+     "cur": 4,
+     "dag": 2304,
+     "done": 1,
+     "fault": 1,
+     "fresh": 1,
+     "full_seen": 1,
+     "hit": 1,
+     "inited": 1,
+     "key": 4096,
+     "leaf": 256,
+     "loaded": 1,
+     "lvl": 8,
+     "mask": 16,
+     "opt": 8,
+     "orig": 4,
+     "out": 4,
+     "ovf_seen": 1,
+     "pay": 4096,
+     "prog": 64,
+     "prog0": 64,
+     "reach": 65536,
+     "reorg_commit": 1,
+     "reorged": 1,
+     "top": 8,
+     "v": 256,
+     "weights": 48
+    },
+    "stored_coefficients": 3,
+    "transitions": 129922,
+    "transitions_by_action": {
+     "construct": 129922
+    }
+   },
+   "stored_by_true_optimum": [
+    6,
+    10,
+    26,
+    52,
+    70,
+    60,
+    23,
+    9
+   ]
+  }
+ ]
+}
