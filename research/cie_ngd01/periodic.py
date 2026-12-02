@@ -66,7 +66,8 @@ class PeriodicExperiment:
         logits = self.predict(state, query)
         loss = nn.functional.cross_entropy(logits, label)
         loss.backward()
-        grad = sum(float(p.grad.square().sum()) for p in self.readout.parameters())**.5
+        grad = sum(float(p.grad.square().sum()) for group in self.optimizer.param_groups
+                   for p in group["params"] if p.grad is not None)**.5
         self.optimizer.step()
         self.optimizer.zero_grad(set_to_none=True)
         self.base.updates += 1
@@ -106,13 +107,13 @@ def residue_truth(tokens, query, targets):
 
 
 @torch.no_grad()
-def score(run, split):
+def score(run, split, seed=None):
     if split == "width4":
         tokens, targets, coords = examples([(4, c) for c in range(5)] * 50,
-                                          np.random.default_rng(100804))
+                                          np.random.default_rng(100804 if seed is None else seed))
     else:
-        tokens, targets, coords = panel(split, 35, {"dev": 100801, "test": 100802,
-                                                   "ood": 100803}[split])
+        default = {"dev": 100801, "test": 100802, "ood": 100803}[split]
+        tokens, targets, coords = panel(split, 35, default if seed is None else seed)
     count = len(tokens)
     tokens = tokens.repeat(2, 1)
     targets = targets.repeat(2, 1)
