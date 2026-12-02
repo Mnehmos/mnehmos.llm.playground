@@ -23,3 +23,4 @@ import EDI.E06_Layered
 import EDI.E06_Sketch
 import EDI.E06_Reorg
 import EDI.E06_SparseCert
+import EDI.E06S_Struct

@@ -1,0 +1,24 @@
+'EDI.rule_comm' depends on axioms: [propext]
+'EDI.rule_zero' depends on axioms: [propext]
+'EDI.rule_one_one' depends on axioms: [propext]
+'EDI.rule_one' depends on axioms: [propext]
+'EDI.rule_dneg' depends on axioms: [propext]
+'EDI.rule_comp' depends on axioms: [propext]
+'EDI.strash_congr' depends on axioms: [propext]
+'EDI.VarsIn.mono' does not depend on any axioms
+'EDI.eval_supp' depends on axioms: [propext]
+'EDI.support_sufficient' depends on axioms: [propext]
+'EDI.support_cut_unsound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.sig_refutes' does not depend on any axioms
+'EDI.eval_lit' depends on axioms: [propext, Quot.sound]
+'EDI.eval_minterm' depends on axioms: [propext, Quot.sound]
+'EDI.minterm_varsLt' depends on axioms: [propext]
+'EDI.sig_insufficient' depends on axioms: [propext, Quot.sound]
+'EDI.complete_sufficient' depends on axioms: [propext]
+'EDI.fr_exact' does not depend on any axioms
+'EDI.sigDistinct_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.unique_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.addNew_preserves' depends on axioms: [propext]
+'EDI.addMember_preserves' depends on axioms: [propext]
+'EDI.refine_separates' does not depend on any axioms
+'EDI.refine_keeps' does not depend on any axioms
