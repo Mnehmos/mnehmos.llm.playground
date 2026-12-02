@@ -23,6 +23,7 @@ class CounterNet(nn.Module):
         self.upper = nn.GRU(32, 32, batch_first=True)
         self.remaining = nn.Linear(32, 1)
         self.second = nn.Linear(32, 1)
+        self.bridge = None
         self.register_buffer("horizons", torch.arange(1, 31, dtype=torch.float32))
 
     def encode(self, tokens):
@@ -37,8 +38,15 @@ class CounterNet(nn.Module):
         offsets = torch.tensor([1, 0])
         return -(outputs[..., None] + offsets[:, None] - self.horizons).square()
 
+    def forecasts(self, prefix, terminal):
+        output = self.read(terminal)
+        if self.bridge is None:
+            return output
+        return torch.cat((output[:, :1], output[:, 1:] + SCALE * self.bridge(prefix)), dim=1)
+
     def forward(self, tokens):
-        return self.read(self.encode(tokens)[1][:, -1])
+        upper = self.encode(tokens)[1]
+        return self.forecasts(upper[:, 15], upper[:, -1])
 
 
 def cells(split):
@@ -127,6 +135,21 @@ class Lineage:
                 "delta_l2": displacement, "lr": self.optimizer.param_groups[0]["lr"],
                 "batch_sha256": hashlib.sha256(tokens.numpy().tobytes()).hexdigest()}
 
+    def enable_transport(self):
+        if self.model.bridge is not None:
+            raise RuntimeError("Transport parameters already exist")
+        # Register an additive, initially inert path without consuming lineage RNG.
+        with torch.random.fork_rng(devices=[]):
+            self.model.bridge = nn.Linear(32, 1, bias=False)
+        with torch.no_grad():
+            self.model.bridge.weight.zero_()
+        source = self.optimizer.param_groups[0]
+        group = {key: value for key, value in source.items() if key != "params"}
+        self.optimizer.add_param_group(dict(group, params=self.model.bridge.parameters()))
+        self.scheduler.base_lrs.append(self.scheduler.base_lrs[0])
+        self.scheduler.lr_lambdas.append(self.scheduler.lr_lambdas[0])
+        self.scheduler._last_lr.append(source["lr"])
+
     def snapshot(self):
         return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict(),
                 "schedule": self.scheduler.state_dict(), "updates": self.updates,
@@ -147,6 +170,11 @@ class Lineage:
         state = torch.load(path, map_location="cpu", weights_only=False)
         torch.set_num_threads(state["torch_threads"])
         torch.use_deterministic_algorithms(state["deterministic"])
+        if "bridge.weight" in state["model"] and self.model.bridge is None:
+            self.enable_transport()
+        if "bridge.weight" not in state["model"] and self.model.bridge is not None:
+            # Rebuild the parameter groups before restoring the pre-expansion transaction.
+            self.__init__()
         self.model.load_state_dict(state["model"])
         self.optimizer.load_state_dict(state["optimizer"])
         self.scheduler.load_state_dict(state["schedule"])
