@@ -1,0 +1,163 @@
+{
+  "arms": {
+    "final_command": {
+      "held": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.7400000095367432,
+        "commands": 4500,
+        "forecast_sha256": "7e0a1285fa84f273d47117c2e99cb7023eab5f78912c3b2b97cc454201b761ab",
+        "queries": 900,
+        "read_only_sha256": "6a039759aa2d093fe4950a7da778c5f6fb03bb51f11c02d986740e0c9b2774ea",
+        "residue_accuracy": 0.7888888716697693,
+        "role_accuracy": 0.7400000095367432,
+        "write_accuracy": 0.9591110944747925
+      },
+      "long_held": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.6700000166893005,
+        "commands": 9900,
+        "forecast_sha256": "6c624152d17309017bc24a499b1f63b906e05d7f6daf698b0e3d1222d376a428",
+        "queries": 900,
+        "read_only_sha256": "371b88397cca46597440b2973ae7deae73b4cf83c5ae849c67f60b4e39e9cdd2",
+        "residue_accuracy": 0.7744444608688354,
+        "role_accuracy": 0.6700000166893005,
+        "write_accuracy": 0.9614141583442688
+      },
+      "long_ood": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.6040229797363281,
+        "commands": 19140,
+        "forecast_sha256": "7268989d8f630b1bee7d2cad8e8e5cf6b94dedeb86a09cf09d030c036511ef94",
+        "queries": 1740,
+        "read_only_sha256": "b02e50bd47df9937837a77ef912d21595050d61ed7427c84219f50b715f92bd4",
+        "residue_accuracy": 0.7195402383804321,
+        "role_accuracy": 0.6040229797363281,
+        "write_accuracy": 0.9634273648262024
+      },
+      "seen": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.7377777695655823,
+        "commands": 4500,
+        "forecast_sha256": "9a4091cfaf134acf78baad62f2e01e0ea573efdbddd31e25cd67fb4b370c8821",
+        "queries": 900,
+        "read_only_sha256": "d6944d326ab69f75a1a2efeb8e2e79a527348cb3c384080099f75a54ac15d64f",
+        "residue_accuracy": 0.79666668176651,
+        "role_accuracy": 0.7377777695655823,
+        "write_accuracy": 0.9626666903495789
+      }
+    },
+    "first_write": {
+      "held": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.8266666531562805,
+        "commands": 4500,
+        "forecast_sha256": "7e0a1285fa84f273d47117c2e99cb7023eab5f78912c3b2b97cc454201b761ab",
+        "queries": 900,
+        "read_only_sha256": "6a039759aa2d093fe4950a7da778c5f6fb03bb51f11c02d986740e0c9b2774ea",
+        "residue_accuracy": 0.8577777743339539,
+        "role_accuracy": 0.8266666531562805,
+        "write_accuracy": 0.9555555582046509
+      },
+      "long_held": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.5744444727897644,
+        "commands": 9900,
+        "forecast_sha256": "6c624152d17309017bc24a499b1f63b906e05d7f6daf698b0e3d1222d376a428",
+        "queries": 900,
+        "read_only_sha256": "371b88397cca46597440b2973ae7deae73b4cf83c5ae849c67f60b4e39e9cdd2",
+        "residue_accuracy": 0.6944444179534912,
+        "role_accuracy": 0.5744444727897644,
+        "write_accuracy": 0.95171719789505
+      },
+      "long_ood": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.5965517163276672,
+        "commands": 19140,
+        "forecast_sha256": "7268989d8f630b1bee7d2cad8e8e5cf6b94dedeb86a09cf09d030c036511ef94",
+        "queries": 1740,
+        "read_only_sha256": "b02e50bd47df9937837a77ef912d21595050d61ed7427c84219f50b715f92bd4",
+        "residue_accuracy": 0.7172414064407349,
+        "role_accuracy": 0.5965517163276672,
+        "write_accuracy": 0.9526645541191101
+      },
+      "seen": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 0.8244444727897644,
+        "commands": 4500,
+        "forecast_sha256": "9a4091cfaf134acf78baad62f2e01e0ea573efdbddd31e25cd67fb4b370c8821",
+        "queries": 900,
+        "read_only_sha256": "d6944d326ab69f75a1a2efeb8e2e79a527348cb3c384080099f75a54ac15d64f",
+        "residue_accuracy": 0.8622221946716309,
+        "role_accuracy": 0.8244444727897644,
+        "write_accuracy": 0.9555555582046509
+      }
+    },
+    "overwrite": {
+      "held": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 1.0,
+        "commands": 4500,
+        "forecast_sha256": "7e0a1285fa84f273d47117c2e99cb7023eab5f78912c3b2b97cc454201b761ab",
+        "queries": 900,
+        "read_only_sha256": "6a039759aa2d093fe4950a7da778c5f6fb03bb51f11c02d986740e0c9b2774ea",
+        "renaming_bitwise": true,
+        "residue_accuracy": 0.9644444584846497,
+        "role_accuracy": 1.0,
+        "row_permutation_bitwise": true,
+        "write_accuracy": 1.0
+      },
+      "long_held": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 1.0,
+        "commands": 9900,
+        "forecast_sha256": "6c624152d17309017bc24a499b1f63b906e05d7f6daf698b0e3d1222d376a428",
+        "queries": 900,
+        "read_only_sha256": "371b88397cca46597440b2973ae7deae73b4cf83c5ae849c67f60b4e39e9cdd2",
+        "renaming_bitwise": true,
+        "residue_accuracy": 0.9700000286102295,
+        "role_accuracy": 1.0,
+        "row_permutation_bitwise": true,
+        "write_accuracy": 1.0
+      },
+      "long_ood": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 1.0,
+        "commands": 19140,
+        "forecast_sha256": "7268989d8f630b1bee7d2cad8e8e5cf6b94dedeb86a09cf09d030c036511ef94",
+        "queries": 1740,
+        "read_only_sha256": "b02e50bd47df9937837a77ef912d21595050d61ed7427c84219f50b715f92bd4",
+        "renaming_bitwise": true,
+        "residue_accuracy": 0.9902299046516418,
+        "role_accuracy": 1.0,
+        "row_permutation_bitwise": true,
+        "write_accuracy": 1.0
+      },
+      "seen": {
+        "address_accuracy": 1.0,
+        "all_row_accuracy": 1.0,
+        "commands": 4500,
+        "forecast_sha256": "9a4091cfaf134acf78baad62f2e01e0ea573efdbddd31e25cd67fb4b370c8821",
+        "queries": 900,
+        "read_only_sha256": "d6944d326ab69f75a1a2efeb8e2e79a527348cb3c384080099f75a54ac15d64f",
+        "renaming_bitwise": true,
+        "residue_accuracy": 0.9788888692855835,
+        "role_accuracy": 1.0,
+        "row_permutation_bitwise": true,
+        "write_accuracy": 1.0
+      }
+    }
+  },
+  "collision": {
+    "different_residue_cases": 600,
+    "expected_residue_reversals": 0.9366666666666666,
+    "expected_role_reversals": 1.0,
+    "spanning_queries": 900
+  },
+  "collision_command_rows": 5400,
+  "collision_recurrent_examples": 1800,
+  "cpu_s": 2.0786819219999995,
+  "panel_command_rows_including_interventions": 228240,
+  "panel_recurrent_examples": 17760,
+  "selected": "overwrite",
+  "wall_s": 2.0803868770000236
+}

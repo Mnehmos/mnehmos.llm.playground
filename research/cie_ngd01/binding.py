@@ -103,6 +103,9 @@ class BindingRun:
 
     def restore(self, path):
         data = torch.load(path, map_location="cpu", weights_only=False)
+        self.restore_state(data)
+
+    def restore_state(self, data):
         if data["mode"] != self.mode:
             raise ValueError("Restore the registered router initialization mode")
         self.phase.restore_repair_state(data["parent"])
