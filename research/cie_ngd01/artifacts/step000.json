@@ -1,0 +1,93 @@
+{
+  "buffers": {
+    "horizons": [
+      30
+    ]
+  },
+  "development": {
+    "exact": [
+      0.42105263471603394,
+      0.0
+    ],
+    "mae": [
+      3.7979071140289307,
+      14.292095184326172
+    ],
+    "nll": [
+      26.13483238220215,
+      224.20083618164062
+    ]
+  },
+  "parameter_tensors": {
+    "embedding.weight": [
+      5,
+      12
+    ],
+    "lower.bias_hh_l0": [
+      96
+    ],
+    "lower.bias_ih_l0": [
+      96
+    ],
+    "lower.weight_hh_l0": [
+      96,
+      32
+    ],
+    "lower.weight_ih_l0": [
+      96,
+      12
+    ],
+    "remaining.bias": [
+      1
+    ],
+    "remaining.weight": [
+      1,
+      32
+    ],
+    "second.bias": [
+      1
+    ],
+    "second.weight": [
+      1,
+      32
+    ],
+    "upper.bias_hh_l0": [
+      96
+    ],
+    "upper.bias_ih_l0": [
+      96
+    ],
+    "upper.weight_hh_l0": [
+      96,
+      32
+    ],
+    "upper.weight_ih_l0": [
+      96,
+      32
+    ]
+  },
+  "parameters": 10878,
+  "splits": {
+    "dev": {
+      "cells": 19,
+      "coordinate_sha256": "8a4b1028c99e771ad9b24a336a189b34947c48559a451573b54a676f7401f223",
+      "stream_sha256": "30306576ff73f07d5f0a088ea5d0a5f91b5de75a88acb02a68b82f979467f954"
+    },
+    "ood": {
+      "cells": 29,
+      "coordinate_sha256": "b223f10e1eeaa7ddc040890df49b7250752018381f55e4d90d8ba29ff12d92ab",
+      "stream_sha256": "afd1a11b51025ca2822c2fee8c4c6e4d3f4a79d18542205498e9eb0ee5a1c2bf"
+    },
+    "test": {
+      "cells": 15,
+      "coordinate_sha256": "5c78e8b7d75089a9c0f2d8fa1ba1373f9830ed411acaf014a581ce2854c131cc",
+      "stream_sha256": "1ba0f2809f3c1db03ff837906e9f32ae74297d8ac37a9dc41d5950d47138aaf3"
+    },
+    "train": {
+      "cells": 42,
+      "coordinate_sha256": "247011a01dc408953b1778abeaf0ae192ed680d869b810d258ca7c7513700d96",
+      "stream_sha256": "712806b634645ee2cbcd3710e79880a9caf802d4cb64fa4e413d9d2f8b123d53"
+    }
+  },
+  "torch": "2.9.1+cpu"
+}
