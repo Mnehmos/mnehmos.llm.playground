@@ -1,0 +1,69 @@
+{
+  "arrays": [
+    "step150_coefficients.npz",
+    "step150_lower_endpoint_dev.npz",
+    "step150_lower_endpoint_ood.npz",
+    "step150_lower_endpoint_packed.npz",
+    "step150_lower_endpoint_test.npz",
+    "step150_lower_endpoint_width4.npz",
+    "step150_lower_mean_dev.npz",
+    "step150_lower_mean_ood.npz",
+    "step150_lower_mean_packed.npz",
+    "step150_lower_mean_test.npz",
+    "step150_lower_mean_width4.npz",
+    "step150_retained_dev.npz",
+    "step150_retained_ood.npz",
+    "step150_retained_packed.npz",
+    "step150_retained_test.npz",
+    "step150_retained_width4.npz",
+    "step150_upper_mean_dev.npz",
+    "step150_upper_mean_ood.npz",
+    "step150_upper_mean_packed.npz",
+    "step150_upper_mean_test.npz",
+    "step150_upper_mean_width4.npz",
+    "step150_width_swap.npz",
+    "step175_aligned_dev.npz",
+    "step175_aligned_episode_vectors.npz",
+    "step175_aligned_held.npz",
+    "step175_aligned_seen.npz",
+    "step175_aligned_width_ood.npz",
+    "step175_independent_dev.npz",
+    "step175_independent_episode_vectors.npz",
+    "step175_independent_held.npz",
+    "step175_independent_seen.npz",
+    "step175_independent_width_ood.npz",
+    "step175_shared_random_dev.npz",
+    "step175_shared_random_episode_vectors.npz",
+    "step175_shared_random_held.npz",
+    "step175_shared_random_seen.npz",
+    "step175_shared_random_width_ood.npz"
+  ],
+  "rollback": {
+    "step150_rollback.json": {
+      "continuation": "1618219c5e16df45443080837e9b0c5c84dfd32265bad9f1a6b4612ec5ec332e",
+      "optimizer_examples": 576,
+      "parent": "f992a7ad9156381324dafca72be67155656f1d5197deedb8f634ceaa7c054827",
+      "replayed": "1618219c5e16df45443080837e9b0c5c84dfd32265bad9f1a6b4612ec5ec332e",
+      "restored": "f992a7ad9156381324dafca72be67155656f1d5197deedb8f634ceaa7c054827"
+    },
+    "step175_rollback.json": {
+      "next": "464b357cb5a4502008362c131d27e764b9f61d10e1cba841506c0e3a6b246801",
+      "optimizer_examples": 576,
+      "parent": "b61c7a345bd8e3a7a007a6799a3d711976bf76c04e2165db1e93c41068bed432",
+      "replayed": "464b357cb5a4502008362c131d27e764b9f61d10e1cba841506c0e3a6b246801",
+      "restored": "b61c7a345bd8e3a7a007a6799a3d711976bf76c04e2165db1e93c41068bed432"
+    }
+  },
+  "snapshots": {
+    "step150_lower_endpoint.pt": "8db411698dfe23a6b8945ca4f938c456c5f357f0ac131903420c8d4aa96d53a0",
+    "step150_lower_mean.pt": "f992a7ad9156381324dafca72be67155656f1d5197deedb8f634ceaa7c054827",
+    "step150_retained.pt": "79d6f673906e588f568090e3d6d0e1feee160197f7c7d1319a7a3ccffdb58e12",
+    "step150_upper_mean.pt": "5bc571aa69f4760620a25a75f2f9dc3ac4b3f7c9210e7d5c1901bd10d830ebf3",
+    "step175_aligned.pt": "b61c7a345bd8e3a7a007a6799a3d711976bf76c04e2165db1e93c41068bed432",
+    "step175_aligned_init.pt": "10d47d7f5f1452d100bee82ebd625a78bc686809871822a30f26b900c5dfcd5f",
+    "step175_independent.pt": "cb202a59d14b6ed1c4c91f471511613c60575b24f4c80c98f54e86e18142430b",
+    "step175_independent_init.pt": "5337453fad76f19c282f751f99d28e7ac54aa595a9a71f3e4bf2ab3b78031883",
+    "step175_shared_random.pt": "3faaf0a1d02138e1bbf7a40394d2edcb97d4c5eafac2fe4d758ed78e2f2792ac",
+    "step175_shared_random_init.pt": "f3792c06fc7dc8b6478f39c761a45e19d52367768446bca409e35b941ea11d13"
+  }
+}

@@ -1,0 +1,32 @@
+# Update 175 | Episodic name binding over learned counts
+
+## Prospective registration
+
+Continue the qualified update-150 lower-mean snapshot for one 25-update sprint. Preserve its forecast and direct modulo paths. This introduces read-only name binding, where each synthetic episode assigns two distinct symbols to the current and remaining registers, randomly orders the association rows, and requests one symbol. The response is the selected register's residue. Training draws the bindings and query independently of the text history. Labels supervise which row to select. No output label is supplied at inference. The fixed framing and register types are given, while the selected referent is computed from the names at runtime.
+
+Use two trainable 4-by-8 projections for scoring similarities between an 8-dimensional query code and each key code by squared distance. Compare an aligned initialization, a shared random orientation and independent random projections with the same row norms. All three arms have 64 trainable coefficients, the same optimizer, projections, names, histories, labels and next 25 batches. The first two initialize matched key/query transforms. Initialization already supplies part of the addressing strategy. Record zero-update performance as well as the change from optimization. Only the router updates. The backbone, coordinate paths, phase adapter and incumbent optimizer state stay frozen. Route by maximum score and use the same existing residue consumer on the chosen native coordinate.
+
+Training and seen challenge names draw from IDs 0–7. Development uses a disjoint set of 8 names and seed 175010. Seal test with new histories, held names 8–15, and arbitrary normalized unit vectors drawn independently per episode after training. Compare width OOD 13–14 using held names. The synthetic relabeling code is supplied and the test includes no natural-language name acquisition. Before held scoring, choose the arm by the mean of development slot and exact residue accuracy, breaking ties via the registered arm order. Gates are at least 95% row selection and 90% exact residue on each of the four challenge panels, at least 95% consistency under simultaneous renaming, at least 90% expected residue flips on distinct-residue rebinding pairs, bitwise retention of both forecast and direct modulo paths, and deterministic rollback. The designated challenger panels are repeated paired queries for every history. Separately report whether any learning advantage exceeds five points against the strongest matched arm or zero-update baseline. No such margin is needed to claim bounded programmed-and-learned binding if the task gates pass.
+
+Counterfactuals will preserve complete-row order requirements, replace both names and the query consistently, exchange the two names while keeping the query and values fixed, and remove the query. Use the same rendered states and name codes for all arms. Every audit uses reversible inference-time interventions. Archive full initial and post-update measurements, chosen router states, source, costs and raw outputs.
+
+## Update-175 supervision and recorded selection
+
+Select aligned before challenge, by the registered tie break. Aligned and shared-random initializations both select 100% of the development rows and score 99.51% exact residue at zero updates and after 25. The independent projections improve from 73.36% to 95.64% row selection and from 80.35% to 96.05% residue. This develops an empirical contrast between structured initialization and acquired routing. The prospective decision uses no qualification panels.
+
+## Qualification and disposition
+
+| Panel | Paired queries | Aligned selected row | Aligned exact residue | Independent selected row | Independent exact residue |
+|---|---:|---:|---:|---:|---:|
+| Seen name codes | 960 | 100.00% | 97.92% | 98.23% | 96.98% |
+| Held name codes | 960 | 100.00% | 96.77% | 86.46% | 88.02% |
+| Fresh vectors for every episode | 960 | 100.00% | 98.13% | 88.75% | 90.83% |
+| Widths 13–14 with held names | 1,856 | 100.00% | 99.57% | 86.85% | 90.19% |
+
+Aligned qualifies for read-only episodic binding over these two fixed registers. Shared random initialization matches it on every panel. Both symmetric initializations attain the same exact accuracies before the sprint, so the result supplies no evidence that the shared strategy was acquired during training or that the identity-aligned basis improves on a shared random basis. The independently initialized control makes real gains, including held name selection from 69.58% to 86.46%, and misses qualification outside seen names. Scope is two supplied records with normalized numeric name codes, a supported query and known register coordinate types. There is no sequence-level linguistic binding, variable allocation, assignment, or learned code discovery in this stage.
+
+For the selected router, simultaneous renaming and complete row permutation preserve residue logits bitwise on all 4,736 queries. Name-only rebinding switches the selected row in every case, with correct residue flips on between 92.81% and 99.06% of panels' distinct-residue cases. Removing the query gives 50.0% row selection in each paired panel. Forecast logits and direct modulo logits match the attached update-150 state bitwise before and after the sprint. Failed-candidate trials remain recorded. The exact symbolic lookup invariances and conditional shared-projection separation margin are proved in Lean. The floating-point trained projections are checked by actual counterfactuals.
+
+The stored learner has 14,889 coefficients, 64 added here. Training charges 14,400 supervised routing histories across three arms. The routing loss reads only the episode names and query, while evaluation connects the selected row to the preserved neural count path. Development evaluation uses 7,296 recurrent histories. Held evaluation uses 28,416 recurrent histories, 47,360 router rows and 75,776 phase consumer rows. Measured machine times are 1.46 CPU seconds for training/development and 1.83 for the challenge. Rollback charges 576 extra optimizer histories and exactly reproduces the full next state. Fresh replay from the update-125 assets reproduces 10 snapshots, all arrays in 37 raw files and both rollback records across updates 150 and 175.
+
+Replay with python binding.py investigate, python binding.py challenge --arm aligned, and python binding.py rollback --arm aligned. Audit lean/NamedBinding.lean with LEAN_PATH=lean after compiling PredictiveGeometry.lean.

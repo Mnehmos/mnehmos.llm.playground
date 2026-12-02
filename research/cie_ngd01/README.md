@@ -1,6 +1,6 @@
 # CIE-NGD01 — Neural Geometric Development
 
-One canonical seed and a single persistent, learned recurrent backbone. Temporary controls branch from full snapshots, including model, optimizer, scheduler, random and sample-stream state. Six 25-update developmental boundaries were reviewed. All capability gates are recorded prospectively at the stage where they apply. The update-150 state qualifies for the fixed-window modulo task.
+One canonical seed and a single persistent, learned recurrent backbone. Temporary controls branch from full snapshots, including model, optimizer, scheduler, random and sample-stream state. Seven 25-update developmental boundaries were reviewed. All capability gates are recorded prospectively at the stage where they apply. Update 150 qualifies for fixed-window modulo and update 175 qualifies for two-register episodic lookup.
 
 ## Research record
 
@@ -13,8 +13,9 @@ One canonical seed and a single persistent, learned recurrent backbone. Temporar
 | 100 | [Contextual modular acquisition](UPDATE100.md) | A periodic input prior alone fails. Oracle and causal controls distinguish transport from consumer weaknesses. |
 | 125 | [Geometric phase reader and matched controls](UPDATE125.md) | Held current and remaining modulo accuracy reach 72.4% and 50.5%. Both incumbent forecasts are preserved. Remaining context fails the 60% criterion. |
 | 150 | [Lower recurrent trace evidence](UPDATE150.md) | Held current and remaining modulo accuracy reach 100.0% and 95.2%. Both forecast incumbents are preserved bitwise. |
+| 175 | [Episodic named binding](UPDATE175.md) | 100% row selection with held and fresh names. Shared initialization already has this result at zero updates. |
 
-[Sourced historical foundations](SOURCES.md) and the [external history control](HISTORY.md) accompany the experiments. Latest qualified phase state is artifacts/step150_lower_mean.pt. The controls are siblings of the relevant parent state; they are not parallel canonical lineages. The exact earlier snapshots remain available for restoring any research boundary.
+[Sourced historical foundations](SOURCES.md) and the [external history control](HISTORY.md) accompany the experiments. The current lineage is artifacts/step175_aligned.pt, which includes the qualified update-150 phase state and the router. The controls are siblings of the relevant parent state; they are not parallel canonical lineages. The exact earlier snapshots remain available for restoring any research boundary.
 
 ## Knowledge retained
 
@@ -29,6 +30,8 @@ Use CPU PyTorch 2.9.1, Python 3.12, NumPy 2.3.5, and Lean 4.24.0. Set OPENBLAS_N
 
 To verify the delivered artifacts, use sha256sum -c SHA256SUMS from this directory. The manifest includes the experiment source and every committed data, proof and verification artifact. Load these local PyTorch research artifacts only from a trusted checkout; the snapshots also contain Python and NumPy RNG state.
 
-The evaluation lineage uses fixed observation framing, two synthetic content token types, supervised labels, single-seed frozen recurrent features, and reviewer-supplied phase geometry. Semantic cells in later fresh panels were previously exposed, while nuisance realizations were newly generated. Long-horizon linguistic grounding, variable binding, broad computational reuse, native developmental mechanisms and general resource-bounded expressivity are outside the demonstrated results.
+The evaluation lineage uses fixed observation framing, two synthetic content token types, supervised labels, single-seed frozen recurrent features, and reviewer-supplied phase geometry. Semantic cells in later fresh panels were previously exposed, while nuisance realizations were newly generated. Long-horizon linguistic grounding, mutable bindings, broad computational reuse, native developmental mechanisms and general resource-bounded expressivity are outside the demonstrated results.
 
-A clean execution reproduced all 20 full checkpoint states and the byte contents of 66 raw array files. Earlier snapshot schemas lack fields introduced in later updates. The replay comparison projects modern snapshots onto the recorded schema before hashing. Serialization-container bytes and run timings are reported separately. artifacts/clean_replay.json contains the comparison results. artifacts/state_ledger.json enumerates model coefficients, recurrent buffers, optimizer tensors, preconditioner and checkpoint sizes at each boundary. The five Lean source modules audit 25 distinct results with no custom axioms or unresolved placeholders.
+A clean execution reproduced all 20 full checkpoint states and the byte contents of 66 raw array files. Earlier snapshot schemas lack fields introduced in later updates. The replay comparison projects modern snapshots onto the recorded schema before hashing. Serialization-container bytes and run timings are reported separately. artifacts/clean_replay.json contains the comparison results. artifacts/state_ledger.json enumerates model coefficients, recurrent buffers, optimizer tensors, preconditioner and checkpoint sizes at each boundary. The six Lean source modules audit 29 distinct results with no custom axioms or unresolved placeholders.
+
+A separate clean replay from update-125 assets exactly reproduces ten new snapshots, arrays in 37 raw files, and both new rollback records. The matched arms use fresh renderings of the same established state families, and update 175 adds disjoint name codes and fresh independent episode vectors.
