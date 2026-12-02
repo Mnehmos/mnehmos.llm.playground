@@ -1,0 +1,497 @@
+{
+  "nll": 3.197099447250366,
+  "byte_accuracy": 0.28975266218185425,
+  "families": {
+    "retrieve": 2.5410501956939697,
+    "correct": 2.8791391849517822,
+    "bind": 3.805708408355713,
+    "negate": 1.8607293367385864,
+    "hypothetical": 2.08774733543396,
+    "compose": 2.963392972946167,
+    "uncertain": 4.074876308441162,
+    "chat": 3.374863386154175
+  },
+  "exact": 0,
+  "examples": [
+    {
+      "answer": "By the attic.",
+      "family": "retrieve",
+      "prompt": "U: When you arrive, head past me. I'll be right by the attic. Where will I be?\nA: ",
+      "referent": "attic",
+      "style": 3,
+      "generated": "In.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The atrium.",
+      "family": "correct",
+      "prompt": "U: I said attic earlier.\nA: Right.\nU: That was wrong: it was the atrium. Which one did I mean?\nA: ",
+      "referent": "atrium",
+      "style": 3,
+      "generated": "the barn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The attic.",
+      "family": "correct",
+      "prompt": "U: I said studio earlier.\nA: Right.\nU: That was wrong: it was the attic. Which one did I mean?\nA: ",
+      "referent": "attic",
+      "style": 3,
+      "generated": "the barn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The studio.",
+      "family": "correct",
+      "prompt": "U: I said attic earlier.\nA: Right.\nU: That was wrong: it was the studio. Which one did I mean?\nA: ",
+      "referent": "studio",
+      "style": 3,
+      "generated": "the barn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Nox sent it.",
+      "family": "bind",
+      "prompt": "U: It was Etta who got the parcel from Nox. Who sent it?\nA: ",
+      "referent": "Nox",
+      "style": 3,
+      "generated": "8.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Wynn sent it.",
+      "family": "bind",
+      "prompt": "U: It was Nox who got the parcel from Wynn. Who sent it?\nA: ",
+      "referent": "Wynn",
+      "style": 3,
+      "generated": "wr.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Zuri sent it.",
+      "family": "bind",
+      "prompt": "U: It was Nox who got the parcel from Zuri. Who sent it?\nA: ",
+      "referent": "Zuri",
+      "style": 3,
+      "generated": "It s.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Nox sent it.",
+      "family": "bind",
+      "prompt": "U: It was Zuri who got the parcel from Nox. Who sent it?\nA: ",
+      "referent": "Nox",
+      "style": 3,
+      "generated": "It sayatur.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "negate",
+      "prompt": "U: No one took Etta's seat, even though it looked occupied. Was that seat taken?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "pok.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the attic, I would have seen Etta. Is that evidence I saw Etta?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "bllloo.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "That wasn't specified.",
+      "family": "uncertain",
+      "prompt": "U: The courier left the parcel in the atrium. Which company is the courier with?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "rn ow ow the the I.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "negate",
+      "prompt": "U: No one took Wynn's seat, even though it looked occupied. Was that seat taken?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "pok.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "That wasn't specified.",
+      "family": "uncertain",
+      "prompt": "U: The courier left the parcel in the studio. Which company is the courier with?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "rn ow ow the the In the oknow t.",
+      "eos": false,
+      "exact": false
+    },
+    {
+      "answer": "By the archive.",
+      "family": "retrieve",
+      "prompt": "U: When you arrive, head past me. I'll be right by the archive. Where will I be?\nA: ",
+      "referent": "archive",
+      "style": 3,
+      "generated": "In Ird.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "negate",
+      "prompt": "U: No one took Zuri's seat, even though it looked occupied. Was that seat taken?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "pok.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the attic, I would have seen Zuri. Is that evidence I saw Zuri?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "In i.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the attic.",
+      "family": "compose",
+      "prompt": "U: Etta keeps the token in a bowl. The bowl sits in the attic. Where's the token?\nA: ",
+      "referent": "attic",
+      "style": 3,
+      "generated": "bi.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the atrium.",
+      "family": "compose",
+      "prompt": "U: Nox keeps the token in a bowl. The bowl sits in the atrium. Where's the token?\nA: ",
+      "referent": "atrium",
+      "style": 3,
+      "generated": "w.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the studio, I would have seen Wynn. Is that evidence I saw Wynn?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "thesalomthede the be the bord.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "That wasn't specified.",
+      "family": "uncertain",
+      "prompt": "U: The courier left the parcel in the archive. Which company is the courier with?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "orn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the atrium, I would have seen Etta. Is that evidence I saw Etta?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "bar.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the studio.",
+      "family": "compose",
+      "prompt": "U: Nox keeps the token in a bowl. The bowl sits in the studio. Where's the token?\nA: ",
+      "referent": "studio",
+      "style": 3,
+      "generated": "r.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the attic.",
+      "family": "compose",
+      "prompt": "U: Zuri keeps the token in a bowl. The bowl sits in the attic. Where's the token?\nA: ",
+      "referent": "attic",
+      "style": 3,
+      "generated": "bisabow bi.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "That wasn't specified.",
+      "family": "uncertain",
+      "prompt": "U: The courier left the parcel in the attic. Which company is the courier with?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "In iknow on ow the Norn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "By the atrium.",
+      "family": "retrieve",
+      "prompt": "U: When you arrive, head past me. I'll be right by the atrium. Where will I be?\nA: ",
+      "referent": "atrium",
+      "style": 3,
+      "generated": "In tharde the pord.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "negate",
+      "prompt": "U: No one took Nox's seat, even though it looked occupied. Was that seat taken?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "Ir.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the atrium, I would have seen Nox. Is that evidence I saw Nox?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "In.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "By the studio.",
+      "family": "retrieve",
+      "prompt": "U: When you arrive, head past me. I'll be right by the studio. Where will I be?\nA: ",
+      "referent": "studio",
+      "style": 3,
+      "generated": "In the barn Irde In Irn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the studio, I would have seen Nox. Is that evidence I saw Nox?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "In.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "I'm here.",
+      "family": "chat",
+      "prompt": "U: Can we talk for a bit?\nA: Sure.\nU: Great, I could use some company after work, Etta.\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "bome.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "I'm here.",
+      "family": "chat",
+      "prompt": "U: Can we talk for a bit?\nA: Sure.\nU: Great, I could use some company after work, Wynn.\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "bordowrd.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "I'm here.",
+      "family": "chat",
+      "prompt": "U: Can we talk for a bit?\nA: Sure.\nU: Great, I could use some company after work, Zuri.\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "In.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The studio.",
+      "family": "correct",
+      "prompt": "U: I said atrium earlier.\nA: Right.\nU: That was wrong: it was the studio. Which one did I mean?\nA: ",
+      "referent": "studio",
+      "style": 3,
+      "generated": "the borthe bom.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The attic.",
+      "family": "correct",
+      "prompt": "U: I said archive earlier.\nA: Right.\nU: That was wrong: it was the attic. Which one did I mean?\nA: ",
+      "referent": "attic",
+      "style": 3,
+      "generated": "the born.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "I'm here.",
+      "family": "chat",
+      "prompt": "U: Can we talk for a bit?\nA: Sure.\nU: Great, I could use some company after work, Nox.\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "bo.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The archive.",
+      "family": "correct",
+      "prompt": "U: I said studio earlier.\nA: Right.\nU: That was wrong: it was the archive. Which one did I mean?\nA: ",
+      "referent": "archive",
+      "style": 3,
+      "generated": "bo.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The archive.",
+      "family": "correct",
+      "prompt": "U: I said atrium earlier.\nA: Right.\nU: That was wrong: it was the archive. Which one did I mean?\nA: ",
+      "referent": "archive",
+      "style": 3,
+      "generated": "bo.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "The atrium.",
+      "family": "correct",
+      "prompt": "U: I said archive earlier.\nA: Right.\nU: That was wrong: it was the atrium. Which one did I mean?\nA: ",
+      "referent": "atrium",
+      "style": 3,
+      "generated": "born the barn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Zuri sent it.",
+      "family": "bind",
+      "prompt": "U: It was Wynn who got the parcel from Zuri. Who sent it?\nA: ",
+      "referent": "Zuri",
+      "style": 3,
+      "generated": "Itayay turn tim Inorn.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Etta sent it.",
+      "family": "bind",
+      "prompt": "U: It was Zuri who got the parcel from Etta. Who sent it?\nA: ",
+      "referent": "Etta",
+      "style": 3,
+      "generated": "pot po re tillllllitai In po ll ",
+      "eos": false,
+      "exact": false
+    },
+    {
+      "answer": "Wynn sent it.",
+      "family": "bind",
+      "prompt": "U: It was Etta who got the parcel from Wynn. Who sent it?\nA: ",
+      "referent": "Wynn",
+      "style": 3,
+      "generated": "that s turn time known.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "Etta sent it.",
+      "family": "bind",
+      "prompt": "U: It was Wynn who got the parcel from Etta. Who sent it?\nA: ",
+      "referent": "Etta",
+      "style": 3,
+      "generated": "The po turn illownown.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the studio.",
+      "family": "compose",
+      "prompt": "U: Wynn keeps the token in a bowl. The bowl sits in the studio. Where's the token?\nA: ",
+      "referent": "studio",
+      "style": 3,
+      "generated": "ik.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the archive, I would have seen Zuri. Is that evidence I saw Zuri?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "ilowel.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the atrium.",
+      "family": "compose",
+      "prompt": "U: Etta keeps the token in a bowl. The bowl sits in the atrium. Where's the token?\nA: ",
+      "referent": "atrium",
+      "style": 3,
+      "generated": "ir.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "No.",
+      "family": "hypothetical",
+      "prompt": "U: Had I gone to the archive, I would have seen Wynn. Is that evidence I saw Wynn?\nA: ",
+      "referent": null,
+      "style": 3,
+      "generated": "iloren.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the archive.",
+      "family": "compose",
+      "prompt": "U: Zuri keeps the token in a bowl. The bowl sits in the archive. Where's the token?\nA: ",
+      "referent": "archive",
+      "style": 3,
+      "generated": "pow.",
+      "eos": true,
+      "exact": false
+    },
+    {
+      "answer": "In the archive.",
+      "family": "compose",
+      "prompt": "U: Wynn keeps the token in a bowl. The bowl sits in the archive. Where's the token?\nA: ",
+      "referent": "archive",
+      "style": 3,
+      "generated": "Norord.",
+      "eos": true,
+      "exact": false
+    }
+  ]
+}

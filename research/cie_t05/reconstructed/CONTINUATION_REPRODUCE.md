@@ -1,0 +1,9 @@
+# CIE-T05 updates 201–400
+
+Use Python 3.12 and PyTorch 2.8.0+cpu. Run from the source directory. The repository stack retains the original seed-77 reconstruction and checkpoint decisions. The continuation evidence starts with the trusted step-200 binary from the prior archive. It records all eight accepted increments plus temporary branches. Validate the ZIP contents using SHA256SUMS_CONTINUATION.
+
+`python verify_continuation.py` recreates the accepted continuation in a temporary directory and compares the weight tensors, optimizer tensors and RNG state. Each accepted decision appears in the immediately preceding checkpoint report. The replay reads the selected strategy recorded in the sprint but makes no decisions. The main audits use the existing fitting and validation partitions. `python transfer.py STEP` scores a separate 56-prompt development panel defined before the continuation. Its 28 swaps use disjoint constructions and held-out whole values from the generated training pairs. Full character coverage was introduced at update 226. This panel was consulted during development. The original sealed partition is scored only after step 400 is frozen.
+
+`python access.py STEP` measures correct-vs-swapped sequence preference and generation after a supplied gold answer frame. `python span_oracle.py STEP` performs teacher-forced, byte-aligned attention substitution. Outputs from these interventions are diagnostic. Ordinary model generation uses the unchanged two-block inference path and greedy native byte prediction. The prompt and answer families are synthetic and finite.
+
+The continuation archive includes the step-200 anchor and continuation evidence. The separate step-200 archive contains earlier binary states. To replay from initialization, follow REPRODUCE.md and then verify_continuation.py.

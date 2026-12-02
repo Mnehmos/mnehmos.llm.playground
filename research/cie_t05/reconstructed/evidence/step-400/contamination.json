@@ -1,0 +1,49 @@
+{
+  "original_validation": {
+    "rows": 156,
+    "distinct": 156,
+    "train_exact_prompt_overlap": 0,
+    "fitting_exact_prompt_overlap": 0,
+    "family_counts": {
+      "retrieve": 12,
+      "bind": 24,
+      "negate": 24,
+      "hypothetical": 24,
+      "compose": 16,
+      "uncertain": 24,
+      "chat": 12,
+      "correct": 20
+    }
+  },
+  "transfer_development": {
+    "rows": 56,
+    "distinct": 51,
+    "train_exact_prompt_overlap": 0,
+    "fitting_exact_prompt_overlap": 0,
+    "family_counts": {
+      "retrieve": 14,
+      "bind": 14,
+      "correct": 14,
+      "compose": 14
+    }
+  },
+  "sealed": {
+    "rows": 48,
+    "distinct": 48,
+    "train_exact_prompt_overlap": 0,
+    "fitting_exact_prompt_overlap": 0,
+    "family_counts": {
+      "retrieve": 4,
+      "correct": 8,
+      "bind": 8,
+      "negate": 4,
+      "hypothetical": 8,
+      "compose": 8,
+      "uncertain": 4,
+      "chat": 4
+    }
+  },
+  "sealed_sha256": "32b079306f5f09d780c0716c0e2b8beb18b95f22a296e6e1910eb339b030f18e",
+  "accepted_prompt_exposures": 9600,
+  "accepted_unique_prompts": 2343
+}
