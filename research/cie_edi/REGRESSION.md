@@ -1,0 +1,53 @@
+# Regression instructions
+
+## 1. Evidence integrity (original checkpoints are never modified)
+```bash
+cd research/cie_edi/handoff
+sha256sum -c SHA256SUMS                 # 29 entries, all OK
+sha256sum checkpoints/*.zip
+# CIE-EDI01-neural-development.zip       94d6ef0f…
+# CIE-EDI02-recurrent-semantic-memory.zip d81dd40e…
+# CIE-EDI03-endogenous-construction.zip  35b12d49…
+# CIE-EDI04-neural-controller-edit.zip   c567ac53…
+```
+The outer handoff archive `CIE-EDI-Lean4-handoff.zip` had SHA-256
+`05fad7639408c3a6be970e9a050b533bb7ed6a5ae894cb4208a7f512b4292a14`.
+
+## 2. Independent Python replay (Python 3 + NumPy)
+Extract each original archive into its own empty directory **outside** `handoff/`, then run
+the README command there:
+```bash
+W=$(mktemp -d)
+for k in 01 02 03 04; do mkdir -p $W/EDI$k && unzip -q handoff/checkpoints/CIE-EDI$k-*.zip -d $W/EDI$k; done
+# In each extracted directory (see its README): python3 run.py ; EDI01 also: python3 transfer.py
+# Compare against the preserved originals:
+cmp <replayed>/results.json handoff/EDI0k/results.json
+```
+Replays from this session reproduced all four `results.json` files and EDI01's
+`transfer.json` byte for byte.
+
+## 3. Lean build and audit
+Toolchain: `leanprover/lean4:v4.24.0` (pinned in `lean/lean-toolchain`). There are no package
+dependencies (`lake-manifest.json` lists none).
+```bash
+cd research/cie_edi/lean
+lake build                                  # 23 jobs, ~35 s; must end "Build completed successfully"
+lake env lean EDI/Audit.lean > logs/axioms.txt   # every theorem: ⊆ {propext, Classical.choice, Quot.sound}
+lake env lean EDI/Deps.lean                 # direct dependency listing (logs/deps.txt)
+grep -rnE '\bsorry\b|\badmit\b|^axiom |native_decide' EDI/   # must print nothing
+```
+Acceptance checks:
+- `grep -c "^'" logs/axioms.txt` equals the number of `#print` lines (219).
+- `grep -E "sorryAx|ofReduceBool" logs/axioms.txt` prints nothing.
+
+## 4. Regenerating certificates from evidence
+`EDI/CertData.lean` is generated from the handoff JSON. Its header records the source
+SHA-256 values.
+```bash
+cd research/cie_edi/lean
+python3 -I scripts/gen_certificates.py ../handoff
+git diff --exit-code EDI/CertData.lean     # unchanged evidence ⇒ unchanged data
+lake build EDI.Certificates
+```
+If the evidence changes, a certificate theorem fails to build rather than silently
+passing.

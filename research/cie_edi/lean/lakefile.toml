@@ -1,0 +1,11 @@
+name = "EDI"
+version = "0.1.0"
+defaultTargets = ["EDI"]
+
+# Core Lean 4 only: no external dependencies (no Mathlib), so the only
+# trusted base is the Lean kernel and its three standard axioms.
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "EDI"
