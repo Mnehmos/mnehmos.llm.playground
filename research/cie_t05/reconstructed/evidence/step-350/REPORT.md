@@ -1,0 +1,5 @@
+# CIE-T05 step 350
+
+The bridge sprint reached 21/156 exact original replies and 4/12 first-letter polarity pairs. The original grounded loss improved from 4.375 to 4.228, while the new transfer loss worsened from 4.281 to 4.405. The learner generated no new-panel entities. Held-out construction NLL rose to 3.239. The main audit took 14.82 process CPU seconds.
+
+Twelve-update true and reverse identity-margin controls had new-panel grounded losses of 4.581 and 4.438. The reverse contrast had more native exact replies, 16 versus 14. This rejects attribution to the signed identity comparison. I also displaced the selected head's Q/K weights in a source-alignment direction projected orthogonal to the fitting non-grounded loss gradient. At matched initial norm 0.030 and the same training stream, the targeted and random projected repairs gave 4.274 and 4.278 grounded loss while the unmodified compact replay yielded 4.278. The targeted repair lost one exact reply relative to the random and unmodified branches. I selected unmodified compact replay for updates 351–375. There was no measured basis for carrying the Q/K edit forward.
