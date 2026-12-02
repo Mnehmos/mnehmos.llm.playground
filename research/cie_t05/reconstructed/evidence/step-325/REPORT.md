@@ -1,0 +1,7 @@
+# CIE-T05 step 325
+
+Compact grounded examples with dialogue replay produced 19/156 exact original replies, improving original held-out construction NLL to 3.184 while new grounded NLL worsened to 4.281. The learner again generated zero new-panel entities. Original grounded NLL was 4.375 and jointly correct polarity was 2/12. The main audit took 13.60 process CPU seconds.
+
+I forced each head, in isolation and by block, to read the source byte corresponding to each teacher-forced entity byte. First-block head 3 in zero-based indexing was the strongest intervention. Its true-span substitution lowered grounding NLL from 4.281 to 3.921 and increased correct bytes from 8 to 31 of 202. The same head with a shifted source index produced NLL 4.514 and 10 correct bytes. This is latent consumer accessibility under an oracle. No oracle was used to score native generation.
+
+Adding an aligned attention loss to the compact replay branch, with a shifted-source training control, did not reproduce the teacher-forced oracle effect. Both branches yielded 20 exact replies and grounding losses near 4.54. The bridge contrast branch reached 4.243 on the new panel and improved original grounded NLL to 4.197. Its original exact replies fell to 11/156. I selected this branch for one accepted sprint to test whether the current parent can turn its grounding loss improvement into native entity behavior. The earlier reversed-label control at step 300 did not establish that the signed margin itself is beneficial, so this is a test of the full intervention.
