@@ -1,0 +1,125 @@
+{
+  "directive": "CIE-NEON09",
+  "parent_commit": "20ce0a4",
+  "status": "PROPOSED_FOR_CODEX_NOT_LEAN_VERIFIED",
+  "target_foundation": "CIE_FV02.Foundations",
+  "witness_verifier": "research/cie_neon_09/verify_neon09.py",
+  "neon08_errata_documented": [
+    "NEON08-ERR-1",
+    "NEON08-ERR-2",
+    "NEON08-ERR-3",
+    "NEON08-ERR-4",
+    "NEON08-ERR-5",
+    "NEON08-ERR-6"
+  ],
+  "theorems": [
+    {
+      "id": "NEON09-01",
+      "priority": 1,
+      "title": "Typed Stateful Strategy Algebra & Exact Operational Cost Semantics",
+      "proposed_lean_name": "neon09_01_scCost_lt_unconditional",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-02",
+      "priority": 2,
+      "title": "Bernstein Frame-Disjointness Soundness for Reorder, Factor, Dedup, Cache, Spec, Cond",
+      "proposed_lean_name": "neon09_02_bernstein_reorder_sound",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["Lean.Core"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-03",
+      "priority": 3,
+      "title": "Rewrite Composition Interference & Exact k=2 vs k=3 Filter Correlation Threshold",
+      "proposed_lean_name": "neon09_03_two_filter_correlation_invariance",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-04",
+      "priority": 4,
+      "title": "Search-Inclusive Ceiling Escape & Exact Smith-Rule Adjacent Swap Identity",
+      "proposed_lean_name": "neon09_04_search_inclusive_escape_iff",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-05",
+      "priority": 5,
+      "title": "Minimal Operational Telemetry & Exact Caching Break-Even Threshold",
+      "proposed_lean_name": "neon09_05_cache_breakeven_iff",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-06",
+      "priority": 6,
+      "title": "Black-Box Uniform Search Lower Bound vs Telemetry-Guided Polynomial Collapse",
+      "proposed_lean_name": "neon09_06_blackbox_needle_lower_bound",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-07",
+      "priority": 7,
+      "title": "Structural Soundness Transfer vs Operational Shift Margin Generalization Bound",
+      "proposed_lean_name": "neon09_07_operational_shift_margin",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-08",
+      "priority": 8,
+      "title": "Historical Constraint Reuse Profitability & Stale-Memory Turnaround Law",
+      "proposed_lean_name": "neon09_08_reuse_profitability_iff",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-09",
+      "priority": 9,
+      "title": "Grammar-Invariant Expressive Lower Bound & Macro-Operator Search-Depth Collapse",
+      "proposed_lean_name": "neon09_09_grammar_closure_lower_bound",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["Lean.Core", "CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-10",
+      "priority": 10,
+      "title": "Transactional Developmental-State Isolation & Optimizer-History Pollution Theorem",
+      "proposed_lean_name": "neon09_10_optimizer_history_pollution",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-11",
+      "priority": 11,
+      "title": "Meta-Constructor Recursive Improvement N&S Net-Value Law",
+      "proposed_lean_name": "neon09_11_meta_constructor_dominance",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    },
+    {
+      "id": "NEON09-12",
+      "priority": 11,
+      "title": "Operator-Admission Critical Frequency Threshold & Grammar-Bloat Collapse",
+      "proposed_lean_name": "neon09_12_operator_admission_threshold_iff",
+      "lean_status": "PROPOSED_NOT_VERIFIED",
+      "required_libraries": ["CIE_FV02.Foundations"],
+      "witness_verified_in_python": true
+    }
+  ]
+}
