@@ -1,0 +1,5 @@
+# CIE-T05 replay continuation, step 500
+
+The accepted correct-source, head-2 sprint produced 2/72 exact replies, matching the ordinary step-475 parent on the count. It improved the head's source argmax rate relative to the shifted arm and increased grounded top-1 correct bytes to 20/144, while entity NLL rose to 4.211. Original exact replies fell to 8/156. These trade-offs disqualify the result as preserved general conversational skill.
+
+I strengthened the head-2 routing loss with matching data and update counts. With route-only learning, the targeted arm produced two exact replies, including the first complete two-byte value, while the shifted-source arm produced zero. Adding the byte-aligned teacher-forced reader loss yielded four exact replies and 25/144 correct grounded bytes. The trial generated `kb.` and `ky.` on a held-out ticket construction with held-out two-byte values. The four exact responses contained zero fully correct swaps. I selected the stronger joint arm for 501–525, retaining the shifted and route-only states for comparison. The native outputs came from ordinary greedy inference without a forced route.
