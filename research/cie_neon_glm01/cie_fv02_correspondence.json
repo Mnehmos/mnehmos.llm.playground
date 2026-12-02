@@ -1,0 +1,40 @@
+{
+  "sec2_audit_corrections": {
+    "T2_1_weight_decay_sign_and_min_passed": true,
+    "T2_2_strict_uniqueness_200_rational_passed": true,
+    "T2_3_small_displacement_flip_passed": true,
+    "T2_4_asymmetric_slot_step1_degradation_passed": true,
+    "step1_incumbent_loss": 0.009216
+  },
+  "sec3_multi_constraint": {
+    "T3_2constraint_kkt_residual": 0.0,
+    "T3_farkas_conflict_detected": true,
+    "T3_ball_infeasibility_detected": true,
+    "T3_conic_abstention_dot": 0.24,
+    "passed": true
+  },
+  "sec4_nonlinear_preservation": {
+    "T4_pl_certified_eps_sq_max": 0.00355556,
+    "T4_positive_curvature_impossibility_passed": true,
+    "T4_simultaneous_new_drop": 0.38,
+    "T4_simultaneous_old_drift": 0.02,
+    "passed": true
+  },
+  "sec5_renewable_freedom": {
+    "T5_I1_routing_max_drift": 0.0,
+    "T5_I2_relu_nullspace_old_drift": 0.0,
+    "T5_I2_relu_new_response": 3.0,
+    "T5_I3_channel_nullspace_old_drift": 0.0,
+    "T5_non_isolated_step1_drift": 1.784846,
+    "passed": true
+  },
+  "sec6_recurrent_semantics": {
+    "T6_derived_L_h_eff": 1.35959,
+    "T6_final_certified_e_bound": 0.088104,
+    "T6_all_step_bounds_verified": true,
+    "T6_autoreg_tokens_identical": true,
+    "T6_single_token_flip_divergence": 10.0,
+    "passed": true
+  },
+  "note": "Executable mathematical correspondence & counterexample tests ONLY; no empirical CCCRNet training executed."
+}

@@ -1,0 +1,123 @@
+{
+  "registry_id": "CIE-FV02",
+  "lineage": "CIE-NEON-GLM01",
+  "toolchain": {
+    "lean": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+    "lake": "Lake version 5.0.0-src+f054605 (Lean version 4.32.1)"
+  },
+  "preserved_historical_artifacts": [
+    {
+      "path": "research/cie_neon_glm01/lean/CIE_NEON_GLM01.lean",
+      "sha256": "CED2D6AB645D02707DE61AF087B23B969D1E6F75CF4C854F56729705CF06DA9F",
+      "exit_code": 0,
+      "warnings": 0,
+      "theorem_declarations": 149,
+      "principal_audited_results": 38,
+      "non_vacuity_instances": 1,
+      "status": "PRESERVED_UNCHANGED_KERNEL_VERIFIED"
+    },
+    {
+      "path": "research/cie_neon_glm01/lean/CIE_NEON_GLM01_FiniteStep.lean",
+      "sha256": "9437EC871533DC88058541F9C21E8D125840D0897139468F1511EAACA90E44FE",
+      "exit_code": 0,
+      "warnings": 0,
+      "theorem_declarations": 88,
+      "principal_audited_results": 17,
+      "non_vacuity_instances": 1,
+      "status": "PRESERVED_UNCHANGED_KERNEL_VERIFIED_WITH_AUDIT_NOTES"
+    }
+  ],
+  "scope_discrepancy_audit": [
+    {
+      "id": "AUDIT-2.1",
+      "original_symbol": "CIE_NEON_GLM01_FiniteStep.std_weight_decay_harms_incumbent",
+      "finding": "Formal statement proved g_old * (-α θ₀) < 0 when g_old * θ₀ > 0, which is first-order LOSS DECREASE (helps incumbent), not harm.",
+      "resolution_symbols": [
+        "CIE_FV02.AuditCorrections.ce21_weight_decay_helps_when_grad_aligned_with_param",
+        "CIE_FV02.AuditCorrections.weight_decay_first_order_harm_iff",
+        "CIE_FV02.AuditCorrections.weight_decay_second_order_harm_at_minimum"
+      ],
+      "status": "CORRECTED_IN_CIE_FV02"
+    },
+    {
+      "id": "AUDIT-2.2",
+      "original_symbol": "CIE_NEON_GLM01_FiniteStep.total_update_safe_proj_optimal",
+      "finding": "Proved weak optimality (≤) without strict inequality (<) or uniqueness (v = Δ).",
+      "resolution_symbols": [
+        "CIE_FV02.AuditCorrections.total_update_safe_proj_strict_unique",
+        "CIE_FV02.MultiConstraint.multi_constraint_projection_unique"
+      ],
+      "status": "CORRECTED_IN_CIE_FV02"
+    },
+    {
+      "id": "AUDIT-2.3",
+      "original_symbol": "CIE_NEON_GLM01_FiniteStep.anchor_centered_decay_lyapunov_trap",
+      "finding": "Bounded parameter displacement ||Δθ|| ≤ δ_max/α does NOT by itself imply discrete behavioral preservation.",
+      "resolution_symbols": [
+        "CIE_FV02.AuditCorrections.ce23_bounded_displacement_not_behavioral_preservation"
+      ],
+      "status": "SCOPED_WITH_COUNTEREXAMPLE"
+    },
+    {
+      "id": "AUDIT-2.4",
+      "original_symbol": "CIE_NEON_GLM01_FiniteStep.reclaimed_slot_simultaneous_safety_and_plasticity",
+      "finding": "Step-0 safety (u₀ = 0) does NOT imply step-1 preservation after nonzero new-task update u₁ ≠ 0.",
+      "resolution_symbols": [
+        "CIE_FV02.AuditCorrections.ce24_asymmetric_slot_fails_at_step_one",
+        "CIE_FV02.RenewableFreedom.reclaimed_pathway_zero_interference_iff",
+        "CIE_FV02.RenewableFreedom.level1_level2_not_implies_level3"
+      ],
+      "status": "CORRECTED_WITH_IFF_THEOREM"
+    },
+    {
+      "id": "AUDIT-2.5",
+      "original_symbol": "CIE_NEON_GLM01_FiniteStep.recurrent_error_accumulation_bound",
+      "finding": "Assumed abstract recurrence hypothesis rather than deriving discrepancy from an explicit neural cell or handling free-running token flips.",
+      "resolution_symbols": [
+        "CIE_FV02.RecurrentSemantics.routed_cell_step_discrepancy_verified",
+        "CIE_FV02.RecurrentSemantics.autoregressive_prefix_preservation",
+        "CIE_FV02.RecurrentSemantics.ce64_single_token_flip_invalidates_state_bound"
+      ],
+      "status": "UPGRADED_TO_EXPLICIT_NEURAL_SEMANTICS"
+    }
+  ],
+  "cie_fv02_theorems": [
+    {"id": "FV02-0.1", "module": "CIE_FV02.Foundations", "symbol": "instOrderedFieldRat", "axioms": ["propext", "Classical.choice", "Quot.sound"], "correspondence_test": "all"},
+    {"id": "FV02-0.2", "module": "CIE_FV02.Foundations", "symbol": "dot_sq_le_normSq_mul_normSq", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-0.3", "module": "CIE_FV02.Foundations", "symbol": "parallelogram_identity", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T2.2"},
+    {"id": "FV02-2.1a", "module": "CIE_FV02.AuditCorrections", "symbol": "ce21_weight_decay_helps_when_grad_aligned_with_param", "axioms": ["propext"], "correspondence_test": "T2.1"},
+    {"id": "FV02-2.1b", "module": "CIE_FV02.AuditCorrections", "symbol": "weight_decay_first_order_harm_iff", "axioms": ["propext"], "correspondence_test": "T2.1"},
+    {"id": "FV02-2.1c", "module": "CIE_FV02.AuditCorrections", "symbol": "weight_decay_second_order_harm_at_minimum", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T2.1"},
+    {"id": "FV02-2.2", "module": "CIE_FV02.AuditCorrections", "symbol": "total_update_safe_proj_strict_unique", "axioms": ["propext", "Classical.choice", "Quot.sound"], "correspondence_test": "T2.2"},
+    {"id": "FV02-2.3", "module": "CIE_FV02.AuditCorrections", "symbol": "ce23_bounded_displacement_not_behavioral_preservation", "axioms": ["propext"], "correspondence_test": "T2.3"},
+    {"id": "FV02-2.4", "module": "CIE_FV02.AuditCorrections", "symbol": "ce24_asymmetric_slot_fails_at_step_one", "axioms": ["propext"], "correspondence_test": "T2.4"},
+    {"id": "FV02-3.1", "module": "CIE_FV02.MultiConstraint", "symbol": "feasibleC_midpoint", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.2", "module": "CIE_FV02.MultiConstraint", "symbol": "multi_constraint_projection_unique", "axioms": ["propext", "Classical.choice", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.3", "module": "CIE_FV02.MultiConstraint", "symbol": "multi_constraint_kkt_sufficient", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.4a", "module": "CIE_FV02.MultiConstraint", "symbol": "farkas_conic_infeasibility", "axioms": ["propext"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.4b", "module": "CIE_FV02.MultiConstraint", "symbol": "ball_coupled_infeasibility", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.5a", "module": "CIE_FV02.MultiConstraint", "symbol": "ce35a_conflicting_constraints_empty", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.5b", "module": "CIE_FV02.MultiConstraint", "symbol": "ce35b_ball_infeasible_empty", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.6", "module": "CIE_FV02.MultiConstraint", "symbol": "two_constraint_active_closed_form", "axioms": ["propext"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.7", "module": "CIE_FV02.MultiConstraint", "symbol": "new_task_descent_blocked_by_incumbent_cone", "axioms": ["propext"], "correspondence_test": "T3.1"},
+    {"id": "FV02-3.8", "module": "CIE_FV02.MultiConstraint", "symbol": "complete_adamw_displacement_multi_safe", "axioms": [], "correspondence_test": "T3.1"},
+    {"id": "FV02-4.1", "module": "CIE_FV02.NonlinearPreservation", "symbol": "deadband_boundary_feasible_iff", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T4.1"},
+    {"id": "FV02-4.2", "module": "CIE_FV02.NonlinearPreservation", "symbol": "pl_basin_deadband_feasibility", "axioms": [], "correspondence_test": "T4.1"},
+    {"id": "FV02-4.3", "module": "CIE_FV02.NonlinearPreservation", "symbol": "ce43_positive_curvature_impossibility", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T4.1"},
+    {"id": "FV02-4.4", "module": "CIE_FV02.NonlinearPreservation", "symbol": "simultaneous_nonlinear_improvement_and_preservation", "axioms": ["propext"], "correspondence_test": "T4.1"},
+    {"id": "FV02-5.1", "module": "CIE_FV02.RenewableFreedom", "symbol": "reclaimed_pathway_zero_interference_iff", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T5.1"},
+    {"id": "FV02-5.2", "module": "CIE_FV02.RenewableFreedom", "symbol": "reclaimed_pathway_meaningful_plasticity_iff", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T5.1"},
+    {"id": "FV02-5.3", "module": "CIE_FV02.RenewableFreedom", "symbol": "multi_wave_sustained_zero_drift_acquisition", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T5.1"},
+    {"id": "FV02-5.4", "module": "CIE_FV02.RenewableFreedom", "symbol": "level1_level2_not_implies_level3", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T5.1"},
+    {"id": "FV02-6.1a", "module": "CIE_FV02.RecurrentSemantics", "symbol": "matVec_Linf_bound", "axioms": ["propext"], "correspondence_test": "T6.1"},
+    {"id": "FV02-6.1b", "module": "CIE_FV02.RecurrentSemantics", "symbol": "routed_cell_step_discrepancy_verified", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T6.1"},
+    {"id": "FV02-6.3", "module": "CIE_FV02.RecurrentSemantics", "symbol": "autoregressive_prefix_preservation", "axioms": ["propext"], "correspondence_test": "T6.1"},
+    {"id": "FV02-6.4", "module": "CIE_FV02.RecurrentSemantics", "symbol": "ce64_single_token_flip_invalidates_state_bound", "axioms": ["propext", "Quot.sound"], "correspondence_test": "T6.1"}
+  ],
+  "unresolved_obligations": [
+    "Existence of Euclidean projection onto arbitrary m-constraint C over a complete field (ℝ) requires completeness / compactness (not available over ℚ alone; CIE_FV02 proves uniqueness, KKT sufficiency, Farkas infeasibility, and exact constructive existence for m ∈ {1, 2}).",
+    "Extending RoutedRNNCell verified semantics to include LayerNorm/RMSNorm nonlinear normalization Jacobian and dynamic context-routing drift Δα(z_t) = α(z_1) - α(z_0) as an explicit coupled recurrence.",
+    "Stochastic minibatch variance bounds linking finite anchor-panel gradients ĝ_old to full-domain incumbent gradients g_old with high-probability confidence tubes.",
+    "Empirical neural integration and sealed qualification of PreservingAdamW / 2-constraint active projection on GLM 5.4's persistent CCCRNet (prospective; NOT executed here)."
+  ]
+}

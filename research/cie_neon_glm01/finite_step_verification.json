@@ -1,0 +1,90 @@
+{
+  "exact_rational_suite": {
+    "total_exact_rational_tests": 3000,
+    "per_theorem_counts": {
+      "P1": 600,
+      "P2": 600,
+      "P3": 600,
+      "P4": 600,
+      "P5": 600
+    },
+    "all_exact_rational_passed": true
+  },
+  "synthetic_finite_step_adamw_witness": {
+    "sharp_routing_eps_0.01": {
+      "std_adamw": {
+        "final_L_old_drift": 16.367933,
+        "max_L_old_drift": 21.573769,
+        "L_new_init": 5.785,
+        "L_new_final": 0.007703,
+        "free_subspace_L_new_final": 0.007703
+      },
+      "euc_pcgrad_adamw": {
+        "final_L_old_drift": 9.518643,
+        "max_L_old_drift": 9.518643,
+        "L_new_init": 5.785,
+        "L_new_final": 0.088255,
+        "free_subspace_L_new_final": 0.007958
+      },
+      "metric_pcgrad_only_adamw": {
+        "final_L_old_drift": 9.986026,
+        "max_L_old_drift": 9.986026,
+        "L_new_init": 5.785,
+        "L_new_final": 0.075563,
+        "free_subspace_L_new_final": 0.007937
+      },
+      "preserving_adamw_no_tr": {
+        "final_L_old_drift": 0.009806,
+        "max_L_old_drift": 0.026276,
+        "L_new_init": 5.785,
+        "L_new_final": 2.103338,
+        "free_subspace_L_new_final": 1.3e-05
+      },
+      "preserving_adamw_full": {
+        "final_L_old_drift": 0.00254,
+        "max_L_old_drift": 0.00254,
+        "L_new_init": 5.785,
+        "L_new_final": 2.180076,
+        "free_subspace_L_new_final": 0.000157
+      }
+    },
+    "leaky_routing_eps_0.08_plasticity_squeeze": {
+      "std_adamw": {
+        "final_L_old_drift": 17.443988,
+        "max_L_old_drift": 22.747314,
+        "L_new_init": 5.785,
+        "L_new_final": 0.007703,
+        "free_subspace_L_new_final": 0.007703
+      },
+      "euc_pcgrad_adamw": {
+        "final_L_old_drift": 6.618145,
+        "max_L_old_drift": 6.618145,
+        "L_new_init": 5.785,
+        "L_new_final": 0.246506,
+        "free_subspace_L_new_final": 0.011905
+      },
+      "metric_pcgrad_only_adamw": {
+        "final_L_old_drift": 9.608559,
+        "max_L_old_drift": 9.608559,
+        "L_new_init": 5.785,
+        "L_new_final": 0.10918,
+        "free_subspace_L_new_final": 0.010315
+      },
+      "preserving_adamw_no_tr": {
+        "final_L_old_drift": 0.017676,
+        "max_L_old_drift": 0.058478,
+        "L_new_init": 5.785,
+        "L_new_final": 2.819071,
+        "free_subspace_L_new_final": 0.545296
+      },
+      "preserving_adamw_full": {
+        "final_L_old_drift": 0.009111,
+        "max_L_old_drift": 0.009111,
+        "L_new_init": 5.785,
+        "L_new_final": 2.860813,
+        "free_subspace_L_new_final": 0.643436
+      }
+    }
+  },
+  "note": "Exact rational & minimal synthetic dynamical verification ONLY; no empirical CCCRNet training executed."
+}

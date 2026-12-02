@@ -1,0 +1,62 @@
+{
+  "problem_1_accessibility": {
+    "layernorm_contraction_actual": 0.036136628893212536,
+    "layernorm_contraction_theory": 0.036136628893212515,
+    "layernorm_abs_error": 2.0816681711721685e-17,
+    "o2_nullspace_native_logit_max": 0.0,
+    "passed": true
+  },
+  "problem_2_specialization": {
+    "ce21_frob_inner": 0.0,
+    "ce21_col_overlap_fro": 1.4142135623730951,
+    "ce22_euc_dot": 0.0,
+    "ce22_euc_pcgrad_val_delta": 9.0,
+    "thm22_metric_pcgrad_val_delta": -6.661338147750939e-16,
+    "thm22_metric_pcgrad_pref_delta": -3.636363636363636,
+    "passed": true
+  },
+  "problem_3_geometry": {
+    "recovered_P_subspace_err": 1.637128909636471e-15,
+    "recovered_V_subspace_err": 2.5179453738362344e-15,
+    "n_recovered_P": 4,
+    "n_recovered_S": 2,
+    "n_recovered_V": 4,
+    "layernorm_Od_equiv_err": 1.4249924926878446,
+    "rmsnorm_Od_equiv_err": 3.795517880871664e-16,
+    "passed": true
+  },
+  "problem_4_5_composition_amplification": {
+    "semigroup_checks_exact": true,
+    "error_bound_actual": 3.067093384231839,
+    "error_bound_formula": 3.0670933842315944,
+    "error_bound_tightness_diff": 2.446931546273845e-13,
+    "example_beta_min_K4_M16": 22.686868660834413,
+    "passed": true
+  },
+  "problem_6_prediction": {
+    "blocked_nullspace_proj": 3.063692572201988e-15,
+    "free_inv_first_order_drift": 6.123352725818512e-17,
+    "free_gain_err": 2.7755575615628914e-17,
+    "rho_true": 0.25,
+    "rho_hat_ustat": 0.25002575854423964,
+    "passed": true
+  },
+  "problem_7_8_freedom_recursion": {
+    "antipodal_fold_max_err": 9.947598300641403e-14,
+    "tanh_svd_global_bound": 0.004242640687119285,
+    "tanh_svd_max_adv_pert": 0.0031625592367060295,
+    "doubly_zero_grad_norm": 0.0,
+    "asym_output_pert": 0.0,
+    "asym_grad_u_norm": 8.492394353902473,
+    "recursion_L_max_example": 15,
+    "passed": true
+  },
+  "minimal_construction_accounting": {
+    "bilinear_comp_cell_params": 5268,
+    "cccr_vector_res_gate_params": 16080,
+    "equiv_scalar_mode_gate_params": 804,
+    "param_savings_equivariant_gate": 15276,
+    "cccr_mode_rank_sum": 72,
+    "cccr_residual_highway_free_dims": 8
+  }
+}
