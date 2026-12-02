@@ -1,0 +1,126 @@
+{
+ "rows": [
+  {
+   "absent_by_optimal_cost": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 8,
+    "5": 24,
+    "6": 21,
+    "7": 25,
+    "8": 17,
+    "9": 17,
+    "10": 7,
+    "11": 4,
+    "12": 1,
+    "13": 1,
+    "14": 1
+   },
+   "capacity": 128,
+   "exact_cost": 127,
+   "excess": [
+    1
+   ],
+   "full_events": 5558,
+   "inexact_cost": 1,
+   "inexact_diagnosis": [
+    {
+     "function": 127,
+     "missing_intermediate_optima": [
+      4,
+      4,
+      4
+     ],
+     "missing_intermediates": [
+      136,
+      160,
+      192
+     ],
+     "optimal_witness_pairs": 6,
+     "optimum": 6,
+     "stored_cost": 7,
+     "witness_pairs_fully_stored": 0
+    }
+   ],
+   "invariant_violations": 0,
+   "n": 3,
+   "optimal_cost_histogram_of_stored": [
+    5,
+    6,
+    12,
+    23,
+    23,
+    30,
+    17,
+    10,
+    2
+   ],
+   "rounds": 2,
+   "seconds": 181.6,
+   "stored": 128,
+   "stored_cost_histogram": [
+    5,
+    6,
+    12,
+    23,
+    23,
+    30,
+    16,
+    11,
+    2
+   ],
+   "ticks": 32047
+  },
+  {
+   "absent_by_optimal_cost": {
+    "0": 0,
+    "1": 0,
+    "2": 1,
+    "3": 7,
+    "4": 18,
+    "5": 44,
+    "6": 37,
+    "7": 35,
+    "8": 19,
+    "9": 17,
+    "10": 7,
+    "11": 4,
+    "12": 1,
+    "13": 1,
+    "14": 1
+   },
+   "capacity": 64,
+   "exact_cost": 64,
+   "excess": [],
+   "full_events": 2230,
+   "inexact_cost": 0,
+   "inexact_diagnosis": [],
+   "invariant_violations": 0,
+   "n": 3,
+   "optimal_cost_histogram_of_stored": [
+    5,
+    6,
+    11,
+    18,
+    13,
+    10,
+    1
+   ],
+   "rounds": 2,
+   "seconds": 40.1,
+   "stored": 64,
+   "stored_cost_histogram": [
+    5,
+    6,
+    11,
+    18,
+    13,
+    10,
+    1
+   ],
+   "ticks": 7983
+  }
+ ]
+}

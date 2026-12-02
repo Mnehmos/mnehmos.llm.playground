@@ -1,0 +1,35 @@
+{
+ "channel_bits": {
+  "H_clock_bits_per_tick": 1,
+  "H_env_bits_per_packet": {
+   "load": 68,
+   "txn_n2": 28
+  },
+  "H_init": "n+2 leaf lane vectors + config (once)",
+  "H_obs": "read-only copy; bits counted above"
+ },
+ "checkpoint_restore": {
+  "continued_trace_identical": true,
+  "final_hash_equal": true,
+  "snapshot_tick": 200
+ },
+ "environment_is_causal": {
+  "first_divergence": 0,
+  "traces_differ": true
+ },
+ "host_decision_positive_control": {
+  "note": "a host-supplied choice channel is detected by trace divergence; EDI05.tick has no such parameter",
+  "traces_differ": true
+ },
+ "load_rejection_when_full": [
+  0,
+  0,
+  1
+ ],
+ "observation_noninterference": {
+  "host_bits_observed": 590712,
+  "identical_traces": true,
+  "ticks": 489
+ },
+ "tick_signature": "EDI05.tick(self, env=None)  # only argument is the environmental packet"
+}

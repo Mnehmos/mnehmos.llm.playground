@@ -5,13 +5,16 @@ external dependencies). The original evidence is in `research/cie_edi/handoff/`,
 byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never writes there.
 
 **Qualification status (checked):**
-- The `lake build` run succeeds: 23 jobs, about 35 s (`lean/logs/build.txt`).
+- The `lake build` run succeeds: 25 jobs, about 43 s from clean (`lean/logs/build.txt`).
 - There are 0 `sorry`, 0 `admit`, 0 `axiom` declarations, and no `native_decide`,
   `implemented_by` or `extern`.
-- `#print axioms` was run over all 219 theorems (`lean/logs/axioms.txt`). Each depends on a
+- `#print axioms` was run over all 233 theorems (219 for EDI-M01 plus 14 for EDI05) (`lean/logs/axioms.txt`). Each depends on a
   subset of `{propext, Classical.choice, Quot.sound}`, the standard Lean axioms. None
   depends on `sorryAx` or `Lean.ofReduceBool`.
 - Direct dependencies of all theorems are listed in `lean/logs/deps.txt`.
+- The EDI05 state certificates build separately: `lake build EDI05Cert` succeeded (18 jobs,
+  10 min 21 s, `lean/logs/edi05cert_build.txt`). Their axioms (`lean/logs/axioms05.txt`) are
+  also standard only.
 
 ## Status legend
 
@@ -195,6 +198,25 @@ byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never wr
 | F | `edi03_noninterference` | EDI03 `(memory, pc)` tick is closed for the host interface {initialize, clock, observe `halt`}. |
 | P | `realizable_not_efficient` | Some 1-bit next-state function of 16 bits is realizable (O1) but by no formula with `≤ 7000` NAND cells (O10). Realizability ≠ efficiency. |
 | — | (scope) | EDI01 is **not** closed (host enumerates, stores, decides retention). EDI02 is closed for decisions given the candidate stream as environment. EDI04 is closed for edit decisions on host-supplied modules. See `CORRESPONDENCE.md`. |
+
+## EDI05 consolidation — `E05_LiveEdit.lean`, `E05_Sparse.lean`, `E05_Certificates.lean`
+Implementation: `edi05/` (see `edi05/README.md`, `edi05/LEAN_HANDOFF.md`).
+
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `editL_transaction` (E5.a) | A live-cost transaction either commits a function-equivalent wire with a strictly smaller live cone, minimal among such wires, or rolls back exactly when none exists. |
+| P | `editL_two_step` (E5.b) | After a commit, the next transaction rolls back: at most two transactions per module. |
+| P | `editL_cost_mono` (E5.c) | Live cost never increases along transactions. |
+| R | `address_proxy_counterexample_fixed` (E5.d) | On the EDI04 counterexample, `editL` keeps output 6 while EDI04's `edit` commits 5. |
+| P | `forward_reference_refused` (E5.e) | Forward and out-of-range references fail `ValidModule`. |
+| C | `editL_vs_edit` (E5.f) | Whenever EDI04's earliest equivalent wire was cheaper, `editL` commits a wire at least as cheap. |
+| C | `sparse_exact_iff` (P5.4) | In a store that is witness-sound and closed relative to itself (κ ≥ 1), a stored cost is optimal iff some optimal tree has all its intermediates stored. |
+| C | `sparse_sound` | Every stored cost of a witness-sound sparse store is attained by a real tree. |
+| C | `sparse_lower`, `sparse_witness` | The lemmas behind P5.4. |
+| K | `edi05_store_checked`, `edi05_store_optimal`, `edi05_store_complete` (C5.a) | The persisted EDI05 n = 3 store holds all 256 functions at their exact minimum NAND-tree cost. |
+| K | `edi05_modules_checked`, `edi05_modules_correct` (C5.b) | Each of the 488 persisted modules is either an invalid module refused at load and untouched, or in exactly the state `editL` prescribes. |
+| E | (gate level) | The gate-level `first`, popcount, live-cone sweep and pair-sweep coverage match `reference.py` on every run. They are not refined in Lean (P5.1–P5.3 are open). |
+| O | P5.1, P5.2, P5.3 | Slot-indexed to address-indexed refinement, prefix/sweep coverage, and gate-level live-cone refinement (`edi05/LEAN_HANDOFF.md` §2). |
 
 ## Explicitly not claimed
 - No universal compression claim: O10 proves that most functions are incompressible.

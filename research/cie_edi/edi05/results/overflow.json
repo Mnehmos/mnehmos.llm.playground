@@ -1,0 +1,191 @@
+{
+ "rows": [
+  {
+   "absent_because_optimum_ge_bound": [
+    6,
+    8,
+    9
+   ],
+   "blocked_candidates_seen": 1,
+   "bound": 4,
+   "cost_bits": 2,
+   "equals_truncated_optimum": true,
+   "expected_truncated": 13,
+   "functions": 13,
+   "invariant_violations": 0,
+   "n": 2,
+   "rounds": 2,
+   "seconds": 1.0,
+   "ticks": 323,
+   "violation_examples": [],
+   "wrap_overflow_control": false,
+   "wrong_costs": 0,
+   "wrong_examples": {}
+  },
+  {
+   "absent_because_optimum_ge_bound": [],
+   "blocked_candidates_seen": 1,
+   "bound": 4,
+   "cost_bits": 2,
+   "equals_truncated_optimum": false,
+   "expected_truncated": 13,
+   "functions": 16,
+   "invariant_violations": 8,
+   "n": 2,
+   "rounds": 2,
+   "seconds": 1.3,
+   "ticks": 474,
+   "violation_examples": [
+    "slot 6: cost 0 < 0+1+1",
+    "slot 8: cost 0 < 0+1+1",
+    "slot 13: cost 0 < 1+2+1"
+   ],
+   "wrap_overflow_control": true,
+   "wrong_costs": 8,
+   "wrong_examples": {
+    "2": [
+     1,
+     3
+    ],
+    "4": [
+     1,
+     3
+    ],
+    "7": [
+     2,
+     3
+    ],
+    "11": [
+     0,
+     2
+    ],
+    "13": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "absent_because_optimum_ge_bound": [],
+   "blocked_candidates_seen": 1,
+   "bound": 8,
+   "cost_bits": 3,
+   "equals_truncated_optimum": true,
+   "expected_truncated": 16,
+   "functions": 16,
+   "invariant_violations": 0,
+   "n": 2,
+   "rounds": 2,
+   "seconds": 1.4,
+   "ticks": 474,
+   "violation_examples": [],
+   "wrap_overflow_control": false,
+   "wrong_costs": 0,
+   "wrong_examples": {}
+  },
+  {
+   "absent_because_optimum_ge_bound": [],
+   "blocked_candidates_seen": 1,
+   "bound": 8,
+   "cost_bits": 3,
+   "equals_truncated_optimum": false,
+   "expected_truncated": 16,
+   "functions": 16,
+   "invariant_violations": 10,
+   "n": 2,
+   "rounds": 3,
+   "seconds": 2.5,
+   "ticks": 730,
+   "violation_examples": [
+    "slot 5: cost 0 < 1+1+1",
+    "slot 12: cost 1 < 1+2+1",
+    "slot 14: cost 0 < 1+1+1"
+   ],
+   "wrap_overflow_control": true,
+   "wrong_costs": 10,
+   "wrong_examples": {
+    "1": [
+     1,
+     2
+    ],
+    "2": [
+     2,
+     3
+    ],
+    "11": [
+     1,
+     2
+    ],
+    "13": [
+     1,
+     2
+    ],
+    "14": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "absent_because_optimum_ge_bound": 50,
+   "blocked_candidates_seen": 1,
+   "bound": 8,
+   "cost_bits": 3,
+   "equals_truncated_optimum": true,
+   "expected_truncated": 206,
+   "functions": 206,
+   "invariant_violations": 0,
+   "n": 3,
+   "rounds": 3,
+   "seconds": 610.8,
+   "ticks": 121456,
+   "violation_examples": [],
+   "wrap_overflow_control": false,
+   "wrong_costs": 0,
+   "wrong_examples": {}
+  },
+  {
+   "absent_because_optimum_ge_bound": [],
+   "blocked_candidates_seen": 1,
+   "bound": 8,
+   "cost_bits": 3,
+   "equals_truncated_optimum": false,
+   "expected_truncated": 206,
+   "functions": 256,
+   "invariant_violations": 246,
+   "n": 3,
+   "rounds": 3,
+   "seconds": 922.3,
+   "ticks": 193221,
+   "violation_examples": [
+    "slot 7: cost 0 < 0+1+1",
+    "slot 8: cost 0 < 1+1+1",
+    "slot 9: cost 0 < 1+1+1"
+   ],
+   "wrap_overflow_control": true,
+   "wrong_costs": 246,
+   "wrong_examples": {
+    "205": [
+     1,
+     2
+    ],
+    "207": [
+     1,
+     2
+    ],
+    "243": [
+     0,
+     2
+    ],
+    "245": [
+     0,
+     2
+    ],
+    "250": [
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

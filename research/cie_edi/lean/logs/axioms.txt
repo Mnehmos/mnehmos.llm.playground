@@ -217,3 +217,17 @@
 'EDI.trialOK_spec' depends on axioms: [propext, Quot.sound]
 'EDI.edi04_trials_correct' depends on axioms: [propext, Quot.sound]
 'EDI.edi04_trial_count' does not depend on any axioms
+'EDI.liveCand_some' does not depend on any axioms
+'EDI.bestLive_some' depends on axioms: [propext, Quot.sound]
+'EDI.bestLive_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.editL_transaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.editL_two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.editL_cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.address_proxy_counterexample_fixed' does not depend on any axioms
+'EDI.forward_reference_refused' does not depend on any axioms
+'EDI.editL_vs_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.allIn_root' does not depend on any axioms
+'EDI.sparse_lower' depends on axioms: [propext, Quot.sound]
+'EDI.sparse_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.sparse_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.sparse_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
