@@ -227,6 +227,9 @@ class Lineage:
     def restore(self, path):
         # Trusted local checkpoint with Python/NumPy RNG state.
         state = torch.load(path, map_location="cpu", weights_only=False)
+        self.restore_state(state)
+
+    def restore_state(self, state):
         torch.set_num_threads(state["torch_threads"])
         torch.use_deterministic_algorithms(state["deterministic"])
         has_second = "bridge.weight" in state["model"]
