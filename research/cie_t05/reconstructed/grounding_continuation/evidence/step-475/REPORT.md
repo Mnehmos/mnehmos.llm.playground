@@ -1,0 +1,5 @@
+# CIE-T05 replay continuation, step 475
+
+Span-heavy supervision produced 2/72 exact replies, still single-byte. Teacher-forced correct bytes increased from 11/144 to 18/144, but entity NLL rose to 3.595. Original native exact replies fell to 12/156. The strongest forced routing effect had moved to first-block head 2. Correct source substitution improved 18/144 to 53/144. The shifted control scored 10/144. Head 3 reached 32/144 under the correct source.
+
+I retargeted the trial training to head 2 and compared native copy plus correct-source routing and teacher-forced readout against shifted indices. The correct arm produced two exact single-byte replies and 20/144 correct bytes. The shifted arm produced zero exact and 12 correct bytes. Correct-source argmax rates for the selected head were 20.8% and 6.9%. Entity NLL did not favor the correct arm, and half-learning-rate controls gave no clear overall benefit. I selected correct-source joint training on the mixed stream for 476–500 to test whether distinct native routing gains hold for a full accepted sprint. No target routing is supplied at inference.
