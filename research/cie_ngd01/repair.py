@@ -64,6 +64,9 @@ class RepairedPhase(PeriodicExperiment):
             super().restore(path)
             return
         state = torch.load(path, map_location="cpu", weights_only=False)
+        self.restore_repair_state(state)
+
+    def restore_repair_state(self, state):
         repair = state["repair"]
         assert repair["arm"] == self.arm
         self.base.restore_state(state["base"])
