@@ -17,6 +17,22 @@ live cost is compared with the tree optimum. A8–A12 remain proposals (EDI06–
 - New architecture change, justified by P5.4 and P6.1: **cost-layered admission** for
   sparse stores.
 
+**Status (EDI06S, `edi06s/`):**
+- A8 is acted on. Observation points are acquired only from counterexamples of failed
+  exact checks (`refine_separates`). Checks are exhaustive over the joint structural
+  support only (`support_sufficient`). Bare signature agreement never authorizes a merge
+  (`sig_insufficient`).
+- A6 is extended with C6S, a kernel certificate over persisted node tables.
+- **New, A13. A count is not a coverage certificate.** "All lanes active" certifies
+  complete observation only under pairwise-distinct points
+  (`count_complete_needs_distinct`).
+  - Refinement maintains distinctness (`cex_fresh`).
+  - Seeded points are a checked H_init precondition.
+  - Found by the independent audit, not by design.
+- **New, A14. Stable identity and optimal extraction are separate registers.** The class
+  id is never renamed. The optimal member is extracted into `c_best`. Tree-optimal and
+  circuit-optimal members differ in measured classes.
+
 ### A1. Use the live cone, not the address, as the edit cost (EDI04)
 *(implemented in EDI05: gate-level live-cone sweep; E5.a–f)*
 - **Evidence:** `address_proxy_counterexample` shows that a commit can lower the address while

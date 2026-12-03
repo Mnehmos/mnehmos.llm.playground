@@ -89,3 +89,22 @@ lake build EDI06Cert && lake env lean EDI/Audit06.lean > logs/axioms06.txt
 `main` reads the persisted EDI05 state (`../edi05/results/edi05_state.npz`, SHA-256
 `79307f21…`). It re-runs the EDI02 and EDI03 regressions through the EDI06 datapaths and
 re-certifies the 488 migrated EDI05 modules (C6.b).
+
+## 7. EDI06S (`edi06s/`, stacked on EDI06)
+```bash
+cd research/cie_edi/edi06s
+python3 -I run.py regress; python3 -I run.py main06; python3 -I run.py controls
+for n in 4 6 8 10; do python3 -I run.py geometry $n; done
+python3 -I run.py persist     # n = 4, 6 S2+retain node tables for C6S
+python3 -I report06s.py       # must print "ALL PASS"
+sha256sum -c SHA256SUMS
+cd ../lean
+python3 -I scripts/gen_edi06s_certificates.py \
+  ../edi06s/results/edi06s_n4_retain.npz ../edi06s/results/workload_n4.json \
+  ../edi06s/results/edi06s_n6_retain.npz ../edi06s/results/workload_n6.json
+git diff --exit-code EDI/E06SCertData.lean EDI/E06SCertChunks.lean
+lake build EDI06SCert && lake env lean EDI/Audit06SCert.lean > logs/axioms06scert.txt
+lake env lean EDI/Audit06S.lean > logs/axioms06s.txt
+```
+`main06` re-runs the full EDI06 `main` experiment (EDI05 migration, construction,
+reorganization) through EDI06S and compares every EDI06 state field bitwise.

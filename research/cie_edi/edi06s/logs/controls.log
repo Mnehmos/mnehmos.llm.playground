@@ -1,0 +1,85 @@
+{
+ "observation_noninterference": {
+  "identical_traces": true,
+  "ticks": 628
+ },
+ "environment_is_causal": {
+  "traces_differ": true,
+  "first_divergence": 0
+ },
+ "checkpoint_restore": {
+  "snapshot_tick": 74,
+  "continued_trace_identical": true,
+  "continued_ticks": 555
+ },
+ "support_cut": {
+  "intact": {
+   "verdict_equal": 0,
+   "truth_equal": 0,
+   "support_used": 3,
+   "cex": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "cut": {
+   "verdict_equal": 1,
+   "truth_equal": 0,
+   "support_used": 2,
+   "cex": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "cut_workload_n6": {
+   "pair_errors": 0,
+   "unsound_pairs": 0,
+   "classes_assigned": 83,
+   "true_classes": 83,
+   "nodes": 421,
+   "member_function_equals_class": 421
+  }
+ },
+ "sig_trust_near_collisions": {
+  "rows": [
+   {
+    "sig_trust": 1,
+    "selective": 0
+   },
+   {
+    "sig_trust": 1,
+    "selective": 0
+   },
+   {
+    "sig_trust": 1,
+    "selective": 0
+   },
+   {
+    "sig_trust": 1,
+    "selective": 0
+   },
+   {
+    "sig_trust": 1,
+    "selective": 0
+   },
+   {
+    "sig_trust": 0,
+    "selective": 0
+   },
+   {
+    "sig_trust": 1,
+    "selective": 0
+   },
+   {
+    "sig_trust": 1,
+    "selective": 0
+   }
+  ],
+  "sig_trust_unsound": 7,
+  "selective_unsound": 0
+ }
+}

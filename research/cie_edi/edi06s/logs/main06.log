@@ -1,0 +1,67 @@
+{
+ "config": {
+  "n": 3,
+  "capacity": 256,
+  "cost_bits": 8,
+  "module_slots": 768,
+  "gates_per_module": 8,
+  "layered": true,
+  "sketch": true
+ },
+ "migration": {
+  "source": "edi05/results/edi05_state.npz",
+  "source_sha256": "79307f21caf9dc61b6594e325a7cbd81b45d854c68251b5037bc0ba567a9bfe1",
+  "modules": 640,
+  "programs_equal_to_sources": true
+ },
+ "actions": {
+  "migrated": {
+   "reorg": 485
+  },
+  "new": {
+   "edit": 323,
+   "reorg": 180
+  }
+ },
+ "seconds": 491.6
+}
+{
+ "json_differences": [],
+ "identical_decisions": true,
+ "edi06_fields_bitwise_equal": {
+  "weights": true,
+  "v": true,
+  "key": true,
+  "cost": true,
+  "leaf": true,
+  "pay": true,
+  "ci": true,
+  "cj": true,
+  "changed": true,
+  "closed": true,
+  "inited": true,
+  "full_seen": true,
+  "ovf_seen": true,
+  "prog": true,
+  "out": true,
+  "loaded": true,
+  "done": true,
+  "fault": true,
+  "committed": true,
+  "cur": true,
+  "hit": true,
+  "opt": true,
+  "orig": true,
+  "lvl": true,
+  "top": true,
+  "fresh": true,
+  "mask": true,
+  "reach": true,
+  "dag": true,
+  "prog0": true,
+  "reorged": true,
+  "reorg_commit": true
+ },
+ "all_edi06_fields_equal": true,
+ "seconds": 491.6
+}

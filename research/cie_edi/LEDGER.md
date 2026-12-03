@@ -5,7 +5,7 @@ external dependencies). The original evidence is in `research/cie_edi/handoff/`,
 byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never writes there.
 
 **Qualification status (checked):**
-- The `lake build` run succeeds: 29 jobs (`lean/logs/build.txt`) (`lean/logs/build.txt`).
+- A clean `lake build` succeeds: 30 jobs (`lean/logs/build.txt`).
 - There are 0 `sorry`, 0 `admit`, 0 `axiom` declarations, and no `native_decide`,
   `implemented_by` or `extern`.
 - `#print axioms` was run over all 258 theorems (219 for EDI-M01, 14 for EDI05, 25 for EDI06) (`lean/logs/axioms.txt`). Each depends on a
@@ -16,6 +16,10 @@ byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never wr
   10 min 21 s, `lean/logs/edi05cert_build.txt`). Their axioms (`lean/logs/axioms05.txt`) are
   also standard only. `lake build EDI06Cert` succeeded (22 jobs, 2 min 34 s,
   `lean/logs/edi06cert_build.txt`). Its axioms (`lean/logs/axioms06.txt`) are standard only.
+- EDI06S: the 26 theorems of `E06S_Struct.lean` are in the default build
+  (`lean/logs/axioms06s.txt`). `lake build EDI06SCert` succeeded (19 jobs, 197 s, peak
+  10.4 GB, `lean/logs/edi06scert_build.txt`). Its axioms (`lean/logs/axioms06scert.txt`)
+  are `propext` and `Quot.sound` only.
 
 ## Status legend
 
@@ -239,6 +243,26 @@ Implementation: `edi06/` (see `edi06/README.md`, `edi06/LEAN_HANDOFF.md`).
 | K | `edi06_modules_checked`, `edi06_modules_correct` (C6.b) | All 668 persisted modules either preserve the original 4-lane table with no larger live cost, or are faulted and untouched. |
 | E | (gate level) | The sorted level sweep, `dag` registers and reorganization compiler match `reference06.py` on every run. They are not refined in Lean. |
 | O | P6.2, P6.3, P6.4 | Sweep coverage, DAG-register refinement, and the minimal sketch (hitting set). |
+
+## EDI06S structural / proof / observational geometry — `E06S_Struct.lean`, `E06S_Certificates.lean`
+Implementation: `edi06s/` (see `edi06s/README.md`, `edi06s/LEAN_HANDOFF.md`).
+
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `rule_comm`, `rule_zero`, `rule_one_one`, `rule_one`, `rule_dneg`, `rule_comp`, `strash_congr` | The built-in rewrite rules are universal identities, and structural hashing on class ids is congruence. |
+| P | `VarsIn.mono`, `eval_supp`, `support_sufficient` | Equivalence is decided by the assignments of the joint structural support (support-reduced exhaustive check). |
+| R | `support_cut_unsound` | Dropping a support variable makes unequal functions look equal. |
+| P | `sig_refutes`, `complete_sufficient` | One differing lane refutes. Complete coverage makes signature agreement exactly equivalence. |
+| R | `sig_insufficient` | Agreement on any set of points that misses an assignment never certifies equivalence. |
+| P | `fr_exact`, `sigDistinct_reduced`, `unique_candidate`, `addNew_preserves`, `addMember_preserves` | The functional-reduction invariant makes class ids exact. It is preserved by refuted-new classes and by equivalent members. |
+| P | `refine_separates`, `refine_keeps`, `cex_fresh` | Counterexample refinement separates the pair, keeps earlier separations, and never duplicates an active point. |
+| R | `count_complete_needs_distinct` | A full register with a duplicated point is not complete observation. Found by the EDI06S S2_p32 n = 4 audit failure, and now an enforced H_init precondition. |
+| C | `nodeOK_sound`, `circOK_sound`, `all_of_chunks`, `allDistinct_sound` | Unpacking and reassembly of the per-node, per-circuit chunked checks. |
+| K | `edi06s_n4_semantics`, `_classes`, `_reduced`, `_circuits` (C6S) | The persisted n = 4 S2+retain node table (355 nodes): claimed tables are the NAND semantics of the stored child pointers; the table is class-consistent and functionally reduced; all 208 circuits compute their class's function (truth-table semantics). |
+| K | `edi06s_n6_semantics`, `_classes`, `_reduced`, `_circuits` (C6S) | The same at n = 6 (572 nodes). |
+| K | `edi06s_n4_corrupt_rejected`, `edi06s_n6_corrupt_rejected` | Negative control: a node with a redirected class pointer fails the check. |
+| E | (gate level) | Ingestion, support registers, cone-local checks and extraction match `reference06s.py` on every run (n = 4–10). |
+| O | P6S.1–P6S.5 | Pigeonhole coverage, datapath refinement, cone-local check, extraction, and the `opN` table ↔ `Expr` bridge. |
 
 ## Explicitly not claimed
 - No universal compression claim: O10 proves that most functions are incompressible.
