@@ -157,3 +157,79 @@ recovers.
 ### Amendment 4: supervision correction (before S05 ran)
 - Under centre-identity dropout, the value of a withheld token is not inferable, so its
   value loss is masked. S03 and S04 ran without this mask; both were rejected.
+
+### Amendment 5: work order after the review of 281cf0e (before any S07+ sprint ran)
+
+**Correction of the proposed next intervention.** The previous report proposed making intent
+depend on whether a name is in K. That is withdrawn. Membership determines whether an
+operation is *applicable*, not what is *intended*. The decomposition is
+
+  I_θ(x) intent · B_θ(x, K) referent · V(I, B, K) applicability · E(I, B, K) execution
+
+V is programmed and already lives in `system.turn` (forgetting or revising an unknown name is
+refused there). Intent and syntactic role must not change when only K changes.
+
+**Measurement taken before this amendment was written** (`results/b050_extended.json`, new
+instruments, dev only). It motivates the redefinition of S07 and is recorded here so the
+prediction below is not post hoc:
+- Intent is already invariant to flipping the K bit of every name (1.00 on A–D, 0.99 on E–F).
+- **Roles are not.** Role invariance under the flip is 0.54 on C and 0.53 on D (≥ 0.998 on A,
+  B). In C, 357 REF tokens become ARG when their bit is set to "unknown".
+- Ablating the K-bit input drops C from 121 to 12 and D from 126 to 9.
+- So the C/D gain of s02–s06 rests largely on a **membership shortcut in role assignment**:
+  in novel constructions, "this name is already known" is doing the work that "a name fills
+  this operand slot" should do. This is the failure mode the review anticipated, located in
+  B/R rather than in I.
+- Cross-construction probe (fitted on panel A, tested elsewhere) on h: C 0.934, D 0.934 against
+  native role accuracy 0.987. The native head beats a construction-independent linear readout,
+  so "present but not accessed" is not supported for C/D at b050.
+
+**Candidate investigations** (each chosen after inspecting the previous result; not a schedule):
+- S07 counterfactual membership curriculum: per sentence with p = 0.5 the K bits of name tokens
+  are flipped while labels are kept. Prediction: role-membership invariance on C/D rises towards
+  A/B levels; C/D episode scores **fall**, because the shortcut is removed and nothing replaces
+  it.
+- S08 type-conditioned relational binding: a function-preserving *operand* head shared by REF and
+  ARG (the relation "fills the operand slot of a computation"); the filler's type decides between
+  them through the existing compatibility table. Run with S07's curriculum. Prediction:
+  invariance as in S07, and C/D recovered without the shortcut.
+- S09 paraphrase geometry (measurement), S10 direct weight edit vs gradient at matched cost,
+  S11 abstention from learned confidence, S12 consolidation.
+
+**Instruments at every boundary** (in addition to the registered ones): cross-construction and
+leave-one-construction-out probes; counterfactual substitution of identifiers, values, verbs
+(adds↔subtracts, locality of change) and K membership; causal ablation of every inserted
+component; gradient interference between the sprint objective and plain incumbent training;
+optimizer moment norms; preservation of incumbent token decisions; diagnostic CPU cost.
+
+**Matched conventional control.** Every sprint is paired with `<sid>_conv`: same parent, same
+stream, same number of updates and learning rate, no intervention. A sprint is credited only
+with what it achieves beyond its control.
+
+**Probes.** Random-fold probes (`probe_h`, `probe_e`) are kept for continuity and labelled
+within-construction. Claims about construction-independent accessibility use only the
+cross-construction and LOCO probes.
+
+**Interactions.** The K/T/D effect at boundary 0 is completed to a full 2³ factorial (arms
+f000, f100, f010, f011 added to s02, s02a, s02b, s02c; same seed, learning rate and updates).
+s01 used a different learning rate and trained the head only, so it is not a factorial arm.
+
+**Preservation obligations**, distinguished:
+1. *Insertion*: asserted per sprint by exact equality of all outputs on every dev sentence
+   before and after the insertion. This is empirical over the measured inputs; the algebraic
+   argument (zero rows and heads add exactly 0) is the candidate LeanNCD statement.
+2. *Optimization*: measured, not guaranteed: fraction of incumbent token decisions (A, Q0 dev)
+   unchanged after the sprint, and maximum logit drift.
+3. *Transactional*: verified by reloading the parent and checking its digest after every sprint.
+4. *Compositional*: not established by anything in Q1.
+
+**Developmental history.** Rejected candidates keep their digest in `decisions.jsonl`. Each sprint
+now also re-runs its training from the parent and spec and asserts the same digest, so deleting
+a candidate's arrays loses nothing that cannot be reconstructed bitwise.
+
+**Accounting.** `expenditure.py` reports attempted versus accepted updates, training and
+diagnostic CPU, and researcher modifications. Accepted updates are developmental age, not cost.
+
+**Promotion.** Amendment 2 still applies. For a sprint whose purpose is to remove a shortcut,
+a fall in a dev panel is *expected*; such a sprint is rejected under Amendment 2 and kept as
+evidence, and a later sprint must recover the panel without the shortcut.
