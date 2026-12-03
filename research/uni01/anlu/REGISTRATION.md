@@ -182,3 +182,34 @@ pre-identified as the likely amendment, but it is not authorized here.
 
 I personally inspect every boundary of 25 updates and log it in `SUPERVISION.md` before starting
 the next. Every mid-run change is an amendment.
+
+## Amendment 1 — instruments corrected at b0, before any training (2026-12-03)
+
+The b0 measurement of the untrained parent, with the new heads inserted, showed two instrument
+faults.
+
+1. **G2b and G3b were satisfied by surface overlap.** Paraphrase → own concept retrieval was
+   already 0.804 at b0. A paraphrase differs from its definition by one token, so pooled states
+   stay nearest to the original even through a random head. As registered, the measure cannot
+   distinguish meaning from string similarity (METHODOLOGY: the S14 control).
+
+   **Replacement: a paraphrase contrast.**
+   - Each dev paraphrase (a word replaced by a synonym) is paired with a **minimal change**: the
+     same position replaced by a vocabulary word of the same teacher type that does not share a
+     concept with the replaced word. The word is chosen by a seeded generator.
+   - Score: cos(z_def(paraphrase), z_def(original)) > cos(z_def(change), z_def(original)).
+   - Both variants have identical overlap with the original, so the surface baseline is 0.5.
+   - The contrast is **never trained**. L_eq still uses in-batch negatives only.
+   - **G2b:** contrast ≥ 0.60. **G3b:** contrast ≥ 0.80.
+   - The registered retrieval measure is still reported, as `G2b_retrieval`.
+
+2. **AUC with tied scores returned 0.0.** R is initialized at 0, so every score tied. Ranks now
+   use the average for ties, so ties give 0.5. This is a code correction; the criterion is
+   unchanged.
+
+**Baselines from the b0 parent, recorded for interpretation:**
+- G1b 0.556 and G1c 0.284 are the NOUN share, because the zero-initialized type head predicts
+  class 0.
+- G5 0.311 is chance (0.317).
+
+Nothing else changes.
