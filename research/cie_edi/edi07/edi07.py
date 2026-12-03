@@ -37,8 +37,8 @@ Use (at ingestion, after the built-in rules and a structural-hash miss)
 - A successful match proves N ≡ class(RHS) with no observation: no signature
   comparison, no check and no counterexample.
 
-Verdicts are three-way, and every merge records its justification in the proof log
-`plog`:
+Verdicts are three-way, and every node records its justification in `n_just` (and the
+rule slot in `n_rule` for a learned-rule merge):
 - *verified equivalence*: built-in rule, structural hash, learned rule, check, or
   complete observation;
 - *refuted*: a signature lane or a check counterexample;
@@ -68,7 +68,7 @@ class EDI07(EDI06S):
                               'r_key', 'n_just', 'n_rule']
 
     def __init__(self, *args, rule_cap=64, kv=6, ep=12, learn=True, use_rules=True, gen_cut=False, index=True,
-                 **kw):
+                 rule_min_support=0, **kw):
         super().__init__(*args, **kw)
         self.RC, self.KV, self.EP = rule_cap, kv, ep
         self.learn, self.use_rules, self.gen_cut = learn, use_rules, gen_cut     # gen_cut: NEGATIVE CONTROL
@@ -76,6 +76,9 @@ class EDI07(EDI06S):
         self.KB = max(1, kv.bit_length())
         self.UB = 16
         self.index = index                                          # discrimination index on rule keys
+        # Support gate (EXPLORATORY ABLATION, threshold chosen after the n = 6 cost diagnostic):
+        # try lemmas only when the pending check would cover >= 2^rule_min_support lanes.
+        self.rule_min_support = rule_min_support
         self.RIB = max(1, (rule_cap - 1).bit_length())
         self.rlkeys = keys(rule_cap, self.RIB)
         self.prkeys = keys(kv + ep, self.PRB)
@@ -89,7 +92,8 @@ class EDI07(EDI06S):
                  n_rule=np.zeros((self.NC, self.RIB), U8))
         self.counters.update(rule_learned_hits=0, rule_result_is_candidate=0, ws_fetches=0, rule_attempts=0, rule_match_fail=0, rule_rhs_miss=0,
                              learn_attempts=0, learned=0, learn_too_large=0, learn_instance_only=0,
-                             learn_duplicate=0, learn_full=0, learn_lanes=0)
+                             learn_duplicate=0, learn_full=0, learn_lanes=0, learn_skipped_full=0,
+                             rule_gated_small_support=0)
         self.learn_log = []
 
     # ------------------------------------------------------------------ persistence
@@ -98,15 +102,18 @@ class EDI07(EDI06S):
                                                  int(self.layered), int(self.sketch), self.NC, self.KC, self.CM,
                                                  POLICIES.index(self.policy), int(self.retain), int(self.rules),
                                                  self.SW, self.RC, self.KV, self.EP, int(self.learn),
-                                                 int(self.use_rules), int(self.index)]))
+                                                 int(self.use_rules), int(self.index), int(self.gen_cut),
+                                                 self.rule_min_support]))
 
     @classmethod
     def load(cls, path):
         z = np.load(path)
-        (n, C, CB, M, K, wrap, lay, sk, NC, KC, CM, pol, ret, rul, SW, RC, KV, EP, lrn, use, idx) = (int(x) for x in z['_meta'])
+        (n, C, CB, M, K, wrap, lay, sk, NC, KC, CM, pol, ret, rul, SW, RC, KV, EP, lrn, use, idx, gcut,
+         rms) = (int(x) for x in z['_meta'])
         m = cls(n=n, cap=C, cb=CB, modules=M, k=K, wrap_overflow=bool(wrap), layered=bool(lay), sketch=bool(sk),
                 nodes=NC, kc=KC, circuits=CM, policy=POLICIES[pol], retain=bool(ret), rules=bool(rul), pmax=SW,
-                rule_cap=RC, kv=KV, ep=EP, learn=bool(lrn), use_rules=bool(use), index=bool(idx))
+                rule_cap=RC, kv=KV, ep=EP, learn=bool(lrn), use_rules=bool(use), index=bool(idx),
+                gen_cut=bool(gcut), rule_min_support=rms)
         for k in cls.FIELDS:
             m.s[k] = z[k].copy()
         m.g = Gates(tuple(int(x) for x in m.s['weights']))
@@ -224,7 +231,7 @@ class EDI07(EDI06S):
             self._just = 'trusted'
             return self._write(a, b, sig, supp, cand), 'merge_trusted'
         # unresolved (signature agreement only): try a proof by lemma before any check
-        if self.use_rules and int(g.any(s['r_v'])):
+        if self.use_rules and int(g.any(s['r_v'])) and self._support_gate(supp, cand):
             cls = self._apply_rules(a, b)
             if cls is not None:
                 self.counters['rule_learned_hits'] += 1
@@ -242,10 +249,30 @@ class EDI07(EDI06S):
         return None, 'refine'
 
     # ------------------------------------------------------------------ learning
+    def _support_gate(self, supp, cand):
+        """Gate-computed |supp(a,b) OR supp(c)| >= rule_min_support (always open when 0)."""
+        if not self.rule_min_support:
+            return True
+        g, s = self.g, self.s
+        SB = max(1, self.n.bit_length())
+        with g.region('rule_gate'):
+            S = g.OR(supp, g.read(self._oh(self.nkeys, cand), s['n_supp']))
+            small = g.less(self._popcount_tree(S, SB), bits(self.rule_min_support, SB))
+        if int(small):
+            self.counters['rule_gated_small_support'] += 1
+            return False
+        return True
+
     def _learn(self, a, b, c):
         """Dependency analysis, abstraction at the exclusive cut, generalization certificate;
-        on failure deepen the cut through shared nodes (up to the size bounds)."""
+        on failure deepen the cut through shared nodes (up to the size bounds).
+        Learning stops when the lemma memory has no free slot (no reclamation in EDI07)."""
         g, s, n = self.g, self.s, self.n
+        with g.region('learn'):
+            anyfree = g.any(g.NOT(s['r_v']))
+        if not int(anyfree):
+            self.counters['learn_skipped_full'] += 1
+            return
         self.counters['learn_attempts'] += 1
         A, B, Cc = num(a), num(b), num(c)
         with g.region('learn'):

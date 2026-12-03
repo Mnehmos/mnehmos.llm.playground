@@ -4,8 +4,8 @@
             EDI07 with lemma memory off reproduces EDI06S (n = 6, S2 and S2+retain) bit for bit
   learn n   phase A: workload seed 6000+n (the EDI06S workload); save/restore; phase B: a
             fresh workload (seed 7000+n, new instances).  Configs: S2 (no lemmas), L (learn+use),
-            L_noindex (no discrimination index), X_gen_cut (NEGATIVE CONTROL: no generalization
-            certificate).  Rules are exported to results/rules_n<n>.json for the Lean certificate.
+            L_noindex (no discrimination index), L_sgate (lemmas tried only when the joint support is
+            >= SGATE; exploratory), X_gen_cut (NEGATIVE CONTROL: no generalization certificate).  Rules are exported to results/rules_n<n>.json for the Lean certificate.
   transfer  lemma memory learned at n = 6 migrated (H_init) into fresh machines at n = 8 and n = 10
   controls  corrupted-lemma control (one learned rule's RHS redirected) on a fresh workload
 """
@@ -26,6 +26,7 @@ spec = importlib.util.spec_from_file_location('edi06s_run', E06S / 'run.py')
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)      # load_ckt, run_to_idle, audit, diff
 OUT = HERE / 'results'; OUT.mkdir(exist_ok=True)
 KC, NODES = 64, 1536
+SGATE = 6        # L_sgate: EXPLORATORY, chosen after the n = 6 cost diagnostic: lemmas only for checks of >= 2^6 lanes
 LANE_KEYS = ('eval_lanes_sig', 'eval_lanes_refine', 'eval_lanes_check')
 
 
@@ -109,6 +110,7 @@ def exp_regress():
 CONFIGS = [('S2', dict(learn=False, use_rules=False)),
            ('L', dict(learn=True, use_rules=True)),
            ('L_noindex', dict(learn=True, use_rules=True, index=False)),
+           ('L_sgate', dict(learn=True, use_rules=True, rule_min_support=SGATE)),
            ('X_gen_cut', dict(learn=True, use_rules=True, gen_cut=True))]
 
 
@@ -133,6 +135,7 @@ def exp_learn(n):
         for i in np.flatnonzero(m2.s['n_v']):
             j = JUST[num(m2.s['n_just'][i])]; just[j] = just.get(j, 0) + 1
         rows.append(dict(config=name, settings=cfg, n=n, phaseA=pa, phaseB=pb, persistence_identical=h0 == h1,
+                         settings_restored=dict(gen_cut=m2.gen_cut == m.gen_cut, rule_min_support=m2.rule_min_support == m.rule_min_support),
                          rules=len(rules), rules_formally_valid=sum(rule_tt(r) for r in rules),
                          learn_results=lc, depth_histogram=_hist(r.get('depth', 0) for r in m.learn_log if r['result'] == 'learned'),
                          rule_uses=[r['uses'] for r in rules], node_justifications=just,
