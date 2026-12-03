@@ -1,0 +1,314 @@
+{
+ "parent_digest": "85439fbb016b3e7be0e300acbbb52febb596e42e50a772f90d3d5daa7670d648",
+ "eval_tokens_per_measurement_approx": 217128,
+ "cpu": {
+  "sketch_parent": 230.4,
+  "probes_parent": 19.4,
+  "rank_sweep_sparse": 391.0,
+  "sketch_ext": 302.6,
+  "total": 1032.0
+ },
+ "passes": {
+  "sketch_parent": 1805568,
+  "probes_parent": 150464,
+  "sketch_ext": 2674944
+ },
+ "parent": {
+  "A_role_acc_CD": 0.9933048433048433,
+  "B_intent_acc_CD": 0.9634581105169341,
+  "C_value_acc": 0.9920589903573455,
+  "D_ratio_novel": 0.66,
+  "incumbent_unchanged": 1.0,
+  "episodes": {
+   "C": 127,
+   "D": 130,
+   "G": 197
+  },
+  "paraphrase_abs": {
+   "d_paraphrase_train_novel": 0.0099,
+   "d_paraphrase_train_train": 0.0069,
+   "d_change_value": 0.0114,
+   "d_change_operation": 0.0186,
+   "d_change_name": 0.0012
+  },
+  "G_by_kind": {
+   "simple6": 100,
+   "comp5": 97
+  }
+ },
+ "spectrum_parent": [
+  10548.521484375,
+  8812.6806640625,
+  8009.798828125,
+  6778.658203125,
+  4599.77685546875,
+  3493.405517578125,
+  2478.321533203125,
+  1592.7235107421875,
+  1038.5203857421875
+ ],
+ "capture_parent": {
+  "4": 0.08508653938770294,
+  "8": 0.14632005989551544,
+  "16": 0.26334652304649353,
+  "32": 0.3548685312271118,
+  "64": 0.4465101659297943,
+  "128": 0.5338634848594666,
+  "384": 0.6454414129257202
+ },
+ "rank_sweep": {
+  "ordinary": {
+   "A_role_acc_CD": 0.9678062678062678,
+   "B_intent_acc_CD": 0.9692513368983957,
+   "C_value_acc": 1.0,
+   "D_ratio_novel": 0.124,
+   "incumbent_unchanged": 0.996429370789083,
+   "episodes": {
+    "C": 60,
+    "D": 61,
+    "G": 160
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0186,
+    "d_paraphrase_train_train": 0.0017,
+    "d_change_value": 0.0785,
+    "d_change_operation": 0.2207,
+    "d_change_name": 0.0027
+   },
+   "G_by_kind": {
+    "simple6": 82,
+    "comp5": 78
+   }
+  },
+  "k4": {
+   "A_role_acc_CD": 0.9820037986704654,
+   "B_intent_acc_CD": 0.9688057040998217,
+   "C_value_acc": 0.9997163925127623,
+   "D_ratio_novel": 0.12,
+   "incumbent_unchanged": 0.9977561639000487,
+   "episodes": {
+    "C": 100,
+    "D": 89,
+    "G": 169
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0165,
+    "d_paraphrase_train_train": 0.0015,
+    "d_change_value": 0.0704,
+    "d_change_operation": 0.2047,
+    "d_change_name": 0.0024
+   },
+   "G_by_kind": {
+    "simple6": 87,
+    "comp5": 82
+   }
+  },
+  "k8": {
+   "A_role_acc_CD": 0.9868471035137701,
+   "B_intent_acc_CD": 0.9688057040998217,
+   "C_value_acc": 0.9997163925127623,
+   "D_ratio_novel": 0.119,
+   "incumbent_unchanged": 0.9980418781857632,
+   "episodes": {
+    "C": 124,
+    "D": 97,
+    "G": 175
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0157,
+    "d_paraphrase_train_train": 0.0014,
+    "d_change_value": 0.0674,
+    "d_change_operation": 0.1962,
+    "d_change_name": 0.0023
+   },
+   "G_by_kind": {
+    "simple6": 88,
+    "comp5": 87
+   }
+  },
+  "k16": {
+   "A_role_acc_CD": 0.9887464387464387,
+   "B_intent_acc_CD": 0.9674688057040999,
+   "C_value_acc": 0.9997163925127623,
+   "D_ratio_novel": 0.117,
+   "incumbent_unchanged": 0.9984935064935065,
+   "episodes": {
+    "C": 134,
+    "D": 100,
+    "G": 175
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0148,
+    "d_paraphrase_train_train": 0.0014,
+    "d_change_value": 0.0642,
+    "d_change_operation": 0.1892,
+    "d_change_name": 0.0022
+   },
+   "G_by_kind": {
+    "simple6": 89,
+    "comp5": 86
+   }
+  },
+  "k32": {
+   "A_role_acc_CD": 0.9937796771130104,
+   "B_intent_acc_CD": 0.9674688057040999,
+   "C_value_acc": 0.9997163925127623,
+   "D_ratio_novel": 0.115,
+   "incumbent_unchanged": 0.999090909090909,
+   "episodes": {
+    "C": 146,
+    "D": 141,
+    "G": 181
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0133,
+    "d_paraphrase_train_train": 0.0012,
+    "d_change_value": 0.0589,
+    "d_change_operation": 0.1726,
+    "d_change_name": 0.002
+   },
+   "G_by_kind": {
+    "simple6": 89,
+    "comp5": 92
+   }
+  },
+  "k64": {
+   "A_role_acc_CD": 0.9929724596391263,
+   "B_intent_acc_CD": 0.9674688057040999,
+   "C_value_acc": 0.999149177538287,
+   "D_ratio_novel": 0.117,
+   "incumbent_unchanged": 0.9993766233766234,
+   "episodes": {
+    "C": 141,
+    "D": 130,
+    "G": 180
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0123,
+    "d_paraphrase_train_train": 0.0011,
+    "d_change_value": 0.0534,
+    "d_change_operation": 0.1574,
+    "d_change_name": 0.0018
+   },
+   "G_by_kind": {
+    "simple6": 88,
+    "comp5": 92
+   }
+  },
+  "k128": {
+   "A_role_acc_CD": 0.9929249762583096,
+   "B_intent_acc_CD": 0.9688057040998217,
+   "C_value_acc": 0.9988655700510494,
+   "D_ratio_novel": 0.118,
+   "incumbent_unchanged": 0.9995064935064935,
+   "episodes": {
+    "C": 144,
+    "D": 139,
+    "G": 182
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0118,
+    "d_paraphrase_train_train": 0.0011,
+    "d_change_value": 0.0504,
+    "d_change_operation": 0.149,
+    "d_change_name": 0.0018
+   },
+   "G_by_kind": {
+    "simple6": 89,
+    "comp5": 93
+   }
+  },
+  "k384": {
+   "A_role_acc_CD": 0.9943019943019943,
+   "B_intent_acc_CD": 0.9674688057040999,
+   "C_value_acc": 0.9988655700510494,
+   "D_ratio_novel": 0.126,
+   "incumbent_unchanged": 0.999974025974026,
+   "episodes": {
+    "C": 142,
+    "D": 142,
+    "G": 189
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0109,
+    "d_paraphrase_train_train": 0.001,
+    "d_change_value": 0.0442,
+    "d_change_operation": 0.1288,
+    "d_change_name": 0.0016
+   },
+   "G_by_kind": {
+    "simple6": 93,
+    "comp5": 96
+   }
+  }
+ },
+ "train_tokens_per_intervention_D": 13726,
+ "sparse384": {
+  "nnz_fraction": 0.10000021421716479,
+  "overlap_with_dense": 0.7947568297386169,
+  "metrics": {
+   "A_role_acc_CD": 0.9932573599240266,
+   "B_intent_acc_CD": 0.9688057040998217,
+   "C_value_acc": 0.999149177538287,
+   "D_ratio_novel": 0.123,
+   "incumbent_unchanged": 0.9997402597402598,
+   "episodes": {
+    "C": 145,
+    "D": 145,
+    "G": 186
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0125,
+    "d_paraphrase_train_train": 0.0011,
+    "d_change_value": 0.0513,
+    "d_change_operation": 0.1521,
+    "d_change_name": 0.0019
+   },
+   "G_by_kind": {
+    "simple6": 91,
+    "comp5": 95
+   }
+  }
+ },
+ "block_ranks": {
+  "E": 89,
+  "W1": 88,
+  "Wi": 2,
+  "Wr": 77,
+  "Wt": 1,
+  "Wv": 107,
+  "Wve": 3,
+  "b1": 12,
+  "bi": 0,
+  "br": 2,
+  "bt": 1,
+  "bv": 2
+ },
+ "G_protect": {
+  "ext_sentences": 300,
+  "overlap_with_U0": 0.3435722887516022,
+  "metrics": {
+   "A_role_acc_CD": 0.9950617283950617,
+   "B_intent_acc_CD": 0.963903743315508,
+   "C_value_acc": 0.9980147475893364,
+   "D_ratio_novel": 0.13,
+   "incumbent_unchanged": 0.999974025974026,
+   "episodes": {
+    "C": 129,
+    "D": 133,
+    "G": 197
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0112,
+    "d_paraphrase_train_train": 0.0009,
+    "d_change_value": 0.0439,
+    "d_change_operation": 0.1282,
+    "d_change_name": 0.0016
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 97
+   }
+  }
+ }
+}
