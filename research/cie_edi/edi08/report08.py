@@ -322,7 +322,7 @@ summary['integrity'] = dict(checks=len(integrity), failed=[m for ok, m in integr
 
 lines = []
 for p in sorted(HERE.rglob('*')):
-    if p.is_file() and p.suffix not in ('.log', '.npz') and p.name != 'SHA256SUMS' and '__pycache__' not in p.parts:
+    if p.is_file() and p.suffix not in ('.log', '.npz') and p.name not in ('SHA256SUMS', 'report08.txt') and '__pycache__' not in p.parts:
         lines.append(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(HERE)}')
 (HERE / 'SHA256SUMS').write_text('\n'.join(lines) + '\n')
 

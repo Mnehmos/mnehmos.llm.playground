@@ -71,7 +71,7 @@ live cost is compared with the tree optimum. A8–A12 remain proposals (EDI06–
   - Writing that lane only for that cone (`local_refine_separates`) and completing other
     lanes on demand (`magree_total_iff`) keeps every decision identical to the eager
     machine.
-  - It cuts total activations to 0.42–0.46× (n = 10) and 0.55–0.67× (n = 8).
+  - It cuts total activations to 0.40–0.46× (n = 10) and 0.55–0.67× (n = 8).
   - The change pays only when points are added often. A per-ingestion tax makes it a loss
     at n = 6 phase B in one seed of three.
 - **New, A19. Admit, then reuse, then defer, in that order of preference only when

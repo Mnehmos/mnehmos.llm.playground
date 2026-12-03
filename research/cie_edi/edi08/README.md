@@ -24,8 +24,8 @@ All numbers below are recomputed by `report08.py` from `results/*.json` into
    - Decisions are **identical** to the eager machine in every run (outcome traces
      equal), explained by `magree_total_iff` / `local_refine_separates` (Lean).
    - Activations relative to eager: **0.83 (n = 6, phase A), 0.60–0.63 (n = 8),
-     0.42–0.46 (n = 10)**. The refinement region falls from 69–73% of all activations
-     (n = 10) to < 1%.
+     0.40–0.46 (n = 10)**. The refinement region falls from 70–74% of all activations
+     (n = 10) to 0.7–1.0%.
    - Negative: at n = 6 phase B, where only ~2 points are added, laziness costs more than
      it saves in one of three seeds (ratio 1.155). Break-even is explained below.
 3. **Equality lemmas cannot pay here, and now we know why.** The shadow-check ceiling
@@ -123,8 +123,8 @@ receiver's verdicts agree with the kernel for all offered rules at n = 6 and n =
 
 ## 4. Cost geometry and the economic ceiling (Exp A)
 TABLES "Region shares". On the eager machine refinement dominates and grows with n (34%
-n = 6 A → 57% n = 8 → 69–73% n = 10). On the exact base **no region dominates**: write
-13–25%, signature 11–23%, built-in rules 12–21%, observe 8–17%, check cone 8–16%,
+n = 6 A → 57% n = 8 → 70–74% n = 10). On the exact base **no region dominates**: write
+8–26%, signature 11–23%, built-in rules 11–21%, observe 8–17%, check cone 8–16%,
 completion 6–9%. The economic ceiling of each intervention class under perfect selection
 is therefore bounded by a single region's share:
 - **equality lemmas**: by `equality_lemmas_cannot_refute` they can only replace *equal*
@@ -132,11 +132,17 @@ is therefore bounded by a single region's share:
   of the exact base at n = 6 / 8 / 10 — before paying for index, match, instantiation,
   learning or judgment;
 - **refinement** (before EDI08): up to 73% — the target Exp D took.
-- Accounting correction (v2): learning's dependency analysis and EDI06S's best-member
-  update had been charged to `check_cone` (EDI07 and early EDI08 runs). Totals were never
-  affected; region attribution for files with `accounting=2` is corrected. EDI07's
-  `learn` region was therefore an under-statement (as its README already warned for host
-  bookkeeping).
+- **Accounting correction (v2).** EDI07 and early EDI08 runs charged two cone markings to
+  `check_cone`: learning's dependency analysis and EDI06S's best-member update.
+  - v2 charges them to `learn_cone` and `best_cone`. Totals were never affected.
+  - Every v1 result file was rerun under v2; the originals are kept in
+    `results/accounting_v1/`.
+  - `diagnostics/accounting_v2_compare.py` (`logs/accounting_v2_compare.txt`) checks all
+    120 phases. Totals, every other region, counters, audits and decisions are identical,
+    and `check_cone(v1) = check_cone + learn_cone + best_cone (v2)` exactly. The reruns
+    are therefore also a determinism check.
+  - EDI07's `learn` region was therefore an under-statement, as its README already warned
+    for host bookkeeping.
 
 ## 5. Dependency-local refinement and distinction knowledge (Exp C, D)
 **Mathematics.** A refuted check produces a *distinction certificate*: a point where the
@@ -153,7 +159,7 @@ lane is the distinction certificate*. Its cost is now proportional to the refute
 not to the node table.
 
 **Measured** (TABLES "Dependency-local refinement"): exact/eager 0.83 (n = 6 A), 1.03
-(n = 6 B, one seed 1.155), 0.60 / 0.63 (n = 8), 0.46 / 0.42 (n = 10); retain variants
+(n = 6 B, one seed 1.155), 0.60 / 0.63 (n = 8), 0.45 / 0.42 (n = 10; range 0.40–0.46); retain variants
 alike. Valid-lane coverage 64–83%.
 
 **Break-even (negative result at n = 6 phase B).** Laziness adds a per-ingestion tax
