@@ -126,7 +126,7 @@ class State:
     def turn(self, text):
         """One dialogue turn. Returns (response_text, value_or_ABSTAIN_or_None)."""
         toks = tokenize(text)
-        intent, roles, vals = self.theta.read(toks)
+        intent, roles, vals = self.theta.read(toks, known=set(self.K))
         names = [t for t, r in zip(toks, roles) if r == "NEW"]
         refs = [t for t, r in zip(toks, roles) if r == "REF"]
         if intent == "QRY":

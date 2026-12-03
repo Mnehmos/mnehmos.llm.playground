@@ -1,0 +1,147 @@
+{
+ "phaseA": {
+  "simple": {
+   "correct": 200,
+   "episodes": 200
+  },
+  "comp": {
+   "correct": 199,
+   "episodes": 200
+  },
+  "rev": {
+   "correct": 200,
+   "episodes": 200,
+   "detail": {
+    "pre_revision_dependent_correct": 1.0,
+    "post_revision_dependent_correct": 1.0
+   }
+  },
+  "abl": {
+   "correct": 200,
+   "episodes": 200,
+   "detail": {
+    "dependent_abstain": 1.0,
+    "independent_unchanged": 1.0,
+    "removed_abstain": 1.0
+   }
+  },
+  "unk": {
+   "correct": 200,
+   "episodes": 200
+  },
+  "B": {
+   "correct": 0,
+   "episodes": 200
+  }
+ },
+ "controls": {
+  "C-noinv": {
+   "rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 1.0,
+     "post_revision_dependent_correct": 0.0
+    }
+   },
+   "abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.0,
+     "independent_unchanged": 1.0,
+     "removed_abstain": 1.0
+    }
+   }
+  },
+  "C-snap": {
+   "rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 1.0,
+     "post_revision_dependent_correct": 0.0
+    }
+   },
+   "abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.0,
+     "independent_unchanged": 1.0,
+     "removed_abstain": 1.0
+    }
+   }
+  }
+ },
+ "phaseB_replay": {
+  "simple": {
+   "correct": 200,
+   "episodes": 200
+  },
+  "comp": {
+   "correct": 199,
+   "episodes": 200
+  },
+  "rev": {
+   "correct": 200,
+   "episodes": 200,
+   "detail": {
+    "pre_revision_dependent_correct": 1.0,
+    "post_revision_dependent_correct": 1.0
+   }
+  },
+  "abl": {
+   "correct": 200,
+   "episodes": 200,
+   "detail": {
+    "dependent_abstain": 1.0,
+    "independent_unchanged": 1.0,
+    "removed_abstain": 1.0
+   }
+  },
+  "unk": {
+   "correct": 200,
+   "episodes": 200
+  },
+  "B": {
+   "correct": 200,
+   "episodes": 200
+  }
+ },
+ "phaseB_plain": {
+  "simple": {
+   "correct": 1,
+   "episodes": 200
+  },
+  "comp": {
+   "correct": 5,
+   "episodes": 200
+  },
+  "rev": {
+   "correct": 2,
+   "episodes": 200,
+   "detail": {
+    "pre_revision_dependent_correct": 0.085,
+    "post_revision_dependent_correct": 0.1
+   }
+  },
+  "abl": {
+   "correct": 2,
+   "episodes": 200,
+   "detail": {
+    "dependent_abstain": 1.0,
+    "independent_unchanged": 0.05,
+    "removed_abstain": 1.0
+   }
+  },
+  "unk": {
+   "correct": 13,
+   "episodes": 200
+  },
+  "B": {
+   "correct": 200,
+   "episodes": 200
+  }
+ }
+}

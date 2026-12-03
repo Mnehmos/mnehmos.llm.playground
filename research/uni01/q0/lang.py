@@ -74,10 +74,6 @@ def refs_phrase(rng, refs, joiners):
 
 # ---- sentence frames ---------------------------------------------------------------
 # Each frame: (kind, split, builder). kind in def/comp/rev/qry/forget; split train/held.
-def _def(frames):
-    return frames
-
-
 FRAMES = {
     ("def", "train"): [
         lambda r, n, s: P("a") + [(n, "NEW", NOVAL)] + P("operation") + steps_phrase(r, s),
@@ -111,6 +107,26 @@ FRAMES = {
         lambda r, n, _: P("forget") + [(n, "REF", NOVAL)],
         lambda r, n, _: P("delete the") + [(n, "REF", NOVAL)] + P("operation"),
     ],
+    # H2: written in Amendment 1, before any intervention was run (primary amendment test)
+    ("def", "held2"): [
+        lambda r, n, s: P("we call") + [(n, "NEW", NOVAL)] + P("the operation that") + steps_phrase(r, s),
+        lambda r, n, s: [(n, "NEW", NOVAL)] + P(": an operation that") + steps_phrase(r, s),
+        lambda r, n, s: P("consider") + [(n, "NEW", NOVAL)] + P(", which") + steps_phrase(r, s),
+    ],
+    ("rev", "held2"): [
+        lambda r, n, s: P("please change") + [(n, "NEW", NOVAL)] + P("; now it") + steps_phrase(r, s),
+        lambda r, n, s: P("modify") + [(n, "NEW", NOVAL)] + P("so it") + steps_phrase(r, s),
+        lambda r, n, s: [(n, "NEW", NOVAL)] + P("has changed : it now") + steps_phrase(r, s),
+    ],
+    ("qry", "held2"): [
+        lambda r, n, x: P("give me") + [(n, "REF", NOVAL)] + P("of") + x,
+        lambda r, n, x: P("evaluate") + [(n, "REF", NOVAL)] + P("at") + x,
+        lambda r, n, x: [(n, "REF", NOVAL)] + P("(") + x + P(") equals what ?"),
+    ],
+    ("forget", "held2"): [
+        lambda r, n, _: P("erase") + [(n, "REF", NOVAL)],
+        lambda r, n, _: P("drop the operation") + [(n, "REF", NOVAL)],
+    ],
     ("forget", "held"): [
         lambda r, n, _: P("remove") + [(n, "REF", NOVAL)] + P("from memory"),
         lambda r, n, _: [(n, "REF", NOVAL)] + P("no longer exists"),
@@ -126,6 +142,11 @@ def comp_sentence(rng, split, new, refs, rep, tail):
                 [(new, "NEW", NOVAL)] + P("is") if frame == 1 else
                 P("define") + [(new, "NEW", NOVAL)] + P(": it applies"))
         body = refs_phrase(rng, refs, ["then", "and then"] if frame != 1 else ["followed by"])
+    elif split == "held2":
+        frame = rng.integers(2)
+        head = ([(new, "NEW", NOVAL)] + P("does") if frame == 0 else
+                [(new, "NEW", NOVAL)] + P("means"))
+        body = refs_phrase(rng, refs, ["and next", "then"])
     else:
         frame = rng.integers(3)
         head = ([(new, "NEW", NOVAL)] + P("first applies") if frame == 0 else
@@ -147,9 +168,6 @@ def finish(pieces, intent):
 
 
 # ---- names -------------------------------------------------------------------------
-VOCAB = set()
-for _ in ["prime"]:
-    pass
 _C, _V = "bdfgklmnprstvwz", "aeiou"
 
 

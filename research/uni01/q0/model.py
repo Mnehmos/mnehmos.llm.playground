@@ -22,12 +22,13 @@ def feats(tok, encoder):
 
 
 class Reader:
-    def __init__(self, seed, encoder="ngram"):
+    def __init__(self, seed, encoder="ngram", kbit=False):
         rng = np.random.default_rng(seed)
-        self.encoder = encoder
+        self.encoder, self.kbit = encoder, kbit
+        self.F = E + (1 if kbit else 0)  # per-position input width
         s = lambda *sh: (rng.standard_normal(sh) / np.sqrt(sh[0])).astype(np.float64)
         self.p = {"E": rng.standard_normal((D, E)) * 0.3,
-                  "W1": s((2 * K + 1) * E, H), "b1": np.zeros(H),
+                  "W1": s((2 * K + 1) * self.F, H), "b1": np.zeros(H),
                   "Wr": s(H, len(ROLES)), "br": np.zeros(len(ROLES)),
                   "Wv": s(H, NV), "bv": np.zeros(NV),
                   "Wi": s(H, len(INTENTS)), "bi": np.zeros(len(INTENTS))}
@@ -64,7 +65,10 @@ class Reader:
         p = self.p
         toks, A, src, sid = self._batch(sents)
         e = A @ p["E"]
-        e_pad = np.vstack([e, np.zeros((1, E))])
+        if self.kbit:  # Amendment 1, arm I2/I3: "token currently names a procedure in K"
+            kb = np.array([b for s in sents for b in s.get("known", [0] * len(s["tokens"]))], float)
+            e = np.hstack([e, kb[:, None]])
+        e_pad = np.vstack([e, np.zeros((1, e.shape[1]))])
         C = e_pad[src].reshape(len(toks), -1)   # index -1 -> zero row
         h = np.tanh(C @ p["W1"] + p["b1"])
         S = len(sents)
@@ -106,10 +110,10 @@ class Reader:
         dh = dr @ p["Wr"].T + dv @ p["Wv"].T + (di @ p["Wi"].T / cnt)[sid]
         dz = dh * (1 - h ** 2)
         g["W1"], g["b1"] = C.T @ dz, dz.sum(0)
-        dC = (dz @ p["W1"].T).reshape(T, 2 * K + 1, E)
-        de = np.zeros((T + 1, E))
-        np.add.at(de, src.reshape(-1), dC.reshape(-1, E))
-        g["E"] = A.T @ de[:T]
+        dC = (dz @ p["W1"].T).reshape(T, 2 * K + 1, self.F)
+        de = np.zeros((T + 1, self.F))
+        np.add.at(de, src.reshape(-1), dC.reshape(-1, self.F))
+        g["E"] = A.T @ de[:T, :E]
 
         o = self.opt; o["t"] += 1
         b1, b2, eps = 0.9, 0.999, 1e-8
@@ -123,11 +127,11 @@ class Reader:
         return float(loss)
 
     def macs_per_token(self):
-        return (2 * K + 1) * E * H + H * (len(ROLES) + NV + len(INTENTS)) + 20 * E
+        return (2 * K + 1) * self.F * H + H * (len(ROLES) + NV + len(INTENTS)) + 20 * E
 
     # ---- inference --------------------------------------------------------------------
-    def read(self, sent_tokens):
-        s = {"tokens": sent_tokens}
+    def read(self, sent_tokens, known=()):
+        s = {"tokens": sent_tokens, "known": [int(t in known) for t in sent_tokens]}
         (lr_, lv, li), _ = self.forward([s])
         roles = [ROLES[i] for i in lr_.argmax(1)]
         vals = []

@@ -11,10 +11,12 @@ class Names:
     def __init__(self, seed, lexicon):
         rng = np.random.default_rng(seed)
         pool = name_pool(rng, 40000, lexicon)
-        self.pools = {"train": pool[:8000], "dev": pool[8000:12000], "held": pool[12000:]}
+        self.pools = {"train": pool[:8000], "dev": pool[8000:12000], "held": pool[12000:36000],
+                      "filler": pool[36000:]}  # fillers: Amendment-1 curriculum only
         self.i = {k: 0 for k in self.pools}
 
     def take(self, split, k=1):
+        split = "held" if split == "held2" else split
         p = self.pools[split]
         if self.i[split] + k > len(p):
             self.i[split] = 0  # training pool cycles; evaluation pools are large enough
@@ -50,12 +52,17 @@ def comp_steps(refs, rep, tail):
 
 
 class Gen:
-    def __init__(self, seed, names):
+    def __init__(self, seed, names, noise=0.0):
         self.rng = np.random.default_rng(seed)
         self.names = names
+        self.noise = noise  # Amendment 1, arm I1/I3: probability of filler insertion
+
+    @staticmethod
+    def tsplit(split):
+        return "train" if split in ("train", "dev") else split
 
     def frame(self, kind, split, *a):
-        fs = FRAMES[(kind, "train" if split in ("train", "dev") else "held")]
+        fs = FRAMES[(kind, self.tsplit(split))]
         return fs[int(self.rng.integers(len(fs)))](self.rng, *a)
 
     def arg(self, x):
@@ -78,8 +85,7 @@ class Gen:
         return finish(self.frame("forget", split, name, None), "FORGET")
 
     def s_comp(self, split, name, refs, rep, tail):
-        tsplit = "train" if split in ("train", "dev") else "held"
-        return finish(comp_sentence(self.rng, tsplit, name, refs, rep, tail), "DEF")
+        return finish(comp_sentence(self.rng, self.tsplit(split), name, refs, rep, tail), "DEF")
 
     def comp_args(self, refs_avail, fam):
         k = 1 if self.rng.random() < 0.5 else 2
@@ -102,9 +108,28 @@ class Gen:
     def episode(self, kind, split, fam="A"):
         while True:
             try:
-                return getattr(self, "_ep_" + kind)(split, fam)
+                ep = getattr(self, "_ep_" + kind)(split, fam)
+                break
             except OverflowError:
                 continue
+        # annotate each sentence with which tokens name a procedure in K *before* it
+        known = set()
+        for s, _ in ep:
+            s["known"] = [int(t in known) for t in s["tokens"]]
+            nm = [t for t, r in zip(s["tokens"], s["roles"]) if r == 1]   # NEW
+            rf = [t for t, r in zip(s["tokens"], s["roles"]) if r == 2]   # REF
+            if s["intent"] in (0, 1): known.update(nm)
+            if s["intent"] == 3: known.difference_update(rf)
+        return ep
+
+    def add_fillers(self, s):
+        k = int(self.rng.integers(1, 3))
+        for _ in range(k):
+            pos = int(self.rng.integers(0, len(s["tokens"]) + 1))
+            w = str(self.rng.choice(self.names.pools["filler"]))
+            for key, val in (("tokens", w), ("roles", 0), ("values", -1), ("known", 0)):
+                s[key].insert(pos, val)
+        return s
 
     def _ep_simple(self, split, fam):
         ep, st = [], {}
@@ -191,7 +216,8 @@ class Gen:
         while len(out) < n:
             kind = self.rng.choice(["simple", "comp", "rev", "abl", "unk"], p=[.3, .3, .2, .1, .1])
             fam = str(self.rng.choice(fam_mix))
-            out += [s for s, _ in self.episode(str(kind), "train", fam)]
+            for s, _ in self.episode(str(kind), "train", fam):
+                out.append(self.add_fillers(s) if self.noise and self.rng.random() < self.noise else s)
         return out[:n]
 
 
@@ -205,7 +231,7 @@ def lexicon():
     g.names = Fixed()
     words = set()
     for _ in range(3000):
-        for split in ("train", "held"):
+        for split in ("train", "held"):  # Run-1 lexicon; H2 collisions checked in amend1.py
             for kind in ("simple", "comp", "rev", "abl", "unk"):
                 for fam in ("A", "B"):
                     try:
