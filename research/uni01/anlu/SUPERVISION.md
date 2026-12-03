@@ -506,3 +506,38 @@ learner is not advanced past a stalled gate.
   canonical.
 - The candidate amendment, not executed, is in the report.
 
+
+## Controls, b0–b59 (C-shuffle, C-frozen)
+
+Both controls were run to b59 under the identical procedure. The full table is in REPORT §5.
+
+### C-shuffle
+
+**Wrong definitions, true lexicon.** The shuffled learner passed O1–O3 *sooner* than the
+canonical one (O3 at b43 against b51).
+- G2a reached 0.94, so G2a certifies an association, not comprehension.
+- Synonymy is mostly structural: synonyms share a definition target.
+  - Content contributes, paired over the same 558 queries:
+    - b33: 0.27 against 0.21 (z = 3.2);
+    - b25: 0.20 against 0.14 (z = 3.1).
+  - That is about a quarter of the pre-O3 gain.
+- The paraphrase contrast barely depends on the definitions (0.81 against 0.84).
+- **Hierarchy does depend on them:** 0.58 / 0.66 against 0.74 / 0.85 at matched time in O4, and
+  still 0.60 / 0.70 at b59 after twice the O4 training.
+- Procedural loss is larger: C/D 29/29.
+
+### C-frozen
+
+**Frozen trunk.** Identity is readable (G1a 0.98), but unscaffolded type is not (G1b 0.60).
+- With the scaffold, type reads 1.00: the heads read the scaffold input.
+- The learner never left O1, and its stall rule fired on G1 at b59. Its G2–G5 failures follow
+  from the gate, not from tested inability.
+- Procedure is fully preserved (C/D 142/141).
+
+### What this changes
+
+- **What the O1–O3 gates certify.** They certify identity, type, association and structural
+  synonymy. Definition comprehension is shown only where content is needed: in the hierarchy and
+  in the genus interventions.
+- **A content-sensitive definition gate (G2c, held-out new definitions) is added to the
+  Amendment 9 proposal.**
