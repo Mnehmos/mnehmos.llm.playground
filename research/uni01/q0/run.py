@@ -206,6 +206,10 @@ def main():
                         "train_macs_approx": 3 * r.tokens_seen * r.macs_per_token(),
                         "constructed_relu_activations_total": arith.Counter.relu}
     R["ledger"] = canon.M
+    if os.environ.get("UNI_SAVE"):  # persist the canonical state (added for Q1; does not alter Run 1)
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import state_io
+        R["saved_digest"] = state_io.save(canon, os.environ["UNI_SAVE"], note="UNI01 canonical after Q0 Run 1")
     with open(os.path.join(OUT, "results.json"), "w") as f:
         json.dump(R, f, indent=1, default=str)
     with open(os.path.join(OUT, "run.log"), "w") as f:

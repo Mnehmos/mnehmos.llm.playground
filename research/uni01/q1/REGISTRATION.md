@@ -1,0 +1,140 @@
+# UNI01-Q1 — Semantic computational geometry (registration)
+
+Registered before any Q1 measurement was taken. The suite generator (`suite.py`) is
+committed with this file, so the panels are fixed by this commit.
+
+## Motivation (from the Q0 review)
+
+Q0 showed that the programmed machinery is correct when it receives correct semantic
+instructions, and that the trained reader cannot derive them from unfamiliar sentences.
+Q0's held-out sets confounded **lexical** novelty (unseen words) with **syntactic** novelty
+(unseen structure). Q1 separates the sources of novelty and asks *where in the learner's
+internal factorization* the failure arises. It does not simply push reader accuracy.
+
+```
+x → R_θ(x) → B_θ(R, K) → C_θ(B) → E(C)
+```
+
+| Factor | Responsibility | Q1 observable |
+|---|---|---|
+| R | semantic representation | linear decodability of gold roles from embeddings `e` and hidden states `h` (presence) |
+| B | contextual binding and identity | invariance of all other predictions under counterfactual identifier substitution |
+| C | intent and composition | intent accuracy; exact compiled program vs gold program |
+| E | execution | gold-program execution, constructed (expected exact) |
+| K | persistent context | the existing store; no change in Q1 |
+
+Single learner: these are distinguishable relationships inside the same persistent
+reader, not separate networks.
+
+## State
+
+Q1 continues the canonical UNI01 state saved at `state/q0_run1_final`: 1,250 accepted
+updates, digest recorded in `state.json`, replay-verified identical to Q0 Run 1. No new
+canonical network is created. Developmental work happens on temporary branches from
+full snapshots (θ, Ω, RNG, K, G, M) and is promoted only by the rules below.
+
+## Suites (`suite.py`)
+
+| Panel | Vocabulary | Construction | Identifier | Computation |
+|---|---|---|---|---|
+| A | known | known | known | known |
+| B | known | known | novel | known |
+| C | known | novel | known | known |
+| D | known | novel | novel | known |
+| E | novel | known | novel | known |
+| F | novel | novel | novel | known |
+| G | known | known | novel | novel (multipliers 6–9; call depth 5) |
+
+- "Known vocabulary" is enforced mechanically. Every function word in A–D and G occurs in
+  the reader's training vocabulary (`audit`). Novel constructions are built only from
+  training words.
+- "Novel vocabulary" is a 1:1 substitution of frame function words ("operation" →
+  "procedure"). The step lexicon is unchanged.
+- Each panel has 200 episodes: 40 each of simple, composition, revision, ablation and
+  undefined-name. G has 100 multiplier and 100 depth-5 episodes.
+- Two suites, **dev** and **test**, use disjoint construction frames, disjoint vocabulary
+  maps and disjoint name draws.
+  - **dev** may be inspected item by item and is the only basis for developmental
+    decisions.
+  - **test** is reported as aggregates only. No item-level inspection and no selection.
+- Q0's H1 and H2 sets are retired from qualification and kept for diagnosis only.
+
+## Measurements (each panel, each measured state)
+
+1. Episode accuracy (full dialogue exact).
+2. Intent accuracy, and token role accuracy split by gold role.
+3. Program exactness: the compiled program of each DEF/REV sentence equals the gold program.
+4. **Presence vs access.** A linear probe (2-fold by episode) predicts gold role from `e`
+   and from `h`. A probe-on-`h` score well above the role head's native score means the
+   information is present but not accessed. This is a diagnostic fit; it never alters the
+   state.
+5. **Identifier invariance.** Every name in a sentence is replaced by a fresh unseen name.
+   Score the fraction of sentences whose intent and every token's role are unchanged.
+6. **Geometry.** Effective rank (participation ratio) of `h`; Fisher separation of
+   NEW-vs-O and REF-vs-O in `h`.
+7. **Context use.** Role accuracy when the input at each context offset −3…+3 is zeroed
+   (causal ablation of context positions).
+
+## Hypotheses (stated before measurement)
+
+- **H-syn.** If the reader encodes structure from known words, C and D should be well
+  above Q0's H1/H2 levels.
+- **H-lex.** If Q0's failure was mainly lexical, the E-panel drop below A should exceed
+  the C-panel drop.
+- **H-id.** B ≈ A (dev gate already showed unseen names are handled in known frames).
+- **H-comp.** G ≈ B for multipliers (values come from the trained word-value head and the
+  programmed digit reader), with depth-5 composition exact when parsing is exact.
+- **H-access.** On failing panels, the probe on `h` will exceed the native role head,
+  meaning information is present but not accessed. The alternative is that `h` itself has
+  collapsed the relevant distinction (a representation failure).
+
+## Active developmental supervision (after the boundary-0 diagnosis)
+
+Development proceeds in sprints of **25 accepted updates** from the canonical state. At
+every boundary, the researcher inspects measurements 2–7 on **dev**, plus:
+
+- the gradient cosine between identity tokens (NEW/REF) and semantic tokens (others),
+- Adam displacement vs. raw gradient,
+- optimizer-moment norms.
+
+The researcher then decides: accept, reject (full rollback), or modify the curriculum or
+intervention. Every decision, including rejections, is recorded in the ledger M and in
+`SUPERVISION.md`.
+
+**Promotion rule for a sprint:**
+
+1. dev-A and dev-B episode accuracy drop by ≤ 1 pp;
+2. Q0's own training-construction dev gate (`devA` in `q0/run.py`) stays ≥ 99%;
+3. the targeted dev panel improves, or the sprint is explicitly exploratory and rejected;
+4. rollback of rejected sprints restores the digest bitwise.
+
+Any curriculum change must not include dev or test constructions or vocabulary maps.
+
+## Final Q1 qualification (test suite)
+
+The test suite is measured exactly twice, as aggregates only: at boundary 0 (the baseline
+for Q1-d) and at the end of the Q1 horizon. It is never measured between sprints.
+
+| Criterion | Threshold |
+|---|---|
+| Q1-a  A and B (reproduction, identifiers) | ≥ 99% each |
+| Q1-b  C and D (syntax from known vocabulary) | ≥ 95% each |
+| Q1-c  G (computational novelty) | ≥ 95% |
+| Q1-d  no loss vs boundary 0 on A, B | ≤ 1 pp |
+| Q1-e  identifier invariance on D | ≥ 99% |
+
+E and F are **reported, not qualified**. With no contextual evidence, the meaning of an
+unseen function word is not determined by the data. They measure what structure alone
+recovers.
+
+## Not in scope
+
+- Language generation.
+- Native routing and execution.
+- Recovery of missing archives: GLM01 and the Agent L binaries must be supplied.
+- LeanNCD, which is recorded as a parallel formalization dependency candidate: Lean is not
+  installed in this environment and the library is not in this repository.
+
+## Amendments
+
+(none)
