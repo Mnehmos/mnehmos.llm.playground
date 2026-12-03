@@ -1,0 +1,37 @@
+6 intact trusted admit 8080463 act 12220489526 err 0 unsound 0 enabled 59
+6 intact full admit 10699303 act 12220489526 err 0 unsound 0 enabled 59
+6 intact incremental admit 17484598 act 12220489526 err 0 unsound 0 enabled 59
+6 intact lazy admit 8856077 act 12220802154 err 0 unsound 0 enabled 59
+6 semantic trusted admit 8080463 act 12572811808 err 69 unsound 11 enabled 59
+6 semantic full admit 10699303 act 12447267562 err 0 unsound 0 enabled 58
+6 semantic incremental admit 17484598 act 12447267562 err 0 unsound 0 enabled 58
+6 semantic lazy admit 8856077 act 12447671422 err 0 unsound 0 enabled 58
+6 structural full admit 10675323 act 12381854102 err 0 unsound 0 enabled 57
+6 structural incremental admit 17460618 act 12381854102 err 0 unsound 0 enabled 57
+6 structural lazy admit 8856077 act 12382142366 err 0 unsound 0 enabled 57
+6 multi full admit 10675323 act 12561816698 err 0 unsound 0 enabled 52
+6 multi incremental admit 17460618 act 12561816698 err 0 unsound 0 enabled 52
+6 multi lazy admit 8856077 act 12602464239 err 0 unsound 0 enabled 53
+6 receiver full 3660995 {'admit_offered': 59, 'admit_structural_fail': 0, 'admit_semantic_fail': 0, 'admit_reused': 0, 'admit_accepted': 21, 'admit_dropped_full': 38}
+6 receiver incremental 10531578 {'admit_offered': 59, 'admit_structural_fail': 0, 'admit_semantic_fail': 0, 'admit_reused': 8, 'admit_accepted': 21, 'admit_dropped_full': 30}
+6 readmit full 959515 {'accepted_certified': 5, 'dropped_full': 54}
+6 readmit incremental 6785295 {'accepted_certified': 0, 'reused': 59}
+8 intact trusted admit 5889151 act 16994590723 err 0 unsound 0 enabled 43
+8 intact full admit 7606463 act 16994590723 err 0 unsound 0 enabled 43
+8 intact incremental admit 12551678 act 16994590723 err 0 unsound 0 enabled 43
+8 intact lazy admit 6454429 act 16994850967 err 0 unsound 0 enabled 43
+8 semantic trusted admit 5889151 act 17186868469 err 45 unsound 5 enabled 43
+8 semantic full admit 7606463 act 16992832501 err 0 unsound 0 enabled 42
+8 semantic incremental admit 12551678 act 16992832501 err 0 unsound 0 enabled 42
+8 semantic lazy admit 6454429 act 16993638807 err 0 unsound 0 enabled 42
+8 structural full admit 7584659 act 17245503599 err 0 unsound 0 enabled 41
+8 structural incremental admit 12529874 act 17245503599 err 0 unsound 0 enabled 41
+8 structural lazy admit 6454429 act 17245782467 err 0 unsound 0 enabled 41
+8 multi full admit 7584659 act 17418156217 err 0 unsound 0 enabled 36
+8 multi incremental admit 12529874 act 17418156217 err 0 unsound 0 enabled 36
+8 multi lazy admit 6454429 act 17447810958 err 0 unsound 0 enabled 37
+8 receiver full 5239755 {'admit_offered': 43, 'admit_structural_fail': 0, 'admit_semantic_fail': 0, 'admit_reused': 0, 'admit_accepted': 30, 'admit_dropped_full': 13}
+8 receiver incremental 10216079 {'admit_offered': 43, 'admit_structural_fail': 0, 'admit_semantic_fail': 0, 'admit_reused': 3, 'admit_accepted': 30, 'admit_dropped_full': 10}
+8 readmit full 3548959 {'accepted_certified': 21, 'dropped_full': 22}
+8 readmit incremental 4945215 {'accepted_certified': 0, 'reused': 43}
+wrote admit

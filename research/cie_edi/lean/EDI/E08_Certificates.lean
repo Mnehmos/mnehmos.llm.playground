@@ -35,7 +35,11 @@ theorem edi08_admit_n6_intact : edi08AdmitN6Intact.all admitAgrees = true := by 
 theorem edi08_admit_n6_semantic : edi08AdmitN6Semantic.all admitAgrees = true := by decide +kernel
 /-- **C8.1** n = 6, five semantic + two structural corruptions. -/
 theorem edi08_admit_n6_multi : edi08AdmitN6Multi.all admitAgrees = true := by decide +kernel
+/-- **C8.1** n = 6, two structural corruptions (their records are not trees and were
+quarantined structurally; the remaining 57 offered records agree with the kernel). -/
+theorem edi08_admit_n6_structural : edi08AdmitN6Structural.all admitAgrees = true := by decide +kernel
 theorem edi08_admit_n8_intact : edi08AdmitN8Intact.all admitAgrees = true := by decide +kernel
+theorem edi08_admit_n8_structural : edi08AdmitN8Structural.all admitAgrees = true := by decide +kernel
 theorem edi08_admit_n8_semantic : edi08AdmitN8Semantic.all admitAgrees = true := by decide +kernel
 theorem edi08_admit_n8_multi : edi08AdmitN8Multi.all admitAgrees = true := by decide +kernel
 

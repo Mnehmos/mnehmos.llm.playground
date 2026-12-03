@@ -42,6 +42,7 @@ LANE_KEYS = ('eval_lanes_sig', 'eval_lanes_refine', 'eval_lanes_check')
 
 
 def dump(name, obj):
+    obj = dict(obj, accounting=2)          # v2: learn / best-member cone marking attributed to their own regions
     (OUT / f'{name}.json').write_text(json.dumps(obj, indent=1, sort_keys=True, default=int))
     print('wrote', name, flush=True)
 
@@ -274,6 +275,8 @@ def exp_lazy(n, seed):
 JUDGE_CONFIGS = [('B0_none', dict(use_rules=False, learn=False)), ('B1_always', dict(judge='always', shadow=True)),
                  ('B3_fixed', dict(judge='fixed')), ('B4_cost', dict(judge='cost')), ('B2_random', dict(judge='random')),
                  ('B5_learned', dict(judge='learned')), ('B6_hybrid', dict(judge='hybrid'))]
+JUDGE_ACQ_CONFIGS = [('B4A_cost_acq', dict(judge='cost', judge_learn=True)), ('B5A_learned_acq', dict(judge='learned', judge_learn=True)),
+                     ('B6A_hybrid_acq', dict(judge='hybrid', judge_learn=True))]
 HELD = ('Fvar', 'Fnear', 'Frand')
 
 
@@ -314,13 +317,14 @@ def oracle(D):
                 miss_attempt_cost=sum(d.get('t_attempt', 0) for d in D if d.get('attempt') and not d.get('hit')))
 
 
-def exp_judge(n, seed):
+def exp_judge(n, seed, configs=None, tag=''):
     n, seed = int(n), int(seed)
+    configs = configs or JUDGE_CONFIGS
     cal = calibrate_fixed(n)
     A = wl(n, 6000 + n + 1000 * seed)
     Hs = {f: wl(n, 9000 + n + 1000 * seed + 17 * i, f) for i, f in enumerate(HELD)}
     rows = []; q = None
-    for name, cfg in JUDGE_CONFIGS:
+    for name, cfg in configs:
         cfg = dict(dict(learn=True, use_rules=True, lazy='exact'), **cfg)
         if name == 'B3_fixed':
             cfg['jt'] = cal['threshold']
@@ -350,7 +354,7 @@ def exp_judge(n, seed):
         rows.append(row)
         print(name, n, seed, {k: (round(v['activations'] / 1e9, 2), v['audit']['pair_errors'], v['counters'].get('judge_attempt', 0),
                                   v['counters'].get('rule_learned_hits', 0)) for k, v in row['phases'].items()}, row['seconds'], 's', flush=True)
-    dump(f'judge_n{n}_s{seed}', dict(n=n, seed=seed, calibration=cal, random_attempt_rate=q, rows=rows))
+    dump(f'judge_n{n}_s{seed}{tag}', dict(n=n, seed=seed, calibration=cal, random_attempt_rate=q, rows=rows))
 
 
 # ====================================================================== history (I)
@@ -389,7 +393,7 @@ def exp_history(n, seed):
             jd = 'learned' if kind not in ('best_fixed', 'always') else ('fixed' if kind == 'best_fixed' else 'always')
             m = make(n, len(H), learn=False, use_rules=True, lazy='exact', judge=jd,
                      jt=calibrate_fixed(n)['threshold'], shadow=(kind == 'always'))
-            m.admit_rules(src, mode='trusted')                           # identical certified rule memory in every arm
+            m.admit_rules(src, mode='full')                              # identical, endogenously certified rule memory in every arm
             if jd == 'learned':
                 for k, v in variant(kind).items():
                     m.s[k] = v
@@ -533,5 +537,6 @@ def exp_knowledge():
 if __name__ == '__main__':
     exp = sys.argv[1]
     {'regress': exp_regress, 'admit': exp_admit, 'lazy': lambda: exp_lazy(*sys.argv[2:4]),
-     'judge': lambda: exp_judge(*sys.argv[2:4]), 'history': lambda: exp_history(*sys.argv[2:4]),
+     'judge': lambda: exp_judge(*sys.argv[2:4]),
+     'judgeacq': lambda: exp_judge(*sys.argv[2:4], configs=JUDGE_ACQ_CONFIGS, tag='_acq'), 'history': lambda: exp_history(*sys.argv[2:4]),
      'acquire': lambda: exp_acquire(*sys.argv[2:4]), 'knowledge': exp_knowledge}[exp]()

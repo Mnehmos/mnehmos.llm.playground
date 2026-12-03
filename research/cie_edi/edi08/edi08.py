@@ -97,13 +97,15 @@ class EDI08(EDI07):
                              'j_work', 'j_lfsr', 'nc_key', 'nc_v', 'nc_ptr']
 
     def __init__(self, *args, lazy=None, judge='always', jq=32768, jt=0, cost_ratio=64, neg_cache=False,
-                 nc_size=64, learn_gate=0, const_pat=False, reclaim=None, shadow=False, explore=16, **kw):
+                 nc_size=64, learn_gate=0, const_pat=False, reclaim=None, shadow=False, explore=16, judge_learn=False, **kw):
         super().__init__(*args, **kw)
         assert lazy in (None, 'exact', 'loose') and judge in JUDGES
         self.lazy, self.judge, self.jq, self.jt = lazy, judge, jq, jt
         self.cost_ratio = cost_ratio              # B4/B6 programmed constant (activations per check lane-node / per rule attempt)
         self.neg_cache, self.NCS, self.learn_gate = neg_cache, nc_size, learn_gate
         self.const_pat, self.reclaim, self.shadow, self.explore = const_pat, reclaim, shadow, explore
+        self.judge_learn = judge_learn            # acquisition judgment: learn only where use is judged worthwhile
+        assert not judge_learn or judge in ('cost', 'learned', 'hybrid')
         self.CREF0, self.CREF1 = self.KV + self.EP, self.KV + self.EP + 1
         assert self.CREF1 < 2 ** self.PRB
         self.prkeys2 = keys(2 ** self.PRB, self.PRB)
@@ -122,9 +124,11 @@ class EDI08(EDI07):
                              complete_calls=0, complete_lanes=0, complete_nodes=0, refine_local_nodes=0,
                              judge_decisions=0, judge_attempt=0, judge_skip=0, shadow_checks=0,
                              negc_hits=0, negc_stores=0, learn_gated=0, const_frontier=0, reclaimed=0,
-                             reclaim_blocked=0, quarantined_match_skips=0, host_ops=0)
+                             reclaim_blocked=0, quarantined_match_skips=0, host_ops=0, learn_judged_out=0)
         self.dec_log = []
         self._val = None
+        self._cone_region = None
+        self.ACCOUNTING = 2
 
     # ================================================================== 1. admission
     def admit_rules(self, other, mode='full', rules=None):
@@ -255,9 +259,14 @@ class EDI08(EDI07):
         self.counters['complete_nodes'] += len(order)
         return {num(v[0]): V[r] for r, v in enumerate(order, n + 2)} | {i: V[i] for i in range(n + 2)}
 
-    def _cone(self, roots, region='check_cone'):
-        """EDI06S backward marking, with the accounting region as a parameter (identical gates)."""
+    def _cone(self, roots, region=None):
+        """EDI06S backward marking, with the accounting region as a parameter (identical gates).
+        Callers that inherit EDI06S/EDI07 code (learning's dependency analysis, the retained
+        best-member update) reach this with region=None; they are attributed through
+        `self._cone_region` (accounting v2).  EDI07 and EDI08 runs before v2 charged them to
+        `check_cone` -- activation totals were unaffected."""
         g, s = self.g, self.s
+        region = region or getattr(self, '_cone_region', None) or 'check_cone'
         with g.region(region):
             mark = roots.copy(); todo = g.AND(roots, s['n_int']); visited = []
             while int(g.any(todo)):
@@ -441,7 +450,7 @@ class EDI08(EDI07):
                 row = g.read(g.eq(rkeys, rank[i]), pat)
                 lanes[i] = g.AND(S[i], row)
         roots = g.OR(g.OR(self._oh(self.nkeys, a), self._oh(self.nkeys, b)), sc)
-        cone = self._cone(roots)
+        cone = self._cone(roots, region='check_cone')
         with R('check_eval'):
             order = self._visited
             rid = np.concatenate((self.nkeys[:n + 2], np.array([v[0] for v in order], U8).reshape(-1, self.IB)))
@@ -497,6 +506,13 @@ class EDI08(EDI07):
         self.counters['refine_local_nodes'] += len(self._cex_cone)
 
     def _write(self, a, b, sig, supp, cand):
+        self._cone_region = 'best_cone'                   # retained best-member update (EDI06S) -- accounting v2
+        try:
+            return self._write08(a, b, sig, supp, cand)
+        finally:
+            self._cone_region = None
+
+    def _write08(self, a, b, sig, supp, cand):
         g, s = self.g, self.s
         merge = cand is not None
         if self.lazy and not (merge and not self.retain):
@@ -713,6 +729,15 @@ class EDI08(EDI07):
         if self.learn_gate and self._last_check['S'] < self.learn_gate:
             self.counters['learn_gated'] += 1
             return
+        if self.judge_learn:
+            # acquisition judgment: the same gate-level cost model that decides USE decides
+            # whether knowledge for this support regime is worth ACQUIRING.  A rule learned here
+            # would only ever be attempted where the model says attempt.
+            with g.region('judge_learn'):
+                worth = int(self._judge_model(bits(self._last_check['S'], self.SBn)))
+            if not worth:
+                self.counters['learn_judged_out'] += 1
+                return
         if self.neg_cache:
             key = np.stack((a, b, c))
             with g.region('negc'):
@@ -721,7 +746,11 @@ class EDI08(EDI07):
                     self.counters['negc_hits'] += 1
                     return
         n0 = len(self.learn_log)
-        self._learn(a, b, c)
+        self._cone_region = 'learn_cone'
+        try:
+            self._learn(a, b, c)
+        finally:
+            self._cone_region = None
         if self.neg_cache and len(self.learn_log) > n0 and self.learn_log[-1]['result'] in ('instance_only', 'too_large'):
             with g.region('negc'):                                         # failure certificate (ring buffer)
                 w = g.eq(keys(self.NCS, len(s['nc_ptr'])), s['nc_ptr'])
