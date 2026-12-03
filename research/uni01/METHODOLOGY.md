@@ -70,6 +70,19 @@ Preservation measured on a protected set says nothing about capabilities outside
 G and dev C/D moved independently of 600 protected sentences). Every preservation claim names its
 protected set and reports at least one unprotected capability panel.
 
+Q3 E is the sharpest case. A compiled rule erased the only REV cue in one training construction.
+Dev C/D fell from 127/130 to 22/21, yet incumbent decisions stayed ≥ 0.9994 unchanged. A
+structural edit must be checked on every construction that contains the edited feature, not only
+on the incumbent set.
+
+## Probes need control twins
+
+A failure on a counterfactual probe does not show that the learner uses the confound. Q3's HK
+probes failed at 0.05–0.10, but their control twins (the cue set as in training) failed equally:
+the failure was a construction failure. Report the identifiability gap (control − probe) beside
+every probe. Removing one cue can unmask a dependency on it (HN-now → HN-REV-no-now), so coupled
+hypotheses are probed together.
+
 ## Accounting
 
 Total developmental expenditure includes:
