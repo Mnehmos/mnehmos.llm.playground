@@ -1,0 +1,5 @@
+# Replayed step 550
+
+Anchored replay restored 16/156 earlier validation replies from nine. Fresh validation fell from four to two exact replies, including one unseen two-byte value. Head 0.2's diagnostic correct-source accuracy was 125/144. With native attention it was 22/144. The full eight-head geometry audit and native, shifted, and value-swapped traces are preserved.
+
+I added paired training rows that swap the question with the source values fixed. With the same augmented stream, second-block head 2 supervision reached fresh grounded NLL 3.901, versus 4.154 for the first-block control and 4.231 for dual-head supervision with the second-block source shifted. All measured arms produced one exact fresh development reply. On the separate equal-length role diagnostic, second-block supervision produced 2/24 exact responses and 0/12 fully correct pairs. The control, dual-head and shifted variants produced zero exact. The diagnostic remained outside training, and its templates differ from the paired training prompts. I selected the second-block-only contextual objective for updates 551–575. The original replay anchor supplies an auxiliary training loss only.
