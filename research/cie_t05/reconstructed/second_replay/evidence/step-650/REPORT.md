@@ -1,0 +1,5 @@
+# Step 650
+
+The accepted data-only branch produced seven exact fresh replies, two complete value-swap pairs and 12 original dialogue replies. Prompt-only second-block routing selected the correct byte in 26/72 cases. When it was forced on every grounded byte, free-running generation completed 29/72 replies versus three for shifted routing. First-byte-only routing gave 13 complete replies. All native exact hits remained single byte.
+
+The matched mixed-length continuation yielded six complete replies and four paired entity hits. The span-heavy continuation yielded four complete replies and one paired hit, though it retained 15 original dialogue replies versus 13. The actual AdamW displacement projection and its direction-matched sham were both inactive across all 25 updates on the same-batch legacy guard. There was no positive guard-loss directional derivative to cancel. They reproduced the unmodified training outcome. I chose the simpler mixed-length continuation for updates 651–675. I retained the guard result as a measured null rather than attributing the outcome to projection.
