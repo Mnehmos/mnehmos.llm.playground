@@ -1,4 +1,5 @@
 {
+ "accounting": 2,
  "decision_equivalence": {
   "L==L_exact": true,
   "S2==S2_exact": true
@@ -79,6 +80,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 0,
+     "learn_judged_out": 0,
      "learn_lanes": 0,
      "learn_skipped_full": 0,
      "learn_too_large": 0,
@@ -131,7 +133,7 @@
      "strash": 1375550519,
      "write": 3215331273
     },
-    "seconds": 187.7,
+    "seconds": 201.4,
     "shadow_ticks": 0,
     "trace_hash": "d52c65ed4c94757a072056534528ce267ea4af31a813ab84b8dd38d04116dcad"
    },
@@ -205,6 +207,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 0,
+     "learn_judged_out": 0,
      "learn_lanes": 0,
      "learn_skipped_full": 0,
      "learn_too_large": 0,
@@ -257,12 +260,12 @@
      "strash": 1306481232,
      "write": 2294795454
     },
-    "seconds": 218.0,
+    "seconds": 217.9,
     "shadow_ticks": 0,
     "trace_hash": "47f8bea0fb39a31ef67f54d2d7a75e81b982513cb83d64ba7101dc82333207e1"
    },
    "rules": 0,
-   "seconds": 405.7,
+   "seconds": 419.3,
    "seed": 0,
    "settings": {
     "learn": false,
@@ -345,6 +348,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 0,
+     "learn_judged_out": 0,
      "learn_lanes": 0,
      "learn_skipped_full": 0,
      "learn_too_large": 0,
@@ -398,7 +402,7 @@
      "strash": 1375550519,
      "write": 5286949833
     },
-    "seconds": 94.7,
+    "seconds": 109.2,
     "shadow_ticks": 0,
     "trace_hash": "d52c65ed4c94757a072056534528ce267ea4af31a813ab84b8dd38d04116dcad"
    },
@@ -474,6 +478,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 0,
+     "learn_judged_out": 0,
      "learn_lanes": 0,
      "learn_skipped_full": 0,
      "learn_too_large": 0,
@@ -527,12 +532,12 @@
      "strash": 1306481232,
      "write": 3773318334
     },
-    "seconds": 93.0,
+    "seconds": 101.2,
     "shadow_ticks": 0,
     "trace_hash": "47f8bea0fb39a31ef67f54d2d7a75e81b982513cb83d64ba7101dc82333207e1"
    },
    "rules": 0,
-   "seconds": 187.7,
+   "seconds": 210.5,
    "seed": 0,
    "settings": {
     "lazy": "exact",
@@ -544,7 +549,7 @@
    "config": "S2_retain",
    "error": "node table full",
    "n": 10,
-   "seconds": 419.4,
+   "seconds": 458.7,
    "seed": 0,
    "settings": {
     "learn": false,
@@ -556,7 +561,7 @@
    "config": "S2_retain_exact",
    "error": "node table full",
    "n": 10,
-   "seconds": 195.5,
+   "seconds": 204.9,
    "seed": 0,
    "settings": {
     "lazy": "exact",
@@ -639,6 +644,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 15,
+     "learn_judged_out": 0,
      "learn_lanes": 15676,
      "learn_skipped_full": 0,
      "learn_too_large": 22,
@@ -4186,7 +4192,7 @@
     ],
     "lane_evaluations": 1380603,
     "regions": {
-     "check_cone": 2049733632,
+     "check_cone": 1321411584,
      "check_eval": 329478809,
      "check_setup": 76676410,
      "ckt_load": 560377584,
@@ -4194,6 +4200,7 @@
      "ingest_fetch": 428389780,
      "judge": 82579554,
      "learn": 236250390,
+     "learn_cone": 728322048,
      "learn_store": 9219594,
      "learn_verify": 4544456,
      "observe": 1149241344,
@@ -4208,7 +4215,7 @@
      "strash": 1375550519,
      "write": 3215331273
     },
-    "seconds": 218.3,
+    "seconds": 233.1,
     "shadow_ticks": 563387358,
     "trace_hash": "eab7ea9e77ddb5bcbb27b31664035315b95289fa72c708022dd8f978db824938"
    },
@@ -4282,6 +4289,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 5,
+     "learn_judged_out": 0,
      "learn_lanes": 21876,
      "learn_skipped_full": 0,
      "learn_too_large": 25,
@@ -7047,7 +7055,7 @@
     ],
     "lane_evaluations": 1555169,
     "regions": {
-     "check_cone": 1854339072,
+     "check_cone": 1113954816,
      "check_eval": 358743093,
      "check_setup": 53023134,
      "ckt_load": 560377584,
@@ -7055,6 +7063,7 @@
      "ingest_fetch": 394270240,
      "judge": 65821356,
      "learn": 207943247,
+     "learn_cone": 740384256,
      "learn_store": 6806098,
      "learn_verify": 5887348,
      "observe": 1723419648,
@@ -7069,12 +7078,12 @@
      "strash": 1306481232,
      "write": 2294795454
     },
-    "seconds": 239.5,
+    "seconds": 263.4,
     "shadow_ticks": 648387747,
     "trace_hash": "789132bd0d53a08e10dff79964cd15bb447490d7be8b217799c8304868f0a637"
    },
    "rules": 62,
-   "seconds": 457.8,
+   "seconds": 496.5,
    "seed": 0,
    "settings": {
     "learn": true,
@@ -7158,6 +7167,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 15,
+     "learn_judged_out": 0,
      "learn_lanes": 15676,
      "learn_skipped_full": 0,
      "learn_too_large": 22,
@@ -10705,7 +10715,7 @@
     ],
     "lane_evaluations": 1323900,
     "regions": {
-     "check_cone": 2049733632,
+     "check_cone": 1321411584,
      "check_eval": 329478809,
      "check_setup": 76676410,
      "ckt_load": 560377584,
@@ -10714,6 +10724,7 @@
      "ingest_fetch": 428389780,
      "judge": 82579554,
      "learn": 236250390,
+     "learn_cone": 728322048,
      "learn_store": 9219594,
      "learn_verify": 4544456,
      "observe": 2586779136,
@@ -10728,7 +10739,7 @@
      "strash": 1375550519,
      "write": 5286949833
     },
-    "seconds": 113.9,
+    "seconds": 129.2,
     "shadow_ticks": 563387358,
     "trace_hash": "eab7ea9e77ddb5bcbb27b31664035315b95289fa72c708022dd8f978db824938"
    },
@@ -10804,6 +10815,7 @@
      "learn_full": 0,
      "learn_gated": 0,
      "learn_instance_only": 5,
+     "learn_judged_out": 0,
      "learn_lanes": 21876,
      "learn_skipped_full": 0,
      "learn_too_large": 25,
@@ -13569,7 +13581,7 @@
     ],
     "lane_evaluations": 1487593,
     "regions": {
-     "check_cone": 1854339072,
+     "check_cone": 1113954816,
      "check_eval": 358743093,
      "check_setup": 53023134,
      "ckt_load": 560377584,
@@ -13578,6 +13590,7 @@
      "ingest_fetch": 394270240,
      "judge": 65821356,
      "learn": 207943247,
+     "learn_cone": 740384256,
      "learn_store": 6806098,
      "learn_verify": 5887348,
      "observe": 3819194880,
@@ -13592,12 +13605,12 @@
      "strash": 1306481232,
      "write": 3773318334
     },
-    "seconds": 115.2,
+    "seconds": 121.0,
     "shadow_ticks": 648387747,
     "trace_hash": "789132bd0d53a08e10dff79964cd15bb447490d7be8b217799c8304868f0a637"
    },
    "rules": 62,
-   "seconds": 229.2,
+   "seconds": 250.2,
    "seed": 0,
    "settings": {
     "lazy": "exact",

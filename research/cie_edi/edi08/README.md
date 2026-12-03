@@ -31,18 +31,19 @@ All numbers below are recomputed by `report08.py` from `results/*.json` into
 3. **Equality lemmas cannot pay here, and now we know why.** The shadow-check ceiling
    (every replaced check saved, attempts free) is **8–10% (n = 6), 3–5.5% (n = 8),
    2.7–2.9% (n = 10)** of the exact base, and it *shrinks* as n grows. Real lemma use
-   costs +11–21%. No judgment policy — programmed, learned, hybrid, with or without
-   acquisition judgment — beats lemmas-off (B0) on any family; the best come within
-   1.5–2% on held families.
+   costs +10–21%. No judgment policy beats lemmas-off (B0) on any family at n = 8 or
+   n = 10 (mean over seeds). This covers programmed, learned and hybrid policies, with or
+   without acquisition judgment. The best come within 0.2–2.1% on held families.
 4. **Judgment does something, but not enough.**
-   - Cost-sensitive (B4) and hybrid (B6) judgment beat always-attempt (B1) and
-     rate-matched random (B2) on every family.
-   - The hybrid is the best lemma policy on Fnear, where lemmas apply.
-   - On Frand and Fvar, where hardly any lemma applies, the offline-calibrated fixed
-     threshold (B3), which almost never attempts, is cheaper. Judgment therefore does not
-     beat the fixed controls everywhere.
-   - Genuine developmental history beats its controls on one family (Fnear) and loses on
-     the others.
+   - Every judged policy beats always-attempt (B1) everywhere.
+   - The hybrid (B6) also beats rate-matched random (B2) in 7 of 8 (n, family) cells.
+   - Where lemmas apply (Fnear), the best policy is **trained**: per-bucket experience
+     plus acquisition judgment (B5A), at 1.021 (n = 8) and 1.011 (n = 10).
+   - Where hardly any lemma applies (Frand, Fvar), the offline-calibrated fixed threshold
+     (B3) is cheapest; it almost never attempts.
+   - No judged policy beats all fixed controls everywhere (criterion 8).
+   - Genuine developmental history has the lowest mean cost on Fnear (3 seeds), but loses
+     there in one seed. It loses on Fvar and Frand in every seed.
 5. **Constants (P7.2) fixed; reclamation sound; knowledge concentrated.** Constant-aware
    patterns remove every constant-frontier `instance_only` failure; 33–44% of learned
    rules are never used and the top 10% carry 60–68% of uses; a 16-rule memory is cheaper
@@ -78,8 +79,18 @@ from its own decisions' outcomes (counts), read back by its gate-level judgment.
   (phase A seed `6000+n+1000·s`, phase B `7000+n+1000·s`). Held families (judgment,
   history), never seen in phase A: **Fvar** (`bases=40, variants=5`: equivalent
   variants), **Fnear** (`near=60`: near-collisions), **Frand** (`randoms=200`).
-- **Seeds.** 0–2 for lazy (n = 6, 8; n = 10: see TABLES), judgment (n = 8), history (n = 8),
-  acquisition (n = 6, 8: seeds 0–1).
+- **Seeds.**
+  - 0–2: lazy (n = 6, 8, 10), judgment (n = 8) and history (n = 8).
+  - Seed 0 only: judgment at n = 10.
+  - 0–1: acquisition (n = 6, 8).
+- **Observation width.** Every experiment uses `pmax = 256` observation lanes, except
+  judgment at n = 10.
+  - At n = 10 the held families need more than 256 distinguishing points. The 256-lane
+    run stopped with "observation point register full"
+    (`logs/judge_10_0_p256_capacity.log`), which is a capacity limit, not a soundness
+    failure.
+  - n = 10 judgment therefore runs at `pmax = 1024 = 2^n`, which cannot overflow because
+    every refutation adds a new point. It is tabulated as `n10_p1024`.
 - **Independent verification.** `audit08` = EDI06S reference audit, with representative
   signatures checked on every *valid* lane and lane coverage reported; `_rule_tt08`
   re-evaluates every exported rule (constants included); C8 for admission verdicts and
@@ -152,25 +163,41 @@ refinement costs only 0.75 G there), so the tax wins. At n ≥ 8 refinement is f
 expensive, and laziness wins in every seed and phase.
 
 ## 6. Judgment (Exp B) and history (Exp I)
-TABLES "Judgment" (ratios to B0, mean over seeds).
-- B1 (always): +8–20%.
-- B4 (cost-sensitive) and B6 (hybrid): +1.5–3% on held families. Both beat B1 and
-  rate-matched B2 everywhere.
-- B3 is cheaper than B4 and B6 on Frand and Fvar. B6 is cheaper than B3 on Fnear and on
-  the standard family. B5 learned (per-bucket experience): +6–12%;
-  acquisition judgment helps B5 (B5A) but makes the cost model over-attempt on Fnear
-  (B4A, B6A) because a smaller memory looks cheaper to search.
-- B3 (offline-calibrated threshold, separate seed) attempts almost never on held
-  families: +0.5–7%. Its standard-family overhead is learning (acquisition is not
-  governed by use-judgment).
-- **B7 oracle** (diagnostic): optimal attempt/skip on B1's own trajectory with B1's
-  acquisition fixed. It is still above B0 except on Fvar (0.996–1.010). It is not a global
-  bound: policies that change acquisition (B6) can beat it.
-- **History** (TABLES "Developmental history"): genuine `j_*` statistics vs fresh,
-  shuffled, frequency-matched, association-free, best fixed and always, identical
-  endogenously admitted rule memory in every arm. Genuine wins on Fnear and loses on
-  Fvar / Frand (experience mostly makes the machine attempt more). The claim "history
-  helps" is **rejected** as a general claim.
+TABLES "Judgment" gives ratios to B0: mean [min, max] over 3 seeds at n = 8, and one seed at
+n = 10 with `pmax = 1024`.
+- **B1 (always):** +10–19% (n = 8), +5–11% (n = 10).
+- **B4 (cost model) and B6 (hybrid):** +1.3–5.6% on held families.
+  - B6 is never worse than B4 and beats B2 in 7 of 8 cells (not n = 10 Fvar).
+  - B4 is not reliably better than B2: it is equal or worse on Fnear (both n) and on
+    n = 10 Fvar.
+- **B5 (learned, per-bucket experience):** +2.5–12.6%.
+  - With acquisition judgment (B5A) it is the best policy on Fnear: 1.021 [1.019, 1.023]
+    at n = 8 and 1.011 at n = 10.
+  - It is the only policy that beats all three fixed controls in half the cells.
+- **Acquisition judgment and the cost model (B4A, B6A).** It makes them over-attempt on
+  Fnear at n = 8, because a smaller memory looks cheaper to search.
+- **B3 (offline-calibrated threshold).**
+  - It is calibrated on a separate seed; the threshold is 8 at n = 8 and 10 at n = 10.
+  - It almost never attempts on Fvar and Frand: +0.2–0.9% there, except n = 8 Fvar
+    seed 2 at +6.6%.
+  - Its whole overhead is learning: with 0 attempts, every shared region is identical to
+    B0, and the excess is `learn_cone` plus bookkeeping. Acquisition is not governed by
+    use-judgment.
+- **B7 oracle (diagnostic).**
+  - It makes optimal attempt/skip choices on B1's own trajectory, with B1's acquisition
+    fixed.
+  - It is still above B0 except once (n = 8 Fvar, min 0.996).
+  - It is not a global bound: B5A beats it on Fnear (n = 8 and n = 10) because it changes
+    acquisition.
+- **History** (TABLES "Developmental history", n = 8, 3 seeds).
+  - Genuine `j_*` statistics are compared with fresh, shuffled, frequency-matched,
+    association-free, best-fixed and always arms. Every arm has the same endogenously
+    admitted rule memory.
+  - Genuine history has the lowest mean on Fnear (23.46 G vs 23.73 G fresh), but loses
+    to association-free in seed 2.
+  - It loses on Fvar and Frand in every seed. Experience mostly makes the machine attempt
+    more.
+  - The claim "history helps" is **rejected** as a general claim.
 
 ## 7. Acquisition, knowledge geometry, constants (Exp E, F, G)
 TABLES "Acquisition", "Knowledge geometry".
@@ -199,6 +226,7 @@ python3 -I run.py regress
 python3 -I run.py admit
 for n in 6 8 10; do for s in 0 1 2; do python3 -I run.py lazy $n $s; done; done
 for s in 0 1 2; do python3 -I run.py judge 8 $s; python3 -I run.py judgeacq 8 $s; python3 -I run.py history 8 $s; done
+python3 -I run.py judge 10 0 1024; python3 -I run.py judgeacq 10 0 1024    # pmax = 1024 (see §2)
 for n in 6 8; do for s in 0 1; do python3 -I run.py acquire $n $s; done; done
 python3 -I run.py knowledge
 python3 -I diagnostics/const_admission_probe.py
@@ -216,6 +244,8 @@ the full set ≈ 8 h. `sha256sum -c SHA256SUMS` checks every non-log file.
 - Host control outside the gates (criterion 10).
 - Judgment constants `LM, LL, LR` derived once from EDI07 n = 6 measurements; B3's
   threshold and B2's rate are offline-matched constants.
-- n = 10 lazy has fewer seeds than n = 6 / 8 (see TABLES); `S2_retain` at n = 10 seed 0
-  exceeds the 1536-node table (capacity, not soundness).
+- Capacity limits (not soundness failures):
+  - `S2_retain` at n = 10 seed 0 exceeds the 1536-node table, so the retain variant has
+    2 seeds at n = 10.
+  - n = 10 judgment needs `pmax = 1024` (§2) and has one seed.
 - The B7 oracle and the ceiling assume additive costs on a fixed trajectory.
