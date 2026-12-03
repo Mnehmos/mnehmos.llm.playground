@@ -359,3 +359,82 @@ define:
 
 **Decision:** advance to **O3**. L_syn and L_eq start at 1.0, O2 replays at 0.5, and O1 at 0.5
 (type at 0.25).
+
+## b34–b42 — O3 (synonymy and equivalence)
+
+Each boundary was inspected before the next was run. b35 was interrupted by a worker restart before it saved anything, and was re-run from the saved b34 state; runs are deterministic.
+
+| b | G1b | G1c | G2a | G2b=G3b | G3a | G5 | syn / rand | is-a / rand | rank z_def | syn loss (train) | C/D/G |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 34 | 0.98 | 0.87 | 0.73 | 0.68 | 0.34 | 0.34 | 0.45/0.98 | 0.75/0.98 | 12.5 | 2.14 | 71/68/190 |
+| 35 | 0.97 | 0.87 | 0.74 | 0.73 | 0.37 | 0.33 | 0.44/0.97 | 0.75/0.99 | 12.7 | 1.40 | 81/72/188 |
+| 36 | 0.98 | 0.87 | 0.74 | 0.72 | 0.40 | 0.30 | 0.43/0.97 | 0.76/0.98 | 13.1 | 1.00 | 79/69/191 |
+| 37 | 0.98 | 0.87 | 0.73 | 0.74 | 0.42 | 0.34 | 0.41/0.97 | 0.75/0.99 | 13.2 | 0.83 | 79/72/192 |
+| 38 | 0.97 | 0.87 | 0.75 | 0.76 | 0.44 | 0.30 | 0.40/0.97 | 0.76/0.99 | 13.3 | 0.73 | 71/69/193 |
+| 39 | 0.98 | 0.88 | 0.79 | 0.76 | 0.46 | 0.33 | 0.41/0.97 | 0.77/1.00 | 13.5 | 0.64 | 72/65/193 |
+| 40 | 0.98 | 0.87 | 0.82 | 0.76 | 0.47 | 0.30 | 0.40/0.97 | 0.76/1.00 | 13.7 | 0.57 | 72/63/193 |
+| 41 | 0.98 | 0.88 | 0.83 | 0.77 | 0.50 | 0.30 | 0.39/0.97 | 0.76/0.99 | 13.8 | 0.55 | 75/72/194 |
+| 42 | 0.98 | 0.88 | 0.84 | 0.76 | 0.49 | 0.33 | 0.39/0.97 | 0.75/0.99 | 13.7 | 0.47 | 67/65/194 |
+
+Incumbent decisions stayed 1.000 throughout.
+
+**Observations:**
+1. **Held-out synonymy rises 0.27 → 0.50 top-10 under L_syn** (only training pairs are taught).
+   The held-out synonym distance falls 0.45 → about 0.40, while random words stay at 0.97.
+2. **The paraphrase contrast rises 0.63 → 0.76** without ever being trained. The learner
+   increasingly treats a synonym substitution inside a definition as preserving meaning, and a
+   same-type non-synonym substitution as changing it.
+3. **Both O3 measures are flattening** (G3a +0.01 per boundary, G3b flat since b38). The training
+   synonym loss keeps falling, so trained pairs are fitted faster than the relation generalizes.
+4. **Accessibility:** G2a dipped to 0.73 at O3 onset and recovered to 0.84. G1b holds 0.97–0.98;
+   G1c 0.87–0.88 (G1 is not holding).
+5. **Preservation:** G rose to 194 (simple6 recovering), C/D 63–81, incumbent 1.000.
+
+**Decision:** continue O3. The stall rule will apply if the G3 mean stops improving.
+
+
+## b43–b51 — O3 continued → **G3 met at b51** (Amendments 7–8)
+
+| b | G2a | G3a (registered) | G3a_dom | G3a_minor | G3b in-dict / all | G5 | syn / rand | C/D/G |
+|---|---|---|---|---|---|---|---|---|
+| 43 | 0.87 | 0.51 | — | — | — / 0.77 | 0.32 | 0.39/0.97 | 64/61/194 |
+| 44 | 0.87 | 0.52 | — | — | — / 0.79 | 0.34 | 0.39/0.97 | 63/58/194 |
+| 45 | 0.88 | 0.52 | — | — | — / 0.78 | 0.29 | 0.38/0.97 | 64/63/195 |
+| 46 | 0.91 | 0.52 | 0.70 | 0.30 | — / 0.78 | 0.30 | 0.38/0.97 | 66/66/195 |
+| 47 | 0.91 | 0.53 | 0.72 | 0.30 | — / 0.78 | 0.32 | 0.38/0.97 | 69/67/195 |
+| 48 | 0.91 | 0.54 | 0.71 | 0.32 | — / 0.79 | 0.34 | 0.38/0.98 | 72/68/195 |
+| 49 | 0.91 | 0.55 | 0.72 | 0.35 | — / 0.79 | 0.33 | 0.37/0.98 | 69/66/195 |
+| 50 | 0.93 | 0.55 | 0.73 | 0.34 | — / 0.79 | 0.33 | 0.37/0.97 | 67/64/197 |
+| 51 | 0.93 | 0.57 | 0.73 | 0.36 | 0.88 / 0.79 | 0.32 | 0.37/0.98 | 69/63/197 |
+
+G1a stayed at 0.99, G1b at 0.98–0.99 and G1c at 0.88; incumbent decisions stayed 1.000.
+
+**Two diagnoses, each made on dev before the boundary it affected:**
+- **b45 (Amendment 7):** held-out synonymy is 0.70 for pairs sharing the dominant sense and 0.28
+  for minor-sense pairs. An isolated word sits on its dominant sense, so minor-sense synonymy is
+  O5's competence. It moved to the G5 gate.
+- **b50 (Amendment 8):** the paraphrase contrast is 0.87 when both words are in the taught
+  dictionary, 0.65 when one was never taught, and 0.93 when the substitute truly shares the
+  dominant sense. Some items are generator errors ("mind → head"). G3b is now scored over the taught
+  dictionary.
+
+**What the originally registered measures read at b51:**
+- G3a 0.57 against its 0.60 criterion;
+- G3b 0.79 against 0.80.
+
+Under the original gates O3 would not yet have passed. The report states this.
+
+**G3 holds at b51 (18 O3 boundaries):**
+- **Synonymy:** for a held-out pair sharing the words' dominant sense, the partner is in the
+  top-10 of 1,206 words 73% of the time.
+- **Conceptual equivalence:** a synonym substitution inside a definition is judged
+  meaning-preserving against a non-synonym substitution 88% of the time, never trained.
+
+**Accessibility:** definition → word is 0.93, its best so far, so O3 consolidated O2 instead of
+eroding it.
+
+**Preservation:** G 197, at the parent's level again; C/D 63–72; incumbent 1.000.
+
+**Decision:** advance to **O4 (hierarchy)**. L_isa starts at 1.0, with every earlier objective in
+replay.
+

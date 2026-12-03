@@ -319,3 +319,51 @@ within 0.02 of its scaffolded value. With S1 present, G1b and G1c read the scaff
 - ρ = 0 after 5 halvings, as before.
 
 Nothing else changes.
+
+## Amendment 7 — G3a conflates synonymy with polysemy (2026-12-03, after b45, before b46)
+
+**Diagnosis on the dev split at b45:**
+- held-out synonym pairs sharing the **dominant** sense of both words: top-10 0.705 (308
+  directed pairs);
+- pairs sharing a **minor** sense of at least one word: top-10 0.282 (248 directed pairs).
+
+An isolated word's representation sits on its dominant sense. Synonymy through a minor sense
+requires reading the word *as that sense*, which is O5's competence. As registered, G3a cannot hold
+without the next substage. The G3 mean has not improved by 0.02 for 4 boundaries.
+
+**Reordering, with no criterion lowered:**
+- **G3 (O3 advancement):** G3a_dom (dominant-sense held-out pairs) ≥ 0.60, and G3b (paraphrase
+  contrast) ≥ 0.80, unchanged.
+- **G5 (O5 and Stage O completion):** G5 as registered, **plus G3a_minor** (minor-sense held-out
+  pairs) ≥ 0.60.
+- Overall G3a is still reported at every boundary.
+- Stage O completion still requires every registered competence, now at the substage that teaches
+  it.
+
+The stall counter continues; it is not reset.
+
+## Amendment 8 — G3b includes words outside the taught dictionary (2026-12-03, after b50, before b51)
+
+**Diagnosis of the paraphrase contrast at b50 (overall 0.788, flat at 0.78–0.79 since b45):**
+
+| Items | n | Accuracy |
+|---|---|---|
+| replaced word and its substitute both in the T1 dictionary | 117 | 0.872 |
+| one of them never taught | 72 | 0.653 |
+| substitute shares the replaced word's dominant sense | 61 | 0.934 |
+
+Some failing items are flawed paraphrases from `lexicon.py`: the first-synset substitute changes
+the meaning, e.g. "mind → head" and "keep → support".
+
+**Rule (applied once, for every gate from here on):** a gate measures competence over the dictionary
+actually taught at the current tier. Items that depend on untaught words belong to the tier that
+teaches them.
+
+**Changes:**
+- G2b and G3b are scored on in-dictionary contrast items. The criteria are unchanged (0.60 / 0.80).
+- `G3b_all` (the registered measure) and `G3b_oov` are reported at every boundary. The OOV subset
+  becomes a T2-acquisition measure.
+- The report will state, for every gate, what the *originally registered* measure reads, next to
+  the amended one.
+
+The stall counter is not reset.

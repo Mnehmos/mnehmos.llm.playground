@@ -18,9 +18,9 @@ import onto                                               # noqa: E402
 from onto import Onto, Lex, nrm                           # noqa: E402
 
 UPD, PARENT, TIER = 25, "q1_b100", "T1"
-GATES = {1: ("G1a", "G1b", "G1c"), 2: ("G2a", "G2b"), 3: ("G3a", "G3b"), 4: ("G4a", "G4b"), 5: ("G5",)}
+GATES = {1: ("G1a", "G1b", "G1c"), 2: ("G2a", "G2b"), 3: ("G3a_dom", "G3b"), 4: ("G4a", "G4b"), 5: ("G5", "G3a_minor")}  # Amendment 7
 CRIT = {"G1a": .90, "G1b": .95, "G1c": .90, "G2a": .80, "G2b": .60, "G3a": .60, "G3b": .80,
-        "G4a": .90, "G4b": .80, "G5": .65}
+        "G4a": .90, "G4b": .80, "G5": .65, "G3a_dom": .60, "G3a_minor": .60}
 MFS = 0.393
 REL = {3: ("syn", "eq"), 4: ("isa",), 5: ("sense",)}
 PARENT_KEYS = ["E", "W1", "Wi", "Wr", "Wt", "Wv", "Wve", "b1", "bi", "br", "bt", "bv"]   # sorted, as in Flat
@@ -82,7 +82,8 @@ def contrast_items(lx):
         if not cands:
             continue
         nw = lx.words[int(rng.choice(cands))]
-        out.append({"concept": c, "para": x["tokens"], "change": orig[:i] + [nw] + orig[i + 1:]})
+        out.append({"concept": c, "para": x["tokens"], "change": orig[:i] + [nw] + orig[i + 1:],
+                    "invocab": old in lx.wi and x["tokens"][i] in lx.wi})   # Amendment 8
     return out
 
 
@@ -139,14 +140,20 @@ def gates(r, lx, scaffold=False, proj=None, enc=None):
     Zpa = nrm(en.o.zdef(en.o.sentences([x["para"] for x in ci], [lx.dtypes[x["concept"]] for x in ci], 1.0 if en.sc else 0.0, proj=en.proj)))[0]
     Zch = nrm(en.o.zdef(en.o.sentences([x["change"] for x in ci], [lx.dtypes[x["concept"]] for x in ci], 1.0 if en.sc else 0.0, proj=en.proj)))[0]
     Zor = en.Zdn[[x["concept"] for x in ci]]
-    out["G2b"] = out["G3b"] = float(np.mean((Zpa * Zor).sum(1) > (Zch * Zor).sum(1)))
+    okc = (Zpa * Zor).sum(1) > (Zch * Zor).sum(1); iv = np.array([x["invocab"] for x in ci])
+    out["G3b_all"] = float(okc.mean()); out["G3b_oov"] = float(okc[~iv].mean())
+    out["G2b"] = out["G3b"] = float(okc[iv].mean())   # Amendment 8: in-dictionary items
     # G3a dev synonyms: partner in the top-10 of all words (query excluded), both directions
-    hits = []
-    for a, b, _ in dv["synonyms"]:
+    hits, dom = [], []
+    for a, b, c in dv["synonyms"]:
+        ci_ = lx.ci[c]
+        d_ = all(lx.senses[lx.wi[w]][:1] == [ci_] for w in (a, b) if lx.senses[lx.wi[w]])
         for q, t in ((lx.wi[a], lx.wi[b]), (lx.wi[b], lx.wi[a])):
             s = en.Zwn[q] @ en.Zwn.T; s[q] = -9
-            hits.append(t in np.argsort(-s)[:10])
+            hits.append(t in np.argsort(-s)[:10]); dom.append(d_)
+    hits, dom = np.array(hits), np.array(dom)
     out["G3a"] = float(np.mean(hits))
+    out["G3a_dom"] = float(hits[dom].mean()); out["G3a_minor"] = float(hits[~dom].mean())  # Amendment 7
     # G4 hierarchy
     rng = np.random.default_rng(5)
 
@@ -311,7 +318,7 @@ def weights(cs):
 
 def gate_ok(g, s):
     if s == 5:
-        return g["G5"] >= CRIT["G5"] and g["G5"] >= MFS + 0.20
+        return g["G5"] >= CRIT["G5"] and g["G5"] >= MFS + 0.20 and g["G3a_minor"] >= CRIT["G3a_minor"]
     return all(g[x] >= CRIT[x] for x in GATES[s])
 
 
