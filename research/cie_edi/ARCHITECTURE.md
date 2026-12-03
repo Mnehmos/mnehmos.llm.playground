@@ -33,6 +33,27 @@ live cost is compared with the tree optimum. A8–A12 remain proposals (EDI06–
   id is never renamed. The optimal member is extracted into `c_best`. Tree-optimal and
   circuit-optimal members differ in measured classes.
 
+**Status (EDI07, `edi07/`):**
+- A6 is extended with C7, a kernel certificate over persisted lemma memories.
+- **New, A15. Re-certify the abstraction, not just the instance.** A merge proved on an
+  instance must be re-checked on its own formal `2^k` table before it is stored as a rule
+  (`instance_not_general`, `table_identity_subst`).
+  - Storing the abstraction without this check (`gen_cut`) produced unsound merges at
+    every `n`.
+- **New, A16. Migrated knowledge is a trust boundary.** A rule memory crossing H_init is
+  sound only under `MemOK` (`migrate_preserves`).
+  - EDI07 does not re-check migrated rules. The corrupted-memory control was used
+    unchecked and caused unsound merges.
+  - The architecture change justified here is to re-run the generalization certificate
+    on migration (P7.3, not yet implemented).
+- **New, A17. Charge a proof mechanism against the work it can actually replace.**
+  - A learned equivalence rule can only replace an *equivalence* check, never a
+    refutation and its refinement.
+  - In EDI07 the replaceable share was small (exhaustive checks were 4–17% of the S2
+    activations), and matching cost more than it saved.
+  - Proof reuse must be gated by a measured cost model (EDI08 judgment), not applied
+    unconditionally.
+
 ### A1. Use the live cone, not the address, as the edit cost (EDI04)
 *(implemented in EDI05: gate-level live-cone sweep; E5.a–f)*
 - **Evidence:** `address_proxy_counterexample` shows that a commit can lower the address while
