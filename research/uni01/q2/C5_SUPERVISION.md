@@ -178,3 +178,30 @@ and on behaviour only.
 6. No arm triggered the stop rule; ordinary training has the lowest Inc. vs parent, at 0.9746.
 
 **Decision.** Proceed to b4 (A binding, seed 723) as registered.
+
+## b4 — A binding, seed 723 (results/c5/b4.json, CPU 926 s)
+
+| Arm | C / D / G (s6 + c5) | Inc. vs parent / vs b3 | ratio | para. dist. | value / operation dist. |
+|---|---|---|---|---|---|
+| A ordinary | 118 / 126 / 172 (98 + 74) | 0.9912 / 0.9834 | 0.076 | 0.0126 | 0.108 / 0.223 |
+| B reuse U_0 | 105 / 108 / 199 | 0.9996 / 0.9990 | 0.083 | 0.0127 | 0.100 / 0.206 |
+| C recompute | 132 / 119 / 200 | 0.9990 / 0.99997 | 0.087 | 0.0141 | 0.106 / 0.219 |
+| D adaptive (no recompute) | = B | | | | |
+| E incremental | 103 / 102 / 199 | 0.9994 / 0.9984 | 0.083 | 0.0132 | 0.105 / 0.212 |
+| F random | 118 / 126 / 172 | 0.9912 / 0.9835 | 0.077 | 0.0127 | 0.108 / 0.223 |
+| G block-local | **133 / 124 / 200** | 0.9982 / 0.9976 | 0.090 | 0.0129 | 0.095 / 0.191 |
+
+Capture of fresh-probe energy by U_0: 0.645 (parent) → 0.611 → 0.612 → 0.549 → 0.571–0.583 at
+the end of the trajectory, depending on the arm. Freshly recomputed bases capture 0.596–0.631.
+
+**Observations:**
+- Binding again repairs the ordinary arm's C/D (3 → 244), but not its G: comp5 stays at 74/100.
+- Block-local protection ends with the best C+D (257, equal to the parent's) and G 200. It needs
+  no maintenance at all, but has the lowest incumbent stability among the protected arms.
+- No arm triggered the stop rule.
+
+**Decision.** The trajectory is complete. No candidate meets the `q2test` prerequisites:
+- every arm's paraphrase distance is above the parent's;
+- no arm has both C ≥ 127 and D ≥ 130.
+
+`q2test` stays sealed. The C5 report follows in `REPORT.md`.

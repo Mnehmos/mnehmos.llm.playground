@@ -8,6 +8,8 @@ control. A result that lacks the control for its kind of claim is reported as *u
 | Syntactic generalization (dev C/D 0 → 64%) | A K-membership shortcut in role assignment, plus selection on dev constructions (sealed test C/D ≈ 10%) | Q1 Amendments 5–6, closure | Causal ablation of every non-linguistic input; counterfactual invariance; a sealed suite with disjoint constructions; no claim of generalization from dev |
 | Large intervention effects (s02: C 0 → 40) | A favourable draw (C 3–11 on four other streams) | Q1 Amendment 6 | At least 3 stream replicates for any effect that decides a promotion; matched conventional control on each stream |
 | Semantic convergence (paraphrase ratio 0.67 → 0.07) | Expansion of between-meaning distances; paraphrase distance on novel frames unchanged | Q1 S14 | Report the numerator and denominator of every ratio in absolute terms |
+| Invariance preserved by projection (ratio 0.66 → 0.13) | Again denominator expansion; absolute paraphrase distance rose | Q2 C5 b0 | Same as above, applied to my own reports; a stated ratio without its parts is not reported |
+| Subspace rotation during development (overlap 0.33) | Randomized-sketch instability: two sketches of one state overlap 0.35 | Q2 C5 b2 control | Sketch-to-sketch overlap at the same state as the floor for any subspace-change claim |
 | Composable developmental directions (cos 0.87–0.998) | Inherited Adam momentum, plus near-linear local dynamics | Q2 Phase A, Amendment 1; confirmed by Phase C1 (fresh-Adam joint-vs-sum distance 0.48) | The optimizer-state control set below; joint training as the comparison for any composition claim |
 
 ## Development is a transformation of (θ, Ω)
@@ -61,6 +63,12 @@ intended computation, so the learner picks *a* function consistent with the data
 
 More i.i.d. data does not fix this. The remedy is to name the competing hypotheses and supply
 observations on which they disagree (Q3).
+
+## Preservation is relative to the protected set
+
+Preservation measured on a protected set says nothing about capabilities outside it (Q2 C5:
+G and dev C/D moved independently of 600 protected sentences). Every preservation claim names its
+protected set and reports at least one unprotected capability panel.
 
 ## Accounting
 

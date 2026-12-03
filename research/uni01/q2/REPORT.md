@@ -265,3 +265,100 @@ projection is not cost-free on every panel.
   expenditure.
 - **Q3 execution** (registered, not executed). Needs its own sealed suite built before any
   curriculum is run.
+
+---
+
+# C5 — persistent developmental geometry (Amendment 3)
+
+Supervision log, with one entry per boundary: `C5_SUPERVISION.md`. Data: `results/c5/b0–b4.json`
+and `results/c5/sketch_stability.json`. Runner: `c5.py`, one boundary per invocation. All numbers
+are **dev**. `q2test` is sealed, and `q1_b100` is canonical and unchanged (digest asserted at every
+boundary).
+
+## Correction to Phase C
+
+Phase C reported that projection "keeps the paraphrase gain". Measured in absolute terms, it does
+not. On novel frames the paraphrase distance *rises*, from 0.0099 at the parent to 0.0109 projected
+and 0.0186 ordinary. Meaning-change distances grow 4–12×, and that is what lowers the ratio. This
+repeats the S14 failure the methodology table already warns about. The ratio was reported without
+its parts, and the instrument was mine. The G regression also contradicts the claim of "no
+competence loss".
+
+## The trajectory
+
+Every arm starts from `q1_b100` and runs four interventions of 25 fresh-Adam updates each:
+D (seed 720), A (721), D (722), A (723). Each cell is C+D episodes / G episodes; the parent is
+257 / 197.
+
+| Arm | b1 (D) | b2 (A) | b3 (D) | b4 (A) | Inc. vs parent at b4 | Protection passes (total) |
+|---|---|---|---|---|---|---|
+| A ordinary | 121 / 160 | 230 / 195 | **3 / 115** | 244 / 172 | 0.9912 | 0 |
+| B reuse U_0 | 284 / 189 | 229 / 200 | 146 / 194 | 213 / 199 | 0.9996 | 1.81M |
+| C recompute every boundary | 284 / 189 | 221 / 199 | **203 / 195** | 251 / 200 | 0.9990 | 7.22M |
+| D adaptive (never triggered) | = B | = B | = B | = B | 0.9996 | 2.26M |
+| E incremental (frequent directions) | 284 / 189 | 233 / 200 | 176 / 194 | 205 / 199 | 0.9994 | 2.71M |
+| F random rank 384 | 123 / 161 | 229 / 195 | 3 / 114 | 244 / 172 | 0.9912 | 0 |
+| G block-local (reuse) | 270 / 184 | 239 / 200 | 197 / 195 | **257 / 200** | 0.9982 | 1.81M |
+
+Protection passes are counted in token passes: discovery + maintenance + adaptive probes. Each arm
+also used 40k training tokens and about 0.87M evaluation passes. Arms B, C and E paid an extra
+0.45M passes of diagnostic probes, counted under verification.
+
+## Predictions
+
+| | Prediction | Outcome |
+|---|---|---|
+| P11 | Protection decays with developmental age | **Partly supported.** U_0's capture falls slowly (0.645 → 0.55–0.58). Behaviourally, reuse falls behind recompute by 57 C+D episodes at b3 and 38 at b4. The overlap part is **untestable**: two independent sketches of the *same* state overlap at only 0.35, the same as U_0 vs U_t (0.31–0.33). |
+| P12 | Reuse within 0.002 of recompute on Inc., at a quarter of the discovery cost | **Holds as registered:** largest gap 0.0006, cost 1.81M vs 7.22M. **But the registered metric was too coarse.** Reuse loses up to 57 episodes on unprotected dev capabilities. |
+| P13 | Random subspace ≈ ordinary training | **Holds** at every boundary (largest Inc. gap 0.0002; episodes within 2). |
+| P14 | Incremental within 0.001 of recompute on Inc., at ≤ 1/3 of its passes | **Not met.** At b3, Inc. was 0.9978 vs 0.9990. Its passes were 1/6 of recompute's maintenance. |
+| P15 | Rank: k = 32 gives ≥ 90% of k = 384's C/D recovery; k = 4 gives < 50% | **Holds** (102%; 42%). |
+| P16 | Protecting extrapolation-type sentences restores G ≥ 195 with ratio ≤ 0.2 | **Holds.** G 197, ratio 0.13. But the C/D gain over the parent disappears (129/133). |
+| P17 | No arm is net economical within four interventions; B cheaper than C | **Holds.** Per intervention, protection costs 45× (B, G) to 180× (C) one ordinary training run. With evaluation included, about 3× to 9× the ordinary lifecycle. |
+
+## What C5 establishes
+
+1. **Protection matters most when interventions compound.** A single invariance intervention
+   damages competence moderately. A second one, after binding, collapses unprotected learners
+   (C+D 257 → 3). Jacobian-based protection keeps 146–203 episodes, and a random subspace of the
+   same rank keeps none.
+2. **The incumbent-sensitive subspace is not well estimated by a randomized rank-384 sketch.**
+   The spectrum decays slowly. A sketch captures 65% of the probe energy and disagrees with an
+   independent sketch on two-thirds of its directions. "Stored geometry" is therefore an
+   approximation that differs from run to run. The behaviourally relevant part of it is what
+   decays (P11), not its overall energy capture.
+3. **Recomputing is the most protective and the most expensive. Block-local reuse is the most
+   economical.** With no maintenance, the block-local arm ends at the parent's C+D with G 200, at a
+   lower incumbent stability (0.9982). Per-tensor locality looks like a better inductive bias than
+   a dense subspace whose top directions are unstable. This is the first concrete pointer toward
+   the dependency-local protection the review asks for. It is a parameter-locality proxy and is
+   untested as a dependency method.
+4. **Capture of random probes is the wrong maintenance signal.** Arm D never recomputed, although
+   reuse fell far behind recompute.
+5. **The protected set defines what is preserved, and nothing else.** Preservation was tracked on
+   600 training-stream sentences. Dev C/D and G moved independently of it. G is preserved only
+   when extrapolation-type sentences are protected (P16).
+6. **Economics.** No arm pays for itself within four interventions. The levers C5 identified:
+   - lower rank: k = 32 suffices for C/D at about a twelfth of the sketch cost;
+   - sparse storage: 10% of the entries, equal performance;
+   - block-local reuse: no maintenance.
+   None of these has been tested over a full trajectory.
+
+## Qualification status
+
+No candidate meets the registered `q2test` prerequisites. Every arm's absolute paraphrase distance
+is above the parent's (0.0126–0.0141 at b4, against 0.0099), and none reaches both C ≥ 127 and
+D ≥ 130. `q2test` stays sealed.
+
+## Proposed next (not run; each to be registered first)
+
+- **C5b, protection maintenance with a behavioural trigger.** Re-sketch when a small, sealed-off
+  behavioural probe degrades, not when random-probe capture does. Test it against the block-local,
+  rank-32 and sparse variants over the same four-intervention trajectory and three stream seeds.
+- **What to protect.** Protected sets defined by computational kind (extrapolation, composition
+  depth, recently acquired capabilities) instead of by examples. This is the EDI and dependency
+  link, and it is where Q3's identifiability work and C5's preservation work meet.
+- **The invariance objective itself.** It separates meanings rather than bringing paraphrases
+  together. A loss on the absolute paraphrase distance, with the meaning distance held fixed, is a
+  prerequisite for any `q2test` candidate.
+- **C6** stays deferred, and the `q2test` opening with it.
