@@ -23,6 +23,16 @@ CRIT = {"G1a": .90, "G1b": .95, "G1c": .90, "G2a": .80, "G2b": .60, "G3a": .60, 
         "G4a": .90, "G4b": .80, "G5": .65}
 MFS = 0.393
 REL = {3: ("syn", "eq"), 4: ("isa",), 5: ("sense",)}
+PARENT_KEYS = ["E", "W1", "Wi", "Wr", "Wt", "Wv", "Wve", "b1", "bi", "br", "bt", "bv"]   # sorted, as in Flat
+
+
+def load_proj():
+    """Amendment 5: C5's block-local bases at q1_b100 (q2/.c5_tmp/blocks.pkl), keyed by tensor."""
+    B = pickle.load(open(os.path.join(HERE, "..", "q2", ".c5_tmp", "blocks.pkl"), "rb"))
+    return {k: Q for k, (i, n, Q) in zip(PARENT_KEYS, B) if Q is not None}
+
+
+PROJ = None
 
 
 def ctx_types(D):
@@ -254,12 +264,12 @@ def causal(r, lx, en):
     mu = Hm.mean(0); Sw = np.zeros((onto.H, onto.H)); Sb = np.zeros_like(Sw)
     for k in np.unique(ty):
         X = Hm[ty == k]; m = X.mean(0); Sw += (X - m).T @ (X - m); Sb += len(X) * np.outer(m - mu, m - mu)
-    ev, V = np.linalg.eig(np.linalg.solve(Sw + 1e-3 * np.eye(onto.H), Sb))
-    Pt = np.linalg.qr(np.real(V[:, np.argsort(-np.real(ev))[:13]]))[0]
+    ev, V = np.linalg.eigh(Sb); Pt = V[:, np.argsort(-ev)[:13]]          # Amendment 3: S_b directions
+    ev2, V2 = np.linalg.eigh(np.cov(Hm.T)); Pv = V2[:, np.argsort(-ev2)[:13]]  # variance-matched control
     Pr = np.linalg.qr(rng.standard_normal((onto.H, 13)))[0]
-    for name, Pj in (("type", Pt), ("random", Pr)):
+    for name, Pj in (("type", Pt), ("pca", Pv), ("random", Pr)):
         g_, _ = gates(r, lx, proj=Pj)
-        out[f"CI3_{name}"] = {k: g_[k] for k in ("G1b", "G1c", "G2a", "G3a", "G4a", "G5")}
+        out[f"CI3_{name}"] = {k: g_[k] for k in ("G1a", "G1b", "G1c", "G2a", "G3a", "G4a", "G5")}
     # CI4: context-word ablation in sense selection
     cx = lx.dev["contexts"]; trc = en.sents([x["tokens"] for x in cx])
     tgt = [trc.starts[i] + x["pos"] for i, x in enumerate(cx)]
@@ -306,6 +316,9 @@ def gate_ok(g, s):
 
 
 def train(r, lx, cs, gen, branch, upd=UPD):
+    global PROJ
+    if cs["t"] >= 6 and PROJ is None:
+        PROJ = load_proj()
     o = Onto(r, lx, 1000 + cs["t"])
     w, rho = weights(cs), cs["rho"]
     frozen = branch == "frozen"; cost = {"updates": 0, "items": 0, "replay_sentences": 0}
@@ -317,13 +330,16 @@ def train(r, lx, cs, gen, branch, upd=UPD):
         for k, f in (("def", o.obj_def), ("syn", o.obj_syn), ("eq", o.obj_eq), ("isa", o.obj_isa), ("sense", o.obj_sense)):
             if w.get(k):
                 losses[k] += f(g, w[k], rho); cost["items"] += 64
-        b = gen.train_sentences(16, ["A", "B"]); cost["replay_sentences"] += 16
+        n_rep = 64 if cs["t"] >= 4 else 32  # Amendment 2 (32), Amendment 4 (64 from b4)
+        b = gen.train_sentences(n_rep, ["A", "B"]); cost["replay_sentences"] += n_rep
         for k, v in onto.replay_grad(r, b).items():
             g[k] = g.get(k, 0) + v
         if frozen:
             for k in ("E", "W1", "b1"):
                 g.pop(k, None)
-        onto.adam(r, g); cost["updates"] += 1
+        onto.adam(r, g, proj=PROJ if cs["t"] >= 6 else None); cost["updates"] += 1  # Amendment 5
+        if cs["t"] >= 6:
+            cost["protection_projections"] = cost.get("protection_projections", 0) + 1
     return {k: v / upd for k, v in losses.items()}, cost, w
 
 
@@ -339,7 +355,8 @@ def main():
     meas = c5.Meas(st0.theta)
     if t == 0:
         r = st0.theta; onto.insert_heads(r)
-        cs = {"t": 0, "stage": 1, "rho": 1.0, "halvings": 0, "g1_met": False, "s3": {}, "held": {}, "best": {}, "stall": 0, "history": []}
+        cs = {"t": 0, "stage": 1, "rho": 0.5,  # Amendment 2: rho0 = 0.5
+              "halvings": 0, "g1_met": False, "s3": {}, "held": {}, "best": {}, "stall": 0, "history": []}
         gen = Gen(900, Names(100, ep_lexicon()))
         loss, cost, w = {}, {}, {}
     else:
@@ -362,7 +379,7 @@ def main():
         if gate_ok(g, 1) and not cs["g1_met"]:
             cs["g1_met"] = True; dec.append("G1 met: scaffold withdrawal begins")
         elif cs["g1_met"] and cs["rho"] > 0:
-            if all(g[x] >= gsc[x] - 0.02 for s_ in range(1, k + 1) for x in GATES[s_]):
+            if gate_ok(g, 1) and all(g[x] >= gsc[x] - 0.02 for s_ in range(2, k + 1) for x in GATES[s_]):  # Amendment 6
                 cs["halvings"] += 1
                 cs["rho"] = 0.0 if cs["halvings"] >= 5 else cs["rho"] / 2
                 dec.append(f"scaffold: rho -> {cs['rho']}")

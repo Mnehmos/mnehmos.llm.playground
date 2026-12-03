@@ -347,12 +347,17 @@ def replay_grad(r, batch):
     return c._last_grads
 
 
-def adam(r, g, lr=3e-3):
+def adam(r, g, lr=3e-3, proj=None):
+    """proj: {tensor: Q (n×k, float32)}; the update to that tensor is projected off span(Q) (Amendment 5)."""
     o = r.opt; o["t"] += 1
     b1, b2, eps = 0.9, 0.999, 1e-8
     for k, gk in g.items():
         o["m"][k] = b1 * o["m"][k] + (1 - b1) * gk
         o["v"][k] = b2 * o["v"][k] + (1 - b2) * gk ** 2
         mh = o["m"][k] / (1 - b1 ** o["t"]); vh = o["v"][k] / (1 - b2 ** o["t"])
-        r.p[k] = r.p[k] - lr * mh / (np.sqrt(vh) + eps)
+        d = -lr * mh / (np.sqrt(vh) + eps)
+        if proj is not None and k in proj:
+            Q = proj[k]; f = d.ravel()
+            d = (f - (Q @ (Q.T @ f.astype(np.float32))).astype(np.float64)).reshape(d.shape)
+        r.p[k] = r.p[k] + d
     r.updates += 1

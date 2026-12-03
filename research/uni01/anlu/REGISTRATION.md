@@ -213,3 +213,109 @@ faults.
 - G5 0.311 is chance (0.317).
 
 Nothing else changes.
+
+## Amendment 2 — scaffold deadlock and replay strength (2026-12-03, after b2 of the first attempt)
+
+**Observed (first attempt, b1–b2; reported in full and counted in expenditure):**
+- With ρ = 1 the type objective is solved through the scaffold input: scaffolded type accuracy is
+  1.00 / 0.998, the type loss is 0.38, and the unscaffolded type accuracy *falls* (0.56 / 0.55 →
+  0.54 / 0.52).
+- The registered schedule lets ρ fall only after the **unscaffolded** G1 holds. The trunk receives
+  no unscaffolded type signal, so that gate can never be met: a deadlock.
+- C/D/G fell from 145/141/193 at b1 to 88/87/182 at b2. G lost 15 points in one boundary, close to
+  the registered alarm level (180).
+
+Waiting out the 8-boundary stall rule would spend six more boundaries on a known failure while the
+learner's competence erodes. The attempt is therefore stopped and **rejected**, and development
+restarts from b0 (`q1_b100` plus the inserted heads). The b1–b2 results are kept in
+`results/attempt1/`.
+
+**Changes:**
+1. **ρ₀ = 0.5.** The scaffold is present on half the sentences from the start, so the auxiliary
+   type loss (λ = ρ) trains the trunk on unscaffolded sentences too. This is the internalization
+   mechanism NRI doc 08 found (50% type dropout: untyped accuracy 1.00). The withdrawal rule after
+   G1 is unchanged.
+2. **Replay: 32 canonical-stream sentences per update**, the canonical batch size, instead of 16.
+
+Everything else is unchanged: gates, criteria, objectives, instruments and predictions. O-P1 is
+scored on the amended run, and the first attempt is reported alongside it.
+
+## Amendment 3 — CI3 instrument correction (2026-12-03, after b2 of the amended run)
+
+As implemented, CI3 took the top 13 eigenvectors of (S_w + εI)⁻¹ S_b on dev h. Ablating them left
+type accuracy unchanged (0.72 / 0.75 at b2), so the instrument removed no type information. In
+saturated tanh units the regularized LDA selects directions of negligible within-class variance,
+not the directions that carry type.
+
+Checked offline on the b2 state:
+
+| Subspace ablated (13-d) | Type accuracy, isolated / contextual | G1a |
+|---|---|---|
+| between-class mean directions (eigenvectors of S_b) | 0.40 / 0.16 | 0.26 |
+| none | 0.72 / 0.75 | 0.99 |
+| random | 0.71 / 0.75 | 0.99 |
+
+**Corrected CI3:**
+- **type:** ablate the top 13 eigenvectors of S_b;
+- **controls:** a random 13-d subspace (as registered) and a **variance-matched** subspace, the
+  top 13 principal directions of h.
+
+The variance control is added because the b2 check shows the type-mean directions also carry
+identity: they are dominant variance directions. A type-specific causal role is claimed only where
+the S_b ablation exceeds the PCA ablation on type, and not on identity.
+
+The CI3 values logged at b1 and b2 are invalid and superseded.
+
+## Amendment 4 — G alarm: stronger replay (2026-12-03, after b3 of the amended run)
+
+Dev G read 200 → 183 → 179 at b1–b3 (simple6 100 → 91 → 86; comp5 100 → 92 → 93). It crossed the
+registered alarm level of 180, while incumbent decisions stayed 1.000.
+
+As registered, the response is stronger replay: **64 canonical-stream sentences per update from b4
+on.**
+
+If G is still below 180 at two consecutive boundaries after this, the next step is block-local
+protection of the ontology gradient on the trunk (C5 / Q3-F's bases). That step will be registered
+as its own amendment if needed.
+
+Nothing else changes.
+
+## Amendment 5 — block-local protection (2026-12-03, after b5 of the amended run)
+
+Under Amendment 4's 64-sentence replay, G read 164 at b4 and 175 at b5: below 180 at two
+consecutive boundaries. Incumbent decisions stayed ≥ 0.99995, and C/D rose to 140/141.
+
+**Diagnosis:** replay keeps what the replay stream covers (incumbents, C/D). G (extrapolation:
+larger multipliers, deeper composition) is outside that stream, and the ontology objectives move
+the shared trunk through directions G depends on.
+
+**Change, as pre-identified in Amendment 4, from b6 on:**
+- Every Adam update to a parent tensor (`E`, `W1`, `b1` and the old heads) is projected off that
+  tensor's block-local incumbent-sensitive basis.
+- This is the method that held C/D/G in Q3 arm F: C5's bases, discovered at `q1_b100` (1.81M
+  passes, reused, not recomputed).
+- The new heads are not projected.
+- Replay stays at 64 sentences per update.
+
+**Cost accounting:** the reused discovery (1.81M passes) is counted once. The per-update
+projection is counted as protection passes.
+
+**This is preservation machinery, not the objective.** It is reported, and it does not change any
+gate, criterion or objective. If ontology learning stalls under protection, that is a finding: the
+learner would have to trade old competence for new concepts.
+
+## Amendment 6 — scaffold-withdrawal comparison (2026-12-03, at b16, before b17)
+
+**G1 held at b16:** G1a 1.000, G1b 0.987, G1c 0.9001 (a marginal pass). O2 begins at b17.
+
+**The registered withdrawal rule cannot fire.** It halves ρ only when every unscaffolded gate is
+within 0.02 of its scaffolded value. With S1 present, G1b and G1c read the scaffold's own answer
+(0.99–1.00), so their gap is the scaffold's content, not dependence, and cannot close.
+
+**Corrected rule:**
+- ρ halves at a boundary at which:
+  - G1 holds unscaffolded (the type gates are judged against their own criteria); and
+  - every other gate of the passed and current substages is within 0.02 of its scaffolded value;
+- ρ = 0 after 5 halvings, as before.
+
+Nothing else changes.
