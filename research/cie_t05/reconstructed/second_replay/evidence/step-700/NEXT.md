@@ -1,0 +1,7 @@
+# Step 700 continuation gate
+
+The frozen role-switch endpoint was an evaluation boundary; it supplied no development data. I used the existing development panel to vary the second-block head's query temperature. Scaling the query up to 4× increased teacher-forced correct grounded bytes from 23 to 32 out of 144, while the native exact count stayed at two. The best exact count across scaling interventions was three, including at both 0.5× and 2×. No scale yielded a multi-byte hit. This limits attribution to softmax concentration alone.
+
+I compared correct source supervision with a shifted, reversed control and data-only supervision while editing only the second-block head's Q and K rows. Frozen weight slices and moment tensors were restored after every optimizer update. The four editable tensors have shared step counters that advance. Correct, shifted, and data-only trials gave 3, 4 and 3 exact replies. Their correct grounded-byte counts were 23, 17 and 24. The correct objective did not demonstrate isolated native benefit. An initial trial failed from a local variable collision in the instrument; I corrected it and ran all isolated arms from the unchanged step-700 parent.
+
+The full contextual margin arm reached 5/72 exact new replies and two paired entity hits, versus the parent's two and zero. It retained 14 original dialogue replies and improved original NLL from 2.746 to 2.710. It still produced no complete multi-byte replies. I selected this arm for 701–725. The isolated and temperature treatments remained experimental.
