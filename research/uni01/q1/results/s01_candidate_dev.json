@@ -1,0 +1,223 @@
+{
+ "state": "../state/s01_candidate",
+ "digest": "0cb360a4c01711e928f4b0425319a4df2e8bd702cdd05d09f6f203c1d921a16a",
+ "suite": "dev",
+ "results": {
+  "A": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 1.0,
+   "probe_h": 0.9999,
+   "probe_e": 0.8945,
+   "native_role_acc": 1.0,
+   "eff_rank_h": 5.7,
+   "fisher_NEW_O": 1.7168749375205985,
+   "fisher_REF_O": 1.782830298324535,
+   "identifier_invariance": 1.0,
+   "context_ablation_role_acc": {
+    "-3": 0.9999,
+    "-2": 1.0,
+    "-1": 0.9508,
+    "0": 0.9119,
+    "1": 0.9967,
+    "2": 0.9999,
+    "3": 1.0
+   }
+  },
+  "B": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 1.0,
+   "probe_h": 1.0,
+   "probe_e": 0.8964,
+   "native_role_acc": 1.0,
+   "eff_rank_h": 5.73,
+   "fisher_NEW_O": 1.805120838561412,
+   "fisher_REF_O": 1.8164629170011937,
+   "identifier_invariance": 1.0,
+   "context_ablation_role_acc": {
+    "-3": 1.0,
+    "-2": 1.0,
+    "-1": 0.9536,
+    "0": 0.9073,
+    "1": 0.9976,
+    "2": 1.0,
+    "3": 1.0
+   }
+  },
+  "C": {
+   "episodes": "3/200",
+   "episode_acc": 0.015,
+   "intent_acc": 0.9616755793226381,
+   "role_acc": {
+    "O": 0.9742,
+    "NEW": 0.8314,
+    "REF": 0.3461,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.9821
+   },
+   "program_exact": 0.7816091954022989,
+   "probe_h": 1.0,
+   "probe_e": 0.9137,
+   "native_role_acc": 0.9209,
+   "eff_rank_h": 5.11,
+   "fisher_NEW_O": 1.8219280473713844,
+   "fisher_REF_O": 0.9008308475862918,
+   "identifier_invariance": 0.7513368983957219,
+   "context_ablation_role_acc": {
+    "-3": 0.9309,
+    "-2": 0.9005,
+    "-1": 0.8954,
+    "0": 0.7901,
+    "1": 0.9285,
+    "2": 0.9344,
+    "3": 0.8875
+   }
+  },
+  "D": {
+   "episodes": "3/200",
+   "episode_acc": 0.015,
+   "intent_acc": 0.9652406417112299,
+   "role_acc": {
+    "O": 0.976,
+    "NEW": 0.8238,
+    "REF": 0.3446,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.9732
+   },
+   "program_exact": 0.7701149425287356,
+   "probe_h": 1.0,
+   "probe_e": 0.9165,
+   "native_role_acc": 0.9223,
+   "eff_rank_h": 5.08,
+   "fisher_NEW_O": 1.8651342189524005,
+   "fisher_REF_O": 0.9578307353139953,
+   "identifier_invariance": 0.768270944741533,
+   "context_ablation_role_acc": {
+    "-3": 0.9326,
+    "-2": 0.8982,
+    "-1": 0.9018,
+    "0": 0.792,
+    "1": 0.9293,
+    "2": 0.9338,
+    "3": 0.8859
+   }
+  },
+  "E": {
+   "episodes": "104/200",
+   "episode_acc": 0.52,
+   "intent_acc": 0.93125,
+   "role_acc": {
+    "O": 0.9918,
+    "NEW": 0.9615,
+    "REF": 0.9837,
+    "MUL": 1.0,
+    "ADD": 0.9971,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 0.8711538461538462,
+   "probe_h": 0.9972,
+   "probe_e": 0.8842,
+   "native_role_acc": 0.9903,
+   "eff_rank_h": 5.77,
+   "fisher_NEW_O": 1.4904011182597718,
+   "fisher_REF_O": 1.3745820759342249,
+   "identifier_invariance": 0.9366071428571429,
+   "context_ablation_role_acc": {
+    "-3": 0.9895,
+    "-2": 0.9703,
+    "-1": 0.9181,
+    "0": 0.8958,
+    "1": 0.9751,
+    "2": 0.9846,
+    "3": 0.9421
+   }
+  },
+  "F": {
+   "episodes": "1/200",
+   "episode_acc": 0.005,
+   "intent_acc": 0.9348795718108831,
+   "role_acc": {
+    "O": 0.9272,
+    "NEW": 0.8292,
+    "REF": 0.3201,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.9857
+   },
+   "program_exact": 0.7658349328214972,
+   "probe_h": 0.9986,
+   "probe_e": 0.9045,
+   "native_role_acc": 0.8844,
+   "eff_rank_h": 5.1,
+   "fisher_NEW_O": 1.6830438545334556,
+   "fisher_REF_O": 0.9609885904143698,
+   "identifier_invariance": 0.7876895628902766,
+   "context_ablation_role_acc": {
+    "-3": 0.898,
+    "-2": 0.8566,
+    "-1": 0.8946,
+    "0": 0.8026,
+    "1": 0.9105,
+    "2": 0.8945,
+    "3": 0.8671
+   }
+  },
+  "G": {
+   "episodes": "139/200",
+   "episode_acc": 0.695,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 0.7353,
+    "ADD": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 0.89875,
+   "probe_h": 1.0,
+   "probe_e": 0.8805,
+   "native_role_acc": 0.9911,
+   "eff_rank_h": 5.51,
+   "fisher_NEW_O": 2.290190870904432,
+   "fisher_REF_O": 1.728254235638163,
+   "identifier_invariance": 1.0,
+   "context_ablation_role_acc": {
+    "-3": 0.9898,
+    "-2": 0.9898,
+    "-1": 0.9294,
+    "0": 0.9045,
+    "1": 0.9822,
+    "2": 0.9904,
+    "3": 0.9912
+   }
+  }
+ }
+}

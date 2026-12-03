@@ -22,7 +22,7 @@ def save(state, path, note=""):
     np.savez(os.path.join(path, "arrays.npz"), **arr)
     meta = {"note": note, "digest": state.digest(), "adam_t": r.opt["t"],
             "rng": r.rng.bit_generator.state, "updates": r.updates, "tokens_seen": r.tokens_seen,
-            "encoder": r.encoder, "kbit": r.kbit,
+            "encoder": r.encoder, "kbit": r.kbit, "typed": getattr(r, "typed", False),
             "K": state.K, "deps": {k: sorted(v) for k, v in state.deps.items()},
             "memo": [[k[0], k[1], v] for k, v in state.memo.items()], "M": state.M}
     with open(os.path.join(path, "state.json"), "w") as f:
@@ -40,6 +40,7 @@ def load(path, verify=True):
     r.opt["t"] = meta["adam_t"]
     r.rng.bit_generator.state = meta["rng"]
     r.updates, r.tokens_seen = meta["updates"], meta["tokens_seen"]
+    r.typed = meta.get("typed", False)
     s = State(r)
     s.K = {k: [tuple(x) for x in v] for k, v in meta["K"].items()}
     s.deps = {k: set(v) for k, v in meta["deps"].items()}

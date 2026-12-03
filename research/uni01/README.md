@@ -58,13 +58,48 @@ Observe → investigate → formalize (Lean where it carries weight) → constru
 (matched temporary branches) → verify (native behaviour, generalization, preservation,
 causality, cost) → consolidate, then continue the same intelligence.
 
+## Canonical state
+
+The canonical state is given by [`state/CANONICAL.json`](state/CANONICAL.json):
+`q1_b050`, 1,300 accepted updates, 145,880 learned parameters. Full checkpoints are in
+`state/`, saved and restored bitwise by [`state_io.py`](state_io.py):
+
+| State | Accepted updates | Learned parameters |
+|---|---|---|
+| `q0_run1_final` | 1,250 | 144,407 |
+| `q1_b025` | 1,275 | 145,352 |
+| `q1_b050` | 1,300 | 145,880 |
+
+Promotion decisions are recorded in [`q1/decisions.jsonl`](q1/decisions.jsonl) and in each
+state's ledger M.
+
+## Research priorities (revised after the Q0 review)
+
+1. Recover and preserve missing historical artifacts. This needs files supplied from
+   outside the repository; see the recovery list below.
+2. Diagnose and repair semantic representation **(Q1, active)**.
+3. Establish reusable contextual binding.
+4. Establish compositional language comprehension.
+5. Develop grounded, non-templated language generation.
+6. Internalize computational routing and execution.
+7. Internalize observation and developmental intervention.
+8. Qualify autonomous cumulative improvement.
+
+Passing repository checks is not scientific qualification. Each stage is qualified only
+by its registered criteria.
+
+**Formalization.** LeanNCD is a parallel formalization dependency candidate and does not
+block empirical work. The first target is compositional preservation under structural
+edits: the zero-row and zero-head insertions used in Q1 preserve the network function
+exactly, so a localized edit could be certified without re-testing the whole system.
+
 ## Roadmap
 
 | Stage | Objective | Status |
 |---|---|---|
 | UNI01 | Architectural consolidation: one recoverable persistent intelligence | Recovery registry done; Q0 integrated baseline executed |
 | UNI02 | Native computation through learned and constructed pathways | open: Q0 arithmetic is constructed, call scheduling is host |
-| UNI03 | Contextual grounding: language access to computation | **critical path** (Q0 finding) |
+| UNI03 | Contextual grounding: language access to computation | **critical path**; Q1 active |
 | UNI04 | Cumulative acquisition with incumbent preservation | Q0: replay-gated acquisition preserves exactly on training constructions |
 | UNI05 | Economical computational observability | open |
 | UNI06 | Verified native construction and reorganization | open |
@@ -102,4 +137,5 @@ every branch with its SHA and date. These are the canonical heads as of this cha
 
 | ID | Question | Result |
 |---|---|---|
+| [Q1](q1/REPORT.md) | Which source of novelty breaks the learner (vocabulary, construction, identifier, computation), and where in R → B → C? | Interim, test sealed. Boundary 0: **syntactic, not lexical**; known-word novel constructions 0/200, unseen-word known constructions 98/200 (dev). Nine supervised sprints, two promoted, inserting factorizations (K-binding, type, value-from-identity) that were function-preserving at insertion. Dev at b050: C 0→121, D 0→126, E 98→125, F 0→80, G 168→193; A, B and Q0 gates exact. |
 | [Q0](q0/REPORT.md) | Can one persistent state learn, store, execute, compose, revise and propagate the charter's dax/wug task? | Dialogue exact; mechanism criteria 99.5–100% on training constructions with controls failing as predicted; replay-gated Phase B preserves exactly; rollback bitwise. **Held-out constructions fail (0/200)**: language interface is the binding obstruction. 3/10 registered criteria met. |

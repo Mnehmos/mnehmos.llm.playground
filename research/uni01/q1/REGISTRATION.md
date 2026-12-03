@@ -137,4 +137,23 @@ recovers.
 
 ## Amendments
 
-(none)
+### Amendment 1: instrument corrections (before any decision depended on them)
+- `diagnose.run_reader` reimplemented the forward pass and initially omitted the type
+  factor. Episode scores were unaffected; role-level numbers for typed states were wrong
+  until fixed. A consistency check now asserts `run_reader` equals `Reader.forward`.
+- Identifier substitution iterated a hash-seeded `set`, making invariance vary across
+  processes by up to 0.004. Names are now sorted. The boundary-0 dev file was regenerated,
+  and is verified identical under two hash seeds.
+
+### Amendment 2: promotion rule extended (recorded with the S02 decision, before S04 ran)
+- No dev panel (A–G) may fall by more than 10 episodes below its boundary-0 level or its
+  parent's level. This is prospective; S02 was promoted under the original rules with its
+  E regression recorded as a debt.
+
+### Amendment 3: horizon
+- The Q1 horizon is 8 accepted boundaries (200 accepted updates), or an earlier explicit
+  closure. The test suite stays sealed until then.
+
+### Amendment 4: supervision correction (before S05 ran)
+- Under centre-identity dropout, the value of a withheld token is not inferable, so its
+  value loss is masked. S03 and S04 ran without this mask; both were rejected.

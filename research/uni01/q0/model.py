@@ -26,6 +26,7 @@ class Reader:
         rng = np.random.default_rng(seed)
         self.encoder, self.kbit = encoder, kbit
         self.F = E + (1 if kbit else 0)  # per-position input width
+        self.typed = False  # UNI01-Q1: role = slot x type factorization (see add_type_head)
         s = lambda *sh: (rng.standard_normal(sh) / np.sqrt(sh[0])).astype(np.float64)
         self.p = {"E": rng.standard_normal((D, E)) * 0.3,
                   "W1": s((2 * K + 1) * self.F, H), "b1": np.zeros(H),
@@ -37,6 +38,52 @@ class Reader:
         self.rng = np.random.default_rng(seed + 1)
         self.updates = 0
         self.tokens_seen = 0
+
+    # ---- UNI01-Q1 type factor ---------------------------------------------------------
+    VALUE_ROLES = (3, 4, 5, 6, 7)   # MUL ADD SUB REP ARG
+    NAME_ROLES = (1, 2)             # NEW REF
+
+    def add_type_head(self):
+        """Function-preserving insertion: t = e.Wt + bt (value-vs-name evidence from the token
+        alone). Role logits gain log(2 sigma(t)) on value roles and log(2 sigma(-t)) on name
+        roles, both exactly 0 at insertion (Wt = 0, bt = 0). Digits carry programmed t = +20."""
+        self.p["Wt"], self.p["bt"] = np.zeros((E, 1)), np.zeros(1)
+        for k in ("Wt", "bt"):
+            self.opt["m"][k], self.opt["v"][k] = np.zeros_like(self.p[k]), np.zeros_like(self.p[k])
+        self.typed = True
+
+    def add_kbit(self):
+        """Function-preserving insertion of the K-membership input (one bit per context offset):
+        W1 gains zero rows, Adam moments of existing rows are kept, new rows start at zero."""
+        assert not self.kbit
+        def grow(M):
+            M = M.reshape(2 * K + 1, E, -1)
+            return np.concatenate([M, np.zeros((2 * K + 1, 1, M.shape[2]))], 1).reshape((2 * K + 1) * (E + 1), -1)
+        self.p["W1"] = grow(self.p["W1"])
+        self.opt["m"]["W1"], self.opt["v"]["W1"] = grow(self.opt["m"]["W1"]), grow(self.opt["v"]["W1"])
+        self.kbit, self.F = True, E + 1
+
+    def add_value_identity_head(self):
+        """Function-preserving insertion (Wve = 0): value logits gain e.Wve, a reading of a
+        numeral's value from the token's own embedding, independent of context."""
+        self.p["Wve"] = np.zeros((E, NV))
+        self.opt["m"]["Wve"], self.opt["v"]["Wve"] = np.zeros((E, NV)), np.zeros((E, NV))
+
+    def _type(self, toks, e):
+        t = (e[:, :E] @ self.p["Wt"] + self.p["bt"])[:, 0]
+        digit = np.array([w.isdigit() for w in toks])
+        return np.where(digit, 20.0, t), digit
+
+    @staticmethod
+    def _sig(x):
+        return 1 / (1 + np.exp(-x))
+
+    def _compat(self, t):
+        c = np.zeros((len(t), len(ROLES)))
+        sp, sn = self._sig(t), self._sig(-t)
+        c[:, self.VALUE_ROLES] = np.log(2 * sp + 1e-300)[:, None]
+        c[:, self.NAME_ROLES] = np.log(2 * sn + 1e-300)[:, None]
+        return c
 
     def n_params(self):
         return int(sum(v.size for v in self.p.values()))
@@ -61,7 +108,7 @@ class Reader:
             i += L
         return toks, A, src, sent_id
 
-    def forward(self, sents):
+    def forward(self, sents, ctx_drop=0.0, id_drop=0.0):
         p = self.p
         toks, A, src, sid = self._batch(sents)
         e = A @ p["E"]
@@ -69,25 +116,53 @@ class Reader:
             kb = np.array([b for s in sents for b in s.get("known", [0] * len(s["tokens"]))], float)
             e = np.hstack([e, kb[:, None]])
         e_pad = np.vstack([e, np.zeros((1, e.shape[1]))])
-        C = e_pad[src].reshape(len(toks), -1)   # index -1 -> zero row
+        C = e_pad[src]                           # (T, 2K+1, F); index -1 -> zero row
+        self._ctx_mask = None
+        if ctx_drop or id_drop:  # UNI01-Q1 deconfounding
+            # ctx_drop: blank neighbour inputs; id_drop: blank the centre token's lexical
+            # embedding (its K bit is kept), so roles must also be readable from context
+            mask = np.ones(C.shape)
+            if ctx_drop:
+                nb = (self.rng.random((len(toks), 2 * K + 1)) >= ctx_drop).astype(float)
+                nb[:, K] = 1.0
+                mask *= nb[:, :, None]
+            if id_drop:
+                mask[:, K, :E] *= (self.rng.random(len(toks)) >= id_drop)[:, None]
+            C = C * mask
+            self._ctx_mask = mask
+        C = C.reshape(len(toks), -1)
         h = np.tanh(C @ p["W1"] + p["b1"])
         S = len(sents)
         cnt = np.bincount(sid, minlength=S)[:, None]
         pooled = np.zeros((S, H)); np.add.at(pooled, sid, h); pooled /= cnt
+        roles = h @ p["Wr"] + p["br"]
+        self._last_t = None
+        if self.typed:
+            t, digit = self._type(toks, e)
+            roles = roles + self._compat(t)
+            self._last_t = (t, digit, e[:, :E])
         cache = (A, src, C, h, sid, cnt)
-        return (h @ p["Wr"] + p["br"], h @ p["Wv"] + p["bv"], pooled @ p["Wi"] + p["bi"]), cache
+        vlog = h @ p["Wv"] + p["bv"]
+        if "Wve" in p:
+            vlog = vlog + e[:, :E] @ p["Wve"]
+        self._last_e = e[:, :E]
+        return (roles, vlog, pooled @ p["Wi"] + p["bi"]), cache
 
     # ---- training ---------------------------------------------------------------------
     @staticmethod
     def _sm(z):
         z = z - z.max(1, keepdims=True); e = np.exp(z); return e / e.sum(1, keepdims=True)
 
-    def step(self, sents, lr=3e-3):
-        (lr_, lv, li), (A, src, C, h, sid, cnt) = self.forward(sents)
+    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0):
+        (lr_, lv, li), (A, src, C, h, sid, cnt) = self.forward(sents, ctx_drop=ctx_drop, id_drop=id_drop)
         roles = np.array([r for s in sents for r in s["roles"]])
         vals = np.array([v for s in sents for v in s["values"]])
         toks = [t for s in sents for t in s["tokens"]]
         vmask = (vals >= 0) & (vals < NV) & np.array([not t.isdigit() for t in toks])
+        vmask_id = vmask.copy()  # the identity path always sees the token, so it is always supervised
+        if id_drop and self._ctx_mask is not None:
+            # a value is not inferable when the token's identity was withheld: do not supervise it
+            vmask &= self._ctx_mask[:, K, 0] > 0
         intents = np.array([s["intent"] for s in sents])
         T, S = len(roles), len(sents)
 
@@ -95,33 +170,67 @@ class Reader:
         loss = (-np.log(pr[np.arange(T), roles] + 1e-12).mean()
                 - np.log(pi[np.arange(S), intents] + 1e-12).mean())
         dr = pr.copy(); dr[np.arange(T), roles] -= 1; dr /= T
+        if role_weight is not None:  # Q1 instrument: restrict the role loss to a token subset
+            dr *= (role_weight * T / max(role_weight.sum(), 1))[:, None]
         dv = np.zeros_like(pv)
         if vmask.any():
             nv = vmask.sum()
             loss += -np.log(pv[vmask, vals[vmask]] + 1e-12).mean()
             dv[vmask] = pv[vmask]; dv[np.where(vmask)[0], vals[vmask]] -= 1; dv /= nv
         di = pi.copy(); di[np.arange(S), intents] -= 1; di /= S
+        if roles_only:
+            dv[:] = 0; di[:] = 0; type_aux = 0.0
 
         p, g = self.p, {}
         g["Wr"], g["br"] = h.T @ dr, dr.sum(0)
         g["Wv"], g["bv"] = h.T @ dv, dv.sum(0)
+        dE_val = None
+        if "Wve" in p:
+            dve = dv.copy()
+            if value_aux and vmask_id.any() and not roles_only:  # identity-only value loss
+                zi = self._last_e @ p["Wve"]
+                pz = self._sm(zi); n = vmask_id.sum()
+                loss += value_aux * float(-np.log(pz[vmask_id, vals[vmask_id]] + 1e-12).mean())
+                d = np.zeros_like(pz); d[vmask_id] = pz[vmask_id]
+                d[np.where(vmask_id)[0], vals[vmask_id]] -= 1
+                dve += value_aux * d / n
+            g["Wve"] = self._last_e.T @ dve
+            dE_val = dve @ p["Wve"].T
         pooled = np.zeros((S, H)); np.add.at(pooled, sid, h); pooled /= cnt
         g["Wi"], g["bi"] = pooled.T @ di, di.sum(0)
         dh = dr @ p["Wr"].T + dv @ p["Wv"].T + (di @ p["Wi"].T / cnt)[sid]
         dz = dh * (1 - h ** 2)
         g["W1"], g["b1"] = C.T @ dz, dz.sum(0)
         dC = (dz @ p["W1"].T).reshape(T, 2 * K + 1, self.F)
+        if self._ctx_mask is not None:
+            dC = dC * self._ctx_mask
         de = np.zeros((T + 1, self.F))
         np.add.at(de, src.reshape(-1), dC.reshape(-1, self.F))
+        if self.typed:  # gradient through the type factor + auxiliary value-vs-name loss
+            t, digit, e0 = self._last_t
+            sp = self._sig(t)
+            dt = (dr[:, self.VALUE_ROLES].sum(1) * (1 - sp) - dr[:, self.NAME_ROLES].sum(1) * sp)
+            isval = np.isin(roles, self.VALUE_ROLES); isname = np.isin(roles, self.NAME_ROLES)
+            m = (isval | isname) & ~digit
+            if m.any():
+                y = isval.astype(float)
+                loss += type_aux * float(-(y * np.log(sp + 1e-12) + (1 - y) * np.log(1 - sp + 1e-12))[m].mean())
+                dt = dt + type_aux * np.where(m, sp - y, 0) / m.sum()
+            dt = np.where(digit, 0, dt)
+            g["Wt"], g["bt"] = e0.T @ dt[:, None], np.array([dt.sum()])
+            de[:T, :E] += dt[:, None] * p["Wt"][:, 0][None, :]
+        if dE_val is not None:
+            de[:T, :E] += dE_val
         g["E"] = A.T @ de[:T, :E]
+        self._last_grads = g  # exposed for gradient checks and Q1 gradient-alignment instruments
 
         o = self.opt; o["t"] += 1
         b1, b2, eps = 0.9, 0.999, 1e-8
-        for k in p:
+        for k in (train_only or p):
             o["m"][k] = b1 * o["m"][k] + (1 - b1) * g[k]
             o["v"][k] = b2 * o["v"][k] + (1 - b2) * g[k] ** 2
             mh = o["m"][k] / (1 - b1 ** o["t"]); vh = o["v"][k] / (1 - b2 ** o["t"])
-            p[k] -= lr * mh / (np.sqrt(vh) + eps)
+            p[k] -= lr * (lr_mult or {}).get(k, 1.0) * mh / (np.sqrt(vh) + eps)
         self.updates += 1
         self.tokens_seen += T
         return float(loss)
