@@ -61,7 +61,8 @@ causality, cost) → consolidate, then continue the same intelligence.
 ## Canonical state
 
 The canonical state is given by [`state/CANONICAL.json`](state/CANONICAL.json):
-`q1_b050`, 1,300 accepted updates, 145,880 learned parameters. Full checkpoints are in
+`q1_b100`: 1,325 accepted gradient updates plus one promoted direct edit, with 145,880 learned
+parameters. Full checkpoints are in
 `state/`, saved and restored bitwise by [`state_io.py`](state_io.py):
 
 | State | Accepted updates | Learned parameters |
@@ -69,6 +70,8 @@ The canonical state is given by [`state/CANONICAL.json`](state/CANONICAL.json):
 | `q0_run1_final` | 1,250 | 144,407 |
 | `q1_b025` | 1,275 | 145,352 |
 | `q1_b050` | 1,300 | 145,880 |
+| `q1_b075` | 1,325 | 145,880 |
+| `q1_b100` | 1,325 + direct edit (type factor ×2) | 145,880 |
 
 Promotion decisions are recorded in [`q1/decisions.jsonl`](q1/decisions.jsonl) and in each
 state's ledger M.
@@ -137,5 +140,5 @@ every branch with its SHA and date. These are the canonical heads as of this cha
 
 | ID | Question | Result |
 |---|---|---|
-| [Q1](q1/REPORT.md) | Which source of novelty breaks the learner (vocabulary, construction, identifier, computation), and where in R → B → C? | Interim, test sealed. Boundary 0: **syntactic, not lexical**; known-word novel constructions 0/200, unseen-word known constructions 98/200 (dev). Nine supervised sprints, two promoted, inserting factorizations (K-binding, type, value-from-identity) that were function-preserving at insertion. Dev at b050: C 0→121, D 0→126, E 98→125, F 0→80, G 168→193; A, B and Q0 gates exact. |
+| [Q1](q1/REPORT.md) | Which source of novelty breaks the learner, and where in R → B → C? | Interim, test sealed, 4 of 8 boundaries. Boundary 0: **syntactic, not lexical** (dev C/D 0/200). By b050, dev C/D reached about 61%, but this **rested mostly on a K-membership shortcut** (K-ablated C 12). By b100, a gradient correction plus a direct edit of the type factor gave membership invariance 0.54 → 0.84 and K-ablated C 12 → 98, with REF→ARG on C 83 → 7. Paraphrase geometry is unchanged by development. The s02 effect was overstated about 5× (factorial with stream replicates). Diagnostic CPU is 24× training. |
 | [Q0](q0/REPORT.md) | Can one persistent state learn, store, execute, compose, revise and propagate the charter's dax/wug task? | Dialogue exact; mechanism criteria 99.5–100% on training constructions with controls failing as predicted; replay-gated Phase B preserves exactly; rollback bitwise. **Held-out constructions fail (0/200)**: language interface is the binding obstruction. 3/10 registered criteria met. |

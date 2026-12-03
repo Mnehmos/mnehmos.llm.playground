@@ -214,3 +214,79 @@ def counterfactual_membership(sents, rng, p=0.5):
             s = dict(s, known=[(1 - k) if ro in NAMEROLES else k for k, ro in zip(s["known"], s["roles"])])
         out.append(s)
     return out
+
+
+# ---- S09 paraphrase geometry -------------------------------------------------------------
+def paraphrase_geometry(r, n=150, seed=9):
+    """Same definition (name, steps, step wording) rendered in 5 frames: 3 training frames and
+    2 novel dev frames. Compared with minimal *meaning* changes in a fixed frame: another
+    multiplier value, add<->subtract, another name. Representation C_θ = mean-pooled hidden
+    state (what the intent head reads); functional C_θ = the compiled program.
+    Reports mean cosine distances and the ratio d(paraphrase) / d(meaning change): < 1 means
+    the geometry follows meaning more than surface form."""
+    from lang import FRAMES, finish
+    from episodes import Names, lexicon, affine_steps
+    from system import State
+    from suite import CFRAMES
+    frames = list(FRAMES[("def", "train")]) + list(CFRAMES["dev"]["def"])
+    names = Names(100, lexicon()); rng = np.random.default_rng(seed)
+
+    def render(fi, name, steps, wseed):
+        s = finish(frames[fi](np.random.default_rng(wseed), name, steps), "DEF")
+        s["known"] = [0] * len(s["tokens"]); return s
+
+    def other_mul(steps):
+        out = []
+        for op, v in steps:
+            out.append((op, (v - 2 + 1) % 4 + 2) if op == "mul" else (op, v))
+        return out
+
+    def flip_op(steps):
+        return [({"add": "sub", "sub": "add"}.get(op, op), v) for op, v in steps]
+
+    groups = []
+    for i in range(n):
+        name, name2 = names.take("held", 2)
+        while True:
+            steps = affine_steps(rng, "A")
+            if any(op == "mul" for op, _ in steps) and any(op in ("add", "sub") for op, _ in steps):
+                break
+        w = int(rng.integers(1 << 30))
+        para = [render(f, name, steps, w) for f in range(len(frames))]
+        change = {"value": render(0, name, other_mul(steps), w), "operation": render(0, name, flip_op(steps), w),
+                  "name": render(0, name2, steps, w)}
+        groups.append((para, change, steps))
+    flat_s = [s for p, c, _ in groups for s in p + list(c.values())]
+    h, _, rl, vl, _ = dg.run_reader(r, flat_s)
+    pooled, prog, off = [], [], 0
+    pr, pv = rl.argmax(1), vl.argmax(1)
+    for s in flat_s:
+        L = len(s["tokens"]); pooled.append(h[off:off + L].mean(0))
+        roles = [ROLES[k] for k in pr[off:off + L]]
+        vals = [int(t) if t.isdigit() else int(v) for t, v in zip(s["tokens"], pv[off:off + L])]
+        prog.append(str(State.compile_steps(s["tokens"], roles, vals))); off += L
+    pooled = np.array(pooled)
+    unit = pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
+    d = lambda a, b: 1 - float(unit[a] @ unit[b])
+    k = len(frames) + 3
+    dp_tt, dp_tn, dch = [], [], {"value": [], "operation": [], "name": []}
+    func_tt = func_novel = 0
+    for gi in range(n):
+        base = gi * k
+        for a in range(len(frames)):
+            for b in range(a + 1, len(frames)):
+                (dp_tt if b < 3 else dp_tn).append(d(base + a, base + b))
+        for j, key in enumerate(("value", "operation", "name")):
+            dch[key].append(d(base, base + len(frames) + j))
+        func_tt += int(len({prog[base + f] for f in range(3)}) == 1)
+        func_novel += int(all(prog[base + f] == prog[base] for f in range(3, len(frames))))
+    mean = lambda x: round(float(np.mean(x)), 4)
+    meaning = mean(dch["value"] + dch["operation"])
+    return {"groups": n, "frames": len(frames),
+            "d_paraphrase_train_train": mean(dp_tt), "d_paraphrase_train_novel": mean(dp_tn),
+            "d_change_value": mean(dch["value"]), "d_change_operation": mean(dch["operation"]),
+            "d_change_name": mean(dch["name"]),
+            "ratio_paraphrase_over_meaning_train": round(mean(dp_tt) / meaning, 3),
+            "ratio_paraphrase_over_meaning_novel": round(mean(dp_tn) / meaning, 3),
+            "functional_equivalence_train_frames": round(func_tt / n, 4),
+            "functional_equivalence_novel_frames": round(func_novel / n, 4)}

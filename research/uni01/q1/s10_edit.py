@@ -11,7 +11,8 @@ from episodes import Gen, Names, lexicon            # noqa: E402
 from develop import q0_panels, decisions            # noqa: E402
 
 GRID = [1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0]
-st = state_io.load(os.path.join(HERE, "..", "state", "q1_b050")); r = st.theta
+PARENT, SID = (sys.argv[1:3] + ["q1_b050", "s10_edit"])[:2] if len(sys.argv) > 2 else ("q1_b050", "s10_edit")
+st = state_io.load(os.path.join(HERE, "..", "state", PARENT)); r = st.theta
 names = Names(100, lexicon()); panels, _ = suite.build("dev"); devA, devB = q0_panels(names)
 inc = diagnose.sents_of(panels["A"]) + diagnose.sents_of(devA) + diagnose.sents_of(devB) + \
       Gen(31337, Names(100, lexicon())).train_sentences(512, ["A", "B"])
@@ -27,8 +28,8 @@ for a in GRID:
 alpha = max(x["alpha"] for x in ok if x["incumbent_changes"] == 0)
 R = {"grid": ok, "chosen_alpha": alpha, "incumbent_sentences": len(inc), "incumbent_tokens": ntok,
      "token_forwards": ntok * len(GRID), "cpu_s": round(time.process_time() - t0, 2)}
-json.dump(R, open(os.path.join(HERE, "results", "s10_edit_selection.json"), "w"), indent=1)
+json.dump(R, open(os.path.join(HERE, "results", f"{SID}_selection.json"), "w"), indent=1)
 json.dump({"intervention": f"S10 direct edit: type head scaled by alpha={alpha}, chosen as the largest grid value leaving every incumbent decision unchanged (no dev data used); no gradient updates",
-           "scale_type_head": alpha, "updates": 0, "stream_seed": 710},
-          open(os.path.join(HERE, "specs", "s10_edit.json"), "w"))
+           "scale_type_head": alpha, "updates": 0, "stream_seed": 710, "parent": PARENT},
+          open(os.path.join(HERE, "specs", f"{SID}.json"), "w"))
 print(R)

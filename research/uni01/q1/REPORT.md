@@ -1,14 +1,15 @@
-# UNI01-Q1 — Semantic computational geometry: interim report (boundary 50)
+# UNI01-Q1 — Semantic computational geometry: interim report (boundary 100)
 
-[Registration](REGISTRATION.md) committed before measurement (6461a73). This is an interim
-report. The **test suite has been measured only at boundary 0, as aggregates**, and stays
-sealed until the Q1 horizon ends (Amendment 3). All dev numbers come from
-`results/b000_dev.json` and `boundaries/*.json`.
+[Registration](REGISTRATION.md) (with Amendments 1–8, each committed before the runs it governs)
+and the [supervision ledger](SUPERVISION.md). The **test suite has been measured only at boundary
+0, as aggregates**, and stays sealed until the Q1 horizon ends: 8 accepted boundaries, 4 so far.
+Every number below is dev, and every dev number is selection-biased, because dev was used for
+every decision.
 
 ## 1. Boundary-0 diagnosis: the Q0 failure was syntactic, not lexical
 
-The canonical state after Q0 is 1,250 updates and 144,407 learned parameters. Its scores
-on the factorial suites (episodes / 200):
+The canonical state after Q0 has 1,250 updates and 144,407 learned parameters. Episodes correct
+out of 200:
 
 | Panel | Vocabulary | Construction | Identifier | Computation | dev | test |
 |---|---|---|---|---|---|---|
@@ -20,98 +21,175 @@ on the factorial suites (episodes / 200):
 | F | novel | novel | novel | known | 0 | 0 |
 | G | known | known | novel | **novel** | 168 | 164 |
 
-Hypotheses, as registered:
-- **H-id confirmed.** Unseen identifiers cost nothing in known constructions.
+**Hypotheses:**
+- **H-id confirmed.**
 - **H-syn falsified.** Known words in a new structure fail completely.
-- **H-lex falsified.** Unseen function words in a known structure are handled about
-  half the time.
-- **H-comp partly falsified.** Number words "seven" to "nine" in a multiplier slot are
-  read as names.
+- **H-lex falsified.**
+- **H-comp partly falsified.**
 
-The dominant error is a positional rule. In "the result of **lobet** ( 0 )", the name is
-tagged as the argument (558 cases on dev C), although a name cannot be a number. In
-training, a token's syntactic slot and its type (name versus value) are perfectly
-confounded. The training distribution therefore does not *identify* which one the role
-should depend on, and the converged learner had no gradient reason to prefer either.
+**Explanation.** In training, a token's slot and its type (name versus value) are perfectly
+confounded, so the data cannot tell the learner which one the role should depend on.
 
-**H-access was qualified rather than confirmed.**
-- Within-panel linear probes decode roles from `h` at ≥ 0.999 while the native head
-  reaches 0.89–0.93.
-- The probe folds share constructions, so this shows the distinctions are separable
-  given in-distribution supervision. It does not show that type is represented
-  independently of construction.
-- The embedding-level evidence points the other way: the type head trained in s01 could
-  not separate "seven" from a name. Representation R lacked the type distinction.
+## 2. What the learner actually acquired between b000 and b100
 
-Further boundary-0 instruments:
-- Context ablation shows the role decision rests on offsets −1 and 0.
-- Identifier invariance falls from 1.00 to 0.84–0.87 in novel constructions, so names
-  leak into the reading of other tokens.
+| dev / 200 | A | B | C | D | E | F | G | inv C | inv D | C with K-bit ablated |
+|---|---|---|---|---|---|---|---|---|---|---|
+| b000 | 200 | 200 | 0 | 0 | 98 | 0 | 168 | — | — | — |
+| b050 | 200 | 200 | 121 | 126 | 125 | 80 | 193 | 0.54 | 0.53 | 12 |
+| b100 | 200 | 200 | 127 | 130 | 126 | 77 | 197 | **0.84** | **0.86** | **98** |
 
-## 2. What supervised development changed
+"inv" is role invariance when only the K-membership of names is flipped. b100 is 1,325 accepted
+gradient updates plus one promoted direct edit, with 145,880 parameters.
 
-Nine 25-update sprints were run, two promoted and seven rejected
-([ledger](SUPERVISION.md)). The canonical state is now `q1_b050`: 1,300 accepted updates
-and 145,880 learned parameters (+1,473 from three inserted components). Every insertion
-was verified function-preserving at its insertion point.
+**The main finding of this period: most of the b050 C/D gain was a membership shortcut.**
+- Intent was already independent of K, but roles were not.
+- In novel constructions, the learner read a name in an operand slot as REF because the name was
+  already defined, not because of the construction. With the K-bit input ablated, b050 scored
+  C = 12.
+- The residual REF→ARG errors were almost all *queries about undefined procedures*: 66 of 80
+  such tokens. These are the requests the review asked the system to understand even when it
+  cannot fulfil them.
 
-| dev episodes / 200 | A | B | C | D | E | F | G | inv C |
-|---|---|---|---|---|---|---|---|---|
-| b000 | 200 | 200 | 0 | 0 | 98 | 0 | 168 | 0.86 |
-| b050 | 200 | 200 | **121** | **126** | **125** | **80** | **193** | 0.90 |
+Between b050 and b100, episode scores barely moved, but **what they rest on changed**:
+- invariance to membership: 0.54 → 0.84 on C;
+- C with no access to K: 12 → 98;
+- REF→ARG errors on C: 83 → 7.
 
-Q0's training-construction gates remain at 1.0 / 1.0. Q0 Run 1 still replays bitwise
-under all model changes.
+The obstruction turned out to be the *strength* of the type factor, not its representation:
+- The type head already called these tokens names (t ≈ −2.4), but its penalty on value roles was
+  smaller than the slot head's preference for ARG.
+- Gradient training corrected latent type errors, for example "seven" typed as a name.
+- A one-parameter direct edit then sharpened the factor, with α chosen on incumbent decisions
+  only.
 
-The promoted changes are factorizations of the role decision that make the learner's
-geometry match the task's actual dependencies:
+What did not work, all with predictions registered in advance:
+- **Counterfactual membership curriculum (S07, S07b): failed.** On training constructions the
+  bit is already ignored, so flipping it there gives no gradient. *A shortcut used only off
+  distribution cannot be removed by counterfactuals on in-distribution data.*
+- **Shared operand head (S08, S08a).** It raised C/D episodes, up to 146, but only through the
+  same shortcut, and it damaged F and the Q0 gate.
+- **The matched conventional control matched or beat every structural intervention on C/D
+  episodes (s07_conv C 138).** However, it failed F (80 → 40) and left the shortcut in place
+  (invariance 0.63). Episode accuracy alone would have chosen plain training. The geometric
+  instruments are what distinguish the two.
 
-| Change | Factor | Origin | Insertion |
+## 3. Direct intervention versus gradient training (S10)
+
+| Arm | Cost | REF→ARG on C | Membership invariance C | C with K ablated | G |
+|---|---|---|---|---|---|
+| s10_edit (t → 6t on b050) | 185,792 token-forwards to select α; 0 updates | 83 → 0 | 0.86 | 106 | 193 → 180 ✗ |
+| s10_grad (type head, 25 updates) | 6,446 tokens trained (25 forward+backward batches) | 83 → 23 | 0.76 | 73 | 193 |
+| s10b (t → 2t on b075) | 185,792 token-forwards; 0 updates | 23 → 7 | 0.84 | 98 | 197 |
+
+- **The edit was the more effective repair.** It was also *not* cheaper: its cost is
+  verification over a large incumbent set, which dominates the edit itself.
+- **The edit amplifies whatever latent error exists in the factor it scales.** Gradient training
+  corrects such errors.
+- The combination that was promoted is "gradient to correct, edit to strengthen".
+- With only one comparison, this is preliminary evidence about the economics of direct editing,
+  not a general result.
+
+## 4. Paraphrase geometry (S09, measurement)
+
+Setup: 150 definitions, each rendered in 3 training frames and 2 novel dev frames. These are
+compared with minimal meaning changes (another multiplier, add↔subtract, another name). The
+representation is the mean hidden state.
+
+| State | d(paraphrase, train frames) / d(meaning change) | same ratio, novel frames | functional equivalence (novel frames) |
 |---|---|---|---|
-| K-membership input per context offset | B (binding through persistent K) | hybrid: bit from K, its use learned | zero rows in W1, Adam state of existing rows kept |
-| Value-versus-name type head on the token embedding | R (identity type) | hybrid: compatibility table programmed, type learned | zero head; logits shift exactly 0 at insertion |
-| Value-from-identity head | R (numeral value is context-free) | trained, identity-only auxiliary loss | zero head |
-| Context dropout 0.3 → 0.1 and centre-identity dropout 0.05 | deconfounding the training signal | curriculum (no new constructions or words) | — |
+| b000 | 0.43 | 0.66 | 1.00 |
+| b050 | 0.48 | 0.67 | 0.99 |
+| conventional control | 0.49 | 0.68 | 1.00 |
+| K-bit quarantine | 0.48 | 0.66 | 1.00 |
 
-The matched controls carry the explanation:
-- No component alone moved C. The C gain is an interaction.
-- Context dropout alone is what damaged E.
-- Each later failure had a specific, identifiable supervision cause:
-  - withheld-identity value supervision (s04),
-  - values read from context in unseen slots (s05).
-- Each was fixed by changing *what the learner is asked to infer from what*, not by more
-  data.
+- The geometry follows meaning more than form, with paraphrase distance about half the
+  meaning-change distance. Novel frames sit further away.
+- Changing the name barely moves the representation (d ≈ 0.002), consistent with identifier
+  invariance.
+- **Supervised development has not improved semantic convergence;** the ratio drifted slightly
+  upwards. The interventions so far repaired the *role decision*, not the semantic
+  representation C_θ. This is the most important open gap relative to the review's objective
+  C_θ(x₁) ≈ C_θ(x₂).
 
-## 3. Answers to the review's qualifications
+## 5. Abstention (S11, measurement; programmed policy over learned confidence)
 
-- **Bounded retention.** Agreed. Q1 measures preservation only on A, B and the Q0 gates,
-  with the Q0 dev panels as the incumbent competence. This is not general cumulative
-  intelligence.
-- **Programmed propagation.** Agreed and unchanged. Q1 touched only R, B and C, not K, G
-  or E.
-- **Lexical and syntactic confound.** Resolved by the factorial design, with the
-  opposite result from the Q0 interpretation: syntax was the binding obstruction. Unseen
-  vocabulary in a known structure is partly recoverable; E rose from 98 to 125 without
-  any exposure to new words.
+The policy clarifies when the least confident decision (logit gap over intent, roles and
+word-valued operands) falls below τ. τ is calibrated on in-distribution data so that 0.5% of
+those sentences would be clarified; dev is not consulted.
 
-## 4. Not shown, and next
+| b100, dev / 200 | C | D | E | F | G | A/B |
+|---|---|---|---|---|---|---|
+| without abstention: correct / wrong | 127 / 73 | 130 / 70 | 126 / 74 | 78 / 122 | 197 / 3 | 200 / 0 |
+| with abstention: correct / clarified / wrong | 68 / 121 / 11 | 71 / 118 / 11 | 94 / 89 / 17 | 1 / 199 / 0 | 174 / 26 / 0 | 197 / 3 / 0 |
 
-- The test suite is sealed. The dev improvements are selection-biased by construction,
-  because every decision used dev. Qualification waits for the Q1 horizon.
-- C and D are at about 61%, against a qualification threshold of 95%. Remaining errors
-  ([ledger](SUPERVISION.md#open-errors-at-b050-dev-inspected)):
-  - REF→ARG after "of" (83 on C),
-  - lexically cued intent ("now forget N" read as revision),
-  - unseen function words taking the name slot in F.
-- Candidate next sprints:
-  1. Make intent depend on the verb's relation to K: forgetting or revising requires a
-     known name, defining requires an unknown one. This uses the K-binding the learner
-     already has.
-  2. A REF/ARG competition resolved by type at the *slot* level: a name in an argument
-     slot should yield REF, not O.
-  3. Continued mild deconfounding with the Amendment-2 regression guard.
-- **LeanNCD.** Recorded as a parallel formalization candidate, not a prerequisite. The
-  property to formalize first is the one this report relied on repeatedly: *zero-row and
-  zero-head insertions preserve the network function exactly*. Compositional
-  preservation of that kind would let a localized edit be certified without re-testing
-  the whole system. Lean is not available in this environment.
+- Committed wrong answers on C fall from 73 to 11, at the cost of asking 1.5% of in-distribution
+  episodes.
+- At b050 the same policy left only 30 confident correct episodes on C; at b100 it leaves 68.
+  The S10 repairs made correct readings *confident*, which episode accuracy does not show.
+- (This scorer uses a fresh store per episode; `eval_panel` shares one across a panel. F differs
+  by one episode for that reason.)
+
+## 6. Consolidation (S12, measurement)
+
+Truncated-SVD factorization of E (2048×48) or W1 (343×128) changes incumbent decisions at every
+rank that saves coefficients:
+- E at rank 40: 526 changed decisions;
+- W1 at rank 64: 124 changed decisions.
+
+No coefficients can be reclaimed at zero cost without retraining. The 2,048×48 n-gram embedding
+(67% of all parameters) is fully used.
+
+## 7. Methodology corrections made in this period
+
+- **Single-stream promotions overstate effects.** In the full 2³ factorial at boundary 0:
+  - the s02 recipe gives C = 3, 11, 7 and 4 on four new streams, against the 40 that was
+    promoted;
+  - the K×T interaction is real but about five times smaller than reported;
+  - dropout contributes nothing to C and causes all of the E loss.
+  - Promotions that rest on a single-stream effect now need three stream replicates.
+- **Insertion preservation was overstated.** The type head shifts digit-token logits at insertion
+  (programmed t = +20), so it is decision-preserving but not function-preserving. The other
+  insertions are exact. Preservation is now tracked as four separate obligations (Amendment 5):
+  insertion, optimization, transactional and compositional; the last is not established.
+- **Random-fold probes are retired for accessibility claims.** Cross-construction probes (fitted
+  on A) score below the native head on C/D (0.93 against 0.99). "Present but not accessed" is
+  not supported.
+- **Every sprint is now reproducible bitwise from (parent, spec),** verified at run time.
+  Rejected digests are kept in `decisions.jsonl`.
+
+## 8. Developmental expenditure (`results/expenditure.json`)
+
+| | Q1 total |
+|---|---|
+| Sprints attempted | 35 (13 interventions, 22 controls and replicates) |
+| Gradient updates attempted / accepted | 825 / 75, plus one promoted direct edit |
+| Training CPU | 123 s (includes about 4 s of name-pool construction per sprint) |
+| Diagnostic CPU | about 2,980 s (24× training; pre-Amendment-5 sprints estimated) |
+| Researcher modifications | 8 amendments, 4 instrument corrections, 3 insertions and 1 edit promoted |
+
+Accepted updates are developmental age, not cost. Observation, not training, is the dominant
+expense, and this is exactly the cost UNI05 (economical observability) has to reduce.
+
+## 9. Where this leaves the research objective
+
+| Capability | Status |
+|---|---|
+| Persistent computational machinery | demonstrated within bounded tasks |
+| Supervised neural geometric development | preliminary evidence: targeted relationships (type strength, membership independence) changed measurably |
+| Generalizable semantic comprehension | not yet: language-only novel-construction competence ≈ 49% (C 98/200 with K ablated); paraphrase geometry unchanged by development |
+| Grounded generation, native execution, endogenous observation and intervention, autonomous cumulative intelligence | not demonstrated |
+
+**Candidate next investigations,** to be chosen after inspection:
+1. **Intent errors, now the dominant residual (43/1,122 C sentences), are lexically cued.** The
+   review's I/B/V separation suggests reading intent from the verb's relation to the operand,
+   not from sentence-initial words.
+2. **Semantic convergence as a training objective,** not only a measurement. Paraphrase pairs
+   *from training frames only* are pulled together relative to minimal meaning changes. This is
+   the first intervention aimed at C_θ itself.
+3. **Stream replicates for every promotion that rests on a small effect.**
+
+**Not done:**
+- The Q0 Run 1 bitwise replay was not re-run in this period. The only model change (the operand
+  head) is inactive in states that lack it, and every canonical checkpoint restores to its
+  digest.
+- No Lean was compiled.

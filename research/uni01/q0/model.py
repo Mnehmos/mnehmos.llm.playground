@@ -69,6 +69,19 @@ class Reader:
         self.p["Wve"] = np.zeros((E, NV))
         self.opt["m"]["Wve"], self.opt["v"]["Wve"] = np.zeros((E, NV)), np.zeros((E, NV))
 
+    OPERAND_ROLES = (2, 7)          # REF ARG: the operand slot of a computation request
+
+    def add_operand_head(self):
+        """UNI01-Q1 S08, function-preserving (Wo = 0, bo = 0): a relational factor o = h.Wo + bo,
+        "this position fills the operand slot of a computation", added to the REF and ARG
+        logits alike. Which of the two applies is left to the filler's type (compat table)."""
+        self.p["Wo"], self.p["bo"] = np.zeros((H, 1)), np.zeros(1)
+        for k in ("Wo", "bo"):
+            self.opt["m"][k], self.opt["v"][k] = np.zeros_like(self.p[k]), np.zeros_like(self.p[k])
+
+    def _operand(self, h):
+        return (h @ self.p["Wo"] + self.p["bo"])[:, 0]
+
     def _type(self, toks, e):
         t = (e[:, :E] @ self.p["Wt"] + self.p["bt"])[:, 0]
         digit = np.array([w.isdigit() for w in toks])
@@ -137,6 +150,9 @@ class Reader:
         pooled = np.zeros((S, H)); np.add.at(pooled, sid, h); pooled /= cnt
         roles = h @ p["Wr"] + p["br"]
         self._last_t = None
+        if "Wo" in p:
+            o = self._operand(h)
+            roles[:, self.OPERAND_ROLES] += o[:, None]
         if self.typed:
             t, digit = self._type(toks, e)
             roles = roles + self._compat(t)
@@ -153,7 +169,7 @@ class Reader:
     def _sm(z):
         z = z - z.max(1, keepdims=True); e = np.exp(z); return e / e.sum(1, keepdims=True)
 
-    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0):
+    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0, operand_aux=0.0):
         (lr_, lv, li), (A, src, C, h, sid, cnt) = self.forward(sents, ctx_drop=ctx_drop, id_drop=id_drop)
         roles = np.array([r for s in sents for r in s["roles"]])
         vals = np.array([v for s in sents for v in s["values"]])
@@ -199,6 +215,14 @@ class Reader:
         pooled = np.zeros((S, H)); np.add.at(pooled, sid, h); pooled /= cnt
         g["Wi"], g["bi"] = pooled.T @ di, di.sum(0)
         dh = dr @ p["Wr"].T + dv @ p["Wv"].T + (di @ p["Wi"].T / cnt)[sid]
+        if "Wo" in p:  # operand factor: role gradient plus optional relational auxiliary
+            do = dr[:, self.OPERAND_ROLES].sum(1)
+            if operand_aux and not roles_only:
+                o = self._operand(h); so = self._sig(o); y = np.isin(roles, self.OPERAND_ROLES).astype(float)
+                loss += operand_aux * float(-(y * np.log(so + 1e-12) + (1 - y) * np.log(1 - so + 1e-12)).mean())
+                do = do + operand_aux * (so - y) / T
+            g["Wo"], g["bo"] = h.T @ do[:, None], np.array([do.sum()])
+            dh = dh + do[:, None] * p["Wo"][:, 0][None, :]
         dz = dh * (1 - h ** 2)
         g["W1"], g["b1"] = C.T @ dz, dz.sum(0)
         dC = (dz @ p["W1"].T).reshape(T, 2 * K + 1, self.F)

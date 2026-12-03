@@ -1,0 +1,207 @@
+{
+ "note": "UNI01 canonical after Q1 s10_grad",
+ "digest": "4325edd65cf4c1fe4937a391c4af2f2237bf6ad9452ed1d2bb6ec601b848f0f7",
+ "adam_t": 1325,
+ "rng": {
+  "bit_generator": "PCG64",
+  "state": {
+   "state": 297918960567806661514635090889905350643,
+   "inc": 194290289479364712180083596243593368443
+  },
+  "has_uint32": 0,
+  "uinteger": 0
+ },
+ "updates": 1325,
+ "tokens_seen": 338372,
+ "encoder": "ngram",
+ "kbit": true,
+ "typed": true,
+ "K": {
+  "wug": [
+   [
+    "call",
+    "dax"
+   ],
+   [
+    "call",
+    "dax"
+   ]
+  ]
+ },
+ "deps": {
+  "dax": [
+   "wug"
+  ]
+ },
+ "memo": [],
+ "M": [
+  {
+   "i": 0,
+   "kind": "phaseA",
+   "updates": 750,
+   "digest": "69301112195173395ba1af284bce901c8df1da13ebc3d473efb5eb756333461a"
+  },
+  {
+   "i": 1,
+   "kind": "def",
+   "name": "dax",
+   "steps": [
+    [
+     "mul",
+     2
+    ],
+    [
+     "add",
+     1
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "def",
+   "name": "wug",
+   "steps": [
+    [
+     "call",
+     "dax"
+    ],
+    [
+     "call",
+     "dax"
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "reject",
+   "text": "Wug applies dax twice.",
+   "why": "already defined"
+  },
+  {
+   "i": 4,
+   "kind": "rev",
+   "name": "dax",
+   "steps": [
+    [
+     "mul",
+     3
+    ],
+    [
+     "add",
+     1
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "phaseB_commit",
+   "arm": "replay",
+   "digest": "2651085a4167efd09769e4f2b4206e9e9e7dd7576745c173ec7734d893a4f90b"
+  },
+  {
+   "i": 6,
+   "kind": "rollback",
+   "why": "corrupted supervision",
+   "gate": {
+    "devA": 0.0
+   },
+   "restored": true
+  },
+  {
+   "i": 7,
+   "kind": "forget",
+   "name": "dax"
+  },
+  {
+   "i": 8,
+   "kind": "sprint",
+   "id": "s02",
+   "parent": "q0_run1_final",
+   "parent_digest": "f44c63bc17f4c1d431656aa0616ef8bccdc34833736adfd9d91fe9889aeee389",
+   "spec": {
+    "intervention": "from boundary 0: function-preserving K-binding input + type head; context-dropout deconfounding on the unchanged training curriculum",
+    "add_kbit": true,
+    "add_type_head": true,
+    "train_only": null,
+    "lr": 0.003,
+    "updates": 25,
+    "families": [
+     "A",
+     "B"
+    ],
+    "stream_seed": 702,
+    "type_aux": 1.0,
+    "ctx_drop": 0.3
+   }
+  },
+  {
+   "i": 9,
+   "kind": "promote",
+   "sprint": "s02",
+   "rationale": "Meets registered promotion rules (A,B 200/200; Q0 gates 1.0/1.0; C 0->40, D 0->37; G 168->181). Known debt: E 98->42 caused by context dropout (s02b/s02c); identifier invariance C 0.86->0.74. Prospective amendment: next promotion must not regress any dev panel by >10 episodes.",
+   "candidate_digest": "f5181f1d48c5ff1d95d302517fe8af146354d386b34b99e1000a6200d465e617"
+  },
+  {
+   "i": 10,
+   "kind": "sprint",
+   "id": "s06",
+   "parent": "q1_b025",
+   "parent_digest": "f5181f1d48c5ff1d95d302517fe8af146354d386b34b99e1000a6200d465e617",
+   "spec": {
+    "intervention": "s05 + function-preserving value-from-identity head (numeral value = f(token), not context), identity-only value loss",
+    "add_value_identity_head": true,
+    "train_only": null,
+    "lr": 0.003,
+    "lr_mult": {
+     "Wve": 10.0
+    },
+    "value_aux": 1.0,
+    "updates": 25,
+    "families": [
+     "A",
+     "B"
+    ],
+    "stream_seed": 704,
+    "type_aux": 1.0,
+    "ctx_drop": 0.1,
+    "id_drop": 0.05
+   }
+  },
+  {
+   "i": 11,
+   "kind": "promote",
+   "sprint": "s06",
+   "rationale": "s05 + function-preserving value-from-identity head. All rules incl. amendment met: A,B 200; Q0 gates 1.0/1.0; C 40->121, D 37->126, E 42->125 (b0 98), F 0->80, G 181->193; no panel below boundary-0 or parent.",
+   "candidate_digest": "df7761cb89acdbf1fd46fe9defb7c76f9fabd855ab0d26689678d3790d4ef417"
+  },
+  {
+   "i": 12,
+   "kind": "sprint",
+   "id": "s10_grad",
+   "parent": "q1_b050",
+   "parent_digest": "df7761cb89acdbf1fd46fe9defb7c76f9fabd855ab0d26689678d3790d4ef417",
+   "spec": {
+    "intervention": "S10 gradient arm: type head only, 25 updates (lr 0.03, type_aux 1) from b050",
+    "train_only": [
+     "Wt",
+     "bt"
+    ],
+    "lr": 0.03,
+    "updates": 25,
+    "families": [
+     "A",
+     "B"
+    ],
+    "stream_seed": 710,
+    "type_aux": 1.0
+   }
+  },
+  {
+   "i": 13,
+   "kind": "promote",
+   "sprint": "s10_grad",
+   "rationale": "Type head only, 25 updates (lr 0.03): sharpens and corrects the type factor (t(seven) -1.1->+1.06, t(lobet) -1.8->-3.6). REF(undefined)->ARG on C 66->21; role-membership invariance C 0.54->0.76, D 0.53->0.75; K-ablated C 12->73. Dev C 127, D 130, E 126, F 79, G 193; A, B 200; Q0 gates 1/1; incumbent decisions unchanged. Matched conventional control s07_conv improves C more (138) but fails F and leaves the shortcut (0.63).",
+   "candidate_digest": "4325edd65cf4c1fe4937a391c4af2f2237bf6ad9452ed1d2bb6ec601b848f0f7"
+  }
+ ]
+}

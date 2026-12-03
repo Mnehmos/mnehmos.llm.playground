@@ -45,6 +45,8 @@ def run_reader(r, sents, zero_offset=None):
         C = C.reshape(len(toks), -1)
         h = np.tanh(C @ p["W1"] + p["b1"])
         roles = h @ p["Wr"] + p["br"]
+        if "Wo" in p:
+            roles[:, r.OPERAND_ROLES] += r._operand(h)[:, None]
         if getattr(r, "typed", False):   # must match Reader.forward exactly
             t, _ = r._type(toks, e)
             roles = roles + r._compat(t)

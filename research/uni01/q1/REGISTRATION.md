@@ -275,3 +275,11 @@ S10 compares, at measured cost:
 
 Prediction: s10_edit removes most REF(undefined)→ARG errors, raises role-membership invariance
 on C/D, and costs orders of magnitude fewer token-passes than s10_grad.
+
+### Amendment 8: S10b (after promoting s10_grad to q1_b075; written to this file before S10b ran, but committed together with its results)
+
+s10_edit showed that strengthening the type factor removes the REF→ARG errors completely but
+amplifies whatever type errors exist (t(seven) −1.1 → −6.6, G −13). s10_grad corrected those
+type errors. **S10b** applies the same registered edit rule (largest α leaving every incumbent
+decision unchanged, dev not consulted) to `q1_b075`. Prediction: REF→ARG errors near 0 without
+the G regression; role-membership invariance on C/D ≥ 0.85.
