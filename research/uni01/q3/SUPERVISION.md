@@ -163,3 +163,51 @@ Novel probes are listed in the b2 order.
 5. F remains above the parent on C/D (139/138) and G 200, with Inc. 0.998.
 
 **Decision.** Proceed to b4, the last boundary, as registered.
+
+## b4 — 100 updates, 800 added sentences per arm (final; means over 3 seeds)
+
+Novel probes are listed in the b2 order: HK-def, HK-rev, HK-forget, HN-now, HN-REV-no-now,
+HT-numword, HT-order. The parent was C/D/G 127/130/197, paraphrase 0.0099, effective rank 1.64,
+and K-flip role invariance 0.84.
+
+| Arm | C / D / G | Inc. | Novel probes | Control | para. / eff. rank / K-flip role inv. |
+|---|---|---|---|---|---|
+| A | 96 / 99 / 200 | 1.000 | .07 .01 1.0 .54 .03 1.0 .00 | .08 .01 1.0 .94 1.0 1.0 1.0 | .0106 / 1.65 / 0.70 |
+| B | 98 / 102 / 200 | 1.000 | .05 .00 1.0 .49 .04 1.0 .00 | .07 .02 1.0 .93 1.0 1.0 1.0 | .0100 / 1.67 / 0.78 |
+| C | 111 / 108 / 200 | 1.000 | .19 .09 .92 **.93** .15 1.0 .05 | .21 .14 .89 .96 .93 1.0 1.0 | .0130 / 1.58 / 0.65 |
+| D | 114 / 95 / 200 | 0.9998 | .10 .00 .87 **.95** .03 1.0 .15 | .18 .00 .87 .93 1.0 1.0 1.0 | .0124 / 1.63 / 0.65 |
+| E | 22 / 21 / 200 | 0.9997 | .00 .62 .99 **.93** .58 1.0 .00 | .00 .62 .99 .91 .92 1.0 1.0 | .0178 / 1.56 / 1.00 |
+| F | **138 / 129 / 200** | 0.9999 | .03 .54 .83 **.91** .60 1.0 .23 | .05 .61 .86 .94 1.0 1.0 1.0 | .0145 / 1.72 / 0.80 |
+
+Per-seed results for E were 32/31, 1/0 and 33/31, and for F 142/138, 135/125 and 137/125.
+
+Expenditure was identical across arms: 800 added sentences, 100 updates and about 32k trained
+tokens. The extras were:
+- D: 89,760 selection passes;
+- F: 89,504 selection passes plus 1.81M protection-discovery passes;
+- E: 896 edited parameters and 1 compiled rule.
+
+**Observations:**
+1. **The final elimination set is HN-now only**, in C, D, E and F. HT-numword was never
+   confounded: it scored 1.0 at the parent and its control scored 1.0. Nothing else reaches 0.9
+   on novel frames.
+2. **The base stream alone costs C/D episodes.** A, which only adds i.i.d. training sentences,
+   falls from 127/130 to 96/99. This degradation comes from continued ordinary training, not from
+   the curricula. F is the only arm whose C/D ends near the parent (138/129). Its D is one
+   episode below the parent's 130, so it fails the prerequisite.
+3. **The identifiability gaps at b4:**
+   - HN-now is closed in C, D, E and F (gap ≤ 0.03).
+   - HN-REV-no-now is a large confound in A–D (gap 0.78–0.97). F has a gap of 0.40, and E's
+     probe and control both sit at 0.58/0.92.
+   - HT-order: gap ≥ 0.77 in every arm.
+   - HK-def and HK-rev: gap ≈ 0 in every arm. These remain construction failures, not membership
+     effects.
+4. **Geometry, reported separately.** Absolute paraphrase distance rose in C, D, E and F (by
+   +25% to +80% over the parent). Representation scale rose in every arm except E (A 5.34,
+   parent 5.08), and effective rank stayed within ±5% everywhere. The rise in paraphrase
+   distance is therefore not collapse. The new-frame representations simply moved further from
+   the training ones.
+5. Stop rule: never triggered (minimum incumbent-unchanged 0.9994).
+
+**Decision.** Q3 execution is complete. No arm meets the `q3test` prerequisites, so `q3test` and
+the sealed probes remain sealed. Next: report.
