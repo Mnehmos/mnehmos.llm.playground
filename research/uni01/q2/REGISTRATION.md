@@ -159,3 +159,106 @@ seeds 720–722. The cost of the sketch is counted in token passes.
 
 C5 (reuse of directions as the network develops) and C6 (meta-learning developmental
 accessibility, with all expenditure counted) will be registered after C1–C4 are inspected.
+
+## Amendment 3 — C5: persistent developmental geometry (registered 2026-12-03, before execution)
+
+**Correction to the Phase C report.** The Phase C report called projected invariance "an
+improvement without trading away execution". That is wrong. Dev panel G regressed (197 → 181–188),
+and unchanged decisions on the 600 protected sentences do not establish preservation outside
+that set. Phase C showed that a small component of an update (under 5% of its norm) can carry
+most of its functional interference, so parameter-space magnitude is a poor measure of
+computational importance. Nothing more.
+
+**Question.** Can incumbent-sensitive directions be discovered once, stored compactly and reused
+across later developmental interventions at a net economic advantage? How fast does U_t, the
+estimated sensitive subspace at state S_t, become obsolete?
+
+**Trajectory.** Every arm starts from `q1_b100` and runs four interventions of 25 updates each.
+Each intervention starts with fresh Adam, which is the C4 operator. All states are temporary;
+none becomes canonical.
+
+| Boundary | Intervention | Stream seed |
+|---|---|---|
+| b1 | D invariance (pair) | 720 |
+| b2 | A binding (role + type) | 721 |
+| b3 | D invariance | 722 |
+| b4 | A binding | 723 |
+
+The protected outputs P are fixed throughout: the role, value and intent logits on the C2
+protected set (600 training-stream sentences, generator seed 4243). U_t is re-estimated on that
+same set at the current state.
+
+**Arms** (rank 384 unless stated):
+
+| Arm | Protection |
+|---|---|
+| C5-A | ordinary training (no projection) |
+| C5-B | reuse U_0, sketched at the parent, at every boundary |
+| C5-C | recompute U_t at the start of every boundary (384 VJPs each) |
+| C5-D | adaptive: at each boundary, 32 probe VJPs at S_t. Recompute if their energy captured by the current U falls below 0.8 × the capture measured at the U's discovery |
+| C5-E | incremental: at each boundary, 64 new VJPs at S_t merged with the old basis by a frequent-directions update (equal weight to old and new sketch energy), truncated to 384 |
+| C5-F | random orthonormal subspace of rank 384 |
+| C5-G | block-local: per-parameter-tensor bases from the parent sketch, with the 384 total rank split across tensors in proportion to their sketch energy. This is a parameter-locality proxy only; EDI dependency-level protection is not implemented here |
+
+**Geometry measures (b0, from the parent):**
+- **Rank sweep.** Projected D training (seed 720) with k ∈ {4, 8, 16, 32, 64, 128, 384}, nested
+  from the parent sketch.
+- **Sparse basis.** The rank-384 basis with each column keeping its 10% largest-magnitude entries,
+  then re-orthonormalized.
+- **G diagnosis.** G episodes broken down by kind (simple6: multipliers 6–9; comp5: call depth 5)
+  for the parent, ordinary D and projected D.
+- **G protection test.** Protected set augmented with 300 extrapolation-type sentences: training
+  frames, multipliers 6–9 and depth-5 composition, with training-pool names (offset 2000) and
+  generator seed 77,000, disjoint from dev panel G's held names. Sketched at k = 384, then projected
+  D training.
+- **Not run in C5:** activation-level protection and dependency-level (EDI) protection. Both are
+  noted for C5b.
+
+**Per-boundary measures, per arm:**
+- C/D/G episodes, with G split by kind;
+- role accuracy;
+- novel-frame paraphrase ratio **with its numerator and denominator in absolute terms**
+  (paraphrase distance train→novel; value and operation change distances);
+- incumbent decisions unchanged against the parent and against the previous boundary.
+
+For arms B and C, also measured at each boundary:
+- the captured fraction of 32 fresh probe VJPs, for U_0 and for the current U;
+- principal-angle overlaps (mean cos²) between U_0, U_{t−1} and U_t, from C's recomputations.
+
+**Expenditure, per arm and in total:**
+- training tokens;
+- sketch and probe token passes;
+- evaluation token passes;
+- CPU seconds by category.
+
+Lifecycle cost = discovery + training + projection + verification + repair. Rejected and diverged
+runs are counted.
+
+**Supervision.** The runner executes one boundary at a time. I inspect each boundary's results and
+record them in `C5_SUPERVISION.md` before starting the next. The only registered intervention is
+to stop an arm whose incumbent-unchanged fraction (against the parent) falls below 0.90, or whose
+parameters become non-finite. No other mid-run changes.
+
+**Predictions:**
+- P11. Protection decays. U_0's captured probe energy falls with developmental age, and the
+  U_0–U_t overlap at b4 is lower than at b1.
+- P12. Reuse is nearly sufficient. Arm B's incumbent-unchanged stays within 0.002 of arm C's at
+  every boundary, at a quarter of C's discovery cost.
+- P13. A random subspace (F) protects no better than ordinary training (A): within 0.002 on
+  incumbent-unchanged.
+- P14. Incremental maintenance (E) matches C's preservation within 0.001, at ≤ 1/3 of C's sketch
+  passes.
+- P15. Rank. In the b0 sweep, k = 32 already gives ≥ 90% of k = 384's C/D episode recovery over
+  ordinary training, and k = 4 gives < 50%.
+- P16. G. The G regression comes from unprotected extrapolation. Protecting extrapolation-type
+  sentences gives G ≥ 195 with novel ratio ≤ 0.2.
+- P17. Economics. No arm is net economical within four interventions: lifecycle cost per
+  intervention exceeds ordinary training's by ≥ 10×. Arm B's is lower than arm C's.
+
+**Development prerequisites for opening `q2test`.** A candidate must meet all of these on dev at
+three seeds:
+- novel ratio ≤ 0.3, with the absolute paraphrase distance also lower than the parent's;
+- incumbent unchanged ≥ 0.999;
+- C, D and G episodes each ≥ the parent's (127 / 130 / 197).
+
+Only then are qualification criteria registered and the suite opened. C6 waits for C5.
