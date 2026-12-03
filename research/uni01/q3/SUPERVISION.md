@@ -135,3 +135,31 @@ Selection cost so far: about 45k token passes per active arm.
    preservation is relative to the protected set.
 
 **Decision.** Proceed to b3 as registered.
+
+## b3 — 75 updates, 600 added sentences per arm (means over 3 seeds)
+
+Novel probes are listed in the b2 order.
+
+| Arm | C / D / G | Inc. | Novel probes | Control | para. / eff. rank / K-flip role inv. |
+|---|---|---|---|---|---|
+| A | 93 / 99 / 200 | 1.000 | .03 .03 1.0 .51 .11 1.0 .01 | .03 .05 1.0 .93 1.0 1.0 1.0 | .011 / 1.65 / 0.69 |
+| B | 99 / 103 / 200 | 1.000 | .02 .03 1.0 .46 .08 1.0 .01 | .03 .05 1.0 .93 1.0 1.0 1.0 | .011 / 1.67 / 0.78 |
+| C | 116 / 113 / 200 | 1.000 | .11 .07 .98 **.92** .17 1.0 .03 | .12 .13 .96 .95 1.0 1.0 1.0 | .013 / 1.59 / 0.64 |
+| D | 99 / 92 / 200 | 1.000 | .23 .01 .89 **.95** .02 1.0 .14 | .29 .02 .88 .96 .92 1.0 1.0 | .011 / 1.63 / 0.63 |
+| E | 21 / 21 / 200 | 1.000 | .00 .77 1.0 .93 .74 1.0 .00 | .00 .77 1.0 .93 .96 1.0 .98 | .017 / 1.56 / 1.00 |
+| F | **139 / 138 / 200** | 0.998 | .37 .00 .79 **.95** .01 1.0 .15 | .39 .00 .78 .96 .59 1.0 1.0 | .010 / 1.60 / 0.82 |
+
+**Observations:**
+1. **HN-now stays eliminated** in C, D and F (0.92–0.95), and E reaches 0.93 by construction.
+   A and B do not move (0.46–0.51).
+2. **Training on HK-forget pairs lowered the novel HK-forget probe.** D chose 58 HK-forget pairs
+   and F 35, and their novel HK-forget probe fell from 1.00 to 0.79–0.89. The controls fell
+   equally, so this is interference with the novel FORGET construction, not a membership effect.
+3. **F's HN-REV-no-now control fell to 0.59.** Its "now"-prefixed REV items are failing: after
+   learning "now ⇏ REV", the novel REV frame has neither cue. **Only E has partly learned to read
+   REV from frame structure** (0.74).
+4. **HT-order remains unidentified on novel frames** (≤ 0.15) after 600 added sentences in every
+   arm.
+5. F remains above the parent on C/D (139/138) and G 200, with Inc. 0.998.
+
+**Decision.** Proceed to b4, the last boundary, as registered.
