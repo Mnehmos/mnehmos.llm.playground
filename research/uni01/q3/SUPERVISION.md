@@ -48,3 +48,51 @@ sentence representation is nearly one-dimensional, which is why ratio-based geom
 easy to move by scale alone.
 
 **Decision.** Proceed to b1 for all arms and seeds as registered.
+
+## b1 — 25 updates, 200 added sentences per arm (means over seeds 810–812)
+
+| Arm | C / D / G | Inc. | HN now+nonREV (novel) | HN REV no-now (novel) | HT order (familiar / novel) | HK DEF known (novel / control) | K-flip role inv. | para. dist. | eff. rank |
+|---|---|---|---|---|---|---|---|---|---|
+| parent | 127 / 130 / 197 | 1 | 0.48 | 0.18 | 0.78 / 0.00 | 0.05 / 0.05 | 0.84 | 0.0099 | 1.64 |
+| A conventional | 100 / 97 / 200 | 1.000 | 0.53 | 0.04 | 0.92 / 0.00 | 0.15 / 0.16 | 0.69 | 0.0100 | 1.60 |
+| B random expansion | 98 / 92 / 200 | 1.000 | 0.49 | 0.08 | 0.89 / 0.00 | 0.07 / 0.07 | 0.74 | 0.0106 | 1.65 |
+| C balanced counterfactual | 93 / 99 / 200 | 1.000 | 0.82 | 0.23 | 1.00 / 0.03 | 0.14 / 0.14 | 0.64 | 0.0118 | 1.56 |
+| D active | 119 / 117 / 198 | 0.999 | **0.95** | 0.01 | 1.00 / 0.07 | 0.37 / 0.37 | 0.69 | 0.0097 | 1.60 |
+| E restructure + A data | **38 / 36** / 199 | 0.999 | 0.95 | **0.87** | 0.98 / 0.00 | 0.00 / 0.00 | 1.00 | 0.0134 | 1.53 |
+| F active + block-local | **136 / 138** / 198 | 0.999 | **0.95** | 0.01 | 1.00 / 0.03 | 0.31 / 0.31 | 0.85 | 0.0105 | 1.64 |
+
+**Active selection.** D's pool selection chose only HN-now pairs (63) and HT-order pairs (37).
+F chose 75 and 25. These are exactly the types that b0 identified as genuinely confounded. The
+HK, HT-numword and HN-no-now pairs had low loss, because their familiar-frame forms were already
+correct. Selection cost: 22k token passes.
+
+**Observations:**
+1. **HN-now is eliminated by active selection after 200 added sentences** (D and F at 0.95 on
+   novel frames, all three seeds). The balanced curriculum reaches 0.82. Conventional and random
+   expansion stay at the parent's level. This is the first decision in UNI01 where a targeted
+   curriculum identified the intended rule and the identification transferred to novel
+   constructions.
+2. **HT-order is learned on familiar frames but does not transfer.** C, D and F reach 1.00 on
+   the curriculum's own argument-first frames, and 0.00–0.07 on the novel argument-first frames.
+   The learner acquired the trained constructions, not the relation.
+3. **HN-REV-without-"now" got worse in D and F** (0.18 → 0.01). Training "now" ⇏ REV removes
+   the one cue the novel REV frame "change N : it" was using, and nothing teaches the cue that
+   should replace it. Only E, which cannot see "now" at all, learned to read REV from the frame
+   (0.87).
+4. **Arm E's compiled rule is semantically wrong.** In the dev REV construction "now N is an
+   operation that …" (39 sentences in C/D), "now" is the *only* cue that distinguishes revision
+   from definition. The same holds for the training frame "now N <steps>". "Now" is not
+   meaningless. It is a defeasible REV cue that explicit verbs override. Masking it destroys C/D
+   (127/130 → 38/36). Direct restructuring encoded a wrong semantic assumption, and the cost
+   appeared at once on an unprotected panel. E continues as registered, and this will be reported.
+5. **Every arm's base training costs C/D episodes** (to 92–100 in A, B and C, the fresh-Adam
+   effect seen in Phase C), except F (136/138, above the parent). Block-local protection again
+   preserves and slightly improves unprotected competence.
+6. **K-flip role invariance falls under ordinary training** (0.84 → 0.64–0.74 in A–D). The base
+   stream itself strengthens the membership shortcut. F keeps it (0.85), and E removes it by
+   construction (1.00). HK novel-frame failures remain construction failures: the probes equal
+   their controls in every arm.
+7. Geometry is stable: absolute paraphrase distance 0.0097–0.0134, effective rank 1.53–1.65, no
+   collapse. Representation scale 4.84–5.27.
+
+**Decision.** Proceed to b2 for every arm as registered.
