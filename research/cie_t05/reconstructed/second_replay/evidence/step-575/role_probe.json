@@ -1,0 +1,331 @@
+{
+  "parent": {
+    "pair_count": 12,
+    "exact": 2,
+    "both": 0,
+    "log_odds_differences": {
+      "0.0": {
+        "range": 4.76837158203125e-07,
+        "mean_signed": 5.960464477539063e-08
+      },
+      "0.1": {
+        "range": 4.76837158203125e-07,
+        "mean_signed": -2.9802322387695312e-08
+      },
+      "0.2": {
+        "range": 1.1920928955078125e-07,
+        "mean_signed": 9.934107462565104e-09
+      },
+      "0.3": {
+        "range": 2.384185791015625e-07,
+        "mean_signed": 6.953875223795573e-08
+      },
+      "1.0": {
+        "range": 0.05134701728820801,
+        "mean_signed": 0.020096441109975178
+      },
+      "1.1": {
+        "range": 0.07403182983398438,
+        "mean_signed": 0.027738451957702637
+      },
+      "1.2": {
+        "range": 0.17946910858154297,
+        "mean_signed": -0.003867998719215393
+      },
+      "1.3": {
+        "range": 0.051727294921875,
+        "mean_signed": -0.0004717310269673665
+      }
+    },
+    "examples": [
+      {
+        "prompt": "U: Slot A [bb]. Slot B [bk]. Give slot A.\nA: ",
+        "answer": "bb.",
+        "family": "bind",
+        "referent": "bb",
+        "foil": "bk",
+        "source": 11,
+        "style": 6,
+        "generated": "b.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [bb]. Slot B [bk]. Give slot B.\nA: ",
+        "answer": "bk.",
+        "family": "bind",
+        "referent": "bk",
+        "foil": "bb",
+        "source": 24,
+        "style": 6,
+        "generated": "b.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [by]. Slot B [df]. Give slot A.\nA: ",
+        "answer": "by.",
+        "family": "bind",
+        "referent": "by",
+        "foil": "df",
+        "source": 11,
+        "style": 6,
+        "generated": "b.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [by]. Slot B [df]. Give slot B.\nA: ",
+        "answer": "df.",
+        "family": "bind",
+        "referent": "df",
+        "foil": "by",
+        "source": 24,
+        "style": 6,
+        "generated": "b.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [dv]. Slot B [fj]. Give slot A.\nA: ",
+        "answer": "dv.",
+        "family": "bind",
+        "referent": "dv",
+        "foil": "fj",
+        "source": 11,
+        "style": 6,
+        "generated": "vwf.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [dv]. Slot B [fj]. Give slot B.\nA: ",
+        "answer": "fj.",
+        "family": "bind",
+        "referent": "fj",
+        "foil": "dv",
+        "source": 24,
+        "style": 6,
+        "generated": "vwf.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [fx]. Slot B [gd]. Give slot A.\nA: ",
+        "answer": "fx.",
+        "family": "bind",
+        "referent": "fx",
+        "foil": "gd",
+        "source": 11,
+        "style": 6,
+        "generated": "fw.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [fx]. Slot B [gd]. Give slot B.\nA: ",
+        "answer": "gd.",
+        "family": "bind",
+        "referent": "gd",
+        "foil": "fx",
+        "source": 24,
+        "style": 6,
+        "generated": "fw.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [gq]. Slot B [gz]. Give slot A.\nA: ",
+        "answer": "gq.",
+        "family": "bind",
+        "referent": "gq",
+        "foil": "gz",
+        "source": 11,
+        "style": 6,
+        "generated": "gggggggggggggggggggggggggggggggg",
+        "eos": false,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [gq]. Slot B [gz]. Give slot B.\nA: ",
+        "answer": "gz.",
+        "family": "bind",
+        "referent": "gz",
+        "foil": "gq",
+        "source": 24,
+        "style": 6,
+        "generated": "qgg.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [jg]. Slot B [jw]. Give slot A.\nA: ",
+        "answer": "jg.",
+        "family": "bind",
+        "referent": "jg",
+        "foil": "jw",
+        "source": 11,
+        "style": 6,
+        "generated": "jw.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [jg]. Slot B [jw]. Give slot B.\nA: ",
+        "answer": "jw.",
+        "family": "bind",
+        "referent": "jw",
+        "foil": "jg",
+        "source": 24,
+        "style": 6,
+        "generated": "jw.",
+        "eos": true,
+        "exact": true
+      },
+      {
+        "prompt": "U: Slot A [kb]. Slot B [kk]. Give slot A.\nA: ",
+        "answer": "kb.",
+        "family": "bind",
+        "referent": "kb",
+        "foil": "kk",
+        "source": 11,
+        "style": 6,
+        "generated": "k.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [kb]. Slot B [kk]. Give slot B.\nA: ",
+        "answer": "kk.",
+        "family": "bind",
+        "referent": "kk",
+        "foil": "kb",
+        "source": 24,
+        "style": 6,
+        "generated": "k.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [ky]. Slot B [qf]. Give slot A.\nA: ",
+        "answer": "ky.",
+        "family": "bind",
+        "referent": "ky",
+        "foil": "qf",
+        "source": 11,
+        "style": 6,
+        "generated": "y.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [ky]. Slot B [qf]. Give slot B.\nA: ",
+        "answer": "qf.",
+        "family": "bind",
+        "referent": "qf",
+        "foil": "ky",
+        "source": 24,
+        "style": 6,
+        "generated": "y.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [qv]. Slot B [vj]. Give slot A.\nA: ",
+        "answer": "qv.",
+        "family": "bind",
+        "referent": "qv",
+        "foil": "vj",
+        "source": 11,
+        "style": 6,
+        "generated": "jvv.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [qv]. Slot B [vj]. Give slot B.\nA: ",
+        "answer": "vj.",
+        "family": "bind",
+        "referent": "vj",
+        "foil": "qv",
+        "source": 24,
+        "style": 6,
+        "generated": "jvv.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [vx]. Slot B [wd]. Give slot A.\nA: ",
+        "answer": "vx.",
+        "family": "bind",
+        "referent": "vx",
+        "foil": "wd",
+        "source": 11,
+        "style": 6,
+        "generated": "vw.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [vx]. Slot B [wd]. Give slot B.\nA: ",
+        "answer": "wd.",
+        "family": "bind",
+        "referent": "wd",
+        "foil": "vx",
+        "source": 24,
+        "style": 6,
+        "generated": "vw.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [wq]. Slot B [wz]. Give slot A.\nA: ",
+        "answer": "wq.",
+        "family": "bind",
+        "referent": "wq",
+        "foil": "wz",
+        "source": 11,
+        "style": 6,
+        "generated": "w.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [wq]. Slot B [wz]. Give slot B.\nA: ",
+        "answer": "wz.",
+        "family": "bind",
+        "referent": "wz",
+        "foil": "wq",
+        "source": 24,
+        "style": 6,
+        "generated": "w.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [xg]. Slot B [xw]. Give slot A.\nA: ",
+        "answer": "xg.",
+        "family": "bind",
+        "referent": "xg",
+        "foil": "xw",
+        "source": 11,
+        "style": 6,
+        "generated": "xwxxxxx.",
+        "eos": true,
+        "exact": false
+      },
+      {
+        "prompt": "U: Slot A [xg]. Slot B [xw]. Give slot B.\nA: ",
+        "answer": "xw.",
+        "family": "bind",
+        "referent": "xw",
+        "foil": "xg",
+        "source": 24,
+        "style": 6,
+        "generated": "xw.",
+        "eos": true,
+        "exact": true
+      }
+    ]
+  }
+}
