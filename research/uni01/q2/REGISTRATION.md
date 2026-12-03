@@ -88,3 +88,21 @@ becomes canonical. Qualification uses the **new sealed suite `q2test`** (`q1/sui
 before any Q2 measurement from training vocabulary only. Its frames and vocabulary map are
 disjoint from Q1's dev and test suites, and it has been audited mechanically, never by running
 the reader. The Q1 test suite is spent and is not used.
+
+## Amendment 1 (during Phase A, before any Phase B result was interpreted)
+
+The first Phase A/B pass (kept as `results/phase_ab_uncorrected.json`) was confounded by the
+**inherited optimizer state**. Twenty-five updates with *zero* gradient from `q1_b100` move θ by
+‖d‖ = 4.73, because Adam keeps applying the parent's moments: m/√v decays slowly. The raw
+displacements were dominated by this common drift:
+- cos(v, d) = 0.88 (binding), 0.999 (intent), 0.998 (numerical), 0.36 (invariance);
+- the objective-specific parts are small for intent and numerical grounding (‖u‖ = 0.20, 0.27).
+
+So pairwise parameter cosines of 0.87–0.998 and cross-seed consistencies of 0.90–0.999 measured
+the shared momentum, not the objectives.
+
+Correction: θ_null = 25 zero-gradient updates (same seed). Objective directions are
+u_i = θ_i − θ_null. Compositions are θ_null + u_i + u_j, so the drift is counted once; residuals,
+retention and controls are taken relative to θ_null. The drift is itself a result: in a persistent
+learner, Ω makes the parameter displacement of "an adaptation" depend on history, not only on
+the objective. P1–P4 are evaluated on the corrected directions.
