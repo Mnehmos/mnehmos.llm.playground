@@ -290,4 +290,4 @@ Implementation: `edi07/` (see `edi07/README.md`, `edi07/LEAN_HANDOFF.md`).
 - No autonomous recursive self-improvement: excluded from the assignment. EDI04 edits synthetic predicates only.
 - No claim about any learned estimator (O9 is open).
 - The `K` certificates are facts about the recorded runs only.
-- EDI07 does not show that lemma memory reduces computational cost: it reduces the number of exhaustive checks but increased activations in every learn configuration at n = 6, 8, 10 (`edi07/README.md`).
+- EDI07 does not show that lemma memory reduces computational cost: it reduces the number of exhaustive checks but increased activations in every learning configuration at n = 6, 8, 10 and in every transfer arm (`edi07/README.md`).

@@ -10,8 +10,8 @@ Autonomous recursive self-improvement remains excluded.*
   - checked independently (`rule_tt`);
   - kernel-certified (Lean C7);
   - sound when reused at other `n` (transfer).
-- With lemmas, **55–70% fewer exhaustive checks** are needed, and there are 0 pair
-  errors in every sound configuration.
+- With lemmas, **41–70% fewer exhaustive checks** are needed (58–66% on the fresh
+  phase B workloads), with 0 pair errors in every sound configuration.
 - They do **not** reduce the future cost of investigation in activations. Every learning
   configuration cost 4–22% more than the matched no-lemma baseline.
 - The mechanism is measured, not assumed:
@@ -138,7 +138,30 @@ evaluated by checks):
    run.
 
 ### 2.3 Transfer (results/transfer.json)
-TRANSFER_TABLE
+Source: one machine learns at n = 6 on the phase A workload (59 rules). Its memory is
+migrated through H_init into fresh machines at n = 8 and n = 10, which ingest the phase B
+workloads (seed `7000+n`).
+
+| n | config | act (G) | checks (equal / refuted) | rule hits | migrated rules used | pair errors | unsound |
+|---|---|---|---|---|---|---|---|
+| 8 | T0 none | 25.97 | 428 (325 / 103) | 0 | — | 0 | 0 |
+| 8 | T1 migrated, use only | 27.60 | 213 (110 / 103) | 215 | 20 of 59 | 0 | 0 |
+| 8 | T2 migrated + learn | 27.71 | 195 (92 / 103) | 233 | 20 of 59 | 0 | 0 |
+| 8 | T3 learn only | 28.24 | 205 (102 / 103) | 223 | — | 0 | 0 |
+| 10 | T0 none | 46.33 | 410 (239 / 171) | 0 | — | 0 | 0 |
+| 10 | T1 migrated, use only | 47.97 | 233 (62 / 171) | 177 | 18 of 59 | 0 | 0 |
+| 10 | T2 migrated + learn | 48.08 | 227 (56 / 171) | 183 | 18 of 59 | 0 | 0 |
+| 10 | T3 learn only | 48.18 | 232 (61 / 171) | 178 | — | 0 | 0 |
+
+- **Proof reuse across domains is sound and effective in count.**
+  - Lemmas learned on 6-input circuits are used on 8- and 10-input circuits with no
+    error, as `migrate_preserves` predicts: universality does not depend on `n`.
+  - Migration alone (T1) removes about as many checks as learning locally (T3), at
+    lower activation cost, because it pays no learning cost.
+  - Migration plus learning (T2) gives the fewest checks.
+- **The cost picture is unchanged.**
+  - Activations are +6.3% (n = 8) and +3.5% (n = 10) for T1 over T0.
+  - The refuted checks (103, 171) are identical in every arm.
 
 ### 2.4 Corrupted-lemma control (results/controls.json)
 A memory learned at n = 6 (59 rules, all valid) is migrated into a fresh machine, and a
@@ -217,7 +240,7 @@ See `../REGRESSION.md` §8. `python3 -I report07.py` must print `ALL PASS`, and
 ## 7. Resource accounting (wall clock, one core each, this container)
 - Sums of per-config wall times: `learn 6` 1,124 s, `learn 8` 1,961 s and `learn 10` 2,541 s.
   The three ran concurrently on a 4-core container (`seconds` per row in `learn_n*.json`).
-- `regress`: 278 s. `transfer`: TRANSFER_SECONDS. `controls`: a few minutes.
+- `regress`: 278 s. `transfer`: 1,375 s for the eight rows, plus the n = 6 source run. `controls`: a few minutes.
 - `lake build EDI07Cert`: 9 s.
 - Clean default `lake build`: 43 s, 31 jobs.
 - State per machine: the lemma memory is 19,072 bits (64 rule registers; `lemma_bits` in
