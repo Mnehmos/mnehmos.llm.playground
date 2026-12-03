@@ -90,3 +90,44 @@ distances. A ratio improvement will not be described as convergence.
   prerequisite.
 
 **Decision.** Proceed to b2 (A binding, seed 721). No stop rule applies.
+
+## b2 — A binding, seed 721 (results/c5/b2.json, CPU 667 s)
+
+| Arm | C / D / G (s6 + c5) | Inc. vs parent / vs b1 | ratio | para. dist. | value / operation dist. |
+|---|---|---|---|---|---|
+| A ordinary | 114 / 116 / 195 (99 + 96) | 0.9988 / 0.9972 | 0.138 | 0.0108 | 0.044 / 0.112 |
+| B reuse U_0 | 113 / 116 / **200** | 0.9998 / 0.9998 | 0.134 | **0.0097** | 0.037 / 0.108 |
+| C recompute | 109 / 112 / 199 | 1.0000 / 1.0000 | 0.135 | 0.0098 | 0.037 / 0.108 |
+| D adaptive (no recompute) | = B | | | | |
+| E incremental | 115 / 118 / 200 | 0.9998 / 0.9998 | 0.134 | 0.0099 | 0.038 / 0.110 |
+| F random | 113 / 116 / 195 | 0.9988 / 0.9972 | 0.138 | 0.0108 | 0.044 / 0.112 |
+| G block-local | 120 / 119 / 200 | 0.99997 / 0.9995 | 0.151 | 0.0105 | 0.037 / 0.102 |
+
+Geometry at the start of b2 (state S_1):
+- U_0 captures 0.611 of fresh-probe energy, down from 0.645 at the parent. A fresh rank-384
+  sketch at S_1 captures 0.627 (arm C), and the incremental basis 0.632 (arm E).
+- **The recomputed U_1 overlaps U_0 at only 0.33** (mean cos² of the principal angles). The
+  incremental basis overlaps C's U_1 at 0.35. Arm D's capture of 0.597 stayed above its
+  threshold (0.8 × 0.645 = 0.516), so it did not recompute.
+
+**Observations:**
+1. **Binding repairs the ordinary arm's damage.** Arm A recovers from 60/61/160 to 114/116/195,
+   and its paraphrase distance returns to the parent's level. In protected arms the same
+   intervention removes most of b1's C/D gain (142 → 109–120) and lifts G to 199–200. After two
+   interventions, all arms sit at similar C/D (109–120, all below the parent's 127/130). The arms
+   differ mainly in G and in incumbent stability.
+2. **Low overlap with almost no loss of capture is inconsistent with a rotating subspace.** If
+   U_0 had rotated by the amount an overlap of 0.33 suggests, its capture should have fallen far
+   more than from 0.645 to 0.611. The likelier explanation is that with a slowly decaying spectrum,
+   two randomized rank-384 sketches of nearly the same operator do not agree on their top-384
+   directions. The overlap would then measure sketch instability, not developmental rotation.
+   **Added control (post-registration, disclosed):** after b4, two independent rank-384 sketches
+   at the parent (cotangent seeds 0 and 2) are compared. Any P11 claim based on overlap is
+   conditional on that control. Capture-based evidence does not depend on it.
+3. Arms B and D both have a paraphrase distance at or just below the parent's (0.0097 vs 0.0099),
+   but their C/D are below the parent's, so the `q2test` prerequisites are still unmet.
+4. **Costs so far:** C has paid 1.81M passes in recomputation on top of its 1.81M discovery
+   passes. B has paid 0.15M passes of verification probes, D 0.15M passes of adaptive probes, and
+   E 0.30M passes of incremental VJPs.
+
+**Decision.** Proceed to b3 (D invariance, seed 722). No stop rule applies.
