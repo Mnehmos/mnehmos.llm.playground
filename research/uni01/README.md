@@ -96,13 +96,28 @@ block empirical work. The first target is compositional preservation under struc
 edits: the zero-row and zero-head insertions used in Q1 preserve the network function
 exactly, so a localized edit could be certified without re-testing the whole system.
 
+## Three geometries
+
+The program distinguishes:
+- **representational geometry**, h = R_θ(x): how distinctions are organized in activations;
+- **computational geometry**, y = F_θ(x): how representations realize computations;
+- **developmental geometry**, θ_{t+1} = θ_t + Δθ: how movement in parameter space acquires or
+  modifies capability.
+
+External foundation for the third: Tenenbaum and McCoy,
+[arXiv:2611.17314](https://arxiv.org/abs/2611.17314). They report that adaptations from a shared
+meta-learned initialization compose additively into executable networks, but not across
+independent initializations. That locality is consistent with the single-lineage rule. UNI01-Q2
+measures this geometry in the persistent learner, and LeanNCD is its candidate formal
+counterpart: certified preservation under composed edits.
+
 ## Roadmap
 
 | Stage | Objective | Status |
 |---|---|---|
 | UNI01 | Architectural consolidation: one recoverable persistent intelligence | Recovery registry done; Q0 integrated baseline executed |
 | UNI02 | Native computation through learned and constructed pathways | open: Q0 arithmetic is constructed, call scheduling is host |
-| UNI03 | Contextual grounding: language access to computation | **critical path**; Q1 active |
+| UNI03 | Contextual grounding: language access to computation | **critical path**; Q1 closed, not qualified on novel constructions (test C/D about 10%) |
 | UNI04 | Cumulative acquisition with incumbent preservation | Q0: replay-gated acquisition preserves exactly on training constructions |
 | UNI05 | Economical computational observability | open |
 | UNI06 | Verified native construction and reorganization | open |
@@ -140,5 +155,6 @@ every branch with its SHA and date. These are the canonical heads as of this cha
 
 | ID | Question | Result |
 |---|---|---|
-| [Q1](q1/REPORT.md) | Which source of novelty breaks the learner, and where in R → B → C? | Interim, test sealed, 4 of 8 boundaries. Boundary 0: **syntactic, not lexical** (dev C/D 0/200). By b050, dev C/D reached about 61%, but this **rested mostly on a K-membership shortcut** (K-ablated C 12). By b100, a gradient correction plus a direct edit of the type factor gave membership invariance 0.54 → 0.84 and K-ablated C 12 → 98, with REF→ARG on C 83 → 7. Paraphrase geometry is unchanged by development. The s02 effect was overstated about 5× (factorial with stream replicates). Diagnostic CPU is 24× training. |
+| [Q2](q2/REPORT.md) | Does developmental movement in parameter space compose? | Phase A/B (measurement). In a persistent learner, displacement includes **inherited optimizer momentum** (‖d‖ = 4.73 with zero gradient), which dominated the first pass. Corrected objective directions are nearly orthogonal and compose almost additively (residual ≤ 0.03). However, joint gradient training is equally additive (cos ≥ 0.99 to the sum), so this is not evidence of special geometry. Only binding and invariance give large directions, and they interfere. Phase C (meta-learned, projected, Ω-aware) is proposed. |
+| [Q1](q1/REPORT.md) | Which source of novelty breaks the learner, and where in R → B → C? | **Closed; sealed test measured once:** C 0 → 21/200, D 0 → 19/200 (dev 127/130), E 127 → 148, G 164 → 200. Q1-a, c, d met; **Q1-b, Q1-e not met.** Dev development exposed and partly removed a K-membership shortcut (invariance 0.54 → 0.84). Direct edit and gradient correction were promoted. The s02 effect was a favourable draw. Paraphrase convergence (S14) transfers to unseen frames but costs competence. |
 | [Q0](q0/REPORT.md) | Can one persistent state learn, store, execute, compose, revise and propagate the charter's dax/wug task? | Dialogue exact; mechanism criteria 99.5–100% on training constructions with controls failing as predicted; replay-gated Phase B preserves exactly; rollback bitwise. **Held-out constructions fail (0/200)**: language interface is the binding obstruction. 3/10 registered criteria met. |
