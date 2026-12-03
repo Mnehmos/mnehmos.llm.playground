@@ -230,3 +230,23 @@ All of these must hold for one arm, on dev, over 3 seeds:
 - absolute paraphrase distance ≤ 1.1 × the parent's.
 
 Only then is the qualification registered and the suite opened, once.
+
+## Amendment 3 — control probes (2026-12-03, after b0 measurement, before any Q3 training)
+
+At b0 the parent scored 1.0 on every familiar-frame HK probe and 0.05–0.10 on the novel-frame
+DEF/REV HK probes. As registered, the probes could not tell a membership confound from a failure to
+generalize to new constructions.
+
+**Instrument added.** Each dev probe item gets a control twin: the same item with the cue set as
+training would set it.
+- HK: membership consistent with training.
+- HN: "now" removed (non-REV) or added (REV).
+- HT: a digit argument, or name-first order (familiar or novel query frame, matching the item).
+
+The twin keeps the same labels.
+
+**Identifiability gap** = control accuracy − probe accuracy. This is the part of the failure
+attributable to the confound.
+
+**Unchanged:** the registered elimination criterion, the prerequisites and the predictions.
+P1–P7 are scored as registered. Gaps are reported alongside them.

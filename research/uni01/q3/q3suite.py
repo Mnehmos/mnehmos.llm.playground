@@ -97,12 +97,45 @@ def probe_items(rng, frames, take, kind, n):
             s = _known(finish(fs[int(rng.integers(len(fs)))](rng, name, steps), "REV"), {name})
         elif kind == "HT_numword_arg":              # number word in the ARG slot
             s = _known(finish(pick("qry")(rng, name, _arg(rng, True)), "QRY"), {name})
+        elif kind == "HT_order":                    # argument before the operation name (Amendment 2)
+            s = _known(finish(pick("order")(rng, name, _arg(rng, bool(rng.random() < 0.5))), "QRY"), {name})
         if kind.startswith("HN") or "now" not in s["tokens"]:   # HK/HT items stay free of the "now" cue
             out.append(s)
     return out
 
 
 PROBES = ("HK_def_known", "HK_rev_unknown", "HK_forget_unknown", "HN_now_nonrev", "HN_rev_without_now", "HT_numword_arg")
+PROBES_ALL = PROBES + ("HT_order",)   # Amendment 2
+# argument-first query frames (training vocabulary): familiar = curriculum + familiar probes; novel = probes only
+ORDER = {"familiar": [lambda r, n, x: P("of") + x + P("what is") + N(n, "REF") + P("?"),
+                      lambda r, n, x: P("(") + x + P(") compute") + N(n, "REF")],
+         "novel": [lambda r, n, x: x + P(": what is the result of") + N(n, "REF") + P("?"),
+                   lambda r, n, x: P("from") + x + P("compute the result of") + N(n, "REF")]}
+
+
+def frame_sets():
+    fam = {k: FRAMES[(k, "train")] for k in ("def", "rev", "qry", "forget")}
+    nov = {k: suite.CFRAMES["q3test"][k] for k in ("def", "rev", "qry", "forget")}
+    fam["order"], nov["order"] = ORDER["familiar"], ORDER["novel"]
+    return fam, nov
+
+
+def build_order_probes(n=100):
+    """Sealed HT_order probes (Amendment 2): own name range and seeds; earlier digests unchanged."""
+    names = q3_names(); names.i["held"] = 7500
+    take = lambda: names.take("held")[0]; fam, nov = frame_sets()
+    return {"HT_order/familiar": probe_items(np.random.default_rng(61_100), fam, take, "HT_order", n),
+            "HT_order/novel": probe_items(np.random.default_rng(62_100), nov, take, "HT_order", n)}, names
+
+
+def build_dev_probes(n=60):
+    """Development probes (inspectable): Q3 fresh pool from offset 9000, seeds 63,000+ / 64,000+."""
+    names = q3_names(); names.i["held"] = 9000
+    take = lambda: names.take("held")[0]; fam, nov = frame_sets(); out = {}
+    for j, kind in enumerate(PROBES_ALL):
+        out[f"{kind}/familiar"] = probe_items(np.random.default_rng(63_000 + j), fam, take, kind, n)
+        out[f"{kind}/novel"] = probe_items(np.random.default_rng(64_000 + j), nov, take, kind, n)
+    return out, names
 
 
 def build_probes(n=100):
@@ -118,13 +151,14 @@ def build_probes(n=100):
 
 
 # ---- active-curriculum candidates (training frames, training names; not sealed) ---------------
-def curriculum_pairs(seed, n_per_kind):
+def curriculum_pairs(seed, n_per_kind, kinds=PROBES, offset=None):
     """Minimal counterfactual pairs (x, x') changing exactly one factor, both sides labelled."""
-    rng = np.random.default_rng(seed); names = Names(100, lexicon()); names.i["train"] = OFFSETS["curriculum_train"]
+    rng = np.random.default_rng(seed); names = Names(100, lexicon())
+    names.i["train"] = OFFSETS["curriculum_train"] if offset is None else offset
     take = lambda: names.take("train")[0]
-    fam = {k: FRAMES[(k, "train")] for k in ("def", "rev", "qry", "forget")}
-    out = {k: [] for k in PROBES}
-    for kind in PROBES:
+    fam = frame_sets()[0]
+    out = {k: [] for k in kinds}
+    for kind in kinds:
         items = probe_items(rng, fam, take, kind, n_per_kind)
         for s in items:
             a = dict(s); b = {k: (list(v) if isinstance(v, list) else v) for k, v in s.items()}
@@ -137,6 +171,10 @@ def curriculum_pairs(seed, n_per_kind):
             elif kind == "HN_rev_without_now":   # partner: "now" prefixed (REV either way)
                 b["tokens"] = ["now"] + b["tokens"]; b["roles"] = [0] + b["roles"]
                 b["values"] = [-1] + b["values"]; b["known"] = [0] + b["known"]
+            elif kind == "HT_order":         # partner: same name and argument in a training (name-first) query frame
+                x = [(t, "ARG", v) for t, r, v in zip(s["tokens"], s["roles"], s["values"]) if r == RID["ARG"]]
+                nm = s["tokens"][s["roles"].index(RID["REF"])]
+                b = _known(finish(FRAMES[("qry", "train")][int(rng.integers(3))](rng, nm, x), "QRY"), {nm})
             elif kind == "HT_numword_arg":   # partner: the same value as a digit
                 b["tokens"] = [str(v) if r == RID["ARG"] else t for t, r, v in zip(b["tokens"], b["roles"], b["values"])]
             out[kind].append((a, b))
@@ -200,5 +238,33 @@ def main():
     print(json.dumps({k: v for k, v in audit.items() if k != "q3test_design"}, indent=1, default=int))
 
 
+def seal_order():
+    """Amendment 2: verify the Amendment-1 digests reproduce, then add the sealed HT_order probes."""
+    rec = json.load(open(os.path.join(HERE, "SEALED.json")))
+    pr, _ = build_probes(); cur = curriculum_pairs(64_000, 200)
+    assert digest(pr) == rec["probes_digest"] and digest(cur) == rec["curriculum_digest"]
+    q3, _ = build_q3test()
+    assert digest({p: [[s for s, _ in ep] for ep in eps] for p, eps in q3.items()}) == rec["q3test_digest"]
+    po, npo = build_order_probes(); dev, ndev = build_dev_probes()
+    vocab = suite.training_vocabulary()
+    names = lambda S: {t for s in S for t, r in zip(s["tokens"], s["roles"]) if r in (RID["NEW"], RID["REF"])}
+    sealed = [s for v in list(pr.values()) + list(po.values()) for s in v]
+    devS = [s for v in dev.values() for s in v]
+    cur2 = curriculum_pairs(65_000, 300, PROBES_ALL, offset=3000)
+    curS = [x for v in cur2.values() for pair in v for x in pair]
+    tok = lambda S: {" ".join(s["tokens"]) for s in S}
+    audit = {"order_counts": {k: len(v) for k, v in po.items()},
+             "order_unseen_function_words": sorted({t for v in po.values() for s in v for t, r in zip(s["tokens"], s["roles"])
+                                                    if r == 0 and not t.isdigit() and t not in vocab}),
+             "dev_probe_names_shared_with_sealed": len(names(devS) & names(sealed)),
+             "dev_probe_sentences_identical_to_sealed": len(tok(devS) & tok(sealed)),
+             "curriculum_v2_names_shared_with_sealed_or_dev": len(names(curS) & (names(sealed) | names(devS))),
+             "curriculum_v2_sentences_identical_to_sealed_or_dev": len(tok(curS) & (tok(sealed) | tok(devS)))}
+    assert not audit["order_unseen_function_words"] and all(v == 0 for k, v in audit.items() if k.startswith(("dev_", "curriculum_")))
+    rec["probes_order_digest"] = digest(po); rec["audit_amendment2"] = audit
+    json.dump(rec, open(os.path.join(HERE, "SEALED.json"), "w"), indent=1, default=int)
+    print(rec["probes_order_digest"], audit)
+
+
 if __name__ == "__main__":
-    main()
+    seal_order() if sys.argv[1:] == ["order"] else main()
