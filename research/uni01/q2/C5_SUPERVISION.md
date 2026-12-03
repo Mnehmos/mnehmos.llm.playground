@@ -131,3 +131,50 @@ Geometry at the start of b2 (state S_1):
    E 0.30M passes of incremental VJPs.
 
 **Decision.** Proceed to b3 (D invariance, seed 722). No stop rule applies.
+
+## b3 — D invariance again, seed 722 (results/c5/b3.json, CPU 971 s)
+
+| Arm | C / D / G (s6 + c5) | Inc. vs parent / vs b2 | ratio | para. dist. | value / operation dist. |
+|---|---|---|---|---|---|
+| A ordinary | **2 / 1 / 115** (74 + 41) | 0.9746 / 0.9758 | 0.084 | 0.0267 | 0.226 / 0.408 |
+| B reuse U_0 | 68 / 78 / 194 | 0.9986 / 0.9988 | 0.079 | 0.0178 | 0.143 / 0.310 |
+| C recompute | **100 / 103 / 195** | 0.9990 / 0.9990 | 0.079 | 0.0171 | 0.135 / 0.300 |
+| D adaptive (no recompute) | = B | | | | |
+| E incremental | 86 / 90 / 194 | 0.9978 / 0.9980 | 0.081 | 0.0176 | 0.136 / 0.298 |
+| F random | 2 / 1 / 114 | 0.9747 / 0.9759 | 0.084 | 0.0267 | 0.225 / 0.408 |
+| G block-local | 98 / 99 / 195 | 0.9958 / 0.9958 | 0.080 | 0.0147 | 0.116 / 0.252 |
+
+**Sketch-stability control** (`c5_control.py` → `results/c5/sketch_stability.json`, disclosed,
+added at b2):
+
+| | k = 32 | k = 128 | k = 384 |
+|---|---|---|---|
+| overlap of two independent sketches of the same parent state | 0.60 | 0.45 | **0.35** |
+
+Each sketch alone captures 0.645 / 0.651 of fresh-probe energy, and their 768-dimensional union
+captures 0.768. The U_0–U_t overlaps (0.33, 0.33) are at the sketch-to-sketch floor, so
+**overlap cannot detect developmental rotation at this sketch size.** P11 is assessed on capture
+and on behaviour only.
+
+**Observations:**
+1. **The second invariance intervention is where protection matters.** Ordinary training
+   collapses the episodes (C/D 2/1, G 115). Every Jacobian-based arm keeps G at 194–195 and C/D
+   at 68–103. Random protection is again identical to none.
+2. **Recomputing beats reuse by 32 C-episodes at this boundary,** yet the registered preservation
+   metric barely separates them (Inc. 0.9990 vs 0.9986). Reuse loses protection of the
+   *unprotected* capabilities the trajectory relies on (dev C/D), while the 600 protected sentences
+   stay almost fixed. The registered P12 margin (0.002 on Inc.) is therefore too coarse to capture
+   what reuse costs. That will be reported, not re-registered.
+3. **Capture is a poor trigger for adaptive recomputation.** U_0's capture of fresh probes has
+   barely changed (0.645 → 0.612 → 0.612), so arm D never recomputed, yet the behavioural gap
+   between reuse and recompute is large. Random-probe energy does not track the directions that
+   matter. A useful trigger needs a behavioural probe, which is a C5b design note, not a change
+   now.
+4. **Incremental maintenance sits between reuse and recompute** (86/90), at a fraction of the cost
+   (0.30M passes so far against 3.61M).
+5. **Absolute paraphrase distances rise in every arm** (0.015–0.027, against 0.0099 at the
+   parent), while meaning distances expand 10–20×. A second invariance intervention moves the
+   geometry further from convergence, not toward it.
+6. No arm triggered the stop rule; ordinary training has the lowest Inc. vs parent, at 0.9746.
+
+**Decision.** Proceed to b4 (A binding, seed 723) as registered.
