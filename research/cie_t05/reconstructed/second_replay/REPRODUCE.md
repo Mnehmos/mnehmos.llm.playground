@@ -1,0 +1,7 @@
+# CIE-T05 through step 600
+
+This is the replay branch. The original step-525 binary was unavailable. The archive includes the authenticated step-25 binary, replayed accepted states for steps 400–600, and trial states and audits for steps 525–600. The replayed states at 425–500 differ in fingerprint from the records in the prior PR stack. No original checkpoint was overwritten.
+
+Run from this directory with Python 3.12, CPU PyTorch 2.8.0, and one thread. Run `python verify_gate.py` to reproduce the newly selected steps 550, 575, and 600 from the included step-525 state. For a full replay in a fresh directory, copy the source, corpus, replay manifests and step-25 state into the same paths, then run `python replay_parent.py`, `python replay_grounding.py`, `python grounding_lab.py accept 525 --arm strong_joint_anchor --stage mixed`, `python grounding_lab.py accept 550 --arm context_joint --stage mixed`, and `python grounding_lab.py accept 575 --arm context_joint --stage mixed`.
+
+Run `python grounding_lab.py probe 600`, `python role_probe.py 600`, and `python causal_gate.py 600` for development measures. The frozen endpoint test is `python grounding_lab.py sealed 600`. It uses four different synthetic constructions and whole-value partitions disjoint from the training values for lengths two and three. The one-byte alphabet intentionally overlaps. Target-source annotations are used only in training and teacher-forced probes. Evaluation of complete replies uses ordinary greedy model inference.
