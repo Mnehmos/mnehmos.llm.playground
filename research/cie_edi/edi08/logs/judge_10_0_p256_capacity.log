@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/home/user/wt-edi08/research/cie_edi/edi08/run.py", line 539, in <module>
+    {'regress': exp_regress, 'admit': exp_admit, 'lazy': lambda: exp_lazy(*sys.argv[2:4]),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'judge': lambda: exp_judge(*sys.argv[2:4]),
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'judgeacq': lambda: exp_judge(*sys.argv[2:4], configs=JUDGE_ACQ_CONFIGS, tag='_acq'), 'history': lambda: exp_history(*sys.argv[2:4]),
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     'acquire': lambda: exp_acquire(*sys.argv[2:4]), 'knowledge': exp_knowledge}[exp]()
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/wt-edi08/research/cie_edi/edi08/run.py", line 540, in <lambda>
+    'judge': lambda: exp_judge(*sys.argv[2:4]),
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi08/run.py", line 339, in exp_judge
+    ph[f'B_{f}'] = phase(mf, h)
+                   ~~~~~^^^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi08/run.py", line 97, in phase
+    r = m.tick()
+  File "/home/user/wt-edi08/research/cie_edi/edi06s/edi06s.py", line 496, in tick
+    res = self._ingest(cready); res['action'] = 'ingest'
+  File "/home/user/wt-edi08/research/cie_edi/edi06s/edi06s.py", line 243, in _ingest
+    result, how = self._resolve(a, b, res)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi07/edi07.py", line 149, in _resolve
+    return self._resolve_inner(a, b, res)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi07/edi07.py", line 169, in _resolve_inner
+    return self._observe_stage(a, b, res)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi08/edi08.py", line 342, in _observe_stage
+    return self._decide(a, b, res, sig, supp, cand, complete)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi08/edi08.py", line 407, in _decide
+    self._refine(cex)
+    ~~~~~~~~~~~~^^^^^
+  File "/home/user/wt-edi08/research/cie_edi/edi08/edi08.py", line 494, in _refine
+    raise RuntimeError('observation point register full')
+RuntimeError: observation point register full

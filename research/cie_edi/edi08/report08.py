@@ -136,17 +136,18 @@ summary['region_share_L_exact'] = geometry('L_exact')
 
 # ------------------------------------------------------------------ judgment (B)
 JD = {}
+NK = lambda d: str(d['n']) if d.get('pmax', 256) == 256 else f"{d['n']}_p{d['pmax']}"   # n=10 judgment runs at pmax=1024
 for f in files('judge_n*_s*.json'):
     d = J(f.name)
     for r in d['rows']:
         for ph, v in r['phases'].items():
             need(v['audit']['pair_errors'] == 0 and v['audit']['unsound_pairs'] == 0, f'{f.name} {r["config"]} {ph}: sound')
-            JD[(r['config'], d['n'], d['seed'], ph)] = dict(act=v['activations'], attempts=v['counters'].get('judge_attempt', 0),
+            JD[(r['config'], NK(d), d['seed'], ph)] = dict(act=v['activations'], attempts=v['counters'].get('judge_attempt', 0),
                                                             hits=v['counters'].get('rule_learned_hits', 0), checks=v['counters'].get('checks', 0))
         if 'oracle_B7' in r:
             for ph, o in r['oracle_B7'].items():
-                JD[('B7_oracle', d['n'], d['seed'], ph)] = dict(
-                    act=JD[('B1_always', d['n'], d['seed'], ph)]['act'] - o['saving'], diagnostic=True, saving_vs_B1=o['saving'])
+                JD[('B7_oracle', NK(d), d['seed'], ph)] = dict(
+                    act=JD[('B1_always', NK(d), d['seed'], ph)]['act'] - o['saving'], diagnostic=True, saving_vs_B1=o['saving'])
 cfgs = sorted({k[0] for k in JD}); phs = sorted({k[3] for k in JD})
 jt = {}
 for n in sorted({k[1] for k in JD}):

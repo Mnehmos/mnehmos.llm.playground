@@ -52,7 +52,8 @@ def wl(n, seed, fam='std'):
 
 
 def make(n, circuits, **kw):
-    return EDI08(n=n, cap=max(8, n + 2), modules=1, nodes=NODES, kc=KC, circuits=circuits, pmax=256,
+    pmax = int(kw.pop('pmax', 256))              # observation-point register width (lanes)
+    return EDI08(n=n, cap=max(8, n + 2), modules=1, nodes=NODES, kc=KC, circuits=circuits, pmax=pmax,
                  policy='selective', **kw)
 
 
@@ -280,13 +281,13 @@ JUDGE_ACQ_CONFIGS = [('B4A_cost_acq', dict(judge='cost', judge_learn=True)), ('B
 HELD = ('Fvar', 'Fnear', 'Frand')
 
 
-def calibrate_fixed(n):
+def calibrate_fixed(n, pmax=None):
     """B3 calibration on a separate calibration seed (99): run B1 with shadow checks and pick
     the support threshold t minimizing the logged cost of attempts + checks (offline, once)."""
-    cal = OUT / f'judge_calibration_n{n}.json'
+    cal = OUT / (f'judge_calibration_n{n}' + (f'_p{pmax}' if pmax else '') + '.json')
     if cal.exists():
         return json.loads(cal.read_text())
-    m = make(n, 400, learn=True, use_rules=True, lazy='exact', judge='always', shadow=True)
+    m = make(n, 400, learn=True, use_rules=True, lazy='exact', judge='always', shadow=True, **({'pmax': pmax} if pmax else {}))
     p = phase(m, wl(n, 6000 + n + 99 * 1000))
     D = p['decisions']; best = None; table = {}
     for t in range(n + 1):
@@ -317,10 +318,17 @@ def oracle(D):
                 miss_attempt_cost=sum(d.get('t_attempt', 0) for d in D if d.get('attempt') and not d.get('hit')))
 
 
-def exp_judge(n, seed, configs=None, tag=''):
+def exp_judge(n, seed, configs=None, tag='', pmax=None):
+    """pmax: observation-point register width.  Default 256 (all other experiments); at n = 10
+    the held families need more distinguishing points than 256 lanes (RuntimeError 'observation
+    point register full', logs/judge_10_0.log), so n = 10 judgment runs with pmax = 1024 = 2^n."""
     n, seed = int(n), int(seed)
+    pmax = int(pmax) if pmax else None
     configs = configs or JUDGE_CONFIGS
-    cal = calibrate_fixed(n)
+    cal = calibrate_fixed(n, pmax)
+    if pmax:
+        configs = [(nm, dict(c, pmax=pmax)) for nm, c in configs]
+        tag += f'_p{pmax}'
     A = wl(n, 6000 + n + 1000 * seed)
     Hs = {f: wl(n, 9000 + n + 1000 * seed + 17 * i, f) for i, f in enumerate(HELD)}
     rows = []; q = None
@@ -354,7 +362,7 @@ def exp_judge(n, seed, configs=None, tag=''):
         rows.append(row)
         print(name, n, seed, {k: (round(v['activations'] / 1e9, 2), v['audit']['pair_errors'], v['counters'].get('judge_attempt', 0),
                                   v['counters'].get('rule_learned_hits', 0)) for k, v in row['phases'].items()}, row['seconds'], 's', flush=True)
-    dump(f'judge_n{n}_s{seed}{tag}', dict(n=n, seed=seed, calibration=cal, random_attempt_rate=q, rows=rows))
+    dump(f'judge_n{n}_s{seed}{tag}', dict(n=n, seed=seed, pmax=pmax or 256, calibration=cal, random_attempt_rate=q, rows=rows))
 
 
 # ====================================================================== history (I)
@@ -537,6 +545,6 @@ def exp_knowledge():
 if __name__ == '__main__':
     exp = sys.argv[1]
     {'regress': exp_regress, 'admit': exp_admit, 'lazy': lambda: exp_lazy(*sys.argv[2:4]),
-     'judge': lambda: exp_judge(*sys.argv[2:4]),
-     'judgeacq': lambda: exp_judge(*sys.argv[2:4], configs=JUDGE_ACQ_CONFIGS, tag='_acq'), 'history': lambda: exp_history(*sys.argv[2:4]),
+     'judge': lambda: exp_judge(*sys.argv[2:4], pmax=(sys.argv[4:5] or [None])[0]),
+     'judgeacq': lambda: exp_judge(*sys.argv[2:4], configs=JUDGE_ACQ_CONFIGS, tag='_acq', pmax=(sys.argv[4:5] or [None])[0]), 'history': lambda: exp_history(*sys.argv[2:4]),
      'acquire': lambda: exp_acquire(*sys.argv[2:4]), 'knowledge': exp_knowledge}[exp]()
