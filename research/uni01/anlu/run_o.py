@@ -57,8 +57,13 @@ def load_lex(branch):
         for pos in sorted({v["pos"] for v in C.values()}):
             ks = sorted(c for c, v in C.items() if v["pos"] == pos)
             perm = rng.permutation(len(ks)); vals = [(C[k]["def"], C[k]["types"]) for k in ks]
+            moved = {}
             for k, j in zip(ks, perm):
-                C[k]["def"], C[k]["types"] = vals[j]
+                C[k]["def"], C[k]["types"] = vals[j]; moved[ks[j]] = k
+            for sp in ("train", "dev"):     # a paraphrase moves with the definition it paraphrases
+                for x in D[sp]["paraphrases"]:
+                    if x["concept"] in moved and C[x["concept"]]["pos"] == pos and not x.get("_moved"):
+                        x["concept"] = moved[x["concept"]]; x["_moved"] = True
     lx = Lex(D, ctx_types(D))
     lx.contrast = contrast_items(lx)
     return lx

@@ -438,3 +438,71 @@ eroding it.
 **Decision:** advance to **O4 (hierarchy)**. L_isa starts at 1.0, with every earlier objective in
 replay.
 
+
+## b52–b68 — O4 (hierarchy) → **stall at b68**
+
+Each boundary was inspected before the next was run.
+
+| b | G2a | G3a_dom | G3b | G4a | G4b | G5 | CI1 is-a: genus / random | CI2 shift: genus / random | word-level is-a | is-a loss | C/D/G |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 52 | 0.94 | 0.75 | 0.85 | 0.57 | 0.68 | 0.35 | +0.004 / +0.014 | +0.020 / -0.013 | 0.50 | 0.679 | 71/64/197 |
+| 53 | 0.95 | 0.77 | 0.86 | 0.67 | 0.76 | 0.32 | -0.036 / +0.024 | +0.079 / +0.012 | 0.57 | 0.525 | 71/65/197 |
+| 54 | 0.96 | 0.77 | 0.86 | 0.69 | 0.81 | 0.31 | -0.074 / +0.011 | +0.119 / +0.024 | 0.60 | 0.384 | 70/64/197 |
+| 55 | 0.97 | 0.76 | 0.86 | 0.69 | 0.82 | 0.33 | -0.074 / +0.013 | +0.135 / +0.029 | 0.63 | 0.328 | 70/66/197 |
+| 56 | 0.97 | 0.76 | 0.87 | 0.73 | 0.83 | 0.33 | -0.103 / +0.026 | +0.185 / +0.036 | 0.60 | 0.266 | 70/64/199 |
+| 57 | 0.97 | 0.76 | 0.85 | 0.72 | 0.84 | 0.32 | -0.118 / +0.019 | +0.222 / +0.070 | 0.61 | 0.241 | 67/64/199 |
+| 58 | 0.97 | 0.77 | 0.85 | 0.74 | 0.85 | 0.32 | -0.147 / +0.009 | +0.229 / +0.053 | 0.63 | 0.213 | 67/63/197 |
+| 59 | 0.97 | 0.77 | 0.84 | 0.74 | 0.85 | 0.30 | -0.131 / +0.012 | +0.258 / +0.075 | 0.63 | 0.188 | 63/59/197 |
+| 60 | 0.98 | 0.77 | 0.84 | 0.76 | 0.86 | 0.34 | -0.136 / +0.006 | +0.262 / +0.074 | 0.64 | 0.169 | 60/55/197 |
+| 61 | 0.97 | 0.77 | 0.84 | 0.76 | 0.85 | 0.30 | -0.165 / +0.017 | +0.295 / +0.084 | 0.65 | 0.150 | 63/57/197 |
+| 62 | 0.97 | 0.78 | 0.85 | 0.75 | 0.86 | 0.33 | -0.171 / +0.009 | +0.318 / +0.087 | 0.66 | 0.153 | 62/57/197 |
+| 63 | 0.98 | 0.79 | 0.84 | 0.76 | 0.87 | 0.31 | -0.204 / -0.006 | +0.318 / +0.084 | 0.65 | 0.133 | 60/55/196 |
+| 64 | 0.98 | 0.78 | 0.84 | 0.76 | 0.87 | 0.33 | -0.195 / +0.008 | +0.360 / +0.096 | 0.66 | 0.125 | 61/55/196 |
+| 65 | 0.98 | 0.78 | 0.85 | 0.75 | 0.86 | 0.36 | -0.207 / +0.004 | +0.351 / +0.086 | 0.66 | 0.117 | 61/55/196 |
+| 66 | 0.98 | 0.80 | 0.84 | 0.76 | 0.88 | 0.36 | -0.203 / -0.000 | +0.361 / +0.089 | 0.66 | 0.119 | 60/55/196 |
+| 67 | 0.98 | 0.81 | 0.84 | 0.77 | 0.87 | 0.35 | -0.215 / -0.005 | +0.389 / +0.097 | 0.66 | 0.112 | 55/52/196 |
+| 68 | 0.99 | 0.79 | 0.83 | 0.76 | 0.86 | 0.31 | -0.250 / -0.019 | +0.390 / +0.101 | 0.64 | 0.115 | 58/52/196 |
+
+G1a stayed 0.99–1.00 and G1b 0.99–1.00; G1c stayed 0.88–0.89. Incumbent decisions stayed 1.000.
+
+**Observations:**
+1. **Hierarchy is read from definitions, causally.**
+   - **CI1:** ablating the genus word lowers the true parent's is-a score (−0.25 at b68), while
+     ablating a random content word does not (−0.02).
+   - **CI2:** substituting the genus word moves the predicted parent toward the substituted
+     concept (+0.39, against +0.10 for a random word).
+   - Both effects grow throughout O4.
+2. **Transitivity emerges:** 2-hop pairs, never trained, reach AUC 0.86–0.88 and pass G4b.
+3. **Is-a transfers from definitions to words:** scoring is-a on the isolated *words* of
+   monosemous concepts reaches AUC 0.65, while only definition-level is-a is trained.
+4. **Accessibility without training:**
+   - the S3 rule removed L_syn and L_eq entirely at b56 (after G3 had held for 6 boundaries);
+   - 12 boundaries later, G3a_dom reads 0.79–0.81 and G3b 0.83–0.85;
+   - G2a rose to 0.99.
+5. **G4a (held-out direct edges) stalls at 0.75–0.77** against 0.90. The stall rule fired at b68.
+6. **Preservation:** G 196–199; C/D 52–71, below the parent and drifting; incumbent decisions
+   1.000.
+
+**Diagnosis (dev, at b68):**
+
+| Is-a edges | n | AUC (direction / relatedness) |
+|---|---|---|
+| training | 561 | 0.995 (1.000 / 0.990) |
+| held-out, parent named in the child's definition | 65 | 0.742 |
+| held-out, parent not named | 105 | 0.753 |
+| held-out, parent seen as a parent in training | 99 | **0.842** |
+| held-out, parent never a trained parent | 71 | **0.640** |
+
+The training edges are fully fitted. Naming the parent makes no difference, and seeing the parent
+as a category does. The relation map R has memorized the trained edges and learned *which
+concepts are categories*. It does not yet place a concept under a category it has not seen used,
+even though the definition reader demonstrably uses the genus word (CI1, CI2).
+
+**The bottleneck is the relation map's generalization, not definition reading.**
+
+**Decision:** per the registration, **Stage O stops at b68** for diagnosis and amendment. The
+learner is not advanced past a stalled gate.
+- The lineage state is saved as `state/anlu_o_b068`. It is **not** promoted; `q1_b100` remains
+  canonical.
+- The candidate amendment, not executed, is in the report.
+
