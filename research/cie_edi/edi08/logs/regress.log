@@ -1,0 +1,35 @@
+{
+ "edi02_transactions": 1800,
+ "edi02_mismatches": 0
+}
+{
+ "observation_noninterference": {
+  "ticks": 193,
+  "observed_bits": 7231324,
+  "identical_traces": true
+ },
+ "environment_is_causal": {
+  "traces_differ": true,
+  "first_divergence": 147
+ },
+ "checkpoint_restore": {
+  "snapshot_tick": 60,
+  "continued_trace_identical": true
+ },
+ "corrupted_witness": {
+  "intervention": {
+   "slot": 9,
+   "child_was": 3,
+   "child_now": 0
+  },
+  "certificate_active": {
+   "reorg_committed": 0,
+   "function_preserved": true
+  },
+  "certificate_cut": {
+   "reorg_committed": 1,
+   "function_preserved": false
+  }
+ }
+}
+wrote regress
