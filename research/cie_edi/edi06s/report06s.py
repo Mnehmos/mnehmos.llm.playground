@@ -14,7 +14,7 @@ NS = (4, 6, 8, 10)
 SOUND = ('S0_full', 'S1_proof', 'S2_selective', 'S2_retain', 'S2_p32', 'S2_norules')
 COMPLETE = ('S0_full', 'S2_selective', 'S2_retain', 'S2_p32', 'S2_norules')
 
-rg, mn, ct = j('regress'), j('main06'), j('controls')
+rg, mn, ct, ps = j('regress'), j('main06'), j('controls'), j('persist')
 geo = {n: {r['config']: r for r in j(f'geometry_n{n}')['rows']} for n in NS}
 
 
@@ -52,6 +52,7 @@ checks = {
         and ct['sig_trust_near_collisions']['selective_unsound'] == 0,
     'support_cut_control_corrupts_verdict': ct['support_cut']['cut']['verdict_equal'] == 1 and ct['support_cut']['cut']['truth_equal'] == 0
         and ct['support_cut']['intact']['verdict_equal'] == 0,
+    'persisted_states_reproduce_geometry_audit': all(v['audit_equals_geometry_phaseA'] for v in ps.values()),
 }
 # counterexample separation: every refuted check's counterexample separates (equal checks have none)
 sep = []

@@ -102,7 +102,7 @@ cd ../lean
 python3 -I scripts/gen_edi06s_certificates.py \
   ../edi06s/results/edi06s_n4_retain.npz ../edi06s/results/workload_n4.json \
   ../edi06s/results/edi06s_n6_retain.npz ../edi06s/results/workload_n6.json
-git diff --exit-code EDI/E06SCertData.lean
+git diff --exit-code EDI/E06SCertData.lean EDI/E06SCertChunks.lean
 lake build EDI06SCert && lake env lean EDI/Audit06SCert.lean > logs/axioms06scert.txt
 lake env lean EDI/Audit06S.lean > logs/axioms06s.txt
 ```

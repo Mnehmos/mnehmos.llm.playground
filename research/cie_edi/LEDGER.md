@@ -5,7 +5,7 @@ external dependencies). The original evidence is in `research/cie_edi/handoff/`,
 byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never writes there.
 
 **Qualification status (checked):**
-- The `lake build` run succeeds: 29 jobs (`lean/logs/build.txt`) (`lean/logs/build.txt`).
+- A clean `lake build` succeeds: 30 jobs (`lean/logs/build.txt`).
 - There are 0 `sorry`, 0 `admit`, 0 `axiom` declarations, and no `native_decide`,
   `implemented_by` or `extern`.
 - `#print axioms` was run over all 258 theorems (219 for EDI-M01, 14 for EDI05, 25 for EDI06) (`lean/logs/axioms.txt`). Each depends on a
@@ -16,6 +16,10 @@ byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never wr
   10 min 21 s, `lean/logs/edi05cert_build.txt`). Their axioms (`lean/logs/axioms05.txt`) are
   also standard only. `lake build EDI06Cert` succeeded (22 jobs, 2 min 34 s,
   `lean/logs/edi06cert_build.txt`). Its axioms (`lean/logs/axioms06.txt`) are standard only.
+- EDI06S: the 26 theorems of `E06S_Struct.lean` are in the default build
+  (`lean/logs/axioms06s.txt`). `lake build EDI06SCert` succeeded (19 jobs, 197 s, peak
+  10.4 GB, `lean/logs/edi06scert_build.txt`). Its axioms (`lean/logs/axioms06scert.txt`)
+  are `propext` and `Quot.sound` only.
 
 ## Status legend
 
@@ -253,10 +257,10 @@ Implementation: `edi06s/` (see `edi06s/README.md`, `edi06s/LEAN_HANDOFF.md`).
 | P | `fr_exact`, `sigDistinct_reduced`, `unique_candidate`, `addNew_preserves`, `addMember_preserves` | The functional-reduction invariant makes class ids exact. It is preserved by refuted-new classes and by equivalent members. |
 | P | `refine_separates`, `refine_keeps`, `cex_fresh` | Counterexample refinement separates the pair, keeps earlier separations, and never duplicates an active point. |
 | R | `count_complete_needs_distinct` | A full register with a duplicated point is not complete observation. Found by the EDI06S S2_p32 n = 4 audit failure, and now an enforced H_init precondition. |
-| C | `c6s_sound`, `allDistinct_sound` | Unpacking of the finite node-table check. |
-| K | `edi06s_n4_checked`, `_classes`, `_reduced`, `_circuits` (C6S) | The persisted n = 4 S2+retain node table is functionally reduced and class-consistent, and every circuit's class register has its function (truth-table semantics, recomputed from child pointers). |
-| K | `edi06s_n6_checked`, `_classes`, `_reduced`, `_circuits` (C6S) | The same at n = 6. |
-| K | `edi06s_n4_corrupt_rejected`, `edi06s_n6_corrupt_rejected` | Negative control: one re-pointed class member fails the check. |
+| C | `nodeOK_sound`, `circOK_sound`, `all_of_chunks`, `allDistinct_sound` | Unpacking and reassembly of the per-node, per-circuit chunked checks. |
+| K | `edi06s_n4_semantics`, `_classes`, `_reduced`, `_circuits` (C6S) | The persisted n = 4 S2+retain node table (355 nodes): claimed tables are the NAND semantics of the stored child pointers; the table is class-consistent and functionally reduced; all 208 circuits compute their class's function (truth-table semantics). |
+| K | `edi06s_n6_semantics`, `_classes`, `_reduced`, `_circuits` (C6S) | The same at n = 6 (572 nodes). |
+| K | `edi06s_n4_corrupt_rejected`, `edi06s_n6_corrupt_rejected` | Negative control: a node with a redirected class pointer fails the check. |
 | E | (gate level) | Ingestion, support registers, cone-local checks and extraction match `reference06s.py` on every run (n = 4–10). |
 | O | P6S.1–P6S.5 | Pigeonhole coverage, datapath refinement, cone-local check, extraction, and the `opN` table ↔ `Expr` bridge. |
 
