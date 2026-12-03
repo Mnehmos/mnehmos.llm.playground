@@ -54,6 +54,36 @@ live cost is compared with the tree optimum. A8–A12 remain proposals (EDI06–
   - Proof reuse must be gated by a measured cost model (EDI08 judgment), not applied
     unconditionally.
 
+**Status (EDI08, `edi08/`):**
+- **A16 implemented.** Migrated rules are admitted transactionally by the receiver:
+  - a gate-level structural test, then a `2^k`-lane semantic test, before any use;
+  - quarantine on failure;
+  - certificate reuse and lazy certification as alternatives;
+  - `admit_sound`, `lazy_sound`; C8.1 agreement with the kernel.
+  - The `trusted` mode remains only as a control.
+- **A17 measured.**
+  - The shadow-check ceiling of equality lemmas is 8–10% (n = 6), 3–5.5% (n = 8) and
+    2.7–2.9% (n = 10) of the exact base.
+  - Every tested judgment policy stays above lemmas-off.
+- **New, A18. Refine where the refutation is, not everywhere.**
+  - A refuted check already holds the values of the refuted pair's cone at the
+    counterexample.
+  - Writing that lane only for that cone (`local_refine_separates`) and completing other
+    lanes on demand (`magree_total_iff`) keeps every decision identical to the eager
+    machine.
+  - It cuts total activations to 0.40–0.46× (n = 10) and 0.55–0.67× (n = 8).
+  - The change pays only when points are added often. A per-ingestion tax makes it a loss
+    at n = 6 phase B in one seed of three.
+- **New, A19. Admit, then reuse, then defer, in that order of preference only when
+  overlap exists.**
+  - Certificate reuse is cheaper than re-certification only when the receiver already
+    holds the rules.
+  - Otherwise the duplicate search costs more than a `2^k ≤ 64` re-check.
+- **New, A20. Charge cone marking to the mechanism that requests it.**
+  - Accounting v2 attributes learning's and best-member update's cone marking to
+    `learn_cone` and `best_cone`. EDI07 charged both to `check_cone`.
+  - Totals were unaffected.
+
 ### A1. Use the live cone, not the address, as the edit cost (EDI04)
 *(implemented in EDI05: gate-level live-cone sweep; E5.a–f)*
 - **Evidence:** `address_proxy_counterexample` shows that a commit can lower the address while

@@ -1,0 +1,3 @@
+source rules 30 with constant RHS root 1
+receiver const_pat True {'admit_offered': 30, 'admit_structural_fail': 0, 'admit_semantic_fail': 0, 'admit_reused': 0, 'admit_accepted': 30, 'admit_dropped_full': 0}
+receiver const_pat False {'admit_offered': 30, 'admit_structural_fail': 1, 'admit_semantic_fail': 0, 'admit_reused': 0, 'admit_accepted': 29, 'admit_dropped_full': 0}

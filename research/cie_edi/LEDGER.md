@@ -26,6 +26,13 @@ byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never wr
   `lean/logs/axioms07cert.txt`: the per-memory `decide +kernel` checks use no axioms, and
   the universality corollaries use the standard axioms.
 
+- EDI08: the 27 theorems of `E08_Local.lean` are in the default build
+  (`edi08/logs/axioms08.txt`; standard axioms only). A clean default `lake build`
+  including them succeeded (32 jobs, 47 s, `edi08/logs/build.txt`). `lake build EDI08Cert`
+  succeeded (11 jobs, 19 s, `edi08/logs/edi08cert_build.txt`). Its axioms are in
+  `edi08/logs/axioms08cert.txt`: the per-export `decide +kernel` checks use no axioms, and
+  the universality corollaries use the standard axioms.
+
 ## Status legend
 
 | Tag | Meaning |
@@ -284,6 +291,26 @@ Implementation: `edi07/` (see `edi07/README.md`, `edi07/LEAN_HANDOFF.md`).
 | E | (gate level) | Learning and rule use leave 0 pair errors and 0 unsound pairs in every sound configuration (n = 6, 8, 10, two phases); the migrated corrupted memory is used unchecked and causes unsound merges (`controls`). |
 | O | P7.1–P7.4 | Matcher refinement, constants in patterns, endogenous migration check, and any cost theorem. |
 
+## EDI08 developmental judgment and consequential knowledge — `E08_Local.lean`, `E08_Certificates.lean`
+Implementation: `edi08/` (see `edi08/README.md`, `edi08/LEAN_HANDOFF.md`).
+
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `masked_complete`, `new_class_sound`, `magree_total_iff`, `sigok_update`, `sigok_nand` | Partial signatures never lose a true equivalent; completing the compared signatures reproduces the eager decision; memo write-back and NAND propagation preserve validity soundness. |
+| P | `local_refine_separates` | Writing the counterexample lane only for the refuted pair's cone separates the pair permanently: dependency-local refinement suffices for progress. |
+| R | `ineq_not_stable` | Inequality is not substitution-stable. |
+| P | `cond_ineq_subst`, `dependency_certificate`, `dependency_ineq` | Preconditions under which a distinction transfers; dependency gives inequivalence with an explicit separating assignment. |
+| P | `admitOK_universal`, `admit_sound`, `admit_reuse`, `lazy_sound`, `admit_rejects_example` | Receiver-side admission closes the EDI07 migration trust boundary (P7.3). |
+| P / R | `readT_append`, `analysis_append_stable`; `overwrite_breaks` | Failure certificates keyed by immutable ids stay valid under appends, not under overwrites. |
+| P | `equality_lemmas_cannot_refute`, `ceiling`, `never_pays` | Equality lemmas replace only equal checks; a fixed repertoire with overhead ≥ replaceable work never pays. |
+| P | `const_subst_fixed`, `const_rule_universal` | Constant-aware patterns (P7.2). |
+| P / R | `rule_reclaim_preserves`; `reclaim_referenced_breaks` | Reclaiming only unreferenced rules preserves justifications. |
+| P | `attempt_pays_iff`, `log_compare_sound` | Attempt threshold; log-domain comparator sound at margin ≥ 2 (the machine uses margin 0: hypothesis not met). |
+| K | `edi08_admit_n{6,8}_{intact,semantic,structural,multi}`, `_multi_rejects` (C8.1) | The receiver's admission verdict equals the kernel's `lemmaOK` verdict for every offered rule, in both directions; the corrupted memories contain rejected rules. |
+| K | `edi08_const_n{6,8}_checked`, `_universal`, `edi08_const_n6_nonvacuous` (C8.2) | Constant-pattern memories are universal identities and contain constants. |
+| E | (gate level) | 0 pair errors / 0 unsound pairs in every run; exact lazy mode decides identically to eager in every run; `trusted` admission of a corrupted memory is unsound. |
+| O | P8.1–P8.5 | Matcher refinement, cost semantics, exact-mode completion order, reuse up to renaming, resource-bounded accessibility. |
+
 ## Explicitly not claimed
 - No universal compression claim: O10 proves that most functions are incompressible.
 - No unrestricted termination claim: every termination theorem has a finite ranking under stated hypotheses.
@@ -291,3 +318,5 @@ Implementation: `edi07/` (see `edi07/README.md`, `edi07/LEAN_HANDOFF.md`).
 - No claim about any learned estimator (O9 is open).
 - The `K` certificates are facts about the recorded runs only.
 - EDI07 does not show that lemma memory reduces computational cost: it reduces the number of exhaustive checks but increased activations in every learning configuration at n = 6, 8, 10 and in every transfer arm (`edi07/README.md`).
+- EDI08 does not show that equality lemmas reduce cost under any tested judgment policy (programmed, trained, hybrid, with or without acquisition judgment); its measured saving comes from dependency-local refinement at n ≥ 8 (`edi08/README.md`).
+- EDI08's `trained` judgment is counting on the machine's own outcomes, not a learned estimator with error bounds.
