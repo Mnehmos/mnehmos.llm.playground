@@ -219,7 +219,8 @@ class EDI08(EDI07):
                 if is_l:
                     ok = g.AND(ok, node_ok)                                          # LHS root must be an internal node
                 else:
-                    ok = g.AND(ok, g.OR(node_ok, g.less(rt, kk)))
+                    rconst = g.OR(g.eq(rt, bits(self.CREF0, PRB)), g.eq(rt, bits(self.CREF1, PRB))) if self.const_pat else U8(0)
+                    ok = g.AND(ok, g.OR(node_ok, g.OR(g.less(rt, kk), rconst)))     # RHS: node, variable, or (const_pat) constant
         self.counters['host_ops'] += 4 * self.EP                                     # loop scheduling (declared)
         return int(ok)
 

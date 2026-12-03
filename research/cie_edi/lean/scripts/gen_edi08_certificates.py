@@ -32,7 +32,8 @@ def wellformed(r):
                 if not (c < k or KV <= c < KV + i or c in (KV + EP, KV + EP + 1)):
                     return False
         is_node = KV <= root < KV + len(nodes)
-        if not (is_node or (not lhs and root < k)):
+        is_const = root in (KV + EP, KV + EP + 1)                      # constant RHS (e.g. NAND(x, NAND(x,x)) = 1)
+        if not (is_node or (not lhs and (root < k or is_const))):
             return False
     return True
 
