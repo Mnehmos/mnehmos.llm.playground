@@ -233,3 +233,27 @@ diagnostic CPU, and researcher modifications. Accepted updates are developmental
 **Promotion.** Amendment 2 still applies. For a sprint whose purpose is to remove a shortcut,
 a fall in a dev panel is *expected*; such a sprint is rejected under Amendment 2 and kept as
 evidence, and a later sprint must recover the panel without the shortcut.
+
+### Amendment 6: after S07/S08 (written after inspecting them, before S07b/S07c and the factorial ran)
+
+S07 did not do what Amendment 5 predicted: role-membership invariance on C moved 0.54 → 0.65,
+the same as the matched conventional control (0.63). Reading: on training constructions the
+learner is *already* invariant to the K bit (A: 1.00), so flipping it there produces almost no
+gradient. The bit is a fallback used only where the language is unreadable, and a counterfactual
+curriculum on readable data cannot reach it.
+
+Two direct tests, registered now:
+- **S07b** counterfactual membership (p = 0.5) together with context dropout 0.3, so the bit is
+  uninformative in exactly the inputs where the language is degraded. Prediction: invariance on
+  C/D above 0.80; E falls as in s02 (dropout 0.3 is the known E cost).
+- **S07c** K-bit quarantine: the K-bit rows of W1 are set to zero and frozen, then 25 updates with
+  the s06 curriculum. This is a function-*changing* edit, so no insertion claim. Prediction: C/D
+  fall to about the ablation level (≈ 35–40) and recover only partly in 25 updates; invariance
+  becomes exactly 1.00 by construction.
+- **Full 2³ factorial (K, T, D) rerun** from `q0_run1_final` with the Amendment-5 runner, all
+  eight arms at stream seed 702, because the runner's stream changed (fresh name pool per sprint)
+  and old and new arms are not comparable.
+
+Instrument correction: "value_decisions_unchanged" counted value argmax on every token, including
+function words whose value output is never used. It is now restricted to tokens whose gold role is
+a value role and that are not digits.
