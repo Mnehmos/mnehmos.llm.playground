@@ -108,3 +108,24 @@ lake env lean EDI/Audit06S.lean > logs/axioms06s.txt
 ```
 `main06` re-runs the full EDI06 `main` experiment (EDI05 migration, construction,
 reorganization) through EDI06S and compares every EDI06 state field bitwise.
+
+## 8. EDI07 (`edi07/`, stacked on EDI06S)
+```bash
+cd research/cie_edi/edi07
+python3 -I run.py regress       # EDI06 regress+controls identical; lemma memory off == EDI06S bit for bit
+for n in 6 8 10; do python3 -I run.py learn $n; done   # exports results/rules_n{6,8,10}.json (config L)
+python3 -I run.py transfer      # n = 6 memory migrated into n = 8, 10
+python3 -I run.py controls      # corrupted-lemma control; exports results/rules_corrupted.json
+python3 -I report07.py          # must print "ALL PASS"
+sha256sum -c SHA256SUMS
+cd ../lean
+python3 -I scripts/gen_edi07_certificates.py N6=../edi07/results/rules_n6.json \
+  N8=../edi07/results/rules_n8.json N10=../edi07/results/rules_n10.json \
+  Corrupt=../edi07/results/rules_corrupted.json
+git diff --exit-code EDI/E07CertData.lean
+lake build EDI07Cert && lake env lean EDI/Audit07Cert.lean > logs/axioms07cert.txt
+lake env lean EDI/Audit07.lean > logs/axioms07.txt
+```
+`learn 10` takes about 45 min on one core. The other experiments take minutes to about
+an hour each. The diagnostic `edi07/diagnostics/instance_only_probe.py` is post hoc and
+is not part of the checked results.

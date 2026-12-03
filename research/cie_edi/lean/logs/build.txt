@@ -1,11 +1,14 @@
-✔ [2/30] Built EDI.Basic (499ms)
-✔ [3/30] Built EDI.O16_Hypothesis (403ms)
-✔ [4/30] Built EDI.O09_Judgment (566ms)
-✔ [5/30] Built EDI.O13_Observation (513ms)
-✔ [6/30] Built EDI.E06_Sketch (423ms)
-✔ [7/30] Built EDI.E06S_Struct (903ms)
-✔ [8/30] Built EDI.O02_Semantics (547ms)
-⚠ [9/30] Built EDI.O04_Preservation (1.4s)
+✔ [2/31] Built EDI.O16_Hypothesis (459ms)
+✔ [3/31] Built EDI.O09_Judgment (638ms)
+✔ [4/31] Built EDI.Basic (774ms)
+✔ [5/31] Built EDI.O13_Observation (723ms)
+✔ [6/31] Built EDI.E06_Sketch (307ms)
+✔ [7/31] Built EDI.O02_Semantics (759ms)
+✔ [8/31] Built EDI.O06_Bellman (1.0s)
+✔ [9/31] Built EDI.E06S_Struct (1.2s)
+✔ [10/31] Built EDI.O01_Nand (782ms)
+✔ [11/31] Built EDI.O05_Construction (1.0s)
+⚠ [12/31] Built EDI.O04_Preservation (1.7s)
 warning: EDI/O04_Preservation.lean:200:25: This simp argument is unused:
   Option.some.injEq
 
@@ -23,31 +26,29 @@ Hint: Omit it from the simp argument list.
   simp only [valB, L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵h]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [10/30] Built EDI.O06_Bellman (1.3s)
-✔ [11/30] Built EDI.O01_Nand (683ms)
-✔ [12/30] Built EDI.O05_Construction (834ms)
-✔ [13/30] Built EDI.E05_Sparse (759ms)
-✔ [14/30] Built EDI.E06_Layered (574ms)
-✔ [15/30] Built EDI.O07_Memory (1.1s)
-✔ [16/30] Built EDI.O03_Quotient (1.7s)
-✔ [17/30] Built EDI.O15_Abstraction (280ms)
-✔ [18/30] Built EDI.O10_Geometry (1.0s)
-✔ [19/30] Built EDI.O08_Termination (1.7s)
-✔ [20/30] Built EDI.O14_Reorganization (966ms)
-✔ [21/30] Built EDI.O17_Closure (423ms)
-✔ [22/30] Built EDI.O11_ProofCalculus (587ms)
-✔ [23/30] Built EDI.CertData (6.2s)
-⚠ [24/30] Built EDI.O12_Editing (788ms)
+✔ [13/31] Built EDI.E05_Sparse (749ms)
+✔ [14/31] Built EDI.E06_Layered (682ms)
+✔ [15/31] Built EDI.O07_Memory (1.3s)
+✔ [16/31] Built EDI.O03_Quotient (1.8s)
+✔ [17/31] Built EDI.O15_Abstraction (505ms)
+✔ [18/31] Built EDI.E07_Lemma (439ms)
+✔ [19/31] Built EDI.O10_Geometry (1.1s)
+✔ [20/31] Built EDI.O08_Termination (1.9s)
+✔ [21/31] Built EDI.O14_Reorganization (813ms)
+✔ [22/31] Built EDI.O17_Closure (563ms)
+✔ [23/31] Built EDI.O11_ProofCalculus (780ms)
+✔ [24/31] Built EDI.CertData (6.9s)
+⚠ [25/31] Built EDI.O12_Editing (879ms)
 warning: EDI/O12_Editing.lean:175:12: unused variable `p`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [25/30] Built EDI.E05_LiveEdit (438ms)
-✔ [26/30] Built EDI.E06_Reorg (281ms)
-✔ [27/30] Built EDI.Certificates (33s)
-✔ [28/30] Built EDI.E06_SparseCert (359ms)
-✔ [29/30] Built EDI (180ms)
-Build completed successfully (30 jobs).
+✔ [26/31] Built EDI.E05_LiveEdit (465ms)
+✔ [27/31] Built EDI.E06_Reorg (280ms)
+✔ [28/31] Built EDI.Certificates (34s)
+✔ [29/31] Built EDI.E06_SparseCert (372ms)
+✔ [30/31] Built EDI (184ms)
+Build completed successfully (31 jobs).
 
-real	0m40.645s
-user	0m50.970s
-sys	0m3.288s
+real	0m42.762s
+user	0m54.206s
+sys	0m3.656s

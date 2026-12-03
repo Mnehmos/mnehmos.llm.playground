@@ -5,7 +5,7 @@ external dependencies). The original evidence is in `research/cie_edi/handoff/`,
 byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never writes there.
 
 **Qualification status (checked):**
-- A clean `lake build` succeeds: 30 jobs (`lean/logs/build.txt`).
+- A clean `lake build` succeeds: 31 jobs (`lean/logs/build.txt`).
 - There are 0 `sorry`, 0 `admit`, 0 `axiom` declarations, and no `native_decide`,
   `implemented_by` or `extern`.
 - `#print axioms` was run over all 258 theorems (219 for EDI-M01, 14 for EDI05, 25 for EDI06) (`lean/logs/axioms.txt`). Each depends on a
@@ -20,6 +20,11 @@ byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never wr
   (`lean/logs/axioms06s.txt`). `lake build EDI06SCert` succeeded (19 jobs, 197 s, peak
   10.4 GB, `lean/logs/edi06scert_build.txt`). Its axioms (`lean/logs/axioms06scert.txt`)
   are `propext` and `Quot.sound` only.
+- EDI07: the 9 theorems of `E07_Lemma.lean` are in the default build
+  (`lean/logs/axioms07.txt`; standard axioms only). `lake build EDI07Cert` succeeded
+  (9 jobs, 9 s, `lean/logs/edi07cert_build.txt`). Its axioms are in
+  `lean/logs/axioms07cert.txt`: the per-memory `decide +kernel` checks use no axioms, and
+  the universality corollaries use the standard axioms.
 
 ## Status legend
 
@@ -264,9 +269,25 @@ Implementation: `edi06s/` (see `edi06s/README.md`, `edi06s/LEAN_HANDOFF.md`).
 | E | (gate level) | Ingestion, support registers, cone-local checks and extraction match `reference06s.py` on every run (n = 4–10). |
 | O | P6S.1–P6S.5 | Pigeonhole coverage, datapath refinement, cone-local check, extraction, and the `opN` table ↔ `Expr` bridge. |
 
+## EDI07 endogenous proof construction — `E07_Lemma.lean`, `E07_Certificates.lean`
+Implementation: `edi07/` (see `edi07/README.md`, `edi07/LEAN_HANDOFF.md`).
+
+| Status | Theorem | Statement |
+|---|---|---|
+| R | `instance_not_general` | A verified instance (`NAND(x, NAND(x, x)) ≡ 1`) does not license its cut abstraction. Learning must re-certify the abstraction; the `gen_cut` control that skips this is unsound at every `n`. |
+| P | `general_gives_instance`, `subst_subst`, `deepen_sound` | A certified rule re-proves its instance; deepening the cut is sound. |
+| P | `rule_apply_sound`, `rule_resolves_candidate` | Applying a universal rule by matching on exact class ids proves the merge without observation. |
+| P | `MemOK`, `store_preserves`, `migrate_preserves`, `corrupt_breaks` | The lemma-memory invariant is preserved by certified stores and by migration to any `n`, and is broken by a corrupted rule. |
+| C | `lemmaOK_universal`, `lemmas_universal` | Unpacking: `lemmaOK` plus `table_identity_subst` gives universality under every substitution. |
+| K | `edi07_n6_checked`, `_universal`; `edi07_n8_*`; `edi07_n10_*` (C7) | Every rule in the persisted lemma memories (64, 64 and 62 rules) is a universal identity. |
+| K | `edi07_corrupt_rejected` | Negative control: the memory with one redirected RHS root fails. |
+| E | (gate level) | Learning and rule use leave 0 pair errors and 0 unsound pairs in every sound configuration (n = 6, 8, 10, two phases); the migrated corrupted memory is used unchecked and causes unsound merges (`controls`). |
+| O | P7.1–P7.4 | Matcher refinement, constants in patterns, endogenous migration check, and any cost theorem. |
+
 ## Explicitly not claimed
 - No universal compression claim: O10 proves that most functions are incompressible.
 - No unrestricted termination claim: every termination theorem has a finite ranking under stated hypotheses.
 - No autonomous recursive self-improvement: excluded from the assignment. EDI04 edits synthetic predicates only.
 - No claim about any learned estimator (O9 is open).
 - The `K` certificates are facts about the recorded runs only.
+- EDI07 does not show that lemma memory reduces computational cost: it reduces the number of exhaustive checks but increased activations in every learning configuration at n = 6, 8, 10 and in every transfer arm (`edi07/README.md`).

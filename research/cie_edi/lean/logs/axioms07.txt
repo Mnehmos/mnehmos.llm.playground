@@ -1,0 +1,11 @@
+'EDI.instance_not_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.general_gives_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.subst_subst' depends on axioms: [propext]
+'EDI.deepen_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.rule_apply_sound' depends on axioms: [propext, Quot.sound]
+'EDI.rule_resolves_candidate' depends on axioms: [propext]
+'EDI.store_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.migrate_preserves' does not depend on any axioms
+'EDI.corrupt_breaks' does not depend on any axioms
+'EDI.table_identity_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EDI.partial_identity_not_stable' depends on axioms: [propext]
