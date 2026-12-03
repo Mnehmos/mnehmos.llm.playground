@@ -34,10 +34,15 @@ All numbers below are recomputed by `report08.py` from `results/*.json` into
    costs +11–21%. No judgment policy — programmed, learned, hybrid, with or without
    acquisition judgment — beats lemmas-off (B0) on any family; the best come within
    1.5–2% on held families.
-4. **Judgment does something, but not enough.** Cost-sensitive / hybrid judgment beats
-   always-attempt (B1) and rate-matched random (B2) on every family, and the hybrid policy
-   is the best non-diagnostic lemma policy on held families. Genuine developmental history
-   beats its controls on one family (Fnear) and loses on the others.
+4. **Judgment does something, but not enough.**
+   - Cost-sensitive (B4) and hybrid (B6) judgment beat always-attempt (B1) and
+     rate-matched random (B2) on every family.
+   - The hybrid is the best lemma policy on Fnear, where lemmas apply.
+   - On Frand and Fvar, where hardly any lemma applies, the offline-calibrated fixed
+     threshold (B3), which almost never attempts, is cheaper. Judgment therefore does not
+     beat the fixed controls everywhere.
+   - Genuine developmental history beats its controls on one family (Fnear) and loses on
+     the others.
 5. **Constants (P7.2) fixed; reclamation sound; knowledge concentrated.** Constant-aware
    patterns remove every constant-frontier `instance_only` failure; 33–44% of learned
    rules are never used and the top 10% carry 60–68% of uses; a 16-rule memory is cheaper
@@ -148,8 +153,11 @@ expensive, and laziness wins in every seed and phase.
 
 ## 6. Judgment (Exp B) and history (Exp I)
 TABLES "Judgment" (ratios to B0, mean over seeds).
-- B1 always: +8–20%. B4 cost-sensitive and B6 hybrid: +1.5–3% on held families; both
-  beat B1 and rate-matched B2 everywhere. B5 learned (per-bucket experience): +6–12%;
+- B1 (always): +8–20%.
+- B4 (cost-sensitive) and B6 (hybrid): +1.5–3% on held families. Both beat B1 and
+  rate-matched B2 everywhere.
+- B3 is cheaper than B4 and B6 on Frand and Fvar. B6 is cheaper than B3 on Fnear and on
+  the standard family. B5 learned (per-bucket experience): +6–12%;
   acquisition judgment helps B5 (B5A) but makes the cost model over-attempt on Fnear
   (B4A, B6A) because a smaller memory looks cheaper to search.
 - B3 (offline-calibrated threshold, separate seed) attempts almost never on held

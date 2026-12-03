@@ -129,3 +129,34 @@ lake env lean EDI/Audit07.lean > logs/axioms07.txt
 `learn 10` takes about 45 min on one core. The other experiments take minutes to about
 an hour each. The diagnostic `edi07/diagnostics/instance_only_probe.py` is post hoc and
 is not part of the checked results.
+
+## 9. EDI08 (`edi08/`, stacked on EDI07)
+```bash
+cd research/cie_edi/edi08
+python3 -I run.py regress       # EDI06 regress+controls, EDI06S, EDI07 reproduced; mechanisms off == EDI07 bit for bit
+python3 -I run.py admit         # trust boundary; exports results/admit_offered_n{6,8}_*.json
+for n in 6 8 10; do for s in 0 1 2; do python3 -I run.py lazy $n $s; done; done
+for s in 0 1 2; do python3 -I run.py judge 8 $s; python3 -I run.py judgeacq 8 $s; python3 -I run.py history 8 $s; done
+for n in 6 8; do for s in 0 1; do python3 -I run.py acquire $n $s; done; done
+python3 -I run.py knowledge
+python3 -I diagnostics/const_admission_probe.py
+python3 -I report08.py          # exits 1 on any integrity failure; writes TABLES.md, SHA256SUMS
+sha256sum -c SHA256SUMS
+cd ../lean
+python3 -I scripts/gen_edi08_certificates.py \
+  Admit:N6Intact=../edi08/results/admit_offered_n6_intact.json \
+  Admit:N6Semantic=../edi08/results/admit_offered_n6_semantic.json \
+  Admit:N6Structural=../edi08/results/admit_offered_n6_structural.json \
+  Admit:N6Multi=../edi08/results/admit_offered_n6_multi.json \
+  Admit:N8Intact=../edi08/results/admit_offered_n8_intact.json \
+  Admit:N8Semantic=../edi08/results/admit_offered_n8_semantic.json \
+  Admit:N8Structural=../edi08/results/admit_offered_n8_structural.json \
+  Admit:N8Multi=../edi08/results/admit_offered_n8_multi.json \
+  Rules:ConstN6=../edi08/results/rules_L_const_n6_s0.json \
+  Rules:ConstN8=../edi08/results/rules_L_const_n8_s0.json
+git diff --exit-code EDI/E08CertData.lean
+lake build && lake env lean EDI/Audit08.lean > ../edi08/logs/axioms08.txt
+lake build EDI08Cert && lake env lean EDI/Audit08Cert.lean > ../edi08/logs/axioms08cert.txt
+```
+Wall clock (4 cores): about 8 h for the whole set. `lazy 10` takes about 30 min per seed,
+and `judge 8` about 45 min per seed.
