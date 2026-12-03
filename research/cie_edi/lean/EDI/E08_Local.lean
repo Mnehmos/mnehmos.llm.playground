@@ -243,7 +243,7 @@ def clearSlot {α : Type} (mem : Nat → Option α) (v : Nat) : Nat → Option �
 
 /-- **Reclamation is safe exactly for unreferenced victims.** Clearing a slot that no
 justification references keeps every justification's rule present. -/
-theorem reclaim_preserves {α : Type} {mem : Nat → Option α} {J : List Nat} (h : JustOK mem J)
+theorem rule_reclaim_preserves {α : Type} {mem : Nat → Option α} {J : List Nat} (h : JustOK mem J)
     {v : Nat} (hv : v ∉ J) : JustOK (clearSlot mem v) J := by
   intro j hj
   have hne : j ≠ v := fun e => hv (e ▸ hj)

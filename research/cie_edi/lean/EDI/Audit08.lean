@@ -23,7 +23,7 @@ import EDI.E08_Local
 #print axioms EDI.never_pays
 #print axioms EDI.const_subst_fixed
 #print axioms EDI.const_rule_universal
-#print axioms EDI.reclaim_preserves
+#print axioms EDI.rule_reclaim_preserves
 #print axioms EDI.reclaim_referenced_breaks
 #print axioms EDI.attempt_pays_iff
 #print axioms EDI.log_compare_sound

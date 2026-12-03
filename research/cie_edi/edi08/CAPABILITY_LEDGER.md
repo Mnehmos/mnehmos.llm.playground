@@ -29,7 +29,7 @@ Labels as in `../edi07/CAPABILITY_LEDGER.md`.
 | 8 | Judgment over acquisition | The same model decides whether a check-proved merge is learned | programmed (B4A) / trained (B5A, B6A) | X Judgment table (`_acq`) |
 | 9 | Failure certificates | Negative cache keyed by immutable node ids | programmed | T `analysis_append_stable` (append-only table), `overwrite_breaks` |
 | 10 | Constant-aware abstraction | Frontier constants become pattern constants `CREF0/1` | programmed | T `const_subst_fixed`, `const_rule_universal`; K C8.2; X `instance_only` 6 → 0 (n = 6), 10 → 0 (n = 8) |
-| 11 | Rule reclamation | Least-used rule not referenced by a `learned_rule` justification | programmed | T `reclaim_preserves`, `reclaim_referenced_breaks`; X 0 errors with 199–293 reclamations |
+| 11 | Rule reclamation | Least-used rule not referenced by a `learned_rule` justification | programmed | T `rule_reclaim_preserves`, `reclaim_referenced_breaks`; X 0 errors with 199–293 reclamations |
 | 12 | Complete diagnostic accounting | Regions `admit_*`, `complete`, `judge*`, `negcache`, `learn_cone`, `best_cone`; shadow checks restored from the totals; `dec_log`, `admit_log` | — | `results/*.json` (`accounting = 2`). Host bookkeeping is `host_ops`, not activations. |
 
 ## Remaining external dependencies

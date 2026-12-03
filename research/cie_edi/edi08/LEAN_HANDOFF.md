@@ -34,7 +34,7 @@ Axioms: `logs/axioms08.txt` — 27 theorems, all among `propext`, `Classical.cho
 | E | `equality_lemmas_cannot_refute` | A sound equality memory resolving `e` to `c` gives `e ≡ c`: it never refutes | Lemmas replace only *equal* checks; refinement after refutation is out of their reach | Proved |
 | E | `ceiling`, `never_pays` | Additive cost model: removing at most `R` with overhead `O ≥ R` never pays | Economic ceiling of a fixed repertoire | Proved |
 | F | `const_subst_fixed`, `const_rule_universal` | Constants are fixed by substitution; `NAND(x, NAND(x,x)) ≡ 1` is universal with a pattern constant | P7.2 constant-aware abstraction | Proved |
-| G | `reclaim_preserves` | Clearing a slot no justification references keeps every justification's rule present | Reclamation preserves justification dependencies | Proved |
+| G | `rule_reclaim_preserves` | Clearing a slot no justification references keeps every justification's rule present | Reclamation preserves justification dependencies | Proved |
 | G | `reclaim_referenced_breaks` | Clearing a referenced slot breaks a justification | Why referenced rules are never victims | Proved |
 | H | `attempt_pays_iff` | Over `N` decisions with `h` hits: attempting is cheaper iff `N·a < h·c` | Admission threshold for a judgment policy | Proved |
 | H | `log_compare_sound` | With `2^m ≤ x < 2^(m+1)` brackets, a margin of 2 in exponent sums proves the product inequality | The machine's `msb`-based comparator never gives a false "attempt pays" at margin ≥ 2 | Proved |
@@ -70,7 +70,7 @@ Axioms: `logs/axioms08.txt` — 27 theorems, all among `propext`, `Classical.cho
 | Admission | `admit_sound` | Structural test implies `VarsLt`; semantic test is the full `2^k` table | X 0 errors / 0 unsound with corrupted memories; K C8.1 |
 | Lazy admission | `lazy_sound` | `r_cert` set only by a passing `_formal_equal` | By construction; X 0 errors; one corrupted rule stays *resident uncertified* (never matched) |
 | Negative cache | `analysis_append_stable` | Node table append-only (no node reclamation) | Holds: EDI08 reclaims **rules**, never nodes |
-| Rule reclamation | `reclaim_preserves` | Victim not in any `n_rule` of a `learned_rule` node | By construction (`_reclaim_victim` mask) |
+| Rule reclamation | `rule_reclaim_preserves` | Victim not in any `n_rule` of a `learned_rule` node | By construction (`_reclaim_victim` mask) |
 | Constant patterns | `const_rule_universal`, `table_identity_subst` | Constants map to `CREF0/1` and are not substituted | X rules independently valid (`_rule_tt08`); K C8.2 |
 | Judgment comparator | `log_compare_sound` | Margin ≥ 2 | **Not satisfied**: B4 and B5 compare at margin 0 (the `+2` in B4 is its 1/4 hit prior, not a margin). Their verdicts are heuristic estimates, not sound inequalities. |
 | Ceiling | `ceiling`, `never_pays` | Additive costs | Approximation: trajectories change when a rule hits (different later merges) |
@@ -98,4 +98,11 @@ python3 -I scripts/gen_edi08_certificates.py \
 lake build EDI08Cert                           # C8
 lake env lean EDI/Audit08Cert.lean             # axioms of C8 -> edi08/logs/axioms08cert.txt
 ```
-(The exact generator command line is in `edi08/README.md` §Reproduction.)
+(The exact generator command line is in `edi08/logs/gen08_args.txt`; re-running it
+reproduces `E08CertData.lean` byte for byte.)
+
+**Build note.** A clean build (`rm -rf .lake/build; lake build`) found a name clash that
+incremental builds had hidden: `EDI.reclaim_preserves` existed both in `O14_Reorganization`
+(node reclamation, EDI-M01) and in `E08_Local` (rule reclamation), and the root `EDI.lean`
+imports both. The EDI08 theorem is now `rule_reclaim_preserves`. After the rename the clean
+default build succeeds (32 jobs) and `EDI08Cert` builds (11 jobs).

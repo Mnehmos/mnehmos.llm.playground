@@ -68,7 +68,7 @@ justified acquisition, 8 judgment better than fixed controls, 9 genuine history 
 | **Judgment over acquisition** (`judge_learn`) — the same model decides whether to learn from a check-proved merge | programmed (B4A) / trained (B5A, B6A) | `_learn_gated` | `attempt_pays_iff` |
 | **Failure certificates** — negative cache keyed by immutable node ids (ring buffer) | programmed | `_learn_gated` | `analysis_append_stable` |
 | **Constant-aware abstraction** — frontier constants become pattern constants `CREF0/1` | programmed | `_learn08`, `_match`, `_instantiate`, `_formal_equal` | `const_subst_fixed`, `const_rule_universal`; K C8.2 |
-| **Reclamation** — least-used rule not referenced by any `learned_rule` justification | programmed | `_store_rule08`, `_reclaim_victim` | `reclaim_preserves`, `reclaim_referenced_breaks` |
+| **Reclamation** — least-used rule not referenced by any `learned_rule` justification | programmed | `_store_rule08`, `_reclaim_victim` | `rule_reclaim_preserves`, `reclaim_referenced_breaks` |
 | **Diagnostics** — shadow checks (cost removed from accounting), decision / admission logs, B7 oracle | — | `_shadow_check`, `dec_log`, `admit_log` | — |
 
 Nothing is trained by gradient. "Trained" above means: registers updated by the machine

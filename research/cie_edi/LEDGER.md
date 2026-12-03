@@ -27,8 +27,9 @@ byte-identical import of `CIE-EDI-Lean4-handoff.zip`. The formalization never wr
   the universality corollaries use the standard axioms.
 
 - EDI08: the 27 theorems of `E08_Local.lean` are in the default build
-  (`edi08/logs/axioms08.txt`; standard axioms only). `lake build EDI08Cert` succeeded
-  (11 jobs, 26 s, `edi08/logs/edi08cert_build.txt`). Its axioms are in
+  (`edi08/logs/axioms08.txt`; standard axioms only). A clean default `lake build`
+  including them succeeded (32 jobs, 47 s, `edi08/logs/build.txt`). `lake build EDI08Cert`
+  succeeded (11 jobs, 19 s, `edi08/logs/edi08cert_build.txt`). Its axioms are in
   `edi08/logs/axioms08cert.txt`: the per-export `decide +kernel` checks use no axioms, and
   the universality corollaries use the standard axioms.
 
@@ -303,7 +304,7 @@ Implementation: `edi08/` (see `edi08/README.md`, `edi08/LEAN_HANDOFF.md`).
 | P / R | `readT_append`, `analysis_append_stable`; `overwrite_breaks` | Failure certificates keyed by immutable ids stay valid under appends, not under overwrites. |
 | P | `equality_lemmas_cannot_refute`, `ceiling`, `never_pays` | Equality lemmas replace only equal checks; a fixed repertoire with overhead ≥ replaceable work never pays. |
 | P | `const_subst_fixed`, `const_rule_universal` | Constant-aware patterns (P7.2). |
-| P / R | `reclaim_preserves`; `reclaim_referenced_breaks` | Reclaiming only unreferenced rules preserves justifications. |
+| P / R | `rule_reclaim_preserves`; `reclaim_referenced_breaks` | Reclaiming only unreferenced rules preserves justifications. |
 | P | `attempt_pays_iff`, `log_compare_sound` | Attempt threshold; log-domain comparator sound at margin ≥ 2 (the machine uses margin 0: hypothesis not met). |
 | K | `edi08_admit_n{6,8}_{intact,semantic,structural,multi}`, `_multi_rejects` (C8.1) | The receiver's admission verdict equals the kernel's `lemmaOK` verdict for every offered rule, in both directions; the corrupted memories contain rejected rules. |
 | K | `edi08_const_n{6,8}_checked`, `_universal`, `edi08_const_n6_nonvacuous` (C8.2) | Constant-pattern memories are universal identities and contain constants. |

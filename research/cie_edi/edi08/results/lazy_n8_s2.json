@@ -1,4 +1,5 @@
 {
+ "accounting": 2,
  "decision_equivalence": {
   "L==L_exact": true,
   "S2==S2_exact": true,
@@ -133,7 +134,7 @@
      "strash": 1142965936,
      "write": 2348602725
     },
-    "seconds": 115.6,
+    "seconds": 117.5,
     "shadow_ticks": 0,
     "trace_hash": "54038eaf2a8d349810852b975296bb1d6d6b789f3fc042e96fa06d11a8c2069f"
    },
@@ -260,12 +261,12 @@
      "strash": 1216708041,
      "write": 1727807550
     },
-    "seconds": 104.8,
+    "seconds": 116.4,
     "shadow_ticks": 0,
     "trace_hash": "43b970bc22d2ea7d3060ce531c7befec8499a6e294f2a5e9c8da6aac974a5df9"
    },
    "rules": 0,
-   "seconds": 220.5,
+   "seconds": 233.9,
    "seed": 2,
    "settings": {
     "learn": false,
@@ -402,7 +403,7 @@
      "strash": 1142965936,
      "write": 3869288805
     },
-    "seconds": 70.0,
+    "seconds": 76.5,
     "shadow_ticks": 0,
     "trace_hash": "54038eaf2a8d349810852b975296bb1d6d6b789f3fc042e96fa06d11a8c2069f"
    },
@@ -532,12 +533,12 @@
      "strash": 1216708041,
      "write": 2846537790
     },
-    "seconds": 69.8,
+    "seconds": 78.6,
     "shadow_ticks": 0,
     "trace_hash": "43b970bc22d2ea7d3060ce531c7befec8499a6e294f2a5e9c8da6aac974a5df9"
    },
    "rules": 0,
-   "seconds": 139.8,
+   "seconds": 155.1,
    "seed": 2,
    "settings": {
     "lazy": "exact",
@@ -657,7 +658,8 @@
     "decisions": [],
     "lane_evaluations": 305360,
     "regions": {
-     "check_cone": 1770749952,
+     "best_cone": 803633664,
+     "check_cone": 967116288,
      "check_eval": 53947346,
      "check_setup": 46263120,
      "ckt_load": 560377584,
@@ -673,7 +675,7 @@
      "strash": 1159481120,
      "write": 2842508514
     },
-    "seconds": 118.0,
+    "seconds": 135.2,
     "shadow_ticks": 0,
     "trace_hash": "39332071d72e5cfafaa245b8988390f84936c5f2afdfdc0dff696fcdd60962fa"
    },
@@ -785,7 +787,8 @@
     "decisions": [],
     "lane_evaluations": 321331,
     "regions": {
-     "check_cone": 1927584768,
+     "best_cone": 1000971264,
+     "check_cone": 926613504,
      "check_eval": 57354367,
      "check_setup": 33633848,
      "ckt_load": 560377584,
@@ -801,12 +804,12 @@
      "strash": 1240596075,
      "write": 2293477428
     },
-    "seconds": 112.6,
+    "seconds": 119.8,
     "shadow_ticks": 0,
     "trace_hash": "b7b099c38486a3c7e4d47f738b62b5539cf574d007d87ea6d45ffedb2ff3befb"
    },
    "rules": 0,
-   "seconds": 230.6,
+   "seconds": 255.0,
    "seed": 2,
    "settings": {
     "learn": false,
@@ -928,7 +931,8 @@
     "decisions": [],
     "lane_evaluations": 278280,
     "regions": {
-     "check_cone": 1770749952,
+     "best_cone": 803633664,
+     "check_cone": 967116288,
      "check_eval": 53947346,
      "check_setup": 46263120,
      "ckt_load": 560377584,
@@ -945,7 +949,7 @@
      "strash": 1159481120,
      "write": 4692067554
     },
-    "seconds": 75.8,
+    "seconds": 83.4,
     "shadow_ticks": 0,
     "trace_hash": "39332071d72e5cfafaa245b8988390f84936c5f2afdfdc0dff696fcdd60962fa"
    },
@@ -1059,7 +1063,8 @@
     "decisions": [],
     "lane_evaluations": 298496,
     "regions": {
-     "check_cone": 1927584768,
+     "best_cone": 1000971264,
+     "check_cone": 926613504,
      "check_eval": 57354367,
      "check_setup": 33633848,
      "ckt_load": 560377584,
@@ -1076,12 +1081,12 @@
      "strash": 1240596075,
      "write": 3788865588
     },
-    "seconds": 85.2,
+    "seconds": 84.3,
     "shadow_ticks": 0,
     "trace_hash": "b7b099c38486a3c7e4d47f738b62b5539cf574d007d87ea6d45ffedb2ff3befb"
    },
    "rules": 0,
-   "seconds": 161.0,
+   "seconds": 167.8,
    "seed": 2,
    "settings": {
     "lazy": "exact",
@@ -3998,7 +4003,7 @@
     ],
     "lane_evaluations": 302623,
     "regions": {
-     "check_cone": 1413210624,
+     "check_cone": 849701376,
      "check_eval": 51922491,
      "check_setup": 37712232,
      "ckt_load": 560377584,
@@ -4006,6 +4011,7 @@
      "ingest_fetch": 417016600,
      "judge": 61106400,
      "learn": 168843048,
+     "learn_cone": 563509248,
      "learn_store": 8277300,
      "learn_verify": 6191694,
      "observe": 590639394,
@@ -4020,7 +4026,7 @@
      "strash": 1142965936,
      "write": 2348602725
     },
-    "seconds": 139.2,
+    "seconds": 137.5,
     "shadow_ticks": 471774916,
     "trace_hash": "4908ee5191bd68b3a3d15fdfd5758ca75efa4c59c7e7e372af40a70ae2962e0f"
    },
@@ -6838,7 +6844,7 @@
     ],
     "lane_evaluations": 338991,
     "regions": {
-     "check_cone": 1466284032,
+     "check_cone": 930424320,
      "check_eval": 57522932,
      "check_setup": 26120856,
      "ckt_load": 560377584,
@@ -6846,6 +6852,7 @@
      "ingest_fetch": 394270240,
      "judge": 60174900,
      "learn": 211899622,
+     "learn_cone": 535859712,
      "learn_store": 7303500,
      "learn_verify": 4648700,
      "observe": 947043422,
@@ -6860,12 +6867,12 @@
      "strash": 1216708041,
      "write": 1727807550
     },
-    "seconds": 132.7,
+    "seconds": 137.1,
     "shadow_ticks": 697156176,
     "trace_hash": "efce0ef19855016f168e8e87a37c455b4eecc072bfc835630b3350b9493b5808"
    },
    "rules": 64,
-   "seconds": 271.9,
+   "seconds": 274.6,
    "seed": 2,
    "settings": {
     "learn": true,
@@ -9783,7 +9790,7 @@
     ],
     "lane_evaluations": 275543,
     "regions": {
-     "check_cone": 1413210624,
+     "check_cone": 849701376,
      "check_eval": 51922491,
      "check_setup": 37712232,
      "ckt_load": 560377584,
@@ -9792,6 +9799,7 @@
      "ingest_fetch": 417016600,
      "judge": 61106400,
      "learn": 168843048,
+     "learn_cone": 563509248,
      "learn_store": 8277300,
      "learn_verify": 6191694,
      "observe": 1300322082,
@@ -9806,7 +9814,7 @@
      "strash": 1142965936,
      "write": 3869288805
     },
-    "seconds": 87.3,
+    "seconds": 91.9,
     "shadow_ticks": 471774916,
     "trace_hash": "4908ee5191bd68b3a3d15fdfd5758ca75efa4c59c7e7e372af40a70ae2962e0f"
    },
@@ -12626,7 +12634,7 @@
     ],
     "lane_evaluations": 316156,
     "regions": {
-     "check_cone": 1466284032,
+     "check_cone": 930424320,
      "check_eval": 57522932,
      "check_setup": 26120856,
      "ckt_load": 560377584,
@@ -12635,6 +12643,7 @@
      "ingest_fetch": 394270240,
      "judge": 60174900,
      "learn": 211899622,
+     "learn_cone": 535859712,
      "learn_store": 7303500,
      "learn_verify": 4648700,
      "observe": 2044850270,
@@ -12649,12 +12658,12 @@
      "strash": 1216708041,
      "write": 2846537790
     },
-    "seconds": 100.7,
+    "seconds": 103.4,
     "shadow_ticks": 697156176,
     "trace_hash": "efce0ef19855016f168e8e87a37c455b4eecc072bfc835630b3350b9493b5808"
    },
    "rules": 64,
-   "seconds": 188.1,
+   "seconds": 195.4,
    "seed": 2,
    "settings": {
     "lazy": "exact",
