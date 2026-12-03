@@ -1,0 +1,9 @@
+# Step 750 selector continuation
+
+The compact step-700 binary in PR #227 restored exactly. After regenerating the frozen teacher and replaying the two recorded decisions, both step 725 and step 750 matched their published state fingerprints exactly. The teacher fingerprint differed from the earlier stage-400 diagnostic record, and this discrepancy is recorded in recovery_750.json. No approximation of the accepted step-750 learner was used.
+
+I froze a separate crossed development panel of 18 quartets. Each quartet has both source orders and both queried roles. It uses held-out role names and templates. Multi-byte values are from the existing development partition. Trials use the same ordinary training stream, replacing eight rich pairs with 16 crossed selector prompts. Source labels are used only in the objective and probes.
+
+The accepted parent gave 7/72 exact on this new panel. Contextual route supervision and its foil-margin variant gave nine, shifted-source seven, and data-only crossed training six. The original rich margin control gave four. All scored zero complete quartets. On the original 72-prompt grounding panel both true and shifted routing trials scored seven exact, including one multi-byte reply. True routing retained 13/156 original exact replies and shifted routing retained 14/156. Their original dialogue NLLs were 2.787 and 2.806. I selected the true-route branch for the 751–775 sprint. The shifted match on the grounding panel prevents attributing the result to correct-source supervision alone.
+
+Query swapping at the answer boundary changed target-relative routing on only 2/72 held-out crossed examples. Routing with the role-cue query reproduced both directions of six query pairs and one complete quartet, versus zero for the native query. This diagnostic left the learner unchanged and motivated training a transfer from the role-cue state to the answer boundary.
