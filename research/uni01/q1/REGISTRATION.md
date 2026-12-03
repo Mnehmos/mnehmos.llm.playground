@@ -257,3 +257,21 @@ Two direct tests, registered now:
 Instrument correction: "value_decisions_unchanged" counted value argmax on every token, including
 function words whose value output is never used. It is now restricted to tokens whose gold role is
 a value role and that are not digits.
+
+### Amendment 7: S10 (written after inspecting S07b/S07c, the factorial and S09; before S10 ran)
+
+Inspection at b050: of the 80 REF tokens on dev C that name an *undefined* procedure, 66 are
+read as ARG; for defined names the rate is 17/732. The type head already classifies these
+tokens as names (t ≈ −2.4), but its compatibility penalty on value roles is only about −1.9
+while the slot logits prefer ARG by about 4. The obstruction is the *strength* of the type
+factor, not the representation of type.
+
+S10 compares, at measured cost:
+- **s10_edit** (direct weight edit, no gradient): t → α·t. α is the largest value on the grid
+  {1, 1.5, 2, 3, 4, 6, 8, 12} for which no incumbent decision (role, value, intent on panel A,
+  Q0 devA/devB and 512 training sentences) changes. Dev is not consulted to choose α.
+- **s10_grad**: 25 updates of the type head only (lr 0.03, type_aux 1), the s01 recipe, from b050.
+- **s10_conv**: the existing s07_conv arm is the conventional reference.
+
+Prediction: s10_edit removes most REF(undefined)→ARG errors, raises role-membership invariance
+on C/D, and costs orders of magnitude fewer token-passes than s10_grad.
