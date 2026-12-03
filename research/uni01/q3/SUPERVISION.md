@@ -96,3 +96,42 @@ correct. Selection cost: 22k token passes.
    collapse. Representation scale 4.84–5.27.
 
 **Decision.** Proceed to b2 for every arm as registered.
+
+## b2 — 50 updates, 400 added sentences per arm (means over 3 seeds)
+
+Novel-frame intended accuracy for the seven probe types, in order: HK-def-known,
+HK-rev-unknown, HK-forget-unknown, HN-now+nonREV, HN-REV-no-now, HT-numword, HT-order.
+
+| Arm | C / D / G | Inc. | Novel probes (7 types) | Control (7 types) | para. / eff. rank / K-flip role inv. |
+|---|---|---|---|---|---|
+| A | 88 / 84 / 200 | 1.000 | .01 .12 1.0 .44 .23 1.0 .01 | .01 .17 1.0 .93 1.0 1.0 1.0 | .012 / 1.65 / 0.69 |
+| B | 100 / 93 / 200 | 1.000 | .03 .01 1.0 .47 .08 1.0 .01 | .03 .04 1.0 .93 1.0 1.0 1.0 | .011 / 1.67 / 0.76 |
+| C | 120 / 119 / 200 | 1.000 | .17 .04 .98 **.91** .09 1.0 .01 | .18 .06 .94 .96 .89 1.0 1.0 | .012 / 1.57 / 0.64 |
+| D | 102 / 102 / 200 | 1.000 | .17 .12 .88 **.94** .18 1.0 .12 | .18 .15 .83 .94 .93 1.0 .99 | .012 / 1.64 / 0.65 |
+| E | **24 / 23** / 200 | 0.999 | .00 .62 .99 .95 .59 1.0 .00 | .00 .62 .99 .94 .83 1.0 .97 | .015 / 1.54 / 1.00 |
+| F | **150 / 149 / 199** | 1.000 | .06 .17 .92 **.94** .24 1.0 .15 | .07 .24 .87 .94 1.0 1.0 1.0 | .012 / 1.67 / 0.82 |
+
+**Selections at b2:**
+- D: HK-rev-unknown 67, HN-REV-no-now 32, HK-def-known 1.
+- F: HN-now 31, HK-forget 29, HK-rev 18, HT-order 13, HN-REV-no-now 9.
+
+Selection cost so far: about 45k token passes per active arm.
+
+**Observations:**
+1. **HN-now is now eliminated by three arms (C, D, F) at 0.91–0.94.** The balanced curriculum
+   needed 400 added sentences, active selection 200. A and B remain at the parent's level
+   (0.44–0.47), as P1 predicts.
+2. **F is the first arm in UNI01 with all three development panels above the parent:** C/D/G
+   150/149/199, incumbents unchanged 1.000, absolute paraphrase distance 0.012 (parent 0.0099),
+   effective rank 1.67 (parent 1.64). It does not meet the identifiability prerequisites.
+3. **Once HN-now saturated, active selection moved to HK.** Its loss was highest on the
+   membership-flipped pairs, which the curriculum renders in *familiar* frames. The novel-frame HK
+   probes stay equal to their controls. Training membership-flipped familiar sentences does not
+   reach the construction failure.
+4. **HT-order still does not transfer** (best 0.15 on novel frames). Neither does HN-REV-no-now:
+   the best non-E arm is at 0.24, and E has fallen from 0.87 to 0.59.
+5. **E keeps degrading** (C/D 24/23), with incumbents preserved (0.999). The protected set does not
+   contain the "now"-revision construction that the rule broke. This is C5's lesson again:
+   preservation is relative to the protected set.
+
+**Decision.** Proceed to b3 as registered.
