@@ -1,0 +1,12 @@
+# EDI08-C — constant-pattern compatibility audit
+Parent: d3129acafff9d10a57aac27523c611d9968e73f7. This is a supplemental intervention in the same EDI08 machine, not another architecture.
+
+Two defects: EDI07._desc_of indexes lhs[ref-KV] for constants CREF0/CREF1, which are outside the pattern-node range. Also EDI08._struct_ok admits constants as children but rejects constant RHS roots. For example NAND(x,0)=1 and NAND(1,1)=0 are universal identities, but inherited descriptor construction raises IndexError and admission rejects their roots.
+
+Correction: classify constant children conservatively as wildcard in the discrimination index, retaining the exact constant check in _match. Extend RHS root validity to the two constant refs iff const_pat is enabled. LHS root remains internal. Semantic certification remains mandatory on the full/incremental/lazy paths; trusted mode is unchanged. A structurally valid but false identity must still fail semantics.
+
+Executed locally: isolated transcription of the source methods and threshold gate compositions, not a full checkout. Initial 384-case attempt timed out; reduced to 60 targeted structural cases (6 forms x 5 RHS roots x 2 modes), independent scalar validity reference. Original 8 mismatches, corrected 0. Two true constant identities passed exhaustive formal certification; false NAND(x,0)=0 failed. Inherited descriptor raised IndexError for the witnesses, corrected descriptor returned wildcard. No training or persistent-state edits performed. The committed test imports actual EDI08 and Gates; it has not been executed against the full repository in this environment (network checkout blocked). Full regression and cost qualification remain outstanding.
+
+Mathematical handoff: establish the conservative-index lemma: if a constant-pattern leaf matches a ground class, its wildcard descriptor is compatible; index admission does not imply semantic match. Extend structural well-formedness to allow a constant RHS root only under the constant-pattern feature; substitution fixes constants (existing E08_Local.const_subst_fixed). Prove that this does not weaken certificate soundness. No new Lean build or kernel verification claimed.
+
+Resource accounting: gate-level root comparisons add work during structural admission; wildcard classification may increase matching attempts. No claim of net cost improvement. Preserve all previous checkpoint data and do not change trusted-mode assumptions. Full EDI08 qualification is not complete.
