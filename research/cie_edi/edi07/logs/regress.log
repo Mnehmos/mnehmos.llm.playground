@@ -1,0 +1,59 @@
+{
+ "edi02_transactions": 1800,
+ "edi02_mismatches": 0
+}
+{
+ "observation_noninterference": {
+  "ticks": 193,
+  "observed_bits": 6582458,
+  "identical_traces": true
+ },
+ "environment_is_causal": {
+  "traces_differ": true,
+  "first_divergence": 147
+ },
+ "checkpoint_restore": {
+  "snapshot_tick": 60,
+  "continued_trace_identical": true
+ },
+ "corrupted_witness": {
+  "intervention": {
+   "slot": 9,
+   "child_was": 3,
+   "child_now": 0
+  },
+  "certificate_active": {
+   "reorg_committed": 0,
+   "function_preserved": true
+  },
+  "certificate_cut": {
+   "reorg_committed": 1,
+   "function_preserved": false
+  }
+ }
+}
+{
+ "edi06_through_edi07": {
+  "regress": {
+   "differences": [],
+   "identical_decisions": true
+  },
+  "controls": {
+   "differences": [],
+   "identical_decisions": true
+  }
+ },
+ "edi06s_reproduced": {
+  "selective": {
+   "identical_outcome_trace": true,
+   "ticks": 3597,
+   "edi06s_fields_bitwise_equal": true
+  },
+  "retain": {
+   "identical_outcome_trace": true,
+   "ticks": 3597,
+   "edi06s_fields_bitwise_equal": true
+  }
+ },
+ "seconds": 318.3
+}

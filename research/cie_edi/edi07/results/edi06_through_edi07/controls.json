@@ -1,0 +1,30 @@
+{
+ "checkpoint_restore": {
+  "continued_trace_identical": true,
+  "snapshot_tick": 60
+ },
+ "corrupted_witness": {
+  "certificate_active": {
+   "function_preserved": true,
+   "reorg_committed": 0
+  },
+  "certificate_cut": {
+   "function_preserved": false,
+   "reorg_committed": 1
+  },
+  "intervention": {
+   "child_now": 0,
+   "child_was": 3,
+   "slot": 9
+  }
+ },
+ "environment_is_causal": {
+  "first_divergence": 147,
+  "traces_differ": true
+ },
+ "observation_noninterference": {
+  "identical_traces": true,
+  "observed_bits": 6582458,
+  "ticks": 193
+ }
+}
