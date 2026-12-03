@@ -1,4 +1,5 @@
 {
+ "accounting": 2,
  "calibration": {
   "attempt_rate_at_threshold": 0.10209424083769633,
   "cost_by_threshold": {
@@ -18,6 +19,7 @@
   "threshold": 8
  },
  "n": 8,
+ "pmax": 256,
  "random_attempt_rate": null,
  "rows": [
   {
@@ -134,7 +136,7 @@
      "lane_evaluations": 329322,
      "n_decisions": 490,
      "regions": {
-      "check_cone": 2194824192,
+      "check_cone": 1549542912,
       "check_eval": 69990880,
       "check_setup": 75202688,
       "ckt_load": 282449648,
@@ -144,6 +146,7 @@
       "judge": 95232970,
       "judge_learn": 2222628,
       "learn": 215506728,
+      "learn_cone": 645281280,
       "learn_store": 9114574,
       "learn_verify": 5577784,
       "observe": 1648548270,
@@ -158,7 +161,7 @@
       "strash": 1264409953,
       "write": 4069547745
      },
-     "seconds": 97.3,
+     "seconds": 105.0,
      "shadow_ticks": 0
     },
     "B_Fnear": {
@@ -271,7 +274,7 @@
      "lane_evaluations": 911575,
      "n_decisions": 382,
      "regions": {
-      "check_cone": 3923748864,
+      "check_cone": 2460051456,
       "check_eval": 195949667,
       "check_setup": 79658808,
       "ckt_load": 212081400,
@@ -281,6 +284,7 @@
       "judge": 74242846,
       "judge_learn": 1731395,
       "learn": 422699539,
+      "learn_cone": 1463697408,
       "learn_store": 1704150,
       "learn_verify": 6938956,
       "observe": 2428838176,
@@ -295,7 +299,7 @@
       "strash": 1895357238,
       "write": 5392687170
      },
-     "seconds": 133.2,
+     "seconds": 142.4,
      "shadow_ticks": 0
     },
     "B_Frand": {
@@ -408,7 +412,7 @@
      "lane_evaluations": 77935,
      "n_decisions": 326,
      "regions": {
-      "check_cone": 810934272,
+      "check_cone": 768408576,
       "check_eval": 6662542,
       "check_setup": 60304992,
       "ckt_load": 261318000,
@@ -418,6 +422,7 @@
       "judge": 63359078,
       "judge_learn": 1852190,
       "learn": 19414751,
+      "learn_cone": 42525696,
       "learn_store": 2064074,
       "learn_verify": 470354,
       "observe": 1651397306,
@@ -432,7 +437,7 @@
       "strash": 634550199,
       "write": 4327023525
      },
-     "seconds": 63.8,
+     "seconds": 68.8,
      "shadow_ticks": 0
     },
     "B_Fvar": {
@@ -545,7 +550,7 @@
      "lane_evaluations": 33348,
      "n_decisions": 297,
      "regions": {
-      "check_cone": 739832832,
+      "check_cone": 713886720,
       "check_eval": 5417501,
       "check_setup": 50333440,
       "ckt_load": 261318000,
@@ -555,6 +560,7 @@
       "judge": 57722841,
       "judge_learn": 1747501,
       "learn": 8209396,
+      "learn_cone": 25946112,
       "learn_store": 973800,
       "learn_verify": 85512,
       "observe": 597517126,
@@ -569,12 +575,12 @@
       "strash": 1004149773,
       "write": 2202848340
      },
-     "seconds": 58.2,
+     "seconds": 66.8,
      "shadow_ticks": 0
     }
    },
    "rules": 25,
-   "seconds": 352.5,
+   "seconds": 383.1,
    "seed": 0,
    "settings": {
     "judge": "cost",
@@ -698,7 +704,7 @@
      "lane_evaluations": 322774,
      "n_decisions": 490,
      "regions": {
-      "check_cone": 1686775296,
+      "check_cone": 1207749120,
       "check_eval": 67356631,
       "check_setup": 46480072,
       "ckt_load": 282449648,
@@ -709,6 +715,7 @@
       "judge_learn": 869979,
       "judge_update": 4566483,
       "learn": 203692539,
+      "learn_cone": 479026176,
       "learn_store": 14058040,
       "learn_verify": 4091996,
       "observe": 1648548270,
@@ -723,7 +730,7 @@
       "strash": 1264409953,
       "write": 4069547745
      },
-     "seconds": 101.8,
+     "seconds": 108.9,
      "shadow_ticks": 0
     },
     "B_Fnear": {
@@ -836,7 +843,7 @@
      "lane_evaluations": 921755,
      "n_decisions": 382,
      "regions": {
-      "check_cone": 2422032384,
+      "check_cone": 2373608448,
       "check_eval": 197784405,
       "check_setup": 66361176,
       "ckt_load": 212081400,
@@ -847,6 +854,7 @@
       "judge_learn": 1011439,
       "judge_update": 2696697,
       "learn": 21015516,
+      "learn_cone": 48423936,
       "learn_store": 1460700,
       "learn_verify": 500232,
       "observe": 2428838176,
@@ -861,7 +869,7 @@
       "strash": 1895357238,
       "write": 5392687170
      },
-     "seconds": 117.0,
+     "seconds": 125.0,
      "shadow_ticks": 0
     },
     "B_Frand": {
@@ -974,7 +982,7 @@
      "lane_evaluations": 74843,
      "n_decisions": 326,
      "regions": {
-      "check_cone": 714078720,
+      "check_cone": 591284736,
       "check_eval": 5347974,
       "check_setup": 44732952,
       "ckt_load": 261318000,
@@ -985,6 +993,7 @@
       "judge_learn": 1039731,
       "judge_update": 2553849,
       "learn": 44223356,
+      "learn_cone": 122793984,
       "learn_store": 5832298,
       "learn_verify": 1674984,
       "observe": 1651397306,
@@ -999,7 +1008,7 @@
       "strash": 634550199,
       "write": 4327023525
      },
-     "seconds": 72.2,
+     "seconds": 93.5,
      "shadow_ticks": 0
     },
     "B_Fvar": {
@@ -1112,7 +1121,7 @@
      "lane_evaluations": 28588,
      "n_decisions": 297,
      "regions": {
-      "check_cone": 480410112,
+      "check_cone": 414802944,
       "check_eval": 3240872,
       "check_setup": 30260744,
       "ckt_load": 261318000,
@@ -1123,6 +1132,7 @@
       "judge_learn": 778030,
       "judge_update": 2393532,
       "learn": 31112132,
+      "learn_cone": 65607168,
       "learn_store": 1704150,
       "learn_verify": 691750,
       "observe": 597517126,
@@ -1137,12 +1147,12 @@
       "strash": 1004149773,
       "write": 2202848340
      },
-     "seconds": 60.4,
+     "seconds": 63.7,
      "shadow_ticks": 0
     }
    },
    "rules": 41,
-   "seconds": 351.5,
+   "seconds": 391.1,
    "seed": 0,
    "settings": {
     "judge": "learned",
@@ -1266,7 +1276,7 @@
      "lane_evaluations": 329482,
      "n_decisions": 490,
      "regions": {
-      "check_cone": 2173569024,
+      "check_cone": 1556029440,
       "check_eval": 70043335,
       "check_setup": 75580384,
       "ckt_load": 282449648,
@@ -1276,6 +1286,7 @@
       "judge": 95232970,
       "judge_learn": 2238734,
       "learn": 196569402,
+      "learn_cone": 617539584,
       "learn_store": 8542706,
       "learn_verify": 5447186,
       "observe": 1648548270,
@@ -1290,7 +1301,7 @@
       "strash": 1264409953,
       "write": 4069547745
      },
-     "seconds": 98.1,
+     "seconds": 117.9,
      "shadow_ticks": 0
     },
     "B_Fnear": {
@@ -1403,7 +1414,7 @@
      "lane_evaluations": 917639,
      "n_decisions": 382,
      "regions": {
-      "check_cone": 3956127744,
+      "check_cone": 2484782592,
       "check_eval": 197428495,
       "check_setup": 80302848,
       "ckt_load": 212081400,
@@ -1413,6 +1424,7 @@
       "judge": 74242846,
       "judge_learn": 1755554,
       "learn": 426011155,
+      "learn_cone": 1471345152,
       "learn_store": 1460700,
       "learn_verify": 6818606,
       "observe": 2428838176,
@@ -1427,7 +1439,7 @@
       "strash": 1895357238,
       "write": 5392687170
      },
-     "seconds": 131.4,
+     "seconds": 150.7,
      "shadow_ticks": 0
     },
     "B_Frand": {
@@ -1540,7 +1552,7 @@
      "lane_evaluations": 78199,
      "n_decisions": 326,
      "regions": {
-      "check_cone": 811522560,
+      "check_cone": 778440192,
       "check_eval": 6746071,
       "check_setup": 61060384,
       "ckt_load": 261318000,
@@ -1550,6 +1562,7 @@
       "judge": 63359078,
       "judge_learn": 1884402,
       "learn": 15611109,
+      "learn_cone": 33082368,
       "learn_store": 2064074,
       "learn_verify": 349958,
       "observe": 1651397306,
@@ -1564,7 +1577,7 @@
       "strash": 634550199,
       "write": 4327023525
      },
-     "seconds": 64.9,
+     "seconds": 79.1,
      "shadow_ticks": 0
     },
     "B_Fvar": {
@@ -1677,7 +1690,7 @@
      "lane_evaluations": 34396,
      "n_decisions": 297,
      "regions": {
-      "check_cone": 795177984,
+      "check_cone": 778675200,
       "check_eval": 5916149,
       "check_setup": 52215712,
       "ckt_load": 261318000,
@@ -1687,6 +1700,7 @@
       "judge": 57722841,
       "judge_learn": 1828031,
       "learn": 3201530,
+      "learn_cone": 16502784,
       "learn_store": 486900,
       "learn_verify": 52898,
       "observe": 597517126,
@@ -1701,12 +1715,12 @@
       "strash": 1004149773,
       "write": 2202848340
      },
-     "seconds": 58.6,
+     "seconds": 70.2,
      "shadow_ticks": 0
     }
    },
    "rules": 26,
-   "seconds": 352.9,
+   "seconds": 417.9,
    "seed": 0,
    "settings": {
     "judge": "hybrid",
