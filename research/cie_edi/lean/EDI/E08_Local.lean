@@ -229,4 +229,54 @@ theorem const_rule_universal (σ : Nat → Expr) :
     Equiv ((nand (var 0) (nand (var 0) (var 0))).subst σ) ((const true).subst σ) :=
   identity_subst instance_not_general.1 σ
 
+/-! ## G. Reclamation that preserves justification dependencies -/
+
+/-- Rule memory: slot ↦ rule (or empty); justifications: the rule slots that recorded
+merges depend on (`n_rule` of `learned_rule` nodes). -/
+def JustOK {α : Type} (mem : Nat → Option α) (J : List Nat) : Prop := ∀ j ∈ J, (mem j).isSome
+
+def clearSlot {α : Type} (mem : Nat → Option α) (v : Nat) : Nat → Option α :=
+  fun j => if j = v then none else mem j
+
+/-- **Reclamation is safe exactly for unreferenced victims.** Clearing a slot that no
+justification references keeps every justification's rule present. -/
+theorem reclaim_preserves {α : Type} {mem : Nat → Option α} {J : List Nat} (h : JustOK mem J)
+    {v : Nat} (hv : v ∉ J) : JustOK (clearSlot mem v) J := by
+  intro j hj
+  have hne : j ≠ v := fun e => hv (e ▸ hj)
+  simp only [clearSlot, hne, if_false]
+  exact h j hj
+
+/-- …and clearing a referenced slot breaks a justification. -/
+theorem reclaim_referenced_breaks {α : Type} (mem : Nat → Option α) {J : List Nat} {v : Nat}
+    (hv : v ∈ J) : ¬ JustOK (clearSlot mem v) J := by
+  intro h
+  have := h v hv
+  simp [clearSlot] at this
+
+/-! ## H. Economics of attempting a repertoire -/
+
+/-- **Attempt threshold.** Over `N` decisions of which `h` would be resolved by a rule,
+attempting every time costs `N·a + (N−h)·c` (every attempt, plus the checks that are still
+needed); never attempting costs `N·c`.  Attempting is strictly cheaper iff `N·a < h·c`. -/
+theorem attempt_pays_iff (N h a c : Nat) (hh : h ≤ N) :
+    N * a + (N - h) * c < N * c ↔ N * a < h * c := by
+  have e : N * c = (N - h) * c + h * c := by
+    rw [← Nat.add_mul, Nat.sub_add_cancel hh]
+  rw [e, Nat.add_comm (N * a), Nat.add_lt_add_iff_left]
+
+/-- **Log-domain comparator is conservative.** The machine's judgment compares sums of
+priority-encoder outputs (`msb`).  With exponents bracketing the quantities
+(`2^m ≤ x < 2^(m+1)`), a margin of 2 in exponent sums proves the product inequality: an
+"attempt" verdict at margin ≥ 2 is never a false positive of the cost comparison. -/
+theorem log_compare_sound {a b c d ma mb mc md : Nat} (ha : 2 ^ ma ≤ a) (hb : 2 ^ mb ≤ b)
+    (hc : c < 2 ^ (mc + 1)) (hd : d < 2 ^ (md + 1)) (h : mc + md + 2 ≤ ma + mb) : c * d < a * b := by
+  have h1 : c * d < 2 ^ (mc + 1) * 2 ^ (md + 1) :=
+    Nat.lt_of_le_of_lt (Nat.mul_le_mul_left c (Nat.le_of_lt hd))
+      (Nat.mul_lt_mul_of_pos_right hc (Nat.pow_pos (by decide)))
+  have h2 : 2 ^ (mc + 1) * 2 ^ (md + 1) ≤ 2 ^ ma * 2 ^ mb := by
+    rw [← Nat.pow_add, ← Nat.pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by omega)
+  exact Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le h1 h2) (Nat.mul_le_mul ha hb)
+
 end EDI

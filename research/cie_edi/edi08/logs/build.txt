@@ -1,0 +1,44 @@
+⚠ [13/32] Replayed EDI.O12_Editing
+warning: EDI/O12_Editing.lean:175:12: unused variable `p`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18/32] Replayed EDI.O04_Preservation
+warning: EDI/O04_Preservation.lean:200:25: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EDI/O04_Preservation.lean:231:83: unused variable `hi`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: EDI/O04_Preservation.lean:289:21: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [valB, L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [30/32] Built EDI.E08_Local (641ms)
+warning: EDI/E08_Local.lean:69:25: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵ ̵at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EDI/E08_Local.lean:161:6: unused variable `p`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [31/32] Building EDI (104ms)
+trace: .> LEAN_PATH=/home/user/wt-edi08/research/cie_edi/lean/.lake/build/lib/lean /root/lean/lean-4.24.0-linux/bin/lean /home/user/wt-edi08/research/cie_edi/lean/EDI.lean -o /home/user/wt-edi08/research/cie_edi/lean/.lake/build/lib/lean/EDI.olean -i /home/user/wt-edi08/research/cie_edi/lean/.lake/build/lib/lean/EDI.ilean -c /home/user/wt-edi08/research/cie_edi/lean/.lake/build/ir/EDI.c --setup /home/user/wt-edi08/research/cie_edi/lean/.lake/build/ir/EDI.setup.json --json
+error: EDI.lean:1:0: import EDI.E08_Local failed, environment already contains 'EDI.reclaim_preserves' from EDI.O14_Reorganization
+error: Lean exited with code 1
+Some required targets logged failures:
+- EDI
+error: build failed
+
+real	0m0.863s
+user	0m0.670s
+sys	0m0.128s

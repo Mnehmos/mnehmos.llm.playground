@@ -1,0 +1,29 @@
+/- Axiom audit for EDI08 (E08_Local). Run: lake env lean EDI/Audit08.lean -/
+import EDI.E08_Local
+#print axioms EDI.masked_complete
+#print axioms EDI.new_class_sound
+#print axioms EDI.magree_total_iff
+#print axioms EDI.sigok_update
+#print axioms EDI.sigok_nand
+#print axioms EDI.local_refine_separates
+#print axioms EDI.ineq_not_stable
+#print axioms EDI.cond_ineq_subst
+#print axioms EDI.dependency_certificate
+#print axioms EDI.dependency_ineq
+#print axioms EDI.admitOK_universal
+#print axioms EDI.admit_sound
+#print axioms EDI.admit_reuse
+#print axioms EDI.lazy_sound
+#print axioms EDI.admit_rejects_example
+#print axioms EDI.readT_append
+#print axioms EDI.analysis_append_stable
+#print axioms EDI.overwrite_breaks
+#print axioms EDI.equality_lemmas_cannot_refute
+#print axioms EDI.ceiling
+#print axioms EDI.never_pays
+#print axioms EDI.const_subst_fixed
+#print axioms EDI.const_rule_universal
+#print axioms EDI.reclaim_preserves
+#print axioms EDI.reclaim_referenced_breaks
+#print axioms EDI.attempt_pays_iff
+#print axioms EDI.log_compare_sound

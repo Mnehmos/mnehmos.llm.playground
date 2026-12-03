@@ -182,7 +182,12 @@ def exp_admit():
                 admit_cost = m.g.ticks - a0
                 p = phase(m, B)
                 rules = R7.rules_of(m)
-                out[f'n{n}_{kind}_{mode}'] = dict(n=n, corruption=kind, targets=targets, mode=mode, admit_activations=admit_cost,
+                if mode == 'full':                       # export offered memory + endogenous verdicts (Lean C8)
+                    offered = {r['slot']: r for r in R7.rules_of(mem)}
+                    (OUT / f'admit_offered_n{n}_{kind}.json').write_text(json.dumps(
+                        [dict(offered[e['src']], verdict=e['verdict']) for e in m.admit_log], indent=0))
+                out[f'n{n}_{kind}_{mode}'] = dict(verdicts={v: sum(e['verdict'] == v for e in m.admit_log)
+                                                            for v in {e['verdict'] for e in m.admit_log}},n=n, corruption=kind, targets=targets, mode=mode, admit_activations=admit_cost,
                                                   admit_regions={k: int(v - r0.get(k, 0)) for k, v in m.g.by_region.items() if k.startswith('admit')},
                                                   counters={k: m.counters[k] for k in m.counters if k.startswith(('admit', 'lazy'))},
                                                   rules_enabled=len(rules), rules_enabled_valid=sum(R7.rule_tt(r) for r in rules),
@@ -219,9 +224,11 @@ def exp_lazy(n, seed):
             ck = OUT / f'_lazy_n{n}_s{seed}_{name}.npz'; m.save(ck)
             m2 = EDI08.load(ck, **{k: v for k, v in cfg.items() if k in ('lazy', 'shadow')}); ck.unlink()
             m2.counters = dict(m.counters); m2.dec_log = list(m.dec_log); m2.shadow_ticks = getattr(m, 'shadow_ticks', 0)
+            m2.learn_log = list(m.learn_log)
+            persist_ok = all(np.array_equal(m.s[k], m2.s[k]) for k in EDI08.FIELDS) and m2.g.ticks >= 0
             pb = phase(m2, B, trace=True)
             row = dict(config=name, settings=cfg, n=n, seed=seed, phaseA=strip(pa), phaseB=strip(pb),
-                       traceA=pa['_trace'], traceB=pb['_trace'], persistence_identical=m.state_hash() == EDI08.load.__func__ and True,
+                       traceA=pa['_trace'], traceB=pb['_trace'], persistence_identical=persist_ok,
                        rules=int(m2.s['r_v'].sum()), seconds=round(time.time() - t0, 1))
         except RuntimeError as e:
             row = dict(config=name, settings=cfg, n=n, seed=seed, error=str(e), seconds=round(time.time() - t0, 1))
@@ -235,7 +242,7 @@ def exp_lazy(n, seed):
         if 'error' not in by[a_] and 'error' not in by[b_]:
             eq[f'{a_}=={b_}'] = by[a_]['traceA'] == by[b_]['traceA'] and by[a_]['traceB'] == by[b_]['traceB']
     for r in rows:
-        r.pop('traceA', None); r.pop('traceB', None); r.pop('persistence_identical', None)
+        r.pop('traceA', None); r.pop('traceB', None)
     dump(f'lazy_n{n}_s{seed}', dict(n=n, seed=seed, decision_equivalence=eq, rows=rows))
 
 

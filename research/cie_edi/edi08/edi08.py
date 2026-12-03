@@ -133,19 +133,22 @@ class EDI08(EDI07):
         assert mode in ('trusted', 'full', 'incremental', 'lazy')
         g, s, o = self.g, self.s, other.s
         offered = [int(r) for r in (rules if rules is not None else np.flatnonzero(o['r_v']))]
+        if not hasattr(self, 'admit_log'):
+            self.admit_log = []
         for r in offered:
             self.counters['admit_offered'] += 1
+            self.admit_log.append(dict(src=r, mode=mode, verdict='pending'))
             rec = {k: o[k][r].copy() for k in ('r_k', 'r_lhs', 'r_lv', 'r_lroot', 'r_rhs', 'r_rv', 'r_rroot', 'r_key')}
             with g.region('admit'):
                 free = g.first(g.NOT(g.OR(s['r_v'], s['r_q'])))
                 anyfree = g.any(free)
             if not int(anyfree):
-                self.counters['admit_dropped_full'] += 1; continue
+                self.counters['admit_dropped_full'] += 1; self.admit_log[-1]['verdict'] = 'dropped_full'; continue
             cert = 0
             if mode != 'trusted':
                 ok_struct = self._struct_ok(rec)
                 if not ok_struct:
-                    self.counters['admit_structural_fail'] += 1
+                    self.counters['admit_structural_fail'] += 1; self.admit_log[-1]['verdict'] = 'quarantined_structural'
                     self._stage(free, rec, valid=0, cert=0, quar=1); continue
                 reused = 0
                 if mode == 'incremental':
@@ -156,16 +159,17 @@ class EDI08(EDI07):
                                   g.AND(g.eq(s['r_lroot'], rec['r_lroot']), g.eq(s['r_rroot'], rec['r_rroot'])))))
                         reused = int(g.any(dup))
                     if reused:                                       # certificate reuse: identical certified rule present
-                        self.counters['admit_reused'] += 1; continue
+                        self.counters['admit_reused'] += 1; self.admit_log[-1]['verdict'] = 'reused'; continue
                 if mode in ('full', 'incremental'):
                     if not self._sem_ok(rec):
-                        self.counters['admit_semantic_fail'] += 1
+                        self.counters['admit_semantic_fail'] += 1; self.admit_log[-1]['verdict'] = 'quarantined_semantic'
                         self._stage(free, rec, valid=0, cert=0, quar=1); continue
                     cert = 1
             else:
                 cert = 1                                             # trusted: treated as certified (EDI07 behaviour)
             self._stage(free, rec, valid=1, cert=cert, quar=0)
             self.counters['admit_accepted'] += 1
+            self.admit_log[-1]['verdict'] = 'accepted_certified' if cert else 'accepted_uncertified'
 
     def _stage(self, w, rec, valid, cert, quar):
         g, s = self.g, self.s
