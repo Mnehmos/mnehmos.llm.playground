@@ -143,6 +143,7 @@ def audit(m, wl, slots, check_log):
     out_class_ok = sum(ntt.get(c) == t for c, t in zip(cid, tts))
     act = [i for i in range(m.SW) if st['pact'][i]]
     pts = [tuple(int(x) for x in st['obs'][i]) for i in act]
+    pts_distinct = len(set(pts)) == len(pts)
     sig_ok = sum(all(int(st['n_sig'][i][p]) == Q.point_value(ntt[i], n, pts[k]) for k, p in enumerate(act)) for i in reps)
     memo = {}
     tree_ok = sum(ids(st['n_tree'][i]) == Q.tree_size(st, i, memo) for i in ntt if not st['n_tsat'][i])
@@ -157,10 +158,10 @@ def audit(m, wl, slots, check_log):
             chk['cex_separates'] += int(Q.point_value(newt, n, e['cex']) != Q.point_value(ntt[e['cand']], n, e['cex']))
         chk['support_correct'] += int(e['support'] == len(sup[e['a']] | sup[e['b']] | sup[e['cand']]))
     # tree vs circuit vs stable identity per class (members = rep + retained alternatives)
-    classes = {}
+    classes = {}                                           # class id -> all members, representative included
     for i in ntt:
-        if i >= n + 2:
-            classes.setdefault(rep[i], []).append(i)
+        classes.setdefault(rep[i], []).append(i)
+    classes = {c: ms for c, ms in classes.items() if any(j >= n + 2 for j in ms)}
     cone_sz = {i: len([j for j in Q.cone(st, [i]) if st['n_int'][j]]) for i in ntt}
     multi = {c: ms for c, ms in classes.items() if len(ms) > 1}
     best_ok = sum(cone_sz[ids(st['c_best'][c])] == min(cone_sz[j] for j in ms) for c, ms in classes.items())
@@ -170,7 +171,8 @@ def audit(m, wl, slots, check_log):
                 true_classes=len(set(tts)), output_class_function_correct=out_class_ok,
                 nodes=len(ntt), structural_violations=bad, member_function_equals_class=member_ok,
                 representatives=len(reps), duplicate_function_representatives=dup_rep,
-                rep_signatures_correct=sig_ok, active_points=len(act), tree_register_correct=tree_ok,
+                rep_signatures_correct=sig_ok, active_points=len(act),
+                active_points_distinct=pts_distinct, tree_register_correct=tree_ok,
                 support_register_correct=supp_ok, check_audit=chk, classes_with_alternatives=len(multi),
                 best_member_minimal_cone=best_ok, classes=len(classes),
                 tree_optimal_differs_from_circuit_optimal=tree_vs_circuit,
@@ -190,8 +192,10 @@ def make(n, nodes, circuits, cfg):
     cfg = dict(cfg)
     p = min(cfg.pop('p0', 0), 2 ** n // 2)                 # at most half the assignment space
     rng = random.Random(7700 + n)                          # H_init constant: seeded initial points
-    p0 = [tuple(rng.randrange(2) for _ in range(n)) for _ in range(p)]
-    return EDI06S(n=n, cap=max(8, n + 2), modules=1, nodes=nodes, kc=KC, circuits=circuits, pmax=256, p0=p0, **cfg)
+    p0 = list(dict.fromkeys(tuple(rng.randrange(2) for _ in range(n)) for _ in range(p)))   # distinct, order kept
+    m = EDI06S(n=n, cap=max(8, n + 2), modules=1, nodes=nodes, kc=KC, circuits=circuits, pmax=256, p0=p0, **cfg)
+    m.seeded_points = dict(requested=p, distinct=len(p0))      # recorded for the report (H_init)
+    return m
 
 
 def regions(m):
@@ -225,11 +229,11 @@ def exp_geometry(n):
         st = m.observe()
         nn = int(st['n_v'].sum())
         rows.append(dict(
-            config=name, settings={k: v for k, v in cfg.items()}, n=n, node_capacity=nodes, signature_lanes=m.SW,
+            config=name, settings={k: v for k, v in cfg.items()}, n=n, seeded_points=m.seeded_points, node_capacity=nodes, signature_lanes=m.SW,
             phaseA=dict(ticks=tA, outcomes=outA, activations=actA, regions=regA, counters=cntA, audit=aud),
             persistence=dict(identical=h0 == h1, checkpoint=ck.name, sha256=hashlib.sha256(ck.read_bytes()).hexdigest()),
             replay=dict(circuits=len(replay), ticks=tB, outcomes=outB, activations=m2.g.ticks, regions=regions(m2),
-                        counters={k: v - cntA.get(k, 0) for k, v in m2.counters.items()}, audit=audB),
+                        counters=dict(m2.counters), audit=audB),   # counters restart at restore
             storage=dict(nodes_used=nn, bits_per_node=m.node_bits(), node_bits=nn * m.node_bits(),
                          point_bits=int(st['pact'].sum()) * n),
             seconds=round(time.time() - t0, 1)))
@@ -277,19 +281,24 @@ def exp_controls():
     while not m5.halted():
         m5.tick(); hs5.append(m5.state_hash())
     restore_ok = hs5 == h4[t_mid - 1:]        # h4[i] is the hash after tick i + 1
-    # support-cut negative control (targeted): g = (x0 & x1) | (x1 & x3) first, then f = x0 & x1
+    # support-cut negative control (targeted, at the check datapath): after ingesting
+    # g = (x0 & x1) | (x1 & x3) and t = NAND(x0, x1), check NAND(t, t) (= x0 & x1, support {0, 1})
+    # against g (support {0, 1, 3}).  Intact: joint support {0, 1, 3} -> refuted.  Cut: only the new
+    # node's support {0, 1} (x3 fixed 0) -> wrongly "equal".
     gexp = ('or', ('and', ('var', 0), ('var', 1)), ('and', ('var', 1), ('var', 3)))
-    fexp = ('and', ('var', 0), ('var', 1))
-    pair = []
-    for e, tag in [(gexp, 'g'), (fexp, 'f')]:
-        gs, o = Q.compile_expr(e, n); pair.append(dict(family='T', tag=tag, gates=gs, out=o))
+    gs, o = Q.compile_expr(gexp, n)
     sc = {}
     for cut in (False, True):
-        m = EDI06S(n=n, cap=8, modules=1, nodes=128, kc=KC, circuits=2, pmax=16, support_cut=cut)
-        sl = [load_ckt(m, c)['slot'] for c in pair]; run_to_idle(m)
-        a = audit(m, pair, sl, m.check_log)
-        sc['cut' if cut else 'intact'] = dict(same_class=ids(m.s['cid'][sl[0]]) == ids(m.s['cid'][sl[1]]),
-                                              unsound_pairs=a['unsound_pairs'], checks=m.check_log)
+        m = EDI06S(n=n, cap=8, modules=1, nodes=128, kc=KC, circuits=1, pmax=16, support_cut=cut)
+        load_ckt(m, dict(gates=gs, out=o)); run_to_idle(m)
+        cg = m.s['cid'][0]
+        hit = m.s['n_v'] & m.s['n_int'] & (m.s['n_a'] == bits(0, m.IB)).all(1) & (m.s['n_b'] == bits(1, m.IB)).all(1)
+        tnode = m.nkeys[int(np.flatnonzero(hit)[0])]
+        supp = m.s['n_supp'][int(np.flatnonzero(hit)[0])]
+        m.check_log = []
+        eq, cex = m._check(tnode, tnode, cg, supp, {})
+        sc['cut' if cut else 'intact'] = dict(verdict_equal=int(eq), truth_equal=0, support_used=m.check_log[-1]['support'],
+                                              cex=cex.tolist())
     # support cut on a whole workload (n = 6)
     wl6 = Q.workload(6, 6006, KC)
     m = EDI06S(n=6, cap=8, modules=1, nodes=1536, kc=KC, circuits=len(wl6), pmax=64, support_cut=True)
@@ -304,7 +313,7 @@ def exp_controls():
         trio = [dict(family='T', tag=f'{q}.{i}', **dict(zip(['gates', 'out'], Q.compile_expr(e, 6)))) for i, e in enumerate([f, ('xor', f, mt)])]
         res = {}
         for pol in ('sig_trust', 'selective'):
-            p0 = [tuple(rng.randrange(2) for _ in range(6)) for _ in range(8)] if pol == 'sig_trust' else []
+            p0 = list(dict.fromkeys(tuple(rng.randrange(2) for _ in range(6)) for _ in range(8))) if pol == 'sig_trust' else []
             m = EDI06S(n=6, cap=8, modules=1, nodes=256, kc=KC, circuits=2, pmax=64, policy=pol, p0=p0)
             sl = [load_ckt(m, c)['slot'] for c in trio]; run_to_idle(m)
             res[pol] = audit(m, trio, sl, m.check_log)['unsound_pairs']
@@ -319,7 +328,31 @@ def exp_controls():
                                        selective_unsound=sum(r['selective'] for r in st_rows))))
 
 
+# ====================================================================== persist (Lean certificate input)
+def exp_persist():
+    """Re-run S2_retain phase A at n = 4 and n = 6, keep the checkpoint for the Lean kernel
+    certificate C6S, and compare its audit with the one recorded by `geometry` (determinism)."""
+    out = {}
+    for n in (4, 6):
+        wl = Q.workload(n, 6000 + n, KC)
+        replay = [c for c in wl if c['family'] == 'F1']
+        m = make(n, 1536, len(wl) + len(replay), dict(policy='selective', retain=True))
+        slots = [load_ckt(m, c)['slot'] for c in wl]
+        run_to_idle(m)
+        ck = OUT / f'edi06s_n{n}_retain.npz'
+        m.save(ck)
+        sha = hashlib.sha256(ck.read_bytes()).hexdigest()
+        rec = {r['config']: r for r in json.loads((OUT / f'geometry_n{n}.json').read_text())['rows']}['S2_retain']
+        (OUT / f'workload_n{n}.json').write_text(json.dumps([dict(slot=s, family=c['family'], gates=c['gates'], out=c['out'])
+                                                             for s, c in zip(slots, wl)]))
+        aud = audit(m, wl, slots, m.check_log)
+        # npz bytes carry zip timestamps, so determinism is compared on the audited content
+        out[n] = dict(checkpoint=ck.name, sha256=sha, state_hash=m.state_hash(),
+                      audit_equals_geometry_phaseA=json.loads(json.dumps(aud)) == rec['phaseA']['audit'], audit=aud)
+    dump('persist', out)
+
+
 if __name__ == '__main__':
     exp = sys.argv[1]
     {'regress': exp_regress, 'main06': exp_main06, 'geometry': lambda: exp_geometry(sys.argv[2]),
-     'controls': exp_controls}[exp]()
+     'controls': exp_controls, 'persist': exp_persist}[exp]()

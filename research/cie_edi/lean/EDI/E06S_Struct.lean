@@ -333,4 +333,32 @@ theorem refine_keeps (P : List (Nat → Bool)) (x : Nat → Bool) (f g : (Nat �
     (h : ∃ p, p ∈ P ∧ f p ≠ g p) : ∃ p, p ∈ x :: P ∧ f p ≠ g p := by
   obtain ⟨p, hp, hne⟩ := h; exact ⟨p, List.mem_cons_of_mem _ hp, hne⟩
 
+/-! ## §E  Point-register invariant (found by the EDI06S S2_p32 n = 4 anomaly)
+
+The machine declares complete observation when all `2^n` point lanes are active.  That
+count test is sound only if the active points are pairwise distinct. -/
+
+/-- **Counting is not coverage.** A register of `2^1` lanes holding a duplicated point
+is full by count, yet agreement on it does not imply equivalence. -/
+theorem count_complete_needs_distinct :
+    ∃ P : List (Nat → Bool), P.length = 2 ^ 1 ∧
+      ∃ e₁ e₂ : Expr, e₁.VarsLt 1 ∧ e₂.VarsLt 1 ∧ SigEq P e₁ e₂ ∧ ¬ Equiv e₁ e₂ := by
+  refine ⟨[fun _ => false, fun _ => false], rfl, const false, minterm (fun _ => true) 1,
+    trivial, minterm_varsLt _ 1, ?_⟩
+  apply sig_insufficient
+  intro p hp h
+  have hp' : p = fun _ => false := by simp at hp; exact hp
+  have := h 0 (Nat.zero_lt_one); rw [hp'] at this; exact Bool.false_ne_true this
+
+/-- **Counterexamples are fresh.** If two well-scoped expressions agree on every active
+point and differ at `x`, then `x` agrees with no active point on the first `n` variables.
+Hence refinement never duplicates a point, and distinct seeded points (the H_init
+precondition the machine now enforces) keep the register duplicate-free. -/
+theorem cex_fresh (n : Nat) (P : List (Nat → Bool)) {e₁ e₂ : Expr}
+    (h₁ : e₁.VarsLt n) (h₂ : e₂.VarsLt n) (hs : SigEq P e₁ e₂) (x : Nat → Bool)
+    (hx : e₁.eval x ≠ e₂.eval x) : ∀ p, p ∈ P → ¬ ∀ i, i < n → p i = x i := by
+  intro p hp hpx
+  apply hx
+  rw [← eval_congr h₁ hpx, ← eval_congr h₂ hpx]; exact hs p hp
+
 end EDI

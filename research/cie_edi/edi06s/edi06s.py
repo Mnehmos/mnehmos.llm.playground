@@ -124,6 +124,12 @@ class EDI06S(EDI06):
         if policy == 'full':
             s['obs'] = allpts.copy(); s['pact'][:] = 1
         else:
+            # H_init precondition: seeded points pairwise distinct.  The completeness test
+            # `all(pact)` over 2^n lanes is sound only if active points are distinct (Lean
+            # `count_complete_needs_distinct`); refinement points are fresh by construction
+            # (Lean `cex_fresh`), so the precondition on p0 maintains the invariant.
+            if len({tuple(int(v) for v in p) for p in p0}) != len(p0):
+                raise ValueError('H_init: seeded observation points must be pairwise distinct')
             for i, p in enumerate(p0):
                 s['obs'][i] = np.asarray(p, U8); s['pact'][i] = 1
         self._init_nodes()

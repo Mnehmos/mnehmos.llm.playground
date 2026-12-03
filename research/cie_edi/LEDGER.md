@@ -240,6 +240,26 @@ Implementation: `edi06/` (see `edi06/README.md`, `edi06/LEAN_HANDOFF.md`).
 | E | (gate level) | The sorted level sweep, `dag` registers and reorganization compiler match `reference06.py` on every run. They are not refined in Lean. |
 | O | P6.2, P6.3, P6.4 | Sweep coverage, DAG-register refinement, and the minimal sketch (hitting set). |
 
+## EDI06S structural / proof / observational geometry — `E06S_Struct.lean`, `E06S_Certificates.lean`
+Implementation: `edi06s/` (see `edi06s/README.md`, `edi06s/LEAN_HANDOFF.md`).
+
+| Status | Theorem | Statement |
+|---|---|---|
+| P | `rule_comm`, `rule_zero`, `rule_one_one`, `rule_one`, `rule_dneg`, `rule_comp`, `strash_congr` | The built-in rewrite rules are universal identities, and structural hashing on class ids is congruence. |
+| P | `VarsIn.mono`, `eval_supp`, `support_sufficient` | Equivalence is decided by the assignments of the joint structural support (support-reduced exhaustive check). |
+| R | `support_cut_unsound` | Dropping a support variable makes unequal functions look equal. |
+| P | `sig_refutes`, `complete_sufficient` | One differing lane refutes. Complete coverage makes signature agreement exactly equivalence. |
+| R | `sig_insufficient` | Agreement on any set of points that misses an assignment never certifies equivalence. |
+| P | `fr_exact`, `sigDistinct_reduced`, `unique_candidate`, `addNew_preserves`, `addMember_preserves` | The functional-reduction invariant makes class ids exact. It is preserved by refuted-new classes and by equivalent members. |
+| P | `refine_separates`, `refine_keeps`, `cex_fresh` | Counterexample refinement separates the pair, keeps earlier separations, and never duplicates an active point. |
+| R | `count_complete_needs_distinct` | A full register with a duplicated point is not complete observation. Found by the EDI06S S2_p32 n = 4 audit failure, and now an enforced H_init precondition. |
+| C | `c6s_sound`, `allDistinct_sound` | Unpacking of the finite node-table check. |
+| K | `edi06s_n4_checked`, `_classes`, `_reduced`, `_circuits` (C6S) | The persisted n = 4 S2+retain node table is functionally reduced and class-consistent, and every circuit's class register has its function (truth-table semantics, recomputed from child pointers). |
+| K | `edi06s_n6_checked`, `_classes`, `_reduced`, `_circuits` (C6S) | The same at n = 6. |
+| K | `edi06s_n4_corrupt_rejected`, `edi06s_n6_corrupt_rejected` | Negative control: one re-pointed class member fails the check. |
+| E | (gate level) | Ingestion, support registers, cone-local checks and extraction match `reference06s.py` on every run (n = 4–10). |
+| O | P6S.1–P6S.5 | Pigeonhole coverage, datapath refinement, cone-local check, extraction, and the `opN` table ↔ `Expr` bridge. |
+
 ## Explicitly not claimed
 - No universal compression claim: O10 proves that most functions are incompressible.
 - No unrestricted termination claim: every termination theorem has a finite ranking under stated hypotheses.

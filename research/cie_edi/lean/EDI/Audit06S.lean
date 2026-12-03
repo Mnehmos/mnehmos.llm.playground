@@ -25,3 +25,5 @@ import EDI.E06S_Struct
 #print axioms EDI.addMember_preserves
 #print axioms EDI.refine_separates
 #print axioms EDI.refine_keeps
+#print axioms EDI.count_complete_needs_distinct
+#print axioms EDI.cex_fresh
