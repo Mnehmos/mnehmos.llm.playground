@@ -2,9 +2,11 @@
 
 EDI06S showed a split. A signature lane refutes equivalence cheaply. Proving
 equivalence by observation, however, takes an exhaustive check over the joint support,
-and those checks dominated its semantic work. EDI07 adds a **lemma memory**: the
-machine turns verified equivalences into universal rewrite rules and reuses them, so
-recurring equivalences need no further observation.
+and in selective mode such a check is the only observational route to a merge. EDI07
+adds a **lemma memory**: the machine turns verified equivalences into universal rewrite
+rules and reuses them, so recurring equivalences need no further observation.
+(Measured afterwards: checks are a small share of the activations; refinement after
+*refuted* checks dominates at n = 10, and rules cannot replace a refutation. See README.)
 
 Learning (after every `merge_checked`; a programmed mechanism with discovered content)
 -------------------------------------------------------------------------------------
@@ -266,7 +268,15 @@ class EDI07(EDI06S):
     def _learn(self, a, b, c):
         """Dependency analysis, abstraction at the exclusive cut, generalization certificate;
         on failure deepen the cut through shared nodes (up to the size bounds).
-        Learning stops when the lemma memory has no free slot (no reclamation in EDI07)."""
+        Learning stops when the lemma memory has no free slot (no reclamation in EDI07).
+
+        ACCOUNTING DISCLOSURE: the cone marking, child reads, formal-verification lanes and
+        rule store are gate operations and are charged.  The rule *construction* bookkeeping
+        (frontier set, sorting, renumbering into pattern references, the deepening loop) runs
+        in host Python on pointers already read through gates, and is NOT charged as
+        activations.  Likewise the matcher's recursion and binding dictionary in `_match`
+        are host control flow; only its node fetches and equality comparisons are charged.
+        The reported `learn` and `rule_match` costs are therefore lower bounds."""
         g, s, n = self.g, self.s, self.n
         with g.region('learn'):
             anyfree = g.any(g.NOT(s['r_v']))
@@ -315,7 +325,9 @@ class EDI07(EDI06S):
             if ok or self.gen_cut:
                 break
             grow = [x for x in front if kid(x) is not None]          # internal shared frontier nodes
-            if not grow:                                             # cannot happen when the instance is equal
+            if not grow:                                             # no internal frontier node to expand.  Observed
+                # (diagnostics/instance_only_probe.py): the frontier held a CONSTANT node (const1), which the
+                # abstraction treats as a formal variable; constants are not pattern constants in EDI07.
                 self.counters['learn_instance_only'] += 1; rec['result'] = 'instance_only'; self.learn_log.append(rec); return
             X += grow; rec['depth'] += 1
         self._store_rule(k, lhs, lroot, rhs, rroot, rec)
