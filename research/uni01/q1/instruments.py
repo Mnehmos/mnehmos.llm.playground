@@ -290,3 +290,32 @@ def paraphrase_geometry(r, n=150, seed=9):
             "ratio_paraphrase_over_meaning_novel": round(mean(dp_tn) / meaning, 3),
             "functional_equivalence_train_frames": round(func_tt / n, 4),
             "functional_equivalence_novel_frames": round(func_novel / n, 4)}
+
+
+# ---- S14 training triples (training frames only) ------------------------------------------
+def training_triples(rng, names, n):
+    """n triples (i, j, k): i, j = the same definition in two different TRAINING frames (identical
+    step wording), k = frame of i with a minimal meaning change (multiplier value or add<->sub).
+    Only training frames and training vocabulary: no novel construction is ever trained."""
+    from lang import FRAMES, finish
+    from episodes import affine_steps
+    frames = FRAMES[("def", "train")]
+    sents, pairs = [], []
+    for _ in range(n):
+        name = names.take("train")[0]
+        while True:
+            steps = affine_steps(rng, "A")
+            if any(op == "mul" for op, _ in steps):
+                break
+        a, b = rng.choice(len(frames), 2, replace=False)
+        if rng.random() < 0.5 or not any(op in ("add", "sub") for op, _ in steps):
+            ch = [(op, (v - 2 + 1) % 4 + 2) if op == "mul" else (op, v) for op, v in steps]
+        else:
+            ch = [({"add": "sub", "sub": "add"}.get(op, op), v) for op, v in steps]
+        w = int(rng.integers(1 << 30))
+        base = len(sents)
+        for fi, st_ in ((a, steps), (b, steps), (a, ch)):
+            s = finish(frames[int(fi)](np.random.default_rng(w), name, st_), "DEF")
+            s["known"] = [0] * len(s["tokens"]); sents.append(s)
+        pairs.append((base, base + 1, base + 2))
+    return sents, pairs

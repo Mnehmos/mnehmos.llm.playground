@@ -54,7 +54,10 @@ def run_reader(r, sents, zero_offset=None):
         pooled = np.zeros((len(b), h.shape[1])); np.add.at(pooled, sid, h); pooled /= cnt
         H.append(h); Em.append(e[:, :48])
         RL.append(roles); VL.append(h @ p["Wv"] + p["bv"])
-        IL.append(pooled @ p["Wi"] + p["bi"])
+        il = pooled @ p["Wi"] + p["bi"]
+        if "Wit" in p:
+            il = il + r._tok_intent(h, sid, len(b))[0]
+        IL.append(il)
     return np.vstack(H), np.vstack(Em), np.vstack(RL), np.vstack(VL), np.vstack(IL)
 
 

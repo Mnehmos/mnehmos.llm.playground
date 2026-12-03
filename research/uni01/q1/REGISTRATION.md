@@ -283,3 +283,34 @@ amplifies whatever type errors exist (t(seven) −1.1 → −6.6, G −13). s10_
 type errors. **S10b** applies the same registered edit rule (largest α leaving every incumbent
 decision unchanged, dev not consulted) to `q1_b075`. Prediction: REF→ARG errors near 0 without
 the G regression; role-membership invariance on C/D ≥ 0.85.
+
+### Amendment 9: final Q1 rounds and explicit closure (before S13/S14 ran)
+
+Context: the PI directed that Q1 be finished without contaminating its sealed tests, and that
+compositional parameter-space development becomes Q2 (Tenenbaum and McCoy, arXiv:2611.17314).
+
+**Closure rule (replaces "8 accepted boundaries" as the operative end of the horizon).** Q1 runs at
+most two more rounds from `q1_b100`, S13 (intent) and S14 (semantic convergence). At most one
+further round may combine whichever of them is promoted. Q1 then closes explicitly, whatever has
+been accepted. The test suite is measured **once**, on the canonical state at closure, and
+reported as aggregates against the registered criteria Q1-a to Q1-e. No decision of any kind is
+taken on test results.
+
+**Replication requirement (from the Amendment-6 finding).** Every arm runs at stream seeds 713,
+714 and 715, each with a matched conventional control on the same seed. Seed 713 carries the full
+instruments; 714 and 715 are measured on episodes, intent and the targeted metric. A candidate
+(the seed-713 state) is promoted only if (i) all three seeds satisfy Amendment 2 against b100 and
+(ii) the targeted metric beats the same-seed conventional control on all three seeds.
+
+- **S13 token-level intent.** A function-preserving max-pooled intent head (zero at insertion),
+  so a single decisive word such as the verb can carry intent rather than being averaged with cue
+  words like "now". s06 curriculum. Target: intent accuracy over all sentences of C and D.
+  Prediction: "now forget N" → FORGET is repaired; "now N is an operation that" (gold REV) is
+  *not*, since its frame is definitional and its only REV cue is "now". In that sentence the review's
+  distinction applies: define-on-present is a redefinition, and that is a matter for V, not I.
+- **S14 semantic convergence.** Mean-pooled representations of the same definition in two
+  *training* frames are pulled together relative to a minimal meaning change in the same frame:
+  softplus((d_ij − d_ik)/s), with s = 0.672 fixed at b100, 8 triples per batch and weight 1.
+  No novel frame or word is trained. At b100 only 61% of training triples have d_ij < d_ik.
+  Target: S09 ratio d(paraphrase)/d(meaning change) for novel frames. Prediction: the ratio falls
+  below 0.60 (b100: about 0.67); the effect on C/D episodes is not predicted.

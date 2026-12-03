@@ -82,6 +82,21 @@ class Reader:
     def _operand(self, h):
         return (h @ self.p["Wo"] + self.p["bo"])[:, 0]
 
+    def add_token_intent_head(self):
+        """UNI01-Q1 S13, function-preserving (Wit = 0): intent logits gain, per class, the max over
+        the sentence's tokens of h_t.Wit. A single decisive word (e.g. a verb) can then carry the
+        intent instead of being averaged away by the mean-pooled head."""
+        self.p["Wit"] = np.zeros((H, len(INTENTS)))
+        self.opt["m"]["Wit"], self.opt["v"]["Wit"] = np.zeros_like(self.p["Wit"]), np.zeros_like(self.p["Wit"])
+
+    def _tok_intent(self, h, sid, S):
+        z = h @ self.p["Wit"]                       # (T, I)
+        best = np.full((S, z.shape[1]), -np.inf); arg = np.zeros((S, z.shape[1]), int)
+        for t in range(len(z)):
+            m = z[t] > best[sid[t]]
+            best[sid[t], m] = z[t, m]; arg[sid[t], m] = t
+        return best, arg
+
     def _type(self, toks, e):
         t = (e[:, :E] @ self.p["Wt"] + self.p["bt"])[:, 0]
         digit = np.array([w.isdigit() for w in toks])
@@ -162,14 +177,19 @@ class Reader:
         if "Wve" in p:
             vlog = vlog + e[:, :E] @ p["Wve"]
         self._last_e = e[:, :E]
-        return (roles, vlog, pooled @ p["Wi"] + p["bi"]), cache
+        ilog = pooled @ p["Wi"] + p["bi"]
+        self._tok_arg = None
+        if "Wit" in p:
+            ti, self._tok_arg = self._tok_intent(h, sid, S)
+            ilog = ilog + ti
+        return (roles, vlog, ilog), cache
 
     # ---- training ---------------------------------------------------------------------
     @staticmethod
     def _sm(z):
         z = z - z.max(1, keepdims=True); e = np.exp(z); return e / e.sum(1, keepdims=True)
 
-    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0, operand_aux=0.0):
+    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0, operand_aux=0.0, pairs=None, pair_weight=0.0, pair_scale=1.0):
         (lr_, lv, li), (A, src, C, h, sid, cnt) = self.forward(sents, ctx_drop=ctx_drop, id_drop=id_drop)
         roles = np.array([r for s in sents for r in s["roles"]])
         vals = np.array([v for s in sents for v in s["values"]])
@@ -215,6 +235,27 @@ class Reader:
         pooled = np.zeros((S, H)); np.add.at(pooled, sid, h); pooled /= cnt
         g["Wi"], g["bi"] = pooled.T @ di, di.sum(0)
         dh = dr @ p["Wr"].T + dv @ p["Wv"].T + (di @ p["Wi"].T / cnt)[sid]
+        if "Wit" in p:  # max-pooled token intent: gradient flows to the arg-max token per class
+            g["Wit"] = np.zeros_like(p["Wit"])
+            for s_ in range(S):
+                for c in range(di.shape[1]):
+                    t_ = self._tok_arg[s_, c]
+                    g["Wit"][:, c] += h[t_] * di[s_, c]
+                    dh[t_] += di[s_, c] * p["Wit"][:, c]
+        if pairs and pair_weight and not roles_only:
+            # S14 semantic convergence on mean-pooled states: for (i, j, k) with i~j paraphrases and
+            # k a minimal meaning change of i, loss = softplus((d_ij - d_ik) / scale), d = |.|^2;
+            # scale is a constant fixed per sprint (mean d_ik at the parent)
+            P = np.array(pairs); a, b, c = P[:, 0], P[:, 1], P[:, 2]
+            dij = ((pooled[a] - pooled[b]) ** 2).sum(1); dik = ((pooled[a] - pooled[c]) ** 2).sum(1)
+            sc = pair_scale; u = (dij - dik) / sc
+            loss += pair_weight * float(np.logaddexp(0, u).mean())
+            w = pair_weight * self._sig(u) / (sc * len(P))
+            dp = np.zeros_like(pooled)
+            np.add.at(dp, a, (w[:, None] * 2 * ((pooled[a] - pooled[b]) - (pooled[a] - pooled[c]))))
+            np.add.at(dp, b, -w[:, None] * 2 * (pooled[a] - pooled[b]))
+            np.add.at(dp, c, w[:, None] * 2 * (pooled[a] - pooled[c]))
+            dh = dh + (dp / cnt)[sid]
         if "Wo" in p:  # operand factor: role gradient plus optional relational auxiliary
             do = dr[:, self.OPERAND_ROLES].sum(1)
             if operand_aux and not roles_only:

@@ -48,7 +48,8 @@ def q0_gate(r, names):
 def step_kwargs(spec):
     return dict(lr=spec.get("lr", 3e-3), train_only=spec.get("train_only"), type_aux=spec.get("type_aux", 1.0),
                 ctx_drop=spec.get("ctx_drop", 0.0), id_drop=spec.get("id_drop", 0.0), lr_mult=spec.get("lr_mult"),
-                value_aux=spec.get("value_aux", 0.0), operand_aux=spec.get("operand_aux", 0.0))
+                value_aux=spec.get("value_aux", 0.0), operand_aux=spec.get("operand_aux", 0.0),
+                pair_weight=spec.get("pair_weight", 0.0), pair_scale=spec.get("pair_scale", 1.0))
 
 
 def instruments(r, batch, keys):
@@ -67,7 +68,7 @@ def interference(r, batch, spec, cf_rng):
     """Cosine between the sprint objective's gradient and plain incumbent training's gradient
     on the same batch (negative = the intervention pulls against incumbent training)."""
     b = instruments_cf(batch, spec, cf_rng)
-    c = copy.deepcopy(r); c.step(b, lr=0.0, **{k: v for k, v in step_kwargs(spec).items() if k not in ("lr", "train_only")}); gx = c._last_grads
+    c = copy.deepcopy(r); c.step(b, lr=0.0, **{k: v for k, v in step_kwargs(spec).items() if k not in ("lr", "train_only", "pair_weight", "pair_scale")}); gx = c._last_grads
     c = copy.deepcopy(r); c.step(batch, lr=0.0); gp = c._last_grads
     k = [x for x in gx if x in gp]
     return {"cos_sprint_vs_plain": cos(flat(gx, k), flat(gp, k)),
@@ -98,6 +99,8 @@ def insert(r, spec):
     if spec.get("scale_type_head"):   # S10 direct edit: t -> alpha * t (function-changing)
         a = float(spec["scale_type_head"]); r.p["Wt"] = r.p["Wt"] * a; r.p["bt"] = r.p["bt"] * a
         done.append(f"type_scale_{a}")
+    if spec.get("add_token_intent_head") and "Wit" not in r.p:
+        r.add_token_intent_head(); done.append("token_intent")
     if spec.get("add_operand_head") and "Wo" not in r.p:
         r.add_operand_head(); done.append("operand")
     return done
@@ -110,9 +113,15 @@ def train(st, spec):
     gen = Gen(spec.get("stream_seed", 777), Names(100, lexicon()))
     cf_rng = np.random.default_rng(spec.get("stream_seed", 777) + 10_000)
     losses = []
+    tri_rng, tri_names = np.random.default_rng(spec.get("stream_seed", 777) + 20_000), Names(101, lexicon())
     for _ in range(spec.get("updates", 25)):
-        batch = gen.train_sentences(32, spec.get("families", ["A", "B"]))
-        losses.append(r.step(instruments_cf(batch, spec, cf_rng), **step_kwargs(spec)))
+        batch = instruments_cf(gen.train_sentences(32, spec.get("families", ["A", "B"])), spec, cf_rng)
+        kw = step_kwargs(spec)
+        if spec.get("pair_weight"):
+            tri, pairs = ins.training_triples(tri_rng, tri_names, spec.get("triples", 8))
+            kw["pairs"] = [(a + len(batch), b + len(batch), c + len(batch)) for a, b, c in pairs]
+            batch = batch + tri
+        losses.append(r.step(batch, **kw))
         if spec.get("quarantine_kbit"):
             W = r.p["W1"].reshape(2 * diagnose.CTX + 1, r.F, -1); W[:, r.F - 1, :] = 0
             r.p["W1"] = W.reshape(-1, W.shape[2])
