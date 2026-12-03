@@ -106,3 +106,56 @@ u_i = θ_i − θ_null. Compositions are θ_null + u_i + u_j, so the drift is co
 retention and controls are taken relative to θ_null. The drift is itself a result: in a persistent
 learner, Ω makes the parameter displacement of "an adaptation" depend on history, not only on
 the objective. P1–P4 are evaluated on the corrected directions.
+
+## Amendment 2: Phase C1–C4 (after the review of Phase A/B; before any Phase C run)
+
+Parent `q1_b100`. Objectives: **A binding** (role + type) and **D invariance** (paraphrase
+triples). These are the only objectives with non-negligible directions in Phase A. The
+optimizer is implemented outside `Reader.step` (gradients from `step(lr=0)` with Ω restored), so
+that each regime controls (m, v, t_m, t_v) exactly. Seeds: 720 throughout, plus 721 and 722 where
+stated. `methodology` refers to `METHODOLOGY.md`.
+
+**C1 — isolate parameter adaptation from optimizer history.** For A and for D, 25 updates under
+each regime:
+- R1 zero gradient with inherited Ω;
+- R2 inherited Adam (the Phase A run);
+- R3 reset m;
+- R4 reset v (with its own bias counter);
+- R5 fresh Adam (both reset);
+- R6 SGD without momentum, with lr chosen so that its first-step norm equals R5's first step;
+- R7 first-order direct edit: one step −c·∇L at the parent, ‖δ‖ = ‖Δ_R5‖.
+
+Per regime, measure: ‖Δ‖; the targeted metric; incumbent decisions unchanged; dev C/D/G
+episodes. For A+D under R5 and R6, measure the interaction residual, the joint-versus-sum
+distance, and episodes for both the sum and the joint run. R5 and R6 are repeated at seeds 721
+and 722 for direction consistency.
+
+**C2 — incumbent-sensitive directions.** Protected outputs P are the role, value and intent logits
+on 600 incumbent sentences (panel A, Q0 devA/devB, training stream). The range of J_Pᵀ is sketched
+with k random-cotangent VJPs, k ∈ {32, 128, 384}, and orthonormalized to Q_k. Report the sketch's
+singular spectrum, and the fraction of ‖u‖² inside span(Q_k) for u_A, u_D (R5), the R1 drift, and
+random vectors.
+
+**C3 — projection.** δ_safe = (I − Q_k Q_kᵀ) u, the sketch approximation of (I − J_P⁺ J_P) u on
+the top-k sensitive subspace. Report target retention, incumbent changes and episodes per k.
+This is first-order preservation only; every finite step is verified.
+
+**C4 — direct edit, post-hoc projection, projected-gradient training and ordinary training,
+compared.** Projected-gradient training is fresh Adam whose every update is projected with Q_384,
+seeds 720–722. The cost of the sketch is counted in token passes.
+
+**Predictions:**
+- P5. For D, the inherited-Adam objective direction (R2 − R1) aligns with fresh Adam (R5),
+  cos > 0.8. For A, the alignment is lower.
+- P6. Under R5 and R6, A+D joint-versus-sum relative distance ≤ 0.15. Near-linearity is a property
+  of the landscape, not of Adam, so composition offers no advantage over joint training.
+- P7. A+D arithmetic gives fewer C/D/G episodes than joint training in every regime.
+- P8. ‖Q_384 Q_384ᵀ u_D‖² / ‖u_D‖² exceeds the same fraction for random vectors (≈ 384/145,880)
+  by more than 10×. Learned harmful directions concentrate in the sensitive subspace.
+- P9. Post-hoc projection of u_D at k = 384 reduces incumbent decision changes by ≥ 50% and keeps
+  ≥ 50% of the paraphrase-ratio gain.
+- P10. Projected-gradient training keeps more target gain than post-hoc projection at equal or
+  better preservation.
+
+C5 (reuse of directions as the network develops) and C6 (meta-learning developmental
+accessibility, with all expenditure counted) will be registered after C1–C4 are inspected.
