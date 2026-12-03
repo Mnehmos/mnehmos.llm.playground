@@ -262,3 +262,30 @@ three seeds:
 - C, D and G episodes each ≥ the parent's (127 / 130 / 197).
 
 Only then are qualification criteria registered and the suite opened. C6 waits for C5.
+
+## Amendment 4 — C5b: economical structural preservation (registered 2026-12-03; supporting study, runs after Q3 boundaries, never ahead of them)
+
+**Question.** Is it cheaper to organize computation so that interference does not arise in the
+first place than to discover interference afterwards and project it out?
+
+**Trajectory.** The same as C5 (D, A, D, A from `q1_b100`; 25 fresh-Adam updates each), with
+stream seeds 720–723 and two more replicates (1720–1723, 2720–2723). Arms:
+
+| Arm | Mechanism | Kind |
+|---|---|---|
+| G1 | dense global rank 384, recomputed every boundary (the C5 arm C reference) | discover |
+| G2 | rank-32 protection, recomputed every boundary (32 VJPs) | discover, cheap |
+| G3 | sparse block-local: C5's block-local bases kept at their 10% largest entries | discover, reuse |
+| G4 | explicitly separated pathway: each intervention trains only a fresh low-rank residual adapter (rank 8 on W1 and on the output heads), with the incumbent parameters frozen. Adapters from earlier interventions are kept frozen | organize |
+| G5 | protected residual subspace: incumbent parameters may move only within the complement of the parent's block-local subspace; the new capability is learned in the residual. **This is a provisional operationalization.** The Phase VII protected-residual-subspace documents are not in this repository, and G5 will be re-registered if they define it differently | organize |
+| G6 | behaviour-triggered maintenance: block-local reuse, re-sketched when a 60-sentence dev behavioural probe (disjoint from every reported panel) drops by ≥ 2% | discover, adaptive |
+
+**Measures.** The same as C5, plus:
+- for each protected-set preservation figure, at least one *unprotected* capability panel;
+- parameters trained per intervention.
+
+**Predictions:**
+- C5b-P1. G4 (separated pathways) ends with incumbent-unchanged ≥ every discover-arm, and C+D
+  within 20 episodes of G1, with zero protection passes.
+- C5b-P2. G2 is within 20 C+D episodes of G1, at ≤ 1/10 of its passes.
+- C5b-P3. G6 recomputes at least once during the trajectory and ends within 20 C+D episodes of G1.
