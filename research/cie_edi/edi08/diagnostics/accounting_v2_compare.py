@@ -4,7 +4,7 @@ update -> best_cone; v1 charged both to check_cone).  Therefore, per run and pha
   - total activations must be identical;
   - every region other than check_cone / learn_cone / best_cone must be identical;
   - check_cone(v1) == check_cone(v2) + learn_cone(v2) + best_cone(v2);
-  - counters and audits must be identical.
+  - counters (a counter absent from v1 counts as 0) and audits must be identical.
 Exit 1 on any mismatch.  Usage: python3 -I diagnostics/accounting_v2_compare.py
 """
 import json, sys
@@ -40,7 +40,8 @@ for old in sorted((R / 'accounting_v1').glob('*.json')):
         ok = x['activations'] == y['activations']
         ok &= all(rx.get(r, 0) == ry.get(r, 0) for r in set(rx) | set(ry) if r not in CONE)
         ok &= rx.get('check_cone', 0) == sum(ry.get(r, 0) for r in CONE)
-        ok &= x.get('counters') == y.get('counters') and x.get('audit') == y.get('audit')
+        cx, cy = x.get('counters', {}), y.get('counters', {})        # counters added after v1 (e.g. learn_judged_out) count as 0
+        ok &= all(cx.get(c, 0) == cy.get(c, 0) for c in set(cx) | set(cy)) and x.get('audit') == y.get('audit')
         if 'decisions' in x and 'decisions' in y:
             ok &= x['decisions'] == y['decisions']
         if not ok:
