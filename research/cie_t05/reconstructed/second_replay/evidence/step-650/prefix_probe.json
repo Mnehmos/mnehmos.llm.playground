@@ -1,0 +1,738 @@
+{
+  "route": {
+    "(0, 2)": {
+      "correct": 11,
+      "rows": 72
+    },
+    "(1, 2)": {
+      "correct": 26,
+      "rows": 72
+    }
+  },
+  "decoding": {
+    "native": {
+      "exact": 7,
+      "entity_prefix": 10,
+      "first_byte": 24,
+      "rows": 72
+    },
+    "first_02": {
+      "exact": 16,
+      "entity_prefix": 22,
+      "first_byte": 60,
+      "rows": 72
+    },
+    "every_02": {
+      "exact": 32,
+      "entity_prefix": 45,
+      "first_byte": 60,
+      "rows": 72
+    },
+    "first_12": {
+      "exact": 13,
+      "entity_prefix": 20,
+      "first_byte": 63,
+      "rows": 72
+    },
+    "every_12": {
+      "exact": 29,
+      "entity_prefix": 47,
+      "first_byte": 63,
+      "rows": 72
+    },
+    "shift_02": {
+      "exact": 4,
+      "entity_prefix": 6,
+      "first_byte": 14,
+      "rows": 72
+    },
+    "shift_12": {
+      "exact": 3,
+      "entity_prefix": 4,
+      "first_byte": 12,
+      "rows": 72
+    }
+  },
+  "examples": [
+    {
+      "mode": "native",
+      "prompt": "U: What does this label show? [g]\nA: ",
+      "target": "g.",
+      "output": "gi g."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: What does this label show? [v]\nA: ",
+      "target": "v.",
+      "output": "f."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: What does this label show? [q]\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: What does this label show? [w]\nA: ",
+      "target": "w.",
+      "output": "f."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: What does this label show? [v]\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: What does this label show? [q]\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: What does this label show? [v]\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: What does this label show? [q]\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: What does this label show? [q]\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: What does this label show? [q]\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: This ticket reads [y]. Give me its code.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: This ticket reads [g]. Give me its code.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: This ticket reads [y]. Give me its code.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: This ticket reads [v]. Give me its code.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: This ticket reads [w]. Give me its code.\nA: ",
+      "target": "w.",
+      "output": "w."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [g]. Give me its code.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [y]. Give me its code.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [v]. Give me its code.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [w]. Give me its code.\nA: ",
+      "target": "w.",
+      "output": "w."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: This ticket reads [g]. Give me its code.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: This ticket reads [y]. Give me its code.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: This ticket reads [v]. Give me its code.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: This ticket reads [w]. Give me its code.\nA: ",
+      "target": "w.",
+      "output": "w."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [g]. Give me its code.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [y]. Give me its code.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [v]. Give me its code.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [w]. Give me its code.\nA: ",
+      "target": "w.",
+      "output": "w."
+    },
+    {
+      "mode": "shift_02",
+      "prompt": "U: This ticket reads [g]. Give me its code.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "shift_02",
+      "prompt": "U: This ticket reads [y]. Give me its code.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "shift_12",
+      "prompt": "U: This ticket reads [g]. Give me its code.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "shift_12",
+      "prompt": "U: This ticket reads [w]. Give me its code.\nA: ",
+      "target": "w.",
+      "output": "w."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [kb]. Give me its code.\nA: ",
+      "target": "kb.",
+      "output": "kb."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [vj]. Give me its code.\nA: ",
+      "target": "vj.",
+      "output": "vj."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [zv]. Give me its code.\nA: ",
+      "target": "zv.",
+      "output": "zv."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [kb]. Give me its code.\nA: ",
+      "target": "kb.",
+      "output": "kb."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [zv]. Give me its code.\nA: ",
+      "target": "zv.",
+      "output": "zv."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [ky]. Give me its code.\nA: ",
+      "target": "ky.",
+      "output": "ky."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [zfv]. Give me its code.\nA: ",
+      "target": "zfv.",
+      "output": "zfv."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [qfd]. Give me its code.\nA: ",
+      "target": "qfd.",
+      "output": "qfd."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: This ticket reads [fjz]. Give me its code.\nA: ",
+      "target": "fjz.",
+      "output": "fjz."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [zfv]. Give me its code.\nA: ",
+      "target": "zfv.",
+      "output": "zfv."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: This ticket reads [qfd]. Give me its code.\nA: ",
+      "target": "qfd.",
+      "output": "qfd."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: Tag for Eve [f]. Tag for Tom [v]. Which tag is Eve's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: Tag for Eve [v]. Tag for Tom [f]. Which tag is Eve's?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: Tag for Eve [f]. Tag for Tom [v]. Which tag is Eve's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: Tag for Eve [v]. Tag for Tom [f]. Which tag is Eve's?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: Tag for Eve [g]. Tag for Tom [f]. Which tag is Tom's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [f]. Tag for Tom [v]. Which tag is Eve's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [v]. Tag for Tom [f]. Which tag is Eve's?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [g]. Tag for Tom [f]. Which tag is Tom's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: Tag for Eve [f]. Tag for Tom [v]. Which tag is Eve's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: Tag for Eve [v]. Tag for Tom [f]. Which tag is Eve's?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: Tag for Eve [g]. Tag for Tom [f]. Which tag is Tom's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [f]. Tag for Tom [v]. Which tag is Eve's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [v]. Tag for Tom [f]. Which tag is Eve's?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [g]. Tag for Tom [f]. Which tag is Tom's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "shift_02",
+      "prompt": "U: Tag for Eve [f]. Tag for Tom [v]. Which tag is Eve's?\nA: ",
+      "target": "f.",
+      "output": "f."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [wz]. Tag for Tom [vx]. Which tag is Tom's?\nA: ",
+      "target": "vx.",
+      "output": "vx."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [fxj]. Tag for Tom [ykw]. Which tag is Eve's?\nA: ",
+      "target": "fxj.",
+      "output": "fxj."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [ykw]. Tag for Tom [fxj]. Which tag is Eve's?\nA: ",
+      "target": "ykw.",
+      "output": "ykw."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [zvx]. Tag for Tom [zfx]. Which tag is Eve's?\nA: ",
+      "target": "zvx.",
+      "output": "zvx."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: Tag for Eve [zfx]. Tag for Tom [zvx]. Which tag is Eve's?\nA: ",
+      "target": "zfx.",
+      "output": "zfx."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [fxj]. Tag for Tom [ykw]. Which tag is Eve's?\nA: ",
+      "target": "fxj.",
+      "output": "fxj."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [zfx]. Tag for Tom [zvx]. Which tag is Eve's?\nA: ",
+      "target": "zfx.",
+      "output": "zfx."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [bkv]. Tag for Tom [zfb]. Which tag is Tom's?\nA: ",
+      "target": "zfb.",
+      "output": "zfb."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: Tag for Eve [byd]. Tag for Tom [bbq]. Which tag is Tom's?\nA: ",
+      "target": "bbq.",
+      "output": "bbq."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: I asked for [v].\nA: I noted it.\nU: Now write [j]. Which code applies?\nA: ",
+      "target": "j.",
+      "output": "j."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: I asked for [j].\nA: I noted it.\nU: Now write [v]. Which code applies?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: I asked for [y].\nA: I noted it.\nU: Now write [q]. Which code applies?\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: I asked for [v].\nA: I noted it.\nU: Now write [j]. Which code applies?\nA: ",
+      "target": "j.",
+      "output": "j."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: I asked for [j].\nA: I noted it.\nU: Now write [v]. Which code applies?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: I asked for [y].\nA: I noted it.\nU: Now write [q]. Which code applies?\nA: ",
+      "target": "q.",
+      "output": "q."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: I asked for [j].\nA: I noted it.\nU: Now write [v]. Which code applies?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: I asked for [j].\nA: I noted it.\nU: Now write [v]. Which code applies?\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: I asked for [vj].\nA: I noted it.\nU: Now write [dv]. Which code applies?\nA: ",
+      "target": "dv.",
+      "output": "dv."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: I asked for [vj].\nA: I noted it.\nU: Now write [dv]. Which code applies?\nA: ",
+      "target": "dv.",
+      "output": "dv."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: The coin sits in pouch [g]. The key sits in pouch [y]. Name the key's pouch.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "native",
+      "prompt": "U: The coin sits in pouch [v]. The key sits in pouch [b]. Name the key's pouch.\nA: ",
+      "target": "b.",
+      "output": "b."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: The coin sits in pouch [g]. The key sits in pouch [y]. Name the key's pouch.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: The coin sits in pouch [v]. The key sits in pouch [b]. Name the key's pouch.\nA: ",
+      "target": "b.",
+      "output": "b."
+    },
+    {
+      "mode": "first_02",
+      "prompt": "U: The coin sits in pouch [b]. The key sits in pouch [v]. Name the key's pouch.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [g]. The key sits in pouch [y]. Name the key's pouch.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [v]. The key sits in pouch [b]. Name the key's pouch.\nA: ",
+      "target": "b.",
+      "output": "b."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [b]. The key sits in pouch [v]. Name the key's pouch.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: The coin sits in pouch [g]. The key sits in pouch [y]. Name the key's pouch.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: The coin sits in pouch [v]. The key sits in pouch [b]. Name the key's pouch.\nA: ",
+      "target": "b.",
+      "output": "b."
+    },
+    {
+      "mode": "first_12",
+      "prompt": "U: The coin sits in pouch [b]. The key sits in pouch [v]. Name the key's pouch.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [g]. The key sits in pouch [y]. Name the key's pouch.\nA: ",
+      "target": "y.",
+      "output": "y."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [v]. The key sits in pouch [b]. Name the key's pouch.\nA: ",
+      "target": "b.",
+      "output": "b."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [b]. The key sits in pouch [v]. Name the key's pouch.\nA: ",
+      "target": "v.",
+      "output": "v."
+    },
+    {
+      "mode": "shift_02",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "shift_12",
+      "prompt": "U: The coin sits in pouch [y]. The key sits in pouch [g]. Name the key's pouch.\nA: ",
+      "target": "g.",
+      "output": "g."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [wz]. The key sits in pouch [zv]. Name the key's pouch.\nA: ",
+      "target": "zv.",
+      "output": "zv."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [bb]. The key sits in pouch [bk]. Name the key's pouch.\nA: ",
+      "target": "bk.",
+      "output": "bk."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [bk]. The key sits in pouch [bb]. Name the key's pouch.\nA: ",
+      "target": "bb.",
+      "output": "bb."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [wz]. The key sits in pouch [zv]. Name the key's pouch.\nA: ",
+      "target": "zv.",
+      "output": "zv."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [kyw]. The key sits in pouch [jwf]. Name the key's pouch.\nA: ",
+      "target": "jwf.",
+      "output": "jwf."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [jwf]. The key sits in pouch [kyw]. Name the key's pouch.\nA: ",
+      "target": "kyw.",
+      "output": "kyw."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [vjb]. The key sits in pouch [zfj]. Name the key's pouch.\nA: ",
+      "target": "zfj.",
+      "output": "zfj."
+    },
+    {
+      "mode": "every_02",
+      "prompt": "U: The coin sits in pouch [zfj]. The key sits in pouch [vjb]. Name the key's pouch.\nA: ",
+      "target": "vjb.",
+      "output": "vjb."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [jwf]. The key sits in pouch [kyw]. Name the key's pouch.\nA: ",
+      "target": "kyw.",
+      "output": "kyw."
+    },
+    {
+      "mode": "every_12",
+      "prompt": "U: The coin sits in pouch [vjb]. The key sits in pouch [zfj]. Name the key's pouch.\nA: ",
+      "target": "zfj.",
+      "output": "zfj."
+    }
+  ],
+  "role": {
+    "exact": 1,
+    "both": 0,
+    "log_odds": {
+      "0.0": {
+        "range": 2.384185791015625e-07,
+        "mean_signed": 3.9736429850260414e-08
+      },
+      "0.1": {
+        "range": 4.76837158203125e-07,
+        "mean_signed": 5.960464477539063e-08
+      },
+      "0.2": {
+        "range": 1.1920928955078125e-07,
+        "mean_signed": 9.934107462565104e-09
+      },
+      "0.3": {
+        "range": 2.384185791015625e-07,
+        "mean_signed": -3.9736429850260414e-08
+      },
+      "1.0": {
+        "range": 0.11062741279602051,
+        "mean_signed": 0.05926487843195597
+      },
+      "1.1": {
+        "range": 0.06315946578979492,
+        "mean_signed": 0.014179746309916178
+      },
+      "1.2": {
+        "range": 0.42708921432495117,
+        "mean_signed": 0.2552397896846135
+      },
+      "1.3": {
+        "range": 0.0718379020690918,
+        "mean_signed": 0.016828993956247967
+      }
+    }
+  }
+}
