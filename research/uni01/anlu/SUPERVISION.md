@@ -272,3 +272,90 @@ C/D/G 112/122/179 · incumbent 1.000.
 
 **Decision:** advance to **O2 (definitions)**. The O1 objectives continue at 0.5, and ρ stays 0.5
 until the corrected withdrawal rule allows a halving.
+
+## b17–b23 — O2 (definitions); ρ 0.5 held
+
+Each boundary was inspected before the next was run.
+
+| b | G1a | G1b | G1c | G2a | G2b | G3a | G5 | syn / rand words | is-a / rand concepts | route def↔word, ctx↔def | eff. rank z_def | CI1 genus / random | C/D/G |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 17 | .99 | .98 | .88 | .01 | .54 | .09 | .36 | .51 / .73 | .08 / .15 | .11, .12 | 3.1 | −.008 / +.007 | 132/133/173 |
+| 18 | .99 | .97 | .86 | .05 | **.60** | .07 | .33 | .55 / .79 | .19 / .42 | .27, .30 | 3.1 | −.037 / −.015 | 127/125/170 |
+| 19 | .99 | .94 | .86 | .07 | .58 | .09 | .39 | .62 / .85 | .32 / .61 | .35, .40 | 3.8 | −.053 / −.020 | 92/97/170 |
+| 20 | .99 | .96 | .85 | .13 | .61 | .11 | .32 | .61 / .89 | .44 / .75 | .47, .50 | 4.6 | −.063 / −.027 | 64/68/169 |
+| 21 | .99 | .96 | .86 | .15 | .58 | .14 | .31 | .58 / .89 | .48 / .79 | .51, .53 | 5.7 | −.076 / −.024 | 100/107/169 |
+| 22 | .99 | .96 | .86 | .22 | .61 | .16 | .34 | .58 / .92 | .56 / .88 | .62, .59 | 6.8 | −.079 / −.028 | 105/113/172 |
+| 23 | .99 | .96 | .86 | .26 | .59 | .16 | .29 | .57 / .94 | .59 / .94 | .66, .63 | 7.4 | −.088 / −.049 | 89/92/172 |
+
+**Observations:**
+1. **Definitions are being acquired.** Definition → word rises 0.01 → 0.26 among all 1,206 words.
+   The definition and word routes converge (cosine 0.11 → 0.66), and so do the context and
+   definition routes (0.12 → 0.63).
+2. **The definition reader uses the genus causally (CI1).** Ablating the word naming the
+   definition's category reduces the definition's match to its headword about twice as much as
+   ablating a random content word, and the effect grows with training.
+3. **Relations emerge from definitions without being trained (reuse):**
+   - held-out synonyms (top-10) 0.07 → 0.16;
+   - the synonym distance is now far below random words (0.57 against 0.94);
+   - is-a pairs sit closer than random concepts (0.59 against 0.94), with no is-a objective.
+4. **There was a transient collapse at O2's onset (b17).** All definitions crowded together:
+   effective rank 3.1, concept distances 0.08–0.15. They then spread out (rank 7.4 by b23), and
+   the absolute distances grew for every pair type. *Scale* is reported separately: |z_def| fell
+   12.0 → 5.1, while |z| over words stayed 12.7.
+5. **O1 is eroding a little under O2.** G1c fell 0.90 → 0.86 and G1b holds 0.96. The scaffold is
+   held because G1 no longer holds unscaffolded (Amendment 6).
+6. **G2b (paraphrase contrast)** reached 0.60–0.61 at three boundaries but fluctuates
+   (0.58–0.61), so it is not yet stable.
+7. **Preservation:**
+   - C/D swing widely (64–133);
+   - G is stable at about 170 under protection;
+   - incumbent 1.000.
+
+   O-P7 (G ≥ 190) is **not met**: the ontology competes with the procedural language in the
+   shared trunk.
+
+**Decision:** continue O2.
+
+## b24–b33 — O2 continued → **G2 met at b33**
+
+Each boundary was inspected before the next was run.
+
+| b | G1b | G1c | G2a | G2b | G3a | G5 | syn / rand | is-a / rand | route d↔w, c↔d | rank z_def | CI1 genus / random | C/D/G |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | .96 | .86 | .34 | .59 | .17 | .33 | .58/.95 | .61/.94 | .70, .63 | 8.5 | −.065/−.037 | 90/88/173 |
+| 25 | .96 | .86 | .39 | .57 | .20 | .30 | .56/.96 | .66/.95 | .69, .63 | 8.9 | −.094/−.046 | 122/119/174 |
+| 26 | .97 | .86 | .48 | .62 | .21 | .34 | .55/.96 | .66/.96 | .72, .66 | 9.7 | −.070/−.037 | 115/119/176 |
+| 27 | .97 | .87 | .56 | .60 | .22 | .34 | .55/.97 | .66/.95 | .73, .67 | 9.9 | −.084/−.041 | 114/118/177 |
+| 28 | .97 | .86 | .64 | .59 | .22 | .32 | .54/.97 | .68/.97 | .77, .68 | 10.3 | −.067/−.038 | 100/87/176 |
+| 29 | .98 | .87 | .68 | .61 | .23 | .30 | .53/.97 | .71/.98 | .76, .68 | 10.5 | −.071/−.035 | 99/80/182 |
+| 30 | .97 | .87 | .69 | .62 | .25 | .33 | .50/.97 | .71/.98 | .77, .69 | 10.7 | −.083/−.048 | 87/78/187 |
+| 31 | .98 | .87 | .77 | .63 | .27 | .32 | .50/.97 | .71/.98 | .79, .70 | 10.9 | −.072/−.042 | 80/72/187 |
+| 32 | .97 | .87 | .79 | .62 | .28 | .32 | .49/.97 | .72/.99 | .80, .71 | 11.1 | −.085/−.049 | 67/67/187 |
+| 33 | .98 | .87 | **.81** | **.63** | .27 | .32 | .48/.97 | .72/.98 | .80, .71 | 11.1 | −.085/−.048 | 70/66/187 |
+
+G1a was 0.99 throughout, and incumbent decisions stayed 1.000 throughout.
+
+**G2 holds at b33 (17 O2 boundaries, 425 updates).** Definitions are read as the concepts they
+define:
+- 81% of core-lemma definitions retrieve their own headword among 1,206 words;
+- a synonym substitution is judged closer to the original than a same-type non-synonym
+  substitution in 63% of cases, without ever training that contrast. The surface baseline is
+  0.50.
+
+**Reuse measured before O3 (for O-P3):**
+- held-out synonyms reach 0.27 top-10 from definitions alone (0.05 at the parent);
+- synonym cosine distance is 0.48 against 0.97 for random words.
+
+**Other observations:**
+- is-a pairs are closer than random concepts (0.72 against 0.98) with no is-a objective. The
+  is-a *score* is not active yet (R = 0), so G4 is still 0.5.
+- **The CI1 genus effect is stable:** ablating the genus lowers the definition→headword match
+  about 1.8 times as much as a random content word.
+- **G5 is flat at about 0.32.** Contexts align with definitions on average (route 0.71), but
+  sense *selection* does not improve. Contextual z is still dominated by word identity
+  (same-sense 0.096 and different-sense 0.138 distances), so G5 is the predicted hard gate.
+- **Preservation:** G recovered to 187 under protection, C/D fluctuate (66–122), and incumbent
+  decisions stay 1.000.
+
+**Decision:** advance to **O3**. L_syn and L_eq start at 1.0, O2 replays at 0.5, and O1 at 0.5
+(type at 0.25).
