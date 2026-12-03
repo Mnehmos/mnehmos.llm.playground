@@ -189,7 +189,7 @@ class Reader:
     def _sm(z):
         z = z - z.max(1, keepdims=True); e = np.exp(z); return e / e.sum(1, keepdims=True)
 
-    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0, operand_aux=0.0, pairs=None, pair_weight=0.0, pair_scale=1.0):
+    def step(self, sents, lr=3e-3, train_only=None, type_aux=1.0, role_weight=None, roles_only=False, ctx_drop=0.0, id_drop=0.0, lr_mult=None, value_aux=0.0, operand_aux=0.0, pairs=None, pair_weight=0.0, pair_scale=1.0, terms=None):
         (lr_, lv, li), (A, src, C, h, sid, cnt) = self.forward(sents, ctx_drop=ctx_drop, id_drop=id_drop)
         roles = np.array([r for s in sents for r in s["roles"]])
         vals = np.array([v for s in sents for v in s["values"]])
@@ -216,6 +216,13 @@ class Reader:
         di = pi.copy(); di[np.arange(S), intents] -= 1; di /= S
         if roles_only:
             dv[:] = 0; di[:] = 0; type_aux = 0.0
+        if terms is not None:  # UNI01-Q2: restrict the objective to named terms (gradients only)
+            if "role" not in terms: dr[:] = 0
+            if "value" not in terms: dv[:] = 0
+            if "intent" not in terms: di[:] = 0
+            if "type" not in terms: type_aux = 0.0
+            if "value_id" not in terms: value_aux = 0.0
+            if "pair" not in terms: pair_weight = 0.0
 
         p, g = self.p, {}
         g["Wr"], g["br"] = h.T @ dr, dr.sum(0)

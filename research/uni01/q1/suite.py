@@ -56,6 +56,20 @@ CFRAMES = {
     },
 }
 
+# Q2 sealed suite (written for UNI01-Q2 before any Q2 measurement; training vocabulary only)
+CFRAMES["q2test"] = {
+    "def": [lambda r, n, s: P("define the operation") + N(n) + P("so it") + steps_phrase(r, s),
+            lambda r, n, s: N(n) + P("operation : it") + steps_phrase(r, s)],
+    "rev": [lambda r, n, s: P("now change the operation") + N(n) + P(": it") + steps_phrase(r, s),
+            lambda r, n, s: P("change the") + N(n) + P("operation : now it") + steps_phrase(r, s)],
+    "qry": [lambda r, n, x: P("what is the result of the operation") + N(n, "REF") + P("of") + x + P("?"),
+            lambda r, n, x: P("compute the") + N(n, "REF") + P("operation of") + x],
+    "forget": [lambda r, n, _: P("forget the") + N(n, "REF") + P("operation"),
+               lambda r, n, _: P("now delete") + N(n, "REF")],
+    "comp": [(lambda n: P("define the operation") + N(n) + P(": it applies"), ["followed by"]),
+             (lambda n: N(n) + P("operation is"), ["then"])],
+}
+
 # ---- novel vocabulary: 1:1 substitution of frame function words ------------------------
 VMAP = {
     "test": {"operation": "procedure", "define": "declare", "change": "alter", "compute": "calculate",
@@ -64,6 +78,9 @@ VMAP = {
     "dev": {"operation": "routine", "define": "specify", "change": "adjust", "compute": "determine",
             "what": "wat", "forget": "ditch", "delete": "scrap", "applies": "employs",
             "followed": "trailed", "now": "presently", "then": "later", "so": "hence"},
+    "q2test": {"operation": "function", "define": "establish", "change": "revise", "compute": "evaluate",
+               "what": "whats", "forget": "abandon", "delete": "remove", "applies": "invokes",
+               "followed": "pursued", "now": "currently", "then": "next", "so": "therefore"},
 }
 
 KINDS = ("simple", "comp", "rev", "abl", "unk")
@@ -143,12 +160,12 @@ class SuiteGen(Gen):
 def build(suite, n_per_kind=40, seed0=0):
     """Return {panel: [episodes]} and the shared Names object."""
     names = Names(100, lexicon())          # identical name pools to Q0 (training names known)
-    offset = {"dev": 0, "test": 4000}[suite]
+    offset = {"dev": 0, "test": 4000, "q2test": 6000}[suite]
     names.i["train"] = offset              # dev/test known-identifier panels draw disjoint names
-    names.i["held"] = 14000 if suite == "dev" else 19000  # held pool: 24,000 names
+    names.i["held"] = {"dev": 14000, "test": 19000, "q2test": 21000}[suite]  # held pool: 24,000 names
     out = {}
     for pi, (p, (v, c, i, x)) in enumerate(DESIGN.items()):
-        g = SuiteGen(50_000 + 1000 * (suite == "test") + 10 * pi + seed0, names, suite, c, VMAP[suite] if v else None)
+        g = SuiteGen(50_000 + 1000 * (suite == "test") + 2000 * (suite == "q2test") + 10 * pi + seed0, names, suite, c, VMAP[suite] if v else None)
         split = "held" if i else "train"
         kinds = ("simple6", "comp5") if x else KINDS
         n = n_per_kind * len(KINDS) // len(kinds)

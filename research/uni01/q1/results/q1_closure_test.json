@@ -1,0 +1,98 @@
+{
+ "state": "q1_b100",
+ "digest": "85439fbb016b3e7be0e300acbbb52febb596e42e50a772f90d3d5daa7670d648",
+ "suite": "test",
+ "measured_once": true,
+ "boundary0": {
+  "A": "200/200",
+  "B": "200/200",
+  "C": "0/200",
+  "D": "0/200",
+  "E": "127/200",
+  "F": "0/200",
+  "G": "164/200"
+ },
+ "closure": {
+  "A": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "program_exact": 1.0,
+   "native_role_acc": 1.0,
+   "identifier_invariance": 1.0
+  },
+  "B": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "program_exact": 1.0,
+   "native_role_acc": 1.0,
+   "identifier_invariance": 1.0
+  },
+  "C": {
+   "episodes": "21/200",
+   "episode_acc": 0.105,
+   "intent_acc": 0.7946428571428571,
+   "program_exact": 0.6673076923076923,
+   "native_role_acc": 0.9821,
+   "identifier_invariance": 0.8946428571428572
+  },
+  "D": {
+   "episodes": "19/200",
+   "episode_acc": 0.095,
+   "intent_acc": 0.8082808280828083,
+   "program_exact": 0.6144814090019569,
+   "native_role_acc": 0.9785,
+   "identifier_invariance": 0.8901890189018902
+  },
+  "E": {
+   "episodes": "148/200",
+   "episode_acc": 0.74,
+   "intent_acc": 0.96415770609319,
+   "program_exact": 0.9263565891472868,
+   "native_role_acc": 0.9969,
+   "identifier_invariance": 0.974910394265233
+  },
+  "F": {
+   "episodes": "4/200",
+   "episode_acc": 0.02,
+   "intent_acc": 0.8673835125448028,
+   "program_exact": 0.5581395348837209,
+   "native_role_acc": 0.9192,
+   "identifier_invariance": 0.7741935483870968
+  },
+  "G": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "program_exact": 0.955,
+   "native_role_acc": 1.0,
+   "identifier_invariance": 0.9991666666666666
+  }
+ },
+ "criteria": {
+  "Q1-a A,B >= 0.99": [
+   1.0,
+   1.0,
+   true
+  ],
+  "Q1-b C,D >= 0.95": [
+   0.105,
+   0.095,
+   false
+  ],
+  "Q1-c G >= 0.95": [
+   1.0,
+   true
+  ],
+  "Q1-d A,B loss vs b000 <= 1pp": [
+   0.0,
+   0.0,
+   true
+  ],
+  "Q1-e identifier invariance D >= 0.99": [
+   0.8901890189018902,
+   false
+  ]
+ }
+}

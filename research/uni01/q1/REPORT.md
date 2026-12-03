@@ -1,4 +1,44 @@
-# UNI01-Q1 — Semantic computational geometry: interim report (boundary 100)
+# UNI01-Q1 — Semantic computational geometry: closure report
+
+## 0. Closure and qualification (Amendment 9)
+
+Q1 closed explicitly at `q1_b100`, after the final S13 and S14 rounds were rejected under the
+replication rule. The test suite was measured **once**, on the closure state
+(`results/q1_closure_test.json`). The test frames and vocabulary map were never used for any
+decision.
+
+| Test episodes / 200 | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| boundary 0 (`q0_run1_final`) | 200 | 200 | 0 | 0 | 127 | 0 | 164 |
+| closure (`q1_b100`) | 200 | 200 | **21** | **19** | 148 | 4 | 200 |
+| *dev at closure, for comparison* | *200* | *200* | *127* | *130* | *126* | *77* | *197* |
+
+| Registered criterion | Result | Met |
+|---|---|---|
+| Q1-a A, B ≥ 99% | 100%, 100% | yes |
+| Q1-b C, D ≥ 95% | 10.5%, 9.5% | **no** |
+| Q1-c G ≥ 95% | 100% | yes |
+| Q1-d no loss on A, B vs boundary 0 (≤ 1 pp) | 0 pp | yes |
+| Q1-e identifier invariance on D ≥ 99% | 89.0% | **no** |
+
+**Q1 does not qualify syntactic generalization.** Novel constructions built from known vocabulary
+rose from 0% to about 10% on the sealed test frames. The development suite reached about 64% on
+its own frames. The difference measures how much of the dev improvement was specific to the
+constructions that development was selected on.
+- **Transferred:** computational extrapolation (G 164 → 200) and unseen function words in known
+  constructions (E 127 → 148).
+- **Mostly not transferred:** competence on unfamiliar constructions.
+- On test C/D, sentence-level intent accuracy is 0.79–0.81 and program exactness 0.61–0.67.
+  Native token-role accuracy is 0.98, so the failures are concentrated in a minority of decisive
+  tokens and in intent.
+
+After this measurement, the Q1 test suite is **spent**: it may not serve as a sealed suite for any
+later experiment. A per-category error analysis of the test items was attempted after closure,
+was blocked by the session's safety policy, and was not run. Only the registered aggregates
+above exist.
+
+The sections below are the dev-based development record, unchanged in substance from the
+boundary-100 interim report. They should be read in light of this result.
 
 [Registration](REGISTRATION.md) (with Amendments 1–8, each committed before the runs it governs)
 and the [supervision ledger](SUPERVISION.md). The **test suite has been measured only at boundary
@@ -161,11 +201,11 @@ No coefficients can be reclaimed at zero cost without retraining. The 2,048×48 
 
 | | Q1 total |
 |---|---|
-| Sprints attempted | 35 (13 interventions, 22 controls and replicates) |
-| Gradient updates attempted / accepted | 825 / 75, plus one promoted direct edit |
-| Training CPU | 123 s (includes about 4 s of name-pool construction per sprint) |
-| Diagnostic CPU | about 2,980 s (24× training; pre-Amendment-5 sprints estimated) |
-| Researcher modifications | 8 amendments, 4 instrument corrections, 3 insertions and 1 edit promoted |
+| Sprints attempted | 44 (19 interventions and replicates, 25 controls) |
+| Gradient updates attempted / accepted | 1,050 / 75, plus one promoted direct edit |
+| Training CPU | 196 s (includes about 4 s of name-pool construction per sprint) |
+| Diagnostic CPU | about 3,500 s (18× training; pre-Amendment-5 sprints estimated) |
+| Researcher modifications | 9 amendments, 4 instrument corrections, 3 insertions and 1 edit promoted |
 
 Accepted updates are developmental age, not cost. Observation, not training, is the dominant
 expense, and this is exactly the cost UNI05 (economical observability) has to reduce.
@@ -193,3 +233,24 @@ expense, and this is exactly the cost UNI05 (economical observability) has to re
   head) is inactive in states that lack it, and every canonical checkpoint restores to its
   digest.
 - No Lean was compiled.
+
+## 10. Final rounds (S13, S14; three seeds each, matched controls)
+
+| dev / 200 (seeds 713 / 714 / 715) | C | D | F | G | Target metric |
+|---|---|---|---|---|---|
+| conventional control | 137 / 135 / 135 | 135 / 139 / 139 | 45 / 47 / 49 | 200 / 199 / 199 | novel-frame ratio 0.69 |
+| S13 token-level intent head | 145 / 141 / 138 | 149 / 145 / 140 | 74 / **57** / 82 | 199 / 194 / 199 | "now forget N" 0/43 on every seed |
+| S14 semantic convergence | 128 / 140 / 137 | **110** / 141 / 135 | **21** / 67 / 75 | 197 / **178** / 199 | novel-frame ratio **0.08 / 0.08 / 0.07** |
+
+- **S13 rejected.** Its predicted repair did not happen, and one seed broke F.
+- **S14 rejected, but it is the most interesting negative result in Q1.** It was trained only on
+  training-frame paraphrases, yet it reorganized the pooled geometry so that meaning changes
+  dominate form on unseen frames as well:
+  - the novel-frame ratio fell from 0.67 to 0.07 on all three seeds;
+  - the operation-change distance grew from 0.018 to 0.24, while the name distance stayed at
+    0.002;
+  - the mechanism is expansion of meaning differences, not contraction of paraphrases: the
+    novel-frame paraphrase distance stayed at about 0.012.
+  - It cost episode competence on every seed. The pooled representation is shared by the intent
+    head and is the mean of the token states the role head reads, so the objective competes with
+    token-level decisions at this weight.

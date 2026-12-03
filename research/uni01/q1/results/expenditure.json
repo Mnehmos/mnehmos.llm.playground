@@ -1,13 +1,13 @@
 {
  "totals": {
-  "sprints_attempted": 35,
-  "interventions": 13,
-  "controls": 22,
+  "sprints_attempted": 44,
+  "interventions": 19,
+  "controls": 25,
   "promoted": 4,
-  "updates_attempted": 825,
+  "updates_attempted": 1050,
   "updates_accepted": 75,
-  "cpu_train_s": 123.0,
-  "cpu_diag_s": 2982.6,
+  "cpu_train_s": 195.5,
+  "cpu_diag_s": 3498.7,
   "inserted_components": [
    "add_kbit",
    "add_type_head",
@@ -15,12 +15,12 @@
    "type_scale_2.0"
   ],
   "researcher_modifications": {
-   "amendments": 8,
+   "amendments": 9,
    "instrument_corrections": 4,
    "function_changing_edits_promoted": 1,
    "insertions_promoted": 3
   },
-  "diag_to_train_cpu_ratio": 24.2
+  "diag_to_train_cpu_ratio": 17.9
  },
  "extra_measurements_cpu_s": {
   "boundary-0 diagnosis dev+test (estimate)": 254.0,
@@ -30,6 +30,39 @@
   "s10b_selection (alpha search)": 10.47
  },
  "sprints": [
+  {
+   "sprint": "c13_713",
+   "parent": "q1_b100",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.11,
+   "cpu_diag_s": 115.4,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "c13_714",
+   "parent": "q1_b100",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.83,
+   "cpu_diag_s": 27.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "c13_715",
+   "parent": "q1_b100",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.53,
+   "cpu_diag_s": 27.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
   {
    "sprint": "f000",
    "parent": "q0_run1_final",
@@ -471,6 +504,78 @@
    "inserted": [
     "type_scale_2.0"
    ]
+  },
+  {
+   "sprint": "s13_713",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.27,
+   "cpu_diag_s": 121.9,
+   "diag_estimated": false,
+   "inserted": [
+    "token_intent"
+   ]
+  },
+  {
+   "sprint": "s13_714",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.76,
+   "cpu_diag_s": 28.6,
+   "diag_estimated": false,
+   "inserted": [
+    "token_intent"
+   ]
+  },
+  {
+   "sprint": "s13_715",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.94,
+   "cpu_diag_s": 28.5,
+   "diag_estimated": false,
+   "inserted": [
+    "token_intent"
+   ]
+  },
+  {
+   "sprint": "s14_713",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.57,
+   "cpu_diag_s": 111.5,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s14_714",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.23,
+   "cpu_diag_s": 27.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s14_715",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.22,
+   "cpu_diag_s": 27.4,
+   "diag_estimated": false,
+   "inserted": []
   }
  ]
 }

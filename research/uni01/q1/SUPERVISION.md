@@ -135,3 +135,14 @@ K = K-bit input, T = type head, D = context dropout 0.3. Same runner, 25 updates
   since b050.
 - In F, unseen function words take the name slot.
 - Panel F remains the least stable panel (0–80 across arms from the same parent).
+
+## Final rounds and closure (Amendment 9)
+
+| Sprint | Seeds | Verdict | Reason |
+|---|---|---|---|
+| c13 | 713–715 | control | matched conventional training |
+| s13 | 713–715 | rejected | F 77 → 57 on seed 714; intent target not above control on 713/715; "now forget N" 0/43 |
+| s14 | 713–715 | rejected | target met on all seeds (ratio 0.67 → 0.07–0.08); Amendment 2 fails on all seeds |
+
+Q1 closed at `q1_b100`. Test measured once: C 21, D 19 (dev 127, 130). Q1-a, Q1-c and Q1-d are
+met; Q1-b and Q1-e are not. The test suite is now spent.

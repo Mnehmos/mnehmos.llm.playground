@@ -13,7 +13,7 @@ for line in open(os.path.join(HERE, "decisions.jsonl")):
 rows = []
 for f in sorted(glob.glob(os.path.join(HERE, "boundaries", "*.json"))):
     b = json.load(open(f)); sid = b["sprint"]; n = b["spec"].get("updates", 25)
-    role = "control" if (sid.startswith("f") or sid.endswith("_conv") or sid in ("s02a", "s02b", "s02c", "s08a")) else "intervention"
+    role = "control" if (sid.startswith(("f", "c13")) or sid.endswith("_conv") or sid in ("s02a", "s02b", "s02c", "s08a")) else "intervention"
     rows.append({"sprint": sid, "parent": b["parent"], "role": role, "verdict": dec.get(sid, "pending"),
                  "updates": n,
                  "cpu_train_s": b.get("cpu_train_s", 0.0),
@@ -32,7 +32,7 @@ T = {"sprints_attempted": len(rows), "interventions": sum(r["role"] == "interven
      "cpu_train_s": round(sum(r["cpu_train_s"] for r in rows), 1),
      "cpu_diag_s": round(sum(r["cpu_diag_s"] for r in rows) + sum(extra.values()), 1),
      "inserted_components": sorted({c for r in acc for c in r["inserted"]}),
-     "researcher_modifications": {"amendments": 8, "instrument_corrections": 4,
+     "researcher_modifications": {"amendments": 9, "instrument_corrections": 4,
                                   "function_changing_edits_promoted": 1, "insertions_promoted": 3}}
 T["diag_to_train_cpu_ratio"] = round(T["cpu_diag_s"] / max(T["cpu_train_s"], 1e-9), 1)
 json.dump({"totals": T, "extra_measurements_cpu_s": extra, "sprints": rows},
