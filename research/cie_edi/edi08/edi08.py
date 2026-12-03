@@ -214,7 +214,8 @@ class EDI08(EDI07):
                 if is_l:
                     ok = g.AND(ok, node_ok)                                          # LHS root must be an internal node
                 else:
-                    ok = g.AND(ok, g.OR(node_ok, g.less(rt, kk)))
+                    root_const = g.OR(g.eq(rt, bits(self.CREF0, PRB)), g.eq(rt, bits(self.CREF1, PRB))) if self.const_pat else U8(0)
+                    ok = g.AND(ok, g.OR(g.OR(node_ok, g.less(rt, kk)), root_const))
         self.counters['host_ops'] += 4 * self.EP                                     # loop scheduling (declared)
         return int(ok)
 
@@ -670,6 +671,13 @@ class EDI08(EDI07):
         return None
 
     # ------------------------------------------------------------------ constants in patterns
+    def _desc_of(self, lhs, ref):
+        # Constants are leaves, not pattern-node offsets. A wildcard descriptor
+        # is conservative; _match still requires the exact constant class.
+        if self.const_pat and ref in (self.CREF0, self.CREF1):
+            return 0
+        return super()._desc_of(lhs, ref)
+
     def _match(self, lhs, pref, gid, bind):
         if self.const_pat and pref in (self.CREF0, self.CREF1):
             with self.g.region('rule_match'):
