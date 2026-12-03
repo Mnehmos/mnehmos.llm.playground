@@ -26,30 +26,46 @@ They are labelled that way. **No theorem here proves the NumPy machine correct.*
 | E | `count_complete_needs_distinct` | A register of `2^n` lanes holding a duplicated point is full by count but does not certify equivalence. | Refutation, found by the S2_p32 n = 4 anomaly |
 | E | `cex_fresh` | A counterexample to signature agreement differs from every active point on the first `n` variables. | Proved |
 
-## 2. Kernel certificate C6S (`lake build EDI06SCert`, `lean/EDI/E06S_Certificates.lean`)
+## 2. Kernel certificate C6S (`lake build EDI06SCert`)
+
+Files: `lean/EDI/E06S_CertCore.lean` (definitions, generic lemmas), `E06SCertData.lean`
+and `E06SCertChunks.lean` (generated), `E06S_Certificates.lean` (statements).
 
 - **Input.** `run.py persist` re-runs S2+retain on the n = 4 and n = 6 workloads and saves
-  `results/edi06s_n{4,6}_retain.npz` and `results/workload_n{4,6}.json`.
-  `scripts/gen_edi06s_certificates.py` re-indexes them into `E06SCertData.lean`. Only
-  child pointers, class pointers and flags are exported; **no internal truth table**.
-- **`c6sCheck` recomputes in the kernel:**
-  - the table of every node from its children (NAND = `opN`, leaves `leafTbl`);
-  - the table of every ingested circuit from its gates.
-- **What it checks:**
-  - ids are increasing;
-  - children are canonical and earlier;
-  - every node equals its class representative;
-  - representatives are pairwise distinct (functional reduction);
-  - each circuit's class register has the circuit's function.
-- **Theorems:**
-  - `edi06s_n{4,6}_checked`;
-  - `_classes`, `_reduced` and `_circuits`, which unpack the check through `c6s_sound`;
-  - `leafTbl_n4`, which pins the leaf encoding to the EDI05/EDI06 lane encoding.
-- **Negative control.** `edi06s_n{4,6}_corrupt_rejected`: a copy of the table with one
-  retained member re-pointed to another class fails the check.
+  `results/edi06s_n{4,6}_retain.npz` and `results/workload_n{4,6}.json`. Their audits
+  equal the geometry runs' (`results/persist.json`).
+- **Generator.** `scripts/gen_edi06s_certificates.py` re-indexes them. It exports child
+  pointers, class pointers and flags, plus each node's truth table as an **untrusted
+  claim**.
+- **`nodeOK`** checks each claim locally:
+  - a leaf's claim is its definition (`leafTbl`);
+  - an internal node has canonical, earlier, valid children, and its claim is `opN` of
+    its children's claims;
+  - the node's table equals its class representative's;
+  - the class id names a self-representative.
+
+  Because children are earlier, the claims are thereby the NAND semantics of the stored
+  pointers.
+- **`circOK`** recomputes each ingested circuit's table from its gates and compares it
+  with its class.
+- **Theorems** (n = 4 and n = 6):
+  - `edi06s_n*_semantics`, `_classes`;
+  - `_reduced` (representatives pairwise distinct);
+  - `_circuits` (all 208 circuits);
+  - `e6sN*_ids_increasing`.
+- **Negative control.** `edi06s_n{4,6}_corrupt_rejected`: a stored node whose class
+  pointer is redirected fails `nodeOK`.
+- **Engineering record.**
+  - Recomputing the whole table chain in one kernel `decide` exhausted 16 GB: the shared
+    table was re-evaluated at every lookup.
+  - A single whole-table local check peaked at 9.6 GB for n = 4.
+  - The check is now one `decide +kernel` per chunk of 32 nodes or 16 circuits,
+    reassembled by `all_of_chunks`: 197 s, peak 10.4 GB
+    (`lean/logs/edi06scert_build.txt`).
+  - Axioms are `propext` and `Quot.sound` only (`lean/logs/axioms06scert.txt`).
 - **Scope.**
-  - The semantics are truth tables with `opN`, as in C6.a.
-  - The bridge to `Expr.eval` for these tables is not formalized (see P6S.5).
+  - Truth-table semantics with `opN`, as in C6.a.
+  - The bridge to `Expr.eval` is open (P6S.5).
   - It certifies these two persisted states only.
 
 ## 3. Hypotheses vs implementation
@@ -88,5 +104,6 @@ lake env lean EDI/Audit06S.lean                  # axioms (propext, Quot.sound o
 python3 -I scripts/gen_edi06s_certificates.py \
   ../edi06s/results/edi06s_n4_retain.npz ../edi06s/results/workload_n4.json \
   ../edi06s/results/edi06s_n6_retain.npz ../edi06s/results/workload_n6.json
-lake build EDI06SCert                            # C6S (n = 4, n = 6) and the corrupted-copy controls
+lake build EDI06SCert                            # C6S (n = 4, n = 6) and the corrupted-node controls
+lake env lean EDI/Audit06SCert.lean              # axioms of C6S
 ```

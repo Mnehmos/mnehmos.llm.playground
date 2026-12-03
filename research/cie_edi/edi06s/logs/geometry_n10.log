@@ -3,3 +3,17 @@ S1_proof 10 152.3 s actA 10158330387 pair_err 234 unsound 0 replay act 250716051
 S2_selective 10 347.0 s actA 45868535135 pair_err 0 unsound 0 replay act 3611092833
 S2_retain 10 216.1 s actA 47115517104 pair_err 0 unsound 0 replay act 2498138032
 S2_p32 10 193.6 s actA 39617863155 pair_err 0 unsound 0 replay act 3436828519
+S2_norules 10 236.4 s actA 47255414644 pair_err 0 unsound 0 replay act 5273201148
+X_sig_trust 10 85.5 s actA 6279730778 pair_err 771 unsound 771 replay act 2827017775
+{
+ "n": 10,
+ "workload_seed": 6010,
+ "circuits": 208,
+ "families": {
+  "F1": 120,
+  "F2": 40,
+  "F3": 48
+ },
+ "gates": 4273,
+ "replay_circuits": 120
+}
