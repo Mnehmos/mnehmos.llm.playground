@@ -5,7 +5,9 @@
   (C) transactional knowledge admission (migration integrity),
   (D) failure-certificate reuse in an append-only node table,
   (E) the economic ceiling of a fixed equality-lemma repertoire,
-  (F) constant-aware patterns.
+  (F) constant-aware patterns,
+  (G) reclamation that preserves justification dependencies,
+  (H) attempt economics and the log-domain judgment comparator.
 
   Python correspondence: `edi08/edi08.py`. These are theorems about models; the
   correspondence to the NumPy datapath is checked experimentally (`edi08/run.py`).
@@ -173,8 +175,9 @@ theorem lazy_sound (R : List (Nat × Expr × Expr)) (cert : Nat × Expr × Expr 
     ∀ p ∈ R, cert p = true → ∀ σ, Equiv (p.2.1.subst σ) (p.2.2.subst σ) :=
   fun p _ hc σ => admitOK_universal (hcert p hc) σ
 
-/-- The EDI07 corrupted-memory control is rejected by admission: redirecting the RHS
-root of `NAND(x₀, x₁) ≈ NAND(x₁, x₀)` to `x₀` fails `admitOK`. -/
+/-- Illustration of the corruption kind used in the controls (an RHS root redirected to
+a formal variable): redirecting the RHS root of `NAND(x₀, x₁) ≈ NAND(x₁, x₀)` to `x₀`
+fails `admitOK`.  The actual corrupted memories are covered by certificate C8. -/
 theorem admit_rejects_example : admitOK (2, nand (var 0) (var 1), var 0) = false := by decide
 
 /-! ## D. Failure certificates in an append-only table -/

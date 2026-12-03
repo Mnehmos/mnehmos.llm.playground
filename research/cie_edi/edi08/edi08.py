@@ -139,6 +139,17 @@ class EDI08(EDI07):
             self.counters['admit_offered'] += 1
             self.admit_log.append(dict(src=r, mode=mode, verdict='pending'))
             rec = {k: o[k][r].copy() for k in ('r_k', 'r_lhs', 'r_lv', 'r_lroot', 'r_rhs', 'r_rv', 'r_rroot', 'r_key')}
+            if mode == 'incremental':
+                # certificate reuse FIRST: a record bit-identical to a rule this machine has already
+                # certified is valid (same registers, same semantics) and needs neither a slot nor checks
+                with g.region('admit'):
+                    dup = g.AND(g.AND(s['r_v'], s['r_cert']), g.AND(
+                        g.AND(g.eq(s['r_k'], rec['r_k']), g.eq(s['r_lhs'].reshape(self.RC, -1), rec['r_lhs'].reshape(-1))),
+                        g.AND(g.eq(s['r_rhs'].reshape(self.RC, -1), rec['r_rhs'].reshape(-1)),
+                              g.AND(g.eq(s['r_lroot'], rec['r_lroot']), g.eq(s['r_rroot'], rec['r_rroot'])))))
+                    reused = int(g.any(dup))
+                if reused:
+                    self.counters['admit_reused'] += 1; self.admit_log[-1]['verdict'] = 'reused'; continue
             with g.region('admit'):
                 free = g.first(g.NOT(g.OR(s['r_v'], s['r_q'])))
                 anyfree = g.any(free)
@@ -150,16 +161,6 @@ class EDI08(EDI07):
                 if not ok_struct:
                     self.counters['admit_structural_fail'] += 1; self.admit_log[-1]['verdict'] = 'quarantined_structural'
                     self._stage(free, rec, valid=0, cert=0, quar=1); continue
-                reused = 0
-                if mode == 'incremental':
-                    with g.region('admit'):
-                        dup = g.AND(g.AND(s['r_v'], s['r_cert']), g.AND(
-                            g.AND(g.eq(s['r_k'], rec['r_k']), g.eq(s['r_lhs'].reshape(self.RC, -1), rec['r_lhs'].reshape(-1))),
-                            g.AND(g.eq(s['r_rhs'].reshape(self.RC, -1), rec['r_rhs'].reshape(-1)),
-                                  g.AND(g.eq(s['r_lroot'], rec['r_lroot']), g.eq(s['r_rroot'], rec['r_rroot'])))))
-                        reused = int(g.any(dup))
-                    if reused:                                       # certificate reuse: identical certified rule present
-                        self.counters['admit_reused'] += 1; self.admit_log[-1]['verdict'] = 'reused'; continue
                 if mode in ('full', 'incremental'):
                     if not self._sem_ok(rec):
                         self.counters['admit_semantic_fail'] += 1; self.admit_log[-1]['verdict'] = 'quarantined_semantic'

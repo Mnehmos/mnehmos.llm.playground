@@ -55,6 +55,20 @@ def make(n, circuits, **kw):
                  policy='selective', **kw)
 
 
+KNOWLEDGE = ('r_', 'j_', 'nc_')
+
+
+def carry(src, n, circuits, **cfg):
+    """New machine (fresh node table / workspace) with the persistent KNOWLEDGE registers of
+    `src` copied: rule memory with certificate / quarantine / usage bits, judgment statistics,
+    negative cache.  Copy is of registers the source machine itself wrote and certified."""
+    m = make(n, circuits, **cfg)
+    for k in src.s:
+        if k.startswith(KNOWLEDGE):
+            m.s[k] = src.s[k].copy()
+    return m
+
+
 def audit08(m, w, slots):
     """EDI06S independent audit; for lazy machines the representative-signature check is
     restricted to VALID lanes, and the validity coverage is reported."""
@@ -202,6 +216,15 @@ def exp_admit():
             a0 = m.g.ticks; m.admit_rules(src, mode=mode); c = m.g.ticks - a0
             out[f'n{n}_receiver_with_memory_{mode}'] = dict(admit_activations=c, counters={k: m.counters[k] for k in m.counters if k.startswith('admit')})
             print(n, 'receiver', mode, c, out[f'n{n}_receiver_with_memory_{mode}']['counters'], flush=True)
+        # re-admission: the receiver already certified src's memory; offering it again must be reuse
+        for mode in ('full', 'incremental'):
+            m = make(n, 8, learn=False, use_rules=True, lazy='exact')
+            m.admit_rules(src, mode='full')
+            a0 = m.g.ticks; m.admit_rules(src, mode=mode); c = m.g.ticks - a0
+            out[f'n{n}_readmit_{mode}'] = dict(admit_activations=c, counters={k: m.counters[k] for k in m.counters if k.startswith('admit')},
+                                               verdicts_second={v: sum(e['verdict'] == v for e in m.admit_log[-int(src.s['r_v'].sum()):])
+                                                                for v in {e['verdict'] for e in m.admit_log}})
+            print(n, 'readmit', mode, c, out[f'n{n}_readmit_{mode}']['verdicts_second'], flush=True)
     dump('admit', dict(rows=out, seconds=round(time.time() - t0, 1)))
 
 
@@ -247,8 +270,9 @@ def exp_lazy(n, seed):
 
 
 # ====================================================================== judge (B)
+# B4 runs before B2: B2's attempt probability is matched to B4's realised attempt rate
 JUDGE_CONFIGS = [('B0_none', dict(use_rules=False, learn=False)), ('B1_always', dict(judge='always', shadow=True)),
-                 ('B2_random', dict(judge='random')), ('B3_fixed', dict(judge='fixed')), ('B4_cost', dict(judge='cost')),
+                 ('B3_fixed', dict(judge='fixed')), ('B4_cost', dict(judge='cost')), ('B2_random', dict(judge='random')),
                  ('B5_learned', dict(judge='learned')), ('B6_hybrid', dict(judge='hybrid'))]
 HELD = ('Fvar', 'Fnear', 'Frand')
 
@@ -301,12 +325,14 @@ def exp_judge(n, seed):
         if name == 'B3_fixed':
             cfg['jt'] = cal['threshold']
         if name == 'B2_random':
-            cfg['jq'] = int(65536 * q) if q is not None else 32768
+            assert q is not None, 'B2 must follow B4'
+            cfg['jq'] = max(1, min(65535, int(65536 * q)))
         t0 = time.time()
-        m = make(n, len(A) + sum(len(h) for h in Hs.values()), **cfg)
+        m = make(n, len(A), **cfg)
         ph = {'A_std': phase(m, A)}
-        for f, h in Hs.items():
-            ph[f'B_{f}'] = phase(m, h)
+        for f, h in Hs.items():                  # fresh workspace, persistent knowledge carried (identical start per family)
+            mf = carry(m, n, len(h), **cfg)
+            ph[f'B_{f}'] = phase(mf, h)
         if name == 'B4_cost':
             dec = sum(p['counters'].get('judge_decisions', 0) for p in ph.values())
             q = sum(p['counters'].get('judge_attempt', 0) for p in ph.values()) / max(1, dec)
