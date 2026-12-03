@@ -67,3 +67,26 @@ Measurement alone costs about 16× a training run.
 **Decision.** Proceed to b1 as registered, with no change to the arms. No stop rule applies. I am
 recording now, before any boundary result, that the C5 headline must report absolute paraphrase
 distances. A ratio improvement will not be described as convergence.
+
+## b1 — D invariance, seed 720 (results/c5/b1.json, CPU 318 s)
+
+| Arm | C / D / G (s6 + c5) | Inc. vs parent | ratio | para. dist. | value / operation dist. | ‖Δ‖ |
+|---|---|---|---|---|---|---|
+| A ordinary | 60 / 61 / 160 (82 + 78) | 0.9964 | 0.124 | 0.0186 | 0.079 / 0.221 | 8.75 |
+| B–E (all use U_0 at b1) | 142 / 142 / 189 (93 + 96) | 0.99997 | 0.126 | 0.0109 | 0.044 / 0.129 | 8.71 |
+| F random rank 384 | 62 / 61 / 161 | 0.9965 | 0.124 | 0.0185 | 0.078 / 0.220 | 8.75 |
+| G block-local | 139 / 131 / 184 (90 + 94) | 0.9995 | 0.126 | 0.0105 | 0.043 / 0.124 | 8.67 |
+
+- **Checks.**
+  - Arms B–E are identical, as designed: they all use U_0 at b1.
+  - They reproduce b0's k = 384 run bit for bit, so the runner is deterministic across invocations.
+  - Arm A reproduces b0's ordinary run.
+- **Random subspace protects nothing.** Arm F is indistinguishable from ordinary training, which is
+  consistent with P13 so far. Protection comes from *which* directions are removed, not from how
+  much: a random subspace of rank 384 removes about 0.26% of a random vector's norm.
+- **Block-local protection is close to the dense projection** but slightly weaker
+  (Inc. 0.9995 vs 0.99997; D 131 vs 142). Most of its rank went to E, W1 and the output heads.
+- Every arm's paraphrase distance is above the parent's (0.0099), so none meets the `q2test`
+  prerequisite.
+
+**Decision.** Proceed to b2 (A binding, seed 721). No stop rule applies.
