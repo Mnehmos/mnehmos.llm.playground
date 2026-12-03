@@ -1,0 +1,572 @@
+{
+ "accounting": 2,
+ "n": 8,
+ "rows": [
+  {
+   "activations": 9072886003,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 170,
+    "judge_attempt": 194,
+    "judge_skip": 103,
+    "rule_attempts": 1749,
+    "rule_learned_hits": 127
+   },
+   "decision_regions": {
+    "check_cone": 453110784,
+    "check_eval": 3535901,
+    "check_setup": 31952464,
+    "judge": 57431781,
+    "judge_update": 2412639,
+    "rule_index": 2425582,
+    "rule_match": 399730014,
+    "rule_rhs": 317631639
+   },
+   "family": "Fvar",
+   "history": "genuine"
+  },
+  {
+   "activations": 8986440786,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 254,
+    "judge_attempt": 90,
+    "judge_skip": 207,
+    "rule_attempts": 891,
+    "rule_learned_hits": 43
+   },
+   "decision_regions": {
+    "check_cone": 703778304,
+    "check_eval": 5358924,
+    "check_setup": 47706864,
+    "judge": 57431781,
+    "judge_update": 2096379,
+    "rule_index": 1125270,
+    "rule_match": 197344968,
+    "rule_rhs": 145273869
+   },
+   "family": "Fvar",
+   "history": "fresh"
+  },
+  {
+   "activations": 9022163710,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 202,
+    "judge_attempt": 133,
+    "judge_skip": 164,
+    "rule_attempts": 890,
+    "rule_learned_hits": 95
+   },
+   "decision_regions": {
+    "check_cone": 704555520,
+    "check_eval": 5492950,
+    "check_setup": 38006752,
+    "judge": 57431781,
+    "judge_update": 2168235,
+    "rule_index": 1662899,
+    "rule_match": 227380983,
+    "rule_rhs": 172554447
+   },
+   "family": "Fvar",
+   "history": "shuffled"
+  },
+  {
+   "activations": 9128152594,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 220,
+    "judge_attempt": 150,
+    "judge_skip": 147,
+    "rule_attempts": 1653,
+    "rule_learned_hits": 77
+   },
+   "decision_regions": {
+    "check_cone": 511735296,
+    "check_eval": 3856702,
+    "check_setup": 41290464,
+    "judge": 57431781,
+    "judge_update": 2328165,
+    "rule_index": 1875450,
+    "rule_match": 374144022,
+    "rule_rhs": 317937165
+   },
+   "family": "Fvar",
+   "history": "frequency_matched"
+  },
+  {
+   "activations": 8830667587,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 297,
+    "judge_attempt": 5,
+    "judge_skip": 292,
+    "rule_attempts": 15,
+    "rule_learned_hits": 0
+   },
+   "decision_regions": {
+    "check_cone": 867652608,
+    "check_eval": 6574466,
+    "check_setup": 55790632,
+    "judge": 57431781,
+    "judge_update": 1750392,
+    "rule_index": 62515,
+    "rule_match": 1358415,
+    "rule_rhs": 2629770
+   },
+   "family": "Fvar",
+   "history": "association_free"
+  },
+  {
+   "activations": 8822783931,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 297,
+    "judge_attempt": 0,
+    "judge_skip": 297,
+    "rule_attempts": 0,
+    "rule_learned_hits": 0
+   },
+   "decision_regions": {
+    "check_cone": 867652608,
+    "check_eval": 6574466,
+    "check_setup": 55790632,
+    "judge": 55349217
+   },
+   "family": "Fvar",
+   "history": "best_fixed"
+  },
+  {
+   "activations": 9358229568,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 107,
+    "judge_attempt": 297,
+    "judge_skip": 0,
+    "rule_attempts": 2816,
+    "rule_learned_hits": 190
+   },
+   "decision_regions": {
+    "check_cone": 319673856,
+    "check_eval": 2634769,
+    "check_setup": 20141144,
+    "judge": 55331100,
+    "rule_index": 3713391,
+    "rule_match": 640083309,
+    "rule_rhs": 528248721
+   },
+   "family": "Fvar",
+   "history": "always",
+   "oracle_B7": {
+    "decision_cost_actual": 1597437426,
+    "decision_cost_oracle": 817577914,
+    "hit_attempt_cost": 553132001,
+    "hits": 190,
+    "miss_attempt_cost": 618913420,
+    "misses": 107,
+    "replaced_check_cost": 636597057,
+    "saving": 779859512
+   }
+  },
+  {
+   "activations": 23691682799,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 299,
+    "judge_attempt": 139,
+    "judge_skip": 243,
+    "rule_attempts": 1964,
+    "rule_learned_hits": 83
+   },
+   "decision_regions": {
+    "check_cone": 2431337472,
+    "check_eval": 198190827,
+    "check_setup": 68238872,
+    "judge": 73868486,
+    "judge_update": 2736603,
+    "rule_index": 1737917,
+    "rule_match": 389871069,
+    "rule_rhs": 217767693
+   },
+   "family": "Fnear",
+   "history": "genuine"
+  },
+  {
+   "activations": 23982402995,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 355,
+    "judge_attempt": 125,
+    "judge_skip": 257,
+    "rule_attempts": 2954,
+    "rule_learned_hits": 27
+   },
+   "decision_regions": {
+    "check_cone": 2485890048,
+    "check_eval": 198308889,
+    "check_setup": 78686760,
+    "judge": 73868486,
+    "judge_update": 2846475,
+    "rule_index": 1562875,
+    "rule_match": 532544811,
+    "rule_rhs": 286314639
+   },
+   "family": "Fnear",
+   "history": "fresh"
+  },
+  {
+   "activations": 24867289954,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 287,
+    "judge_attempt": 274,
+    "judge_skip": 108,
+    "rule_attempts": 6520,
+    "rule_learned_hits": 95
+   },
+   "decision_regions": {
+    "check_cone": 2379475968,
+    "check_eval": 194647853,
+    "check_setup": 65757656,
+    "judge": 73868486,
+    "judge_update": 3478131,
+    "rule_index": 3425822,
+    "rule_match": 1228542399,
+    "rule_rhs": 613255383
+   },
+   "family": "Fnear",
+   "history": "shuffled"
+  },
+  {
+   "activations": 24056996323,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 364,
+    "judge_attempt": 117,
+    "judge_skip": 265,
+    "rule_attempts": 3184,
+    "rule_learned_hits": 18
+   },
+   "decision_regions": {
+    "check_cone": 2495371776,
+    "check_eval": 198360477,
+    "check_setup": 80367312,
+    "judge": 73868486,
+    "judge_update": 2830806,
+    "rule_index": 1462851,
+    "rule_match": 581168841,
+    "rule_rhs": 298864059
+   },
+   "family": "Fnear",
+   "history": "frequency_matched"
+  },
+  {
+   "activations": 24763318587,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 301,
+    "judge_attempt": 242,
+    "judge_skip": 140,
+    "rule_attempts": 6111,
+    "rule_learned_hits": 81
+   },
+   "decision_regions": {
+    "check_cone": 2402526720,
+    "check_eval": 193469530,
+    "check_setup": 68295720,
+    "judge": 73868486,
+    "judge_update": 3340413,
+    "rule_index": 3025726,
+    "rule_match": 1149456834,
+    "rule_rhs": 560885364
+   },
+   "family": "Fnear",
+   "history": "association_free"
+  },
+  {
+   "activations": 24456547681,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 378,
+    "judge_attempt": 127,
+    "judge_skip": 255,
+    "rule_attempts": 4612,
+    "rule_learned_hits": 4
+   },
+   "decision_regions": {
+    "check_cone": 2530188288,
+    "check_eval": 194258368,
+    "check_setup": 82699648,
+    "judge": 71189902,
+    "rule_index": 1587881,
+    "rule_match": 862415247,
+    "rule_rhs": 385895094
+   },
+   "family": "Fnear",
+   "history": "best_fixed"
+  },
+  {
+   "activations": 25506996426,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 258,
+    "judge_attempt": 382,
+    "judge_skip": 0,
+    "rule_attempts": 9160,
+    "rule_learned_hits": 124
+   },
+   "decision_regions": {
+    "check_cone": 2271596544,
+    "check_eval": 192425590,
+    "check_setup": 60215200,
+    "judge": 71166600,
+    "rule_index": 4776146,
+    "rule_match": 1707896874,
+    "rule_rhs": 901562259
+   },
+   "family": "Fnear",
+   "history": "always",
+   "oracle_B7": {
+    "decision_cost_actual": 5276215597,
+    "decision_cost_oracle": 2880317972,
+    "hit_attempt_cost": 400610750,
+    "hits": 124,
+    "miss_attempt_cost": 2213624529,
+    "misses": 258,
+    "replaced_check_cost": 367327051,
+    "saving": 2395897625
+   }
+  },
+  {
+   "activations": 13659100578,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 238,
+    "judge_attempt": 181,
+    "judge_skip": 145,
+    "rule_attempts": 2496,
+    "rule_learned_hits": 88
+   },
+   "decision_regions": {
+    "check_cone": 607764480,
+    "check_eval": 5571456,
+    "check_setup": 44938960,
+    "judge": 63039598,
+    "judge_update": 2638404,
+    "rule_index": 2263043,
+    "rule_match": 501412050,
+    "rule_rhs": 295594026
+   },
+   "family": "Frand",
+   "history": "genuine"
+  },
+  {
+   "activations": 13288288847,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 313,
+    "judge_attempt": 64,
+    "judge_skip": 262,
+    "rule_attempts": 872,
+    "rule_learned_hits": 13
+   },
+   "decision_regions": {
+    "check_cone": 733057536,
+    "check_eval": 6218366,
+    "check_setup": 58949800,
+    "judge": 63039598,
+    "judge_update": 2216097,
+    "rule_index": 800192,
+    "rule_match": 186588126,
+    "rule_rhs": 82193046
+   },
+   "family": "Frand",
+   "history": "fresh"
+  },
+  {
+   "activations": 13192108698,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 316,
+    "judge_attempt": 35,
+    "judge_skip": 291,
+    "rule_attempts": 516,
+    "rule_learned_hits": 10
+   },
+   "decision_regions": {
+    "check_cone": 740728320,
+    "check_eval": 6300661,
+    "check_setup": 59520016,
+    "judge": 63039598,
+    "judge_update": 2058246,
+    "rule_index": 437605,
+    "rule_match": 113866911,
+    "rule_rhs": 50157354
+   },
+   "family": "Frand",
+   "history": "shuffled"
+  },
+  {
+   "activations": 13503869581,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 305,
+    "judge_attempt": 93,
+    "judge_skip": 233,
+    "rule_attempts": 1678,
+    "rule_learned_hits": 21
+   },
+   "decision_regions": {
+    "check_cone": 721818624,
+    "check_eval": 6271069,
+    "check_setup": 57472248,
+    "judge": 63039598,
+    "judge_update": 2356893,
+    "rule_index": 1162779,
+    "rule_match": 328509438,
+    "rule_rhs": 170076582
+   },
+   "family": "Frand",
+   "history": "frequency_matched"
+  },
+  {
+   "activations": 13108534450,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 325,
+    "judge_attempt": 7,
+    "judge_skip": 319,
+    "rule_attempts": 122,
+    "rule_learned_hits": 1
+   },
+   "decision_regions": {
+    "check_cone": 779624448,
+    "check_eval": 6730523,
+    "check_setup": 61241448,
+    "judge": 63039598,
+    "judge_update": 1926657,
+    "rule_index": 87521,
+    "rule_match": 27363363,
+    "rule_rhs": 10199202
+   },
+   "family": "Frand",
+   "history": "association_free"
+  },
+  {
+   "activations": 13070710702,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 326,
+    "judge_attempt": 0,
+    "judge_skip": 326,
+    "rule_attempts": 0,
+    "rule_learned_hits": 0
+   },
+   "decision_regions": {
+    "check_cone": 783161856,
+    "check_eval": 6778975,
+    "check_setup": 61436528,
+    "judge": 60753686
+   },
+   "family": "Frand",
+   "history": "best_fixed"
+  },
+  {
+   "activations": 14062079222,
+   "audit": {
+    "pair_errors": 0,
+    "unsound_pairs": 0
+   },
+   "counters": {
+    "checks": 167,
+    "judge_attempt": 326,
+    "judge_skip": 0,
+    "rule_attempts": 4456,
+    "rule_learned_hits": 159
+   },
+   "decision_regions": {
+    "check_cone": 431909376,
+    "check_eval": 4110860,
+    "check_setup": 31553064,
+    "judge": 60733800,
+    "rule_index": 4075978,
+    "rule_match": 906717732,
+    "rule_rhs": 505415508
+   },
+   "family": "Frand",
+   "history": "always",
+   "oracle_B7": {
+    "decision_cost_actual": 1987610334,
+    "decision_cost_oracle": 902400288,
+    "hit_attempt_cost": 557913600,
+    "hits": 159,
+    "miss_attempt_cost": 858295618,
+    "misses": 167,
+    "replaced_check_cost": 424833691,
+    "saving": 1085210046
+   }
+  }
+ ],
+ "seed": 0,
+ "source_rules": 44
+}
