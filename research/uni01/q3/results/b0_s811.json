@@ -82,6 +82,64 @@
      "wrong_rule": 1.0
     }
    },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.05,
+     "wrong_rule": 0.0667
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.1,
+     "wrong_rule": 0.9
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.45,
+     "wrong_rule": 0.55
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 0.9,
+     "wrong_rule": 0.1
+    }
+   },
    "geometry": {
     "scale_mean_norm": 4.9425,
     "effective_rank": 1.52
@@ -172,6 +230,64 @@
     "wrong_rule": 1.0
    }
   },
+  "controls": {
+   "HK_def_known/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HK_def_known/novel": {
+    "intended": 0.05,
+    "wrong_rule": 0.0667
+   },
+   "HK_rev_unknown/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HK_rev_unknown/novel": {
+    "intended": 0.0833,
+    "wrong_rule": 0.9167
+   },
+   "HK_forget_unknown/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HK_forget_unknown/novel": {
+    "intended": 0.95,
+    "wrong_rule": 0.0
+   },
+   "HN_now_nonrev/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HN_now_nonrev/novel": {
+    "intended": 0.85,
+    "wrong_rule": 0.15
+   },
+   "HN_rev_without_now/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HN_rev_without_now/novel": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HT_numword_arg/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HT_numword_arg/novel": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HT_order/familiar": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   },
+   "HT_order/novel": {
+    "intended": 1.0,
+    "wrong_rule": 0.0
+   }
+  },
   "geometry": {
    "scale_mean_norm": 5.083,
    "effective_rank": 1.639
@@ -182,5 +298,5 @@
   }
  },
  "kbit_params": 896,
- "cpu_s": 102.8
+ "cpu_s": 96.8
 }
