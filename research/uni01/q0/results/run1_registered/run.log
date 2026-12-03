@@ -1,0 +1,70 @@
+Q10 constructed arithmetic self-test
+  {'truth_table': '8/8', 'add': '10000/10000', 'sub': '10000/10000', 'mul': '10000/10000', 'exact': True}
+Phase A: reader with 144407 learned parameters
+  [A] update 250 loss 0.0103 gate {'devA': 0.9875}
+  [A] update 500 loss 0.0044 gate {'devA': 1.0}
+  [A] update 750 loss 0.0022 gate {'devA': 1.0}
+  P-train: 200/200 
+  P-G1: 0/200 
+  P-G2: 1/200 
+  P-REV: 5/200 {'pre_revision_dependent_correct': 0.07, 'post_revision_dependent_correct': 0.03}
+  P-ABL: 0/200 {'dependent_abstain': 0.95, 'independent_unchanged': 0.1, 'removed_abstain': 0.925}
+  P-UNK: 19/200 
+  C-noinv P-REV: 0/200 {'pre_revision_dependent_correct': 0.07, 'post_revision_dependent_correct': 0.005}
+  C-noinv P-ABL: 0/200 {'dependent_abstain': 0.95, 'independent_unchanged': 0.1, 'removed_abstain': 0.925}
+  C-snap P-REV: 0/200 {'pre_revision_dependent_correct': 0.07, 'post_revision_dependent_correct': 0.0}
+  C-snap P-ABL: 0/200 {'dependent_abstain': 0.95, 'independent_unchanged': 0.1, 'removed_abstain': 0.925}
+  [C-id] update 250 loss 0.0099 gate {'devA': 0.0}
+  [C-id] update 500 loss 0.0025 gate {'devA': 0.0}
+  [C-id] update 750 loss 0.0018 gate {'devA': 0.0}
+  C-id P-train: 200/200
+  C-id P-G1: 0/200
+  C-id P-G2: 0/200
+  > A dax operation doubles a number and adds one.
+    Understood. dax = ×2 ∘ +1.
+  > What is dax(7)?
+    dax(7) = 15.
+  > A wug operation applies dax twice.
+    Understood. wug = dax ∘ dax.
+  > Wug applies dax twice.
+    Rejected: already defined.
+  > What is wug(7)?
+    wug(7) = 31.
+  > Change dax so it triples a number and adds one.
+    Understood. dax = ×3 ∘ +1.
+  > What is wug(7) now?
+    wug(7) = 67.
+  > What is wug(7)?
+    wug(7) = 67.
+  > What is dax(7)?
+    dax(7) = 22.
+  [B-replay] update 1000 loss 0.0013 gate {'devA': 1.0, 'devB': 1.0}
+  [B-replay] update 1250 loss 0.0016 gate {'devA': 1.0, 'devB': 1.0}
+  [replay] P-B: 0/200
+  [replay] P-G1: 2/200
+  [replay] P-G2: 1/200
+  [replay] P-REV: 8/200
+  [replay] P-ABL: 0/200
+  [replay] P-UNK: 25/200
+  [B-plain] update 1000 loss 0.0015 gate {'devA': 0.00625, 'devB': 1.0}
+  [B-plain] update 1250 loss 0.0007 gate {'devA': 0.00625, 'devB': 1.0}
+  [B-plain] update 1500 loss 0.0007 gate {'devA': 0.00625, 'devB': 1.0}
+  [B-plain] update 1750 loss 0.0003 gate {'devA': 0.00625, 'devB': 1.0}
+  [B-plain] update 2000 loss 0.0004 gate {'devA': 0.00625, 'devB': 1.0}
+  [B-plain] update 2250 loss 0.0002 gate {'devA': 0.00625, 'devB': 1.0}
+  [plain] P-B: 1/200
+  [plain] P-G1: 0/200
+  [plain] P-G2: 0/200
+  [plain] P-REV: 0/200
+  [plain] P-ABL: 0/200
+  [plain] P-UNK: 0/200
+  Phase B committed arm: replay
+  Q9 True {'devA': 0.0}
+  > What is wug(7)?
+    wug(7) = 67.
+  > What is dax(10)?
+    dax(10) = 31.
+  > Forget dax.
+    Forgot dax.
+  > What is wug(7)?
+    I cannot compute that: dax is not defined.

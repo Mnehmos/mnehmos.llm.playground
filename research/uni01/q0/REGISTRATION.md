@@ -105,4 +105,39 @@ The developmental-efficiency ratio from the charter is reported as a descriptive
 
 ## Amendments
 
-(none)
+### Amendment 1 (registered after Run 1, before any intervention was executed)
+
+**Observation that motivated it.** Run 1 met Q9 and Q10, reproduced P-train 200/200 and
+answered the charter's dax/wug dialogue exactly, but failed every held-out-construction
+panel (P-G1 0/200). Token-level inspection of held-construction errors showed the reader
+tags *unfamiliar function words* ("here", "new", "you", "takes", "longer") as the defined
+name and misses arguments after unseen prepositions. Hypothesis **H-novelty**: the reader
+learned "unfamiliar token ⇒ name" instead of a contextual position for names, because in
+training every unfamiliar token was a name.
+
+Because H1 failure strings were inspected, H1 is no longer an unseen test. A second
+held-out construction set **H2** is written in this amendment, before any intervention is
+run, and is the primary test for the amendment. H1 results are still reported, labelled
+"inspected".
+
+**Matched arms** (same seed and initialization θ0, same sentence stream seed, same fixed
+budget of 1,500 updates, no early stopping):
+
+| Arm | Change | Origin |
+|---|---|---|
+| I0 | Run-1 curriculum (baseline replication at the fixed budget) | — |
+| I1 | Novelty curriculum: each training sentence, with probability 0.5, receives 1–2 filler pseudo-words (role O) at random positions. Fillers come from a pool disjoint from every name pool. Targets H-novelty directly. | trained (curriculum) |
+| I2 | Memory-informed reading: each token gets one input bit "is currently a name in K". The bit comes from the persistent store; how it is used is learned. | hybrid |
+| I3 | I1 + I2 | hybrid |
+
+**Predictions.** If H-novelty is the main obstruction, I1 and I3 should raise H2 role
+accuracy on non-name tokens and episode accuracy well above I0. I2 alone should mainly
+help REF / FORGET / query sentences (names already in K), not NEW names in definitions.
+
+**Decision rule.** No arm is promoted to the canonical lineage on the basis of this
+amendment: H2 is a test set and is not used for selection. Promotion requires a later
+registered step with a new sealed construction set (H3). The canonical state remains the
+Run-1 state with Phase B committed.
+
+**Reported per arm:** P-train; P-G1, P-G2, P-REV, P-ABL, P-UNK on H1 (inspected) and on H2;
+token-level role accuracy split by gold role on H2.
