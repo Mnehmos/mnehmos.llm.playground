@@ -162,3 +162,19 @@ These are other investigators' claims. They are used as design priors, not as ve
 Two tools named in §3 are not available in this environment, so they are replaced. Nothing about the measurements changes.
 - **Logistic probe:** scikit-learn is not installed. The lin probe is a NumPy multinomial logistic regression per set: mean cross-entropy + (1/2n)‖W‖² (the sklearn C = 1 objective scaled by 1/n), 200 full-batch gradient steps at lr 0.5, on unit-normalized features.
 - **Stop words:** NLTK's stop-word corpus is not installed. The F-frame stop list is the project's fixed `a10tasks.STOP` (41 function words) plus every token with no alphanumeric character.
+
+## §A11.1-amend-2 (2026-12-04): a strong oracle, registered after the G-L ladder and before measuring it
+
+**Why.** In G-L b40 the sense centroids of h_f differ only by the frame-level signal (R1 0.546 against the F-frame floor of 0.537). So O-cent is a weak oracle. Its failure (pick 0.190, against the floor + 0.03 = 0.205) cannot by itself separate "the decoder cannot consume a sense distinction" from "the oracle carried none".
+
+**O-syn.** For a test item with gold sense s, the oracle is the full conditioning vector c of the prompt `define <v>`.
+- v is a lemma of s, other than the polysemous word itself, whose most frequent sense is s (T.mfs[v] = s).
+- This is the identity code the decoder was trained to express as s's definition.
+- O-syn replaces the whole c, not only the focus half.
+- **Donor (causal transfer):** the O-syn c of the donor sense, built the same way.
+- **Subset:** items whose gold sense and donor sense both have such a v. The subset size is reported.
+- **On the same subset:** the real R6 and the F-lex floor (generated text with the context zeroed), for comparison.
+
+**Reading.**
+- If O-syn pick_gold is above floor (≥ F-lex + 0.03), and O-syn donor follows_meaningful is ≥ 0.10 above the real-c rate of picking the donor, the decoder **can** consume a sense code. The failure is then upstream (absent, as A11.1 found), and A11.2 runs **T-edu** with T-ws.
+- If not, the decoder cannot express sense distinctions even from codes it was trained on, and A11.2 runs **T-dec**.
