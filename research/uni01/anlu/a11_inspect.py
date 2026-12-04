@@ -74,9 +74,13 @@ def main():
         r, cs, _ = pickle.load(open(os.path.join(tmp, f"b{b}.pkl"), "rb"))
         run_a11.WS["p"] = r.p if "WS_q" in r.p else None
         L = Ladder(r, cs, lx); e = {"n_test": len(test), "n_mem": len(mem)}
+        wsp = run_a11.WS["p"]; run_a11.WS["p"] = None          # R1: the trunk focus state h_f itself
         for mode in (None, "lex", "frame"):
             e[f"R1|{mode or 'real'}"] = probes(sets, L.states(mem, mode)["h"], L.states(test, mode)["h"])["centroid"]
-        if run_a11.WS["p"] is not None:
+        run_a11.WS["p"] = wsp
+        if wsp is not None:                                    # R3f: focus half of c = h_f + workspace read
+            for mode in (None, "lex", "frame"):
+                e[f"R3f|{mode or 'real'}"] = probes(sets, L.states(mem, mode)["h"], L.states(test, mode)["h"])["centroid"]
             e["ws"] = ws_activity(r, L)
         pb = prev if prev is not None and prev[0] == b - 1 else None
         if pb is None and b > 0 and os.path.exists(os.path.join(tmp, f"b{b - 1}.pkl")):
@@ -103,7 +107,7 @@ def main():
             e["probes"] = R.get("probes"); e["samples"] = {k: v[:2] for k, v in (R.get("samples") or {}).items()}
             e["causal"] = {k: v for k, v in (R.get("gen") or {}).items() if k.startswith("C_") or "ablate" in k}
         done[f"b{b}"] = e; prev = (b, r.p)
-        print(arm, f"b{b}", {k: round(v, 3) for k, v in e.items() if k.startswith("R1")},
+        print(arm, f"b{b}", {k: round(v, 3) for k, v in e.items() if k.startswith(("R1", "R3f"))},
               {k: (round(v["drift_from_prev"], 4) if v["drift_from_prev"] is not None else None, round(v["mean_eff_step"], 4))
                for k, v in e["params"].items()},
               ({"ent": round(e["ws"]["mean_entropy_over_loglen"], 3), "r/hf": round(e["ws"]["mean_r_over_hf"], 4),

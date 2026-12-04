@@ -413,12 +413,9 @@
    "C_focus_ablate_G3_acc_drop": 0.18499999999999997
   }
  },
- "b1": {
+ "b1_first_pass": {
   "n_test": 620,
   "n_mem": 3816,
-  "R1|real": 0.4806451612903226,
-  "R1|lex": 0.48870967741935484,
-  "R1|frame": 0.5306451612903226,
   "ws": {
    "Wv_fro": 6.616166329305303,
    "Wq_fro": 6.822899002025999,
@@ -822,6 +819,10 @@
   "causal": {
    "G3_ablate_flip_correct": 0.4375,
    "G3_ablate_flip_correct_minor": 0.6428571428571429
-  }
+  },
+  "R3f|real": 0.4806451612903226,
+  "R3f|lex": 0.48870967741935484,
+  "R3f|frame": 0.5306451612903226,
+  "note": "b1 first pass measured the focus half of c (with WS); R1 (trunk h_f) re-measured"
  }
 }
