@@ -1,0 +1,104 @@
+# UNI01-ANLU Amendment 11: supervision log
+
+Registration: `REGISTRATION_A11.md` (§1–§10, amend-1 to amend-3). Every number below is read from a committed result file under `results/a11/`.
+
+## A11.1 on G-L b40: where contextual sense is lost (`results/a11/loc/G-L_b40.json`)
+
+Contrast set: 444 words, 3,000 balanced same-POS dev items, 37,382 train memory sentences, chance 0.412.
+
+**Representation ladder** (best probe at each read point; centroid was best everywhere):
+
+| Read point | Real | F-lex (context zeroed) | F-frame (content words zeroed) |
+|---|---|---|---|
+| R1 h_f, sentence alone | 0.542 | 0.463 | 0.533 |
+| R1 h_f, define prompt | 0.546 | 0.465 | **0.537** |
+| R2 mean M | 0.498 | 0.453 | 0.483 |
+| R3 c | 0.549 | 0.469 | 0.535 |
+| R4 decoder s0 | 0.534 | 0.465 | 0.522 |
+| R5 decoder state, first token | 0.536 | 0.470 | 0.526 |
+
+- **Probes:** lin is 0.45–0.48 and knn 0.48–0.50 at R1. knn − lin = 0.016, under the 0.03 needed for "entangled".
+- **R6, generated text** (correct-sense pick; a no-content output counts as a miss):
+  - real 0.149, with 63% no-content outputs;
+  - F-lex 0.175; F-frame 0.157;
+  - among content-bearing outputs, real is 0.40, against chance 0.41.
+
+**Verdict (registered rule, §3).**
+- **Absent at R1.** The real R1, 0.546, is not above the binding floor F-frame + 0.03 = 0.567. Almost all of the sense signal in the trunk comes from function words and the target's position. Content words add +0.009.
+- **This revises ANLU-S-2.** S-2 measured against F-lex only (0.462) and read the signal as "present but inaccessible". Against the frame floor, the contextual content is absent.
+- **Mechanistic reason:** the trunk's receptive field is ±3 tokens (cfg K = 3).
+- **Not inaccessible:** R4 is within 0.012 of R1, so what exists does reach the decoder.
+- **Not incompatible, not expressed:** R4 and R6 are not above their floors.
+
+**Oracle and transfer** (focus half of c replaced; 3,000 items):
+
+| | pick gold | changed | no content |
+|---|---|---|---|
+| O-cent (gold-sense centroid of h_f) | 0.190 | 0.928 | 0.531 |
+| O-ex (one real gold-sense state) | 0.161 | 0.924 | 0.607 |
+| Donor centroid (another sense) | follows 0.183; follows_meaningful 0.130 | 0.934 | 0.529 |
+| O-rand (unrelated same-POS concept) | 0.098 | 0.994 | 0.755 |
+
+- The centroid oracle does not pass the floor (0.190 < 0.205).
+- Swapping changes 93% of outputs but does not move them toward the donor: it is picked 0.183, against 0.191 for the original gold.
+- Because the centroids differ only by the frame signal, this oracle is weak. Hence amend-2.
+
+**O-syn, the strong synonym oracle (amend-2;** `results/a11/loc/G-L_b40_osyn.json`). The subset has 141 items, 19 words and 40 (word, sense) pairs; "only" accounts for 52 items and "have" for 16.
+
+| | value |
+|---|---|
+| real c, pick gold | 0.191 |
+| F-lex floor, pick gold | 0.298 |
+| **O-syn, pick gold** | **0.461** (+0.163 over floor) |
+| real c, picks donor | 0.248 |
+| **O-syn donor, follows_meaningful** | **0.362** (+0.114 over the real donor rate) |
+
+- **Example:** `have` with gold have.v.01 via "have_got" → "have or possess , either in a concrete or an abstract sense". The donor consume.v.02 via "consume" → "consume or".
+- **Reading:** both registered thresholds pass. The decoder can express, and causally follow, a sense code it was trained on. So the failure is **upstream** (absent), and A11.2 runs T-edu with T-ws (amend-3).
+- **Caution:** the subset is narrow and concentrated in a few words.
+
+## A11.3: corrected shuffled-definition protocol (`results/a11/shuf.json`)
+
+| State (taught dictionary) | M1 recall of the taught dictionary, MRR (top-10) | G2 judged against the other dictionary | M2 G2u true | M3 G4 head top-10 |
+|---|---|---|---|---|
+| G-shuf b20 (shuffled) | **0.005** (0.013) | 0.005 vs true | 0.001 | 0.002 |
+| G-L b40 (true) | 0.050 (0.083) | 0.003 vs shuffled | 0.010 | 0.026 |
+| G-orig b40 (true) | 0.001 (0.000) | 0.001 vs shuffled | 0.006 | 0.006 |
+
+**Reading, per the pre-stated §6 rule:** recall below 0.01 means the shuffled arm **failed to learn even its own curriculum** at full scale.
+- The judge itself discriminates the two dictionaries: G-L scores 0.050 against its own and 0.003 against the shuffled one.
+- **This revises ANLU-A10-5.** "Shuffled-definition trunks are nearly as decodable" holds at K = 128 isolated items. It does not hold for the full curriculum at Hd 128.
+- An arbitrary association of words to definitions is much harder to acquire than the true one. That is evidence that the true dictionary's internal consistency (shared genus words, related definitions) is what the decoder exploits.
+
+## A11.6 and A11.7 on G-L b40 (`results/a11/diag/G-L_b40.json`)
+
+**A11.6: properties of unseen concepts.** This is a ridge map from a concept's state to its genus's state. It was fit on 1,030 trained concepts and tested on 46 unseen-definition concepts, against 472 candidate genera.
+
+| | MRR | top-10 |
+|---|---|---|
+| map, real genera | 0.044 | 0.087 |
+| map, shuffled genera | 0.012 | 0.022 |
+| no map (the word's own state against genus states) | **0.113** | 0.217 |
+
+- The map beats its shuffled control, but the identity baseline beats the map.
+- The genus signal for unseen concepts is mostly shared word form (hashed n-grams, e.g. compounds sharing a head), not a learned reusable property code.
+- A new instrument that controls for form overlap is needed before property-based representation can be claimed. The sample (46) is small.
+
+**A11.7a: two-turn dialogue** (718 G5 items).
+
+| | balanced accuracy | yes rate | well-formed |
+|---|---|---|---|
+| single turn `is w a kind of x ?` | 0.516 | 0.24 | 1.00 |
+| two turns: `define w` → output; then `… is it a kind of x ?` | **0.114** | 0.05 | **0.23** |
+| history ablated `is it a kind of x ?` | 0.500 | 0.00 | 1.00 |
+
+- History breaks the response format: 77% of answers are not yes/no.
+- The decoder never saw multi-turn input, and conditioning on mean M over a long history moves c out of its training distribution.
+- Dialogue is a format-integration failure before it is a reasoning failure.
+
+**A11.7b: native computation.** `what is a plus b ?` gets the correct sum on 2 of 100 items. 25% of outputs contain any number. Samples: "what is 8 plus 5 ? -> number of number"; "what is 5 plus 1 ? -> 55 or the ) of being ; …". This is at the pre-stated floor, since G-L was never taught arithmetic.
+
+## A11.2: launched (amend-3)
+
+- **Arms:** T-ctl, T-edu, T-edu-shuf, T-ws and T-edu+ws, from G-L b40, 20 boundaries each.
+- **b0 of T-edu+ws reproduces G-L b40 exactly:** R6 0.149, G2 0.050, G2a 0.958, and R6 with WS ablated 0.149. WS insertion is function preserving.

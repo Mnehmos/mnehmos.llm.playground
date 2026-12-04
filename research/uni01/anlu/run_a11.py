@@ -209,6 +209,7 @@ def main():
     if t == 0:
         r, cs, gen = pickle.load(open(os.path.join(HERE, START), "rb"))
         cs = dict(cs, t=0, arm=arm, a11spec=spec, history=[], start11=START, cum_cost={"updates": 0, "items": 0})
+        cs.pop("stopped", None)                                # A10.5 stopped G-L at its length cap; A11 starts fresh
         T.cycle = cs.get("def_cycle", 0)
         if spec["ws"]:
             o = Onto2(r, lx, cs["cfg"], 0); probe = T.batch(64, np.random.default_rng(5))
