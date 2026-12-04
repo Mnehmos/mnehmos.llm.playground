@@ -201,3 +201,22 @@ They were **not found as a typing result**. What the committed records do show:
   - That fix is an architectural change and is **not** applied here (owner: no expansion before the registered experiments complete). It is recorded for the post-A11.2 proposal.
 - **T-edu:** edu training accuracy is 0.82, but trunk R1 is unchanged (0.542 vs frame 0.532). The objective is being satisfied without moving held-out contextual sense, so far.
 - **T-edu-shuf:** relaunched under amend-7.
+
+## A11.2 b1, corrected T-edu-shuf (amend-7): reading
+
+| b1 | T-edu | T-edu-shuf (example-level shuffle) |
+|---|---|---|
+| edu training accuracy | 0.820 | **0.765** |
+| edu loss | 0.476 | 0.569 |
+| gen / def / sense-head losses | 3.43875 / 0.53204 / 0.30303 | 3.43887 / 0.53207 / 0.30307 |
+| G2 MRR / G3 | 0.0548 / 0.310 | 0.0550 / 0.310 |
+| R6 (F-lex) | 0.1687 (0.1997) | 0.1683 (0.1990) |
+
+**Reading.**
+1. **The control now diverges from the treatment, as M1 requires.** The divergence is confined to the edu objective itself. Every other quantity agrees to about 1e-4.
+   - The edu gradient (max norm 0.12, after its own clip at 5) is too small, relative to the generative gradient (0.65), to move the shared trunk measurably within a boundary.
+   - This is a property of the registered dose (64 items, loss mean over items, τ = 0.1). It is recorded here and not changed mid-run.
+2. **Training accuracy is not evidence of sense learning.** Random sense assignment reaches 0.765, so only 0.055 of T-edu's 0.820 depends on true labels.
+   - Likely mechanism: EMA(0.9) prototypes track recently sampled examples. With ≥ 3 examples per sense, the scored example is often still inside its own label's prototype, which is memorization at the prototype level.
+   - **Lesson:** objective satisfaction must always be read against the shuffled control at the same boundary (method note M1 applies).
+3. **Implication for the success rule.** If the dose stays this small, T-edu cannot separate from T-ctl or T-edu-shuf by ≥ 0.03 on R6. The registered run continues to b20 as specified, and the dose question goes to A11.4/5 (curricula) as a registered design input, not as a mid-run change.
