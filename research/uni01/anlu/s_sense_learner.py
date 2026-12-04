@@ -14,7 +14,7 @@ from a9lex import load_lex2
 from onto2 import nrm
 import a9qual, s_sense
 
-STATES = {"L_b41": "a9p2/L/b41", "Cshuffle_b11": "a9p2/C-shuffle/b11", "Cfrozen_b41": "a9p2/C-frozen/b41",
+STATES = {"L_b41": "a9p2/L/b41", "Cshuffle_b11": "a9p2/C-shuffle/b11", "Cfrozen_b16": "a9p2/C-frozen/b16",
           "Cconv_last": None}
 
 
@@ -66,15 +66,18 @@ def run(name, path, lx, sets):
 def main():
     lx = load_lex2(); lx.rel_sets(False)
     sets = s_sense.build(lx, np.random.default_rng(2026))
-    res = {}
+    out = os.path.join(HERE, "results", "a10", "s_sense", "learners.json")
+    res = json.load(open(out)) if os.path.exists(out) else {}
     for name, path in STATES.items():
+        if name in res:
+            continue
         if path is None:
             import glob, re
             fs = glob.glob(os.path.join(HERE, ".tmp", "a9p2", "C-conv", "b*.pkl"))
             path = "a9p2/C-conv/b%d" % max(int(re.findall(r"b(\d+)", f)[-1]) for f in fs)
             name = "Cconv_" + path.split("/")[-1]
         res[name] = run(name, path, lx, sets)
-    json.dump(res, open(os.path.join(HERE, "results", "a10", "s_sense", "learners.json"), "w"), indent=1)
+        json.dump(res, open(out, "w"), indent=1)
 
 
 if __name__ == "__main__":

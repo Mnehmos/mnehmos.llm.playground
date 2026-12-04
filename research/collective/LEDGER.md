@@ -87,3 +87,20 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 ## Other lineages
 
 *Not yet entered by their investigators.* The NEON, GLM, CDC, EDI, G05, NRI and CIE-universal lineages: see REGISTRY.md for what is present in this repository.
+
+### ANLU-S-2: Contextual sense information is present in the trunk but inaccessible to its definition readout (appended 2026-12-04)
+
+- **Classification:** experimentally qualified (2 states; C-frozen and C-conv pending) · architecture-specific.
+- **Statement:** on the ANLU-S-1 balanced same-POS sets (chance 0.412):
+
+| Readout | L b41 | C-shuffle b11 |
+|---|---|---|
+| Nearest centroid over raw trunk states h at the target | **0.541** | **0.540** |
+| Same probe with every context token zeroed (floor) | 0.462 | 0.464 |
+| A9 readout (sense whose definition encoding is closest) | **0.417** | 0.424 |
+
+  - The h-probe equals the learner-free lexical reference at the same ±3 window (0.530).
+  - The ablated floor sits above chance, which suggests the target's position within the sentence leaks some sense signal. Comparisons use the floor, not chance.
+- **Interpretation (Directive 06 §9):** contextual sense information is **present and readable** in the trunk, but not **accessible** to the definition-matching consumer. Dictionary education did not create it: C-shuffle has the same amount, so it comes from the original trunk. A9's sense failure (ANLU-A9-2) is therefore an accessibility failure layered on a weak signal, not a pure absence.
+- **Implication:** the intervention is a readout or routing intervention (the definition side must represent what distinguishes senses in context), or richer context computation, rather than more of the same dictionary training.
+- **Artifacts:** `research/uni01/anlu/s_sense_learner.py`, `results/a10/s_sense/learners.json`.
