@@ -295,3 +295,30 @@ T-ctl b2 (the running arm, 1,422 s under contention) and P-ctl b2 (the profiled 
 - **One small positive sign.** In T-ws the read's attention is sharpening, and the focus half of c now sits +0.019 above its frame floor, against +0.005 at b1. That is under the 0.03 threshold, so it is noted as a trend only.
 - **Preservation holds in every arm** (G2a ≥ 0.958).
 - **Under the registered success rule, no arm is on track.** The run continues to b20 as specified. The amend-9 regimes test whether controlled opening changes the WS picture.
+
+## A11.2 b3 (75 updates): supervisor's reading
+
+T-edu-shuf runs faster (it has a core to itself) and is at b10. Its b3–b10 trajectory is summarised in the last row.
+
+| Arm | R6 (F-lex) | G2 MRR | G2a | gen | R1 trunk real / frame | WS: R3f real / frame; r/hf; entropy; WS-ablated R6 |
+|---|---|---|---|---|---|---|
+| T-ctl | 0.168 (0.193) | 0.048 | 0.963 | 3.433 | 0.540 / 0.531 | — |
+| T-edu | 0.191 (0.206) | 0.050 | 0.966 | 3.369 | 0.535 / 0.531 | — (edu acc 0.794) |
+| T-ws | 0.140 (0.161) | 0.023 | 0.958 | 3.773 | 0.537 / 0.529 | 0.565 / 0.552; 0.80; 0.91; **0.164** |
+| T-edu+ws | 0.161 (0.173) | 0.039 | 0.958 | 3.693 | 0.540 / 0.534 | 0.515 / 0.531; 0.73; 0.83; 0.154 |
+| T-edu-shuf b3→b10 | 0.16–0.20, always 0.012–0.030 below F-lex | 0.050–0.073 | ≥0.957 | 3.22–3.40 | margin over frame +0.005 to +0.015 | — (edu acc 0.765 → 0.701, falling toward chance 0.605) |
+
+**Reading.**
+- **No arm's R6 is above its context-free floor.** The trunk margin over the frame floor stays at +0.004 to +0.015 in every arm and every boundary, below the 0.03 threshold. Nothing is changing in the trunk.
+- **Real sense labels give T-edu only a small edge in training accuracy.** T-edu's edu accuracy (0.794) exceeds its shuffled control's at a matched stage by about 0.03–0.09. On R6 and G2 the two arms are indistinguishable. The edu signal is being fit, not transported. This is consistent with the edu gradient being too small to move the trunk.
+- **In T-ws, the workspace is now measurably harmful to the generative path.** Switching it off raises R6 from 0.140 to 0.164 (+0.024; b2 +0.006). G2 is half of T-ctl's.
+  - Attention entropy is rising: 0.68 at b2, 0.91 at b3, near uniform.
+  - ‖r‖/‖h_f‖ stays at 0.80, so the read is a large, increasingly unselective vector added to the focus half.
+  - R3f's apparent gain over R1 (0.565 vs 0.537) is matched by its frame floor (0.552 vs 0.529). It is frame information, not content.
+- **In T-edu+ws the sign is opposite but small.** Switching the workspace off lowers R6 (0.161 → 0.154). R3f is still *below* its frame floor (0.515 vs 0.531), so the probe-accessible content of the focus half is not improved.
+  - A single 600-item difference of 0.007 is within noise. It is recorded, not interpreted.
+- **Supervisor's judgement.** The b3 pattern supports the over-fast-opening account (P-mag) and adds a second element: the workspace's attention has *diffused* while its magnitude is held by the norm-aligned scale. A diffuse read at 80% of ‖h_f‖ is close to adding a context-mean vector.
+  - That predicts the R3f frame-floor rise we see.
+  - It also suggests that the amend-9 R3 (contribution cap) and R6 (verified activation) regimes are the relevant tests.
+  - This is a hypothesis for A11.10, not a change to A11.2. The registered conditions continue unaltered to b20.
+- **Preservation holds in every arm** (G2a ≥ 0.957).
