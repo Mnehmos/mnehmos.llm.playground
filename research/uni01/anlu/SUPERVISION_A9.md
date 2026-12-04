@@ -140,3 +140,35 @@ still running.
 - This makes the balanced arm (I1+I7+bal) the decisive test of the second cause.
 
 The recipe is registered and fixed, so there is no intervention mid-screen.
+
+## Screen tier B: qualification at b16 (both seeds, comparator I1)
+
+| Arm | Target | Result (mean; seed 0, seed 1) | No-harm | Decision |
+|---|---|---|---|---|
+| I1+I3 (K=6) | Q2 or Q6a minor +0.03 | Q2 minor +0.000 (−0.012, +0.012); Q6a minor −0.038 | **C+D 114 vs 136, 120 vs 181: fails** | **not qualified** |
+| I1+I4 (H2=64) | any of Q2 minor / G4a / G2a +0.03, Q1 ×10, C+D +10 % | all within ±0.01; Q1 ×1.0; C+D ×0.94 | ok | **not qualified** |
+| I1+I5 (factor) | Q2 minor +0.03 with G1a within 0.01 | Q2 minor +0.004 (−0.010, +0.017); G1a +0.008 | C+D 146 vs 181 (seed 1) fails | **not qualified** |
+
+**Predictions:**
+- A9-P3 (I3) and A9-P5 (I5) are refuted.
+- A9-P4 (I4 does not qualify) holds, but its corollary does not: I4 did not protect C/D.
+
+**Caveat on C+D.** A single-boundary C+D reading is noisy. I1 itself reads 136 at seed 0 and 181 at
+seed 1. I1+I3 is below its comparator in both seeds, so its C/D cost is likely real. I1+I5's
+failure rests on I1's high seed-1 reading. Neither changes the outcome, since the targets were not
+met.
+
+**Screen conclusion.**
+- No phase-1 intervention qualifies.
+- Wider context, more capacity, and separate identity heads change nothing about sense choice,
+  because the training objective did not ask for sense choice (§9.1). They are being tested against
+  a deficiency they cannot address.
+- The A9.2 arms address it directly; their seed 1 is running.
+
+**A9.2 at b16, seed 0 (seed 1 pending):**
+- **I7 vs B:** Q2 minor 0.358 vs 0.323, coarse 0.456. Identity costs 0.04 (G1a 0.909) and T1
+  definitions 0.06.
+- **I1+I7 vs I1:** Q2 minor 0.279 vs 0.259; predicted = MFS 0.76. Q6a coarse 0.41.
+- **I1+I7+bal, at b5:** predicted = MFS falls to 0.36, as intended, but overall accuracy falls to
+  0.37. Minor 0.34–0.36 is only slightly above chance (≈ 0.32): with the prior removed, the context
+  evidence alone is weak. C/D dipped to 52/38 at b5; watching.
