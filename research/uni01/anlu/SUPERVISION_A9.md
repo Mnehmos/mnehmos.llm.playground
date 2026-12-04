@@ -172,3 +172,26 @@ met.
 - **I1+I7+bal, at b5:** predicted = MFS falls to 0.36, as intended, but overall accuracy falls to
   0.37. Minor 0.34–0.36 is only slightly above chance (≈ 0.32): with the prior removed, the context
   evidence alone is weak. C/D dipped to 52/38 at b5; watching.
+
+### Diagnostic: does context evidence add to the sense prior?
+
+`tests/diag_prior_context.py` is a diagnostic, not a qualification reading. Its decision rule is
+argmax over senses of cos/τ + log p(s|w), where τ = 0.1 is the training temperature and the prior
+comes from SemCor-train counts with add-one smoothing. Everything was fixed in advance; nothing is
+tuned on dev. The 1500 SemCor dev items include 436 minor and 101 coarse; MFS accuracy is 0.709.
+
+| Checkpoint | Context: accuracy / minor / coarse | Context + prior: accuracy / minor / coarse |
+|---|---|---|
+| B b0 | 0.368 / 0.335 / 0.366 | 0.653 / 0.222 / 0.267 |
+| B b16 | 0.381 / 0.321 / 0.386 | 0.663 / 0.239 / 0.267 |
+| I1 b16 | 0.654 / 0.273 / 0.356 | 0.715 / 0.183 / 0.238 |
+| I7 b16 | 0.380 / 0.330 / 0.406 | 0.661 / 0.252 / 0.307 |
+| I1+I7 b16 | 0.677 / 0.284 / 0.366 | **0.722** / 0.200 / 0.277 |
+| I1+I7+bal b7 | 0.409 / 0.369 / **0.465** | 0.672 / 0.222 / 0.307 |
+
+**Reading:**
+- No learner's context evidence adds more than about +0.01 to the prior (best: 0.722 against MFS
+  0.709). The learner-free kNN reference adds +0.017.
+- What the learned token states encode about sense is real but weak: context-only accuracy on
+  coarse items is 0.39–0.47, against chance ≈ 0.32.
+- The balanced arm has the strongest context-only coarse signal (0.465 at b7) and is still rising.
