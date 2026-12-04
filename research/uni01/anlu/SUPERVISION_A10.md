@@ -158,3 +158,22 @@ What the diagnosis shows:
 2. **G3 is reachable without concepts.** G-orig fluctuates between 0.02 and 0.25 and G-noacc reaches 0.278. As registered in ANLU-A10-4, G3 counts only relative to the G-noacc floor.
 
 **Early check against P1** (formal check at b20). At its b11, G-L's G2 MRR is about 5× G-noacc's and about 17× G-orig's. The direction holds, but the absolute level is far below the D1 ceiling (0.98 at K = 1024). That fits a dose deficit: cyclic coverage has delivered only about 3 to 4 exposures per define word so far.
+
+### A10.5 P1 reading at b20 (G-L, G-noacc, G-orig; G-frozen still queued)
+
+| Arm b20 | G2 MRR | G2 top-10 | G2u MRR (word alone 0.017) | G3 | Substitution follows | Patching focus: changed / follows | Zero-c MRR drop | A9 G2a |
+|---|---|---|---|---|---|---|---|---|
+| G-L | **0.021** | 0.033 | 0.008 | 0.290 | 0.160 | 0.993 / 0.097 | 0.020 | **0.937** |
+| G-noacc | 0.005 | 0.010 | 0.006 | 0.295 | – | – | – | 0.887 |
+| G-orig | 0.001 | 0.000 | 0.001 | 0.158 | 0.040 | 0.860 / 0.020 | 0.000 | 0.001 |
+
+**P1 holds for G-L at the letter.** G-L is 4.2× G-noacc and 21× G-orig on dev G2 MRR, against a registered bar of 3×. The G-frozen half of P1 is pending. Read at the level of substance, it is a weak pass:
+- **Retrieval stays tiny.** Absolute retrieval is around 2% MRR, against the 0.98 D1 ceiling at the same Hd. The gap between "decodable from a fixed set" and "learned inside the full mixed curriculum" is the open problem.
+- **No generalization yet.** G2u stays below the word-alone baseline in every arm.
+- **No contextual-sense advantage.** G-L's G3 (0.290) equals G-noacc's (0.295). The decoder does not yet use the trunk's contextual sense, which is consistent with the S-2 bottleneck.
+- **Causal tests: the decoder consumes the concept state but conveys little.**
+  - Zeroing c costs exactly G-L's whole G2 MRR (0.020 of 0.021). Retrieval therefore runs through c.
+  - Patching the focus state changes the output 99% of the time but carries the donor's content only 10%. The concept state steers the output, but its content gets through weakly.
+- **Semantic preservation holds and improves.** G-L's A9 G2a is 0.937, the highest of any generative arm so far, against 0.920 at A10 G-L. Generative training with the semantic curriculum does not erode the trunk.
+
+The probes at b20 show the same picture as b11. Verbs take "move …" frames (escape → "move from", impel → "move with"), nouns take "the act of something", and kind-questions take "X is a kind of Y" with the wrong Y. That is grammatical phrase formation with weak concept content.
