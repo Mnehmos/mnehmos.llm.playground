@@ -230,3 +230,22 @@ No intervention qualified, so per §6.1 the lineage is **L = B**.
 - **What phase 2 decides:** the registered question of whether L's representations are semantic
   rather than associative. This is measured by the three controls at matched expenditure, the head
   refit, and Claim 2.
+
+## Phase 2, b0–b4 (L, C-shuffle, C-frozen, C-conv)
+
+| b3–b4 | L | C-shuffle | C-frozen | C-conv |
+|---|---|---|---|---|
+| G2a (true definitions) | 0.41 | **0.03** | 0.43 | 0.30 |
+| Q6c substitution follows | 0.83 | 0.65 | 0.78 | 0.79 |
+| G4a | 0.69 | 0.62 | 0.67 | 0.60 |
+| Q2 coarse minor | 0.46 | **0.49** | 0.47–0.52 | 0.33 |
+| Q6a coarse minor | 0.26 | **0.48** | 0.45 | 0.36 |
+
+**Reading:**
+- **Definitions are learned only from correct definitions.** C-shuffle's G2a is 0.03; its Q6c and
+  G4a are lower than L's.
+- **The coarse-sense readings do not need correct definitions.** C-shuffle and C-frozen meet or beat
+  L on them.
+- **Diagnosed:** 74 % of Q2 and 89 % of Q6a coarse items are cross-POS, so these readings mostly
+  measure part-of-speech typing. Registered as A9.3; no change to the running procedure.
+- **Expansion shock** again in L: G2a falls from 0.51 to 0.39 at b3, then recovers to 0.41.

@@ -422,3 +422,25 @@ Q6a coarse minor and Q8 token on coarse minor items are reported as secondary re
 - **A9-P10.** Balancing raises coarse minor accuracy and lowers overall Q2 accuracy toward chance on
   frequent words. It qualifies only if the loss stays within 0.05.
 - **A9-P11.** Fine minor accuracy stays below 0.35 in every arm.
+
+## 10. Amendment A9.3: the coarse-sense readings are mostly part-of-speech readings
+
+**When registered:** at phase-2 b2–b4, after C-shuffle matched or exceeded L on the A9.1 coarse
+readings. At b3, Q2 coarse is 0.494 against L's 0.443; Q6a coarse is 0.484 against 0.282.
+
+**Finding.** Of the coarse minor-sense dev items, 92 of 125 in Q2 and 204 of 229 in Q6a are
+coarse only because the gold sense's part of speech differs from the MFS's. A trunk that types the
+token's part of speech from context, and a sense head that separates definitions by part of speech,
+pass these items without any correct definition. C-shuffle permutes definitions *within* part of
+speech and so keeps exactly this signal. The A9.1 coarse gate therefore does not separate semantic
+from associative competence; the shuffle control exposed it, which is what controls are for.
+
+**Changes.** None to the running phase-2 procedure: the registered stop rules and gates stay in
+force. Added as post-hoc analyses on the phase-2 checkpoints, computed after the arms stop:
+1. **Split readings:** Q2, Q6a and Q8 split into *cross-POS* and *same-POS* coarse items, and into
+   fine items.
+2. **Interpretive rule for the report:** a sense competence counts as semantic only where L exceeds
+   C-shuffle on same-POS items, with intervals reported. Same-POS coarse items are few (about 33 in
+   Q2), so this is reported as an estimate with its Wilson interval, not as a gate.
+3. **Next-stage gate:** any later stage's sense gate is defined on same-POS items and relative to a
+   shuffle control. Absolute thresholds on mixed items are not used.
