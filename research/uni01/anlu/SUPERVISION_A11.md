@@ -176,3 +176,28 @@ They were **not found as a typing result**. What the committed records do show:
 - **The broad oracle (amend-4) replaces the amend-2 reading.** The decoder does *not* reliably express a supplied concept, and substituting another sense disrupts generation rather than redirecting it. The open question is now **computational substitutability**: can one semantic component be changed while the downstream computation is preserved?
 - **NEON source:** `research/cie-neon-urd06` @ `7d4f1366` (not pushed). It reports a linear-probe result, so it is unverified here.
 - **T-edu-shuf was a no-op (amend-7).** It has been corrected and relaunched from b0.
+
+## A11.2 b1 (25 updates): supervisor's reading
+
+| Arm | R6 (F-lex) | G2 MRR | G2a | gen loss | max gen grad norm | trunk drift / decoder drift (L2) | WS |
+|---|---|---|---|---|---|---|---|
+| T-ctl | 0.165 (0.195) | 0.048 | 0.957 | 3.403 | 0.65 | 3.81 / 8.08 | – |
+| T-edu | 0.169 (0.200) | 0.055 | 0.960 | 3.439 | 0.65 (edu 0.12) | 3.85 / 8.01 | – |
+| T-ws | 0.155 (0.153) | **0.025** | 0.950 | 3.776 | **2.24** | 4.29 / 10.04 | Wv 0 → 6.64; ‖r‖/‖h_f‖ 0.85; mean Adam step 1.04 |
+| T-edu+ws | 0.140 (0.152) | **0.032** | 0.954 | 3.856 | **2.09** | 4.26 / 9.75 | Wv 6.62; ‖r‖/‖h_f‖ 0.89; focus half of c probe **0.481 < F-lex 0.489** |
+
+**Generated responses.**
+- All arms keep the define format ("move from a certain or an act") but stay vague. "define bank" gives "a way of the way" (T-ctl) and "a part of the spatial" (T-ws).
+- Kind-of answers are templates with the wrong head ("kin is a kind of action").
+- No arm shows a context-appropriate change on the G3 samples.
+
+**Diagnosis of the WS arms** (my reading; the registered run continues unchanged):
+- **The read was opened with no ramp.** Fresh WS weights have tiny Adam second moments, so their effective step is about 1.0 (full lr). That is 4–7× the trunk's and decoder's, and Wv went from 0 to a norm of 6.6 in 25 updates.
+- **The norm alignment then forces the read to h_f's scale.** r is 85–89% of h_f, added to the focus half of c.
+- **The read is uninformative about sense.** With it on, focus-half decodability falls below the context-free floor. Ablating it improves R6 (T-edu+ws: 0.168 vs 0.140).
+- **The decoder pays for it.** Generative gradients are 3.4× larger, and G2 recall halves.
+- **Mechanism-level lesson** (a candidate for the collective): GLM01's norm-aligned readout assumes a read that already carries signal. With a zero-initialized value map trained by Adam, the alignment amplifies an untrained read to full scale within one boundary.
+  - The fix would be a gated or ramped insertion, e.g. a scalar gate initialized at 0 under its own small lr, or Adam bias warm-up per new group.
+  - That fix is an architectural change and is **not** applied here (owner: no expansion before the registered experiments complete). It is recorded for the post-A11.2 proposal.
+- **T-edu:** edu training accuracy is 0.82, but trunk R1 is unchanged (0.542 vs frame 0.532). The objective is being satisfied without moving held-out contextual sense, so far.
+- **T-edu-shuf:** relaunched under amend-7.
