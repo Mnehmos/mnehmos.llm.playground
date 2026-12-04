@@ -357,3 +357,31 @@ The stops stand as recorded. No arm resumes until D1 below is read.
 - G1_ppl_G2u, by 2%.
 
 The original composite is still reported.
+
+### 11.1 D1 reading and A10.4b (registered 2026-12-04, after the K = 128 and K = 1024 results, before any run below)
+
+**Results** (S_top1 after 600 updates; `results/a10/diag/`):
+
+| State | K = 128 | K = 1024 |
+|---|---|---|
+| G-L b14 | **0.875** (NLL 0.46) | 0.029 (NLL 3.77) |
+| G-noacc b14 | 0.297 (NLL 1.17) | 0.001 |
+| G-orig b22 | 0.109 (NLL 2.31) | 0.002 |
+
+**Rule 4: the educated trunk vs the untaught trunk.** This contradicts the registered expectation: memorization was not equal. From the same decoder size and the same S, the educated trunk's c makes definitions about 8× more learnable than the original trunk's c, and about 3× more than the word's own tokens (prefix). Concept identity in the educated trunk is decodable; in the original trunk, through the same conditioning path, it barely is.
+
+**Rule 2 fires as written.** K = 128 ≥ 0.5 while K = 1024 < 0.2. The rule did not control dose, though: at 600 updates, K = 1024 gives about 37 exposures per item, against about 300 at K = 128. At matched dose the curves agree:
+- K = 128 at 100 updates (about 50 exposures per item): S_top1 0.062, NLL 3.42.
+- K = 1024 at 600 updates (about 37 exposures per item): S_top1 0.029, NLL 3.77.
+- The K = 1024 NLL is still falling by about 0.2 per 100 updates.
+
+Rule 2 is honoured as registered, and a dose-matched test is added so that its reading is not taken uncorrected.
+
+**A10.4b runs:**
+- (a) **Rule 2's consequence, the D1 re-pilot of decoder size.** G-L.h64 b4 vs G-L.h128 b4 (same lineage, same boundary), K = 1024, N = 600.
+- (b) **Dose-matched extension.** G-L b14, K = 1024, N = 4800 (about 300 exposures per item, matching K = 128 at N = 600).
+
+**Readings, fixed now:**
+- If (b) reaches S_top1 ≥ 0.5, the K = 1024 failure was dose, not capacity, and rule 1 (exposure-limited) holds.
+- If (b) is < 0.2 while (a) shows h128 ≥ 2× h64, then capacity binds at scale and Hd = 128 is adopted for any resumed phase.
+- Anything else is reported as mixed, and both factors carry into A10.5.
