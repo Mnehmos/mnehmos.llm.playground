@@ -1,0 +1,158 @@
+# UNI01-ANLU Amendment 11: semantic computational accessibility and generative integration
+
+**Registered 2026-12-04, before any A11 measurement is taken.** Owner directive: "CIE — Semantic Computational Accessibility and Generative Integration".
+- A10.5 is accepted as a completed checkpoint (REPORT_A10.md §5; ledger ANLU-A10-6).
+- **Lineage:** this amendment continues the **G-L** lineage, from G-L b40 at Hd 128.
+- **Preserved states:** every qualified canonical state is preserved and read only (q1_b100, the A9 states, all A10/A10.5 boundary states). New states are written only under `.tmp/a11/`.
+- **Changes:** made as dated sub-amendments (§A11.x-amend), never as edits.
+- **Sealed splits:** never generated or read.
+
+## 1. Central problem
+
+The problem is the functional integration of conceptual knowledge, native computation and autoregressive generation. Three findings set it up:
+- **ANLU-A10-6:** trained concepts can be generated, while unseen definitions and contextual sense fail.
+- **ANLU-S-2:** sense information is present in trunk states but unused by the definition readout.
+- **ANLU-A10-4:** G3 is reachable without trunk access.
+
+## 2. Studies, in execution order
+
+| Study | Directive requirements | Status at registration |
+|---|---|---|
+| A11.1 Localization ladder with oracle and causal-transfer controls | 1, 2, 3, 7 | executes first |
+| A11.2 Directed sense transport into the decoder | 4, 5, 7, 9 | design fixed by A11.1's verdict (§4) |
+| A11.3 Corrected shuffled-definition protocol | 11 | executes on the existing G-shuf state |
+| A11.4 Matched curricula: concentrated / mixed / dependency-aware | 8, 9 | registered; executes after A11.2 |
+| A11.5 Early protection of emerging relationships | 10 | registered; executes with A11.4 |
+| A11.6 Property-and-relation concept representation | 6 | registered diagnostic (§8) |
+| A11.7 Elementary dialogue and native computation as diagnostics | 12 | registered (§9); not deferred behind A11.1 |
+| Collective recovery | 13 | §10, recorded before execution |
+
+Every training run uses:
+- supervision every 25 updates, with sample reading;
+- transactional checkpoints at every boundary, written to new paths only;
+- the norm clip at 5 (ANLU-A10-3) and the rollback rule from A10.3;
+- matched controls with equal updates, items and parameters, varied in one factor only;
+- the causal tests of §5.
+
+## 3. A11.1: where is contextual sense lost?
+
+**State under test:** G-L b40.
+- **Controls:** G-orig b40 (untaught trunk, same decoder recipe) and G-conv b40 (eroded semantics).
+- **Reference:** G-noacc b40, generated-text level only.
+
+**Contrast set (requirement 2).** The ANLU-S-1 balanced same-POS sets (444 words with ≥ 2 same-POS senses, unseen dev sentences, equal test items per sense).
+- **Lexical identity:** the word is the same within a set by construction.
+- **Frequency:** test counts are equal per sense, so a most-frequent-sense guess scores chance (0.412).
+- **Grammar:** the same POS by construction.
+
+Every number is reported against the shortcut floors, measured with the same readout on the same items:
+- **F-lex:** every context token zeroed, so only the target's identity and position remain (the S-2 floor).
+- **F-frame:** context content words zeroed, keeping function words and punctuation. This measures grammatical-frame shortcuts. The stop-word list is fixed here: NLTK English stop words plus punctuation.
+- **F-ref:** the learner-free TF-IDF reference at ±3 (0.530, ANLU-S-1).
+
+The binding floor is **F = max(F-lex, F-frame)**.
+
+**Ladder of read points** (representation probes use memory = train sentences per sense; tests are the dev sentences):
+
+| Read point | Object |
+|---|---|
+| R1 | trunk state at the target, h_f |
+| R2 | prompt-mean trunk state, mean M |
+| R3 | conditioning vector c = [mean M; h_f] |
+| R4 | decoder initial state s0 = tanh(c Wc0 + b0) |
+| R5 | decoder state after the first generated token, s1 |
+| R6 | generated text: the contrast sense whose definition is most TF-IDF-similar to the free-running output (the G3 pick restricted to the set's senses; no content counts as a miss) |
+
+- **Prompts for R2–R6:** the trained contextual-definition prompt `define <w> in : <sentence>`, with focus at the target.
+- **R1 prompt:** the sentence alone, as in S-2. R1 is also reported under the define prompt.
+- **Probes at R1–R5:**
+  - **centroid:** nearest centroid, cosine, unit-normalized (as S-2);
+  - **lin:** a linear logistic probe trained on the memory states (one-vs-rest per set; L2 = 1.0; at most 200 L-BFGS iterations);
+  - **knn:** k = 5 cosine nearest neighbours, as the nonlinear probe.
+
+**Registered verdict rule.** Here a = accuracy and F = the binding floor at that read point. "Above floor" means ≥ F + 0.03, a margin set above the ±0.015 standard error at n ≈ 3,000.
+- **Absent:** R1 is not above floor under any probe.
+- **Entangled:** knn at R1 exceeds lin at R1 by ≥ 0.03, and centroid at R1 is not above floor.
+- **Inaccessible (lost in transport):** R1 is above floor, but R4 is not above floor under the best probe, or R4's best probe is < R1's best − 0.03.
+- **Incompatible (downstream consumer):** R4 or R5 is above floor, but R6 is not above the F-lex generated-text floor. That floor is the same prompt with the sentence's context tokens zeroed in the trunk.
+- **Expressed:** R6 is above floor. In that case sense is reaching the text, and the A10 G3 failure is a calibration or MFS-bias issue.
+- More than one verdict can hold. Each is recorded.
+
+**Oracle controls (requirement 3).** These separate upstream from downstream failure. The focus half of c, and the focus row of M, are replaced by:
+- **O-cent:** the gold sense's centroid of G-L's own R1 states over its training sentences, rescaled to the norm of the replaced state;
+- **O-ex:** the focus state of one random training sentence of the gold sense, under the define prompt.
+- **Readings:**
+  - oracle R6 ≫ actual R6, with oracle R6 above floor: the decoder can express sense when given a sense-specific state, so the failure is **upstream**.
+  - oracle R6 not above floor: the decoder cannot consume the sense distinction, so the failure is **downstream**.
+
+**Causal semantic transfer (requirement 7).** For each test item, the oracle state is set to a *different* sense of the same word (the donor).
+- **changed:** the output differs.
+- **follows:** the R6 pick equals the donor sense.
+- **follows_meaningful:** follows, and the TF-IDF similarity to the donor definition rises by ≥ 0.05 over the unpatched output.
+- The registered success statistic is follows_meaningful. "Changed" alone is never reported as transfer.
+- **Controls:** O-real, a real state from the same sense (should keep the pick), and O-rand, the centroid of a random unrelated concept of the same POS (should not follow either sense).
+
+**Cost bound:** inference only; under 30 minutes per state.
+
+## 4. A11.2: directed sense transport (design fixed by the A11.1 verdict)
+
+All arms continue G-L b40 for ≤ 20 boundaries of 25 updates, with the A10.5 objective mix and coverage. They add contextual-definition items `define w in : sentence` from the train contexts, at a fixed 25% share in every arm.
+
+| Verdict | Intervention arm | Matched controls |
+|---|---|---|
+| Inaccessible | **T-ws:** a focus-queried associative read over the prompt's trunk states, a = softmax((h_f Wq)·(M Wk)ᵀ/√d), added as a third conditioning part r = a M Wv. It uses GLM01 norm-aligned readout: r is unit-normalized and scaled to ‖h_f‖. Wv is initialized at zero (function preserving at insertion, verified bitwise as in ANLU-A10-1). The query is directed by the focus state (NEON directed transport). | **T-ctl:** same items and updates, no new pathway. **T-shufctx:** T-ws trained with each item's sentence replaced by a random sentence containing the same word. |
+| Absent or entangled | **T-edu:** a same-POS sense-contrast objective on the trunk (centroid-margin loss between senses of the same word, train sentences only), with continued A9 objectives. | T-ctl; T-edu with shuffled sense labels |
+| Incompatible | **T-dec:** decoder-side training on contextual definitions with oracle-to-real annealing (oracle share 1 → 0 over 10 boundaries) | T-ctl; T-dec without oracle |
+
+**Primary endpoint:** R6 on the A11.1 contrast set, above its floor, together with follows_meaningful.
+- **Secondary endpoints:** G3_samepos_minor_acc against the G-noacc floor; G2, G2u and A9 G2a (preservation: G2a must not fall more than 0.02 below G-L b40's 0.958, else rollback per A10.3).
+- **Success rule:** the intervention beats every control on the primary endpoint by ≥ 0.03, at the same or last boundary, and passes preservation.
+
+## 5. Causal verification (all trained arms, every 4th boundary)
+
+The A10 causal battery (substitution, focus patching, zero-c, focus ablation) is extended with the §3 sense-transfer test on 400 contrast items. Every arm is also measured with its new pathway ablated: zero Wv, or c restored to [mean M; h_f]. That shows whether any gain flows through the pathway.
+
+## 6. A11.3: the corrected shuffled-definition protocol (requirement 11)
+
+A10.5's P2 conflated recall with correctness (REPORT_A10 §5). The registered replacement scores the shuffled-curriculum state (G-shuf b20, and any future shuffled arm) on three separate measures:
+1. **Assigned-association recall:** the G2 protocol, with the judge built on the *shuffled* dictionary the arm was taught. This asks whether it recalls what it was told.
+2. **Correct semantic generalization:** G2u against the *true* dictionary, using only words whose shuffled assignment was never trained. This asks whether anything true survived.
+3. **Unfamiliar composition:** G4 against the true heads.
+
+G-L b40 is scored on the same three measures, with its own (true) dictionary for measure 1. The pre-stated expectation is that G-shuf's recall reaches at least the G-L G2 order of magnitude (≥ 0.02), while measures 2–3 sit at floor. A recall below 0.01 would mean the shuffled arm failed to learn even its own curriculum. That would change ANLU-A10-5's decodability reading at full scale.
+
+## 7. A11.4 and A11.5: curricula and early protection (registered; execution after A11.2)
+
+**Curricula (requirement 8).** Each arm starts from the same G-L state and gets the same items (multiset), updates and floating-point operations. Only the order and mixture differ.
+- **CONC:** concentrated blocks (one task family per boundary, cycling).
+- **MIX:** uniform mixing.
+- **DEP:** dependency-aware: a family is introduced only after its prerequisites' dev metrics plateau. The dependencies are define → contextual define → relation → composition → dialogue.
+- **Endpoints:** G2, G2u, R6, A9 G2a and the dialogue diagnostic of §9, at matched exposures.
+
+**Early protection (requirement 10).** A protected arm adds PreservingAdamW-style displacement constraints (NEON-UNI01, CIE-FV02) on the parameters whose gradient alignment with an emerging capability is positive. The capability counts as emerging once its dev metric first rises ≥ 0.02 above its floor; protection applies from that boundary, not after qualification. Its control is the same arm without protection. The endpoint is the retention of that capability at the end against its peak.
+
+## 8. A11.6: property-and-relation concept representation (requirement 6)
+
+This is a diagnostic first, with no training. A linear map from the trunk's concept state for a concept (define prompt, focus) to its relational properties is fit on train concepts and evaluated on G2u (unseen-definition) concepts. The properties are its WordNet genus, its sister set and its lexicographer domain.
+- **Reading:** if properties are decodable for unseen concepts above a shuffled-property control, the representation already carries reusable properties. Generation can then be conditioned on them, as a later amendment.
+- **Otherwise:** concepts are stored as independent identities, which is consistent with G2u failing.
+
+## 9. A11.7: elementary dialogue and native computation (requirement 12)
+
+These are diagnostic instruments, measured on G-L and on any A11.2 winner. Nothing is trained on them in this amendment.
+- **Two-turn dialogue:** turn 1 `define w`; turn 2 `is it a kind of <x> ?`. Turn 2's c is computed from the concatenated history. Endpoint: yes/no balanced accuracy against chance, against the single-turn G5 (0.50–0.54), and against a history-ablated control.
+- **Native computation:** `what is a plus b ?` for single digits, generated free-running. G-L has never been taught arithmetic, so the pre-stated expectation is at floor. It sets the baseline that NEON-UNI01's compiled ALU result (G1 0.438) would be compared against if a transport bridge is adopted later.
+
+## 10. Collective recovery (requirement 13), recorded before execution
+
+Inspected read-only from the remote branches, without checking any out (2026-12-04):
+
+| Lineage | Finding used here | Use |
+|---|---|---|
+| GLM01 (`research/cie-glm01`) | Readout-norm collapse (50×) drowned the workspace read; the zero-parameter repair was a norm-aligned readout. Asymmetric free-slot allocation. | T-ws normalizes its read to ‖h_f‖ |
+| GLM03 (`research/cie-glm03`) F05–F07 | Concept-slot binding is acquired only under the trained phrasing; template context, not the concept code, decides the emitted token. The "readout gain" account was falsified. | Same pattern as A10 frame babble; supports measuring R4–R6 separately rather than tuning gain |
+| GLM03 F01 | A gate on the module's own output magnitude yields zero gradient; zero only the outgoing projection | T-ws initializes Wv = 0, not a gate |
+| NEON-UNI01 (`research/cie-neon-uni01`) | A directed transport bridge W_tr is causal (ablation 0.229 → 0.000). Same-POS polysemy contrast supervision. PreservingAdamW with transactional rollback held G0 under new training. | T-ws query direction; T-edu objective; A11.5 protection |
+| EDI05–08 (`research/cie-edi08`) | Formal (Lean) ledger of transactional editing and preservation; no neural-language results | Background for checkpoint and rollback semantics only |
+
+These are other investigators' claims. They are used as design priors, not as verified results. None has been re-run here.
