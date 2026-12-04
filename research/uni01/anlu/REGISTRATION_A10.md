@@ -414,3 +414,27 @@ Rule 2 is honoured as registered, and a dose-matched test is added so that its r
 - If the curve is flat across Hd, the limit is not decoder width. It is the conditioning bottleneck, and A10.5 instead tests conditioning at every step versus only at initialization.
 
 The complete parameter counts of each decoder are reported with the results (owner checkpoint requirement).
+
+## 12. Amendment 10.5 (registered 2026-12-04, before the A10.4c N = 4800 readings and before any A10.5 boundary)
+
+**Purpose.** Re-run the registered A10 comparisons with the generative bottleneck that A10.4 diagnosed removed, so that the controls test concept-conditioned **expression** rather than an undersized decoder. The A10 results are retained unchanged, as the Hd 64 phase.
+
+**Changes**, applied identically to every arm:
+1. **Decoder width.** Hd is set by the §11.2 rule from the A10.4c readings at N = 4800: the smallest Hd ∈ {64, 128, 256} with S_top1 ≥ 0.5.
+   - The runner currently carries Hd = 128 (A10.4c at u = 2400: Hd 64 0.106, Hd 128 0.800, Hd 256 0.995).
+   - If the N = 4800 reading of Hd 128 is below 0.5, Hd = 256 replaces it **before** b1 of any arm, and the change is recorded here.
+2. **Cyclic define coverage.** 'define' items are drawn without replacement from a seeded permutation of the 2,010 define words (seed 5005 + epoch). Every word is seen once per about 126 updates, about 5 boundaries. The task mix is unchanged.
+3. **Stall signal (§11).** An arm stops only when dev G2 MRR (+0.005), trained-concept dev G2 NLL (−0.02 nats) and G1_ppl_G2u (−2%) have **all** failed to improve for 8 boundaries. The composite is still reported.
+
+**Arms:** G-L, G-conv, G-frozen, G-orig, G-shuf and G-noacc, from their registered A10 starts with a fresh decoder.
+- D-attn is not re-run: D1 showed no access advantage (0.758 against G-L's 0.875 at K = 128), and it carries the A10.3 collapse risk. Its A10 results stand.
+- Everything else is unchanged: budget (25 updates per boundary, at most 40 boundaries), gates (§6), preservation alarms, the A10.3 clip, and the causal tests every 4th boundary.
+- Runs: `A10_PHASE=5 python run_a10.py <arm> <t>`, writing to `results/a10_5/` and `.tmp/a10_5/`.
+
+**Optimization caveat (from A10.4c).** On a fixed set, both Hd 128 and Hd 256 show transient collapses at low loss, followed by recovery: Hd 256 went 0.988 → 0.322 → 0.995 within 200 updates. Any boundary-to-boundary drop of more than 50% in G2 MRR is flagged in supervision, with grad norms and Adam norms. A single flagged boundary is not treated as a developmental failure. If a flag persists for 3 boundaries, that triggers a registered optimization amendment, not a silent change.
+
+**Predictions** (so that the result can refute them):
+- (P1) The educated arms (G-L, G-frozen) exceed G-orig and G-noacc on dev G2 MRR by ≥ 3× by b20.
+- (P2) G-shuf is close to G-L on trained-concept G2 (decodability, ANLU-A10-5), but below G-L on G2u (unseen definitions).
+- (P3) G-conv again erodes A9 G2a relative to G-L (ANLU-A10-2).
+- (P4) Grammatical form (G1, G5 well-formed) saturates early in every arm and does not discriminate arms. Semantic gates do.

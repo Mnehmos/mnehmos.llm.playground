@@ -20,6 +20,7 @@ def lemma(lx, c):
 class GenTasks:
     def __init__(self, lx):
         self.lx = lx
+        self.cycle = None                                  # A10.5 define-cycle position (None: i.i.d. sampling)
         self.mfs = a9qual.mfs_table(lx)
         L = lx
         # define: words whose MFS sense has a trained definition
@@ -66,7 +67,11 @@ class GenTasks:
     def item(self, task, rng):
         L = self.lx
         if task == "define":
-            w = self.def_words[rng.integers(len(self.def_words))]
+            if self.cycle is not None:                     # A10.5: guaranteed cyclic coverage
+                n = len(self.def_words); ep, k = divmod(self.cycle, n)
+                w = self.def_words[np.random.default_rng(5005 + ep).permutation(n)[k]]; self.cycle += 1
+            else:
+                w = self.def_words[rng.integers(len(self.def_words))]
             return {"prompt": ["define", L.words[w]], "focus": 1, "resp": list(L.defs[self.mfs[w]]), "task": task}
         if task == "define_ctx":
             toks, pos, word, c = self.ctx[rng.integers(len(self.ctx))]

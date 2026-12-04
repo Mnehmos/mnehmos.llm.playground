@@ -32,11 +32,17 @@ ARMS = {
     "D-attn":   dict(start="L", trainable=True, semantic=True, cond="attn"),
 }
 TRUNK = ("E", "W1", "b1", "W1x", "W2", "b2")
+# A10.5 (REGISTRATION_A10.md §12): A10_PHASE=5 re-runs the arms with Hd 128, cyclic define coverage and
+# the §11 stall signal, in separate directories; the A10 results are untouched.
+PHASE = os.environ.get("A10_PHASE", "")
+PH = os.environ.get("A10_OUT") or ("a10_5" if PHASE == "5" else "a10")
 
 
 def arm_spec(arm):
     if arm.startswith("G-L.h"):
         return dict(ARMS["G-L"], hd=int(arm.split(".h")[1]))
+    if PHASE == "5":
+        return dict(ARMS[arm], hd=128)
     return dict(ARMS[arm], hd=json.load(open(os.path.join(HERE, "results", "a10", "hd.json")))["Hd"])
 
 
@@ -92,8 +98,8 @@ def main():
     arm, t = sys.argv[1], int(sys.argv[2])
     T0 = time.time()
     spec = arm_spec(arm)
-    tmp = os.path.join(HERE, ".tmp", "a10", arm); os.makedirs(tmp, exist_ok=True)
-    resd = os.path.join(HERE, "results", "a10", arm); os.makedirs(resd, exist_ok=True)
+    tmp = os.path.join(HERE, ".tmp", PH, arm); os.makedirs(tmp, exist_ok=True)
+    resd = os.path.join(HERE, "results", PH, arm); os.makedirs(resd, exist_ok=True)
     import c5
     lx = load_lex2(shuffle=spec.get("shuffle", False)); lx.rel_sets(False)
     elx = load_lex2() if spec.get("shuffle") else lx
@@ -127,13 +133,19 @@ def main():
         cs["t"] = t
     cfg = cs["cfg"]
     dec = gen10.Decoder(r, cs["vocab"], spec["cond"])
+    if PHASE == "5":
+        T.cycle = cs.get("def_cycle", 0)
     if t > 0:
         loss, cost, gn = train(r, lx, cs, gen, cfg, spec, T, dec, proj)
+        if PHASE == "5":
+            cs["def_cycle"] = T.cycle
         for k in cs["cum_cost"]:
             cs["cum_cost"][k] += cost.get(k, 0)
     Q = Qual(elx, None)
     m, logs = Q.measure(Onto2(r, elx, cfg, 0), dec, causal=(t % 4 == 0))
     a9 = a9qual.gate_summary(a9qual.measure(r, elx, cfg))
+    from a10qual import nll as _nll                       # A10.4 §11: teacher-forced dev NLL on trained-concept G2
+    m["G2_nll"] = float(_nll(Onto2(r, elx, cfg, 0), dec, [dict(it, resp=list(elx.true_defs[it["target"]])) for it in Q.D["G2"]]))
     pm = meas(r)
     if t == 0:
         cs["b0_a9"] = a9
@@ -153,7 +165,18 @@ def main():
     dec_ = []
     nan = any(not np.all(np.isfinite(v)) for v in r.p.values())
     parent_ok = state_io.load(os.path.join(HERE, "..", "state", R.PARENT)).digest() == d0
-    if t > 0:
+    if t > 0 and PHASE == "5":                           # §11 stall signal: all three must fail for 8 boundaries
+        b = cs.setdefault("best5", {"mrr": m["G2_mrr"], "nll": m["G2_nll"], "ppl": m["G1_ppl_G2u"], "t": 0})
+        if m["G2_mrr"] >= b["mrr"] + 0.005 or m["G2_nll"] <= b["nll"] - 0.02 or m["G1_ppl_G2u"] <= b["ppl"] * 0.98:
+            b.update(mrr=max(b["mrr"], m["G2_mrr"]), nll=min(b["nll"], m["G2_nll"]), ppl=min(b["ppl"], m["G1_ppl_G2u"]), t=t)
+        elif t - b["t"] >= 8:
+            cs["stopped"] = "stall"; dec_.append("STALL")
+        cs["best"] = max(cs["best"], m["gen_satisfaction"])
+        if pm["episodes"]["G"] < 190 or pm["incumbent_unchanged"] < 0.95 or not parent_ok or nan:
+            cs["stopped"] = "alarm"; dec_.append(f"ALARM G={pm['episodes']['G']} inc={pm['incumbent_unchanged']} parent={parent_ok} nan={nan}")
+        if t >= MAXB:
+            cs["stopped"] = "length"; dec_.append("length")
+    elif t > 0:
         sat = m["gen_satisfaction"]
         if sat >= cs["best"] + 0.01:
             cs["best"], cs["best_t"] = sat, t
@@ -165,6 +188,8 @@ def main():
             cs["stopped"] = "length"; dec_.append("length")
     else:
         cs["best"] = m["gen_satisfaction"]
+        if PHASE == "5":
+            cs["best5"] = {"mrr": m["G2_mrr"], "nll": m["G2_nll"], "ppl": m["G1_ppl_G2u"], "t": 0}
     res = {"arm": arm, "boundary": t, "spec": spec, "start": cs["start"], "loss": loss, "cost": cost,
            "cum_cost": dict(cs["cum_cost"]), "gen": m, "a9": a9, "gates": gate, "gate_streak": dict(cs["gate_streak"]),
            "preservation": {"episodes": pm["episodes"], "incumbent_unchanged": pm["incumbent_unchanged"],
@@ -176,7 +201,7 @@ def main():
     pickle.dump((r, cs, gen), open(os.path.join(tmp, f"b{t}.pkl"), "wb"))
     json.dump(res, open(os.path.join(resd, f"b{t}.json"), "w"), indent=1, default=float)
     ks = ["G1_eos", "G1_len", "G1_repeat", "G2_mrr", "G2_top10", "G2_genus", "G2u_mrr", "G3_acc", "G3_samepos_minor_acc",
-          "G4_head_top10", "G4_head_hit", "G5_bal_direct", "G5_bal_hop2", "G5_kind_parent_hit", "G6_pass", "gen_satisfaction"]
+          "G4_head_top10", "G4_head_hit", "G5_bal_direct", "G5_bal_hop2", "G5_kind_parent_hit", "G6_pass", "gen_satisfaction", "G2_nll"]
     print(f"{arm} b{t} " + " ".join(f"{k}={m[k]:.3f}" if isinstance(m[k], float) else f"{k}={m[k]}" for k in ks)
           + f" gen_loss={loss.get('gen', float('nan')):.3f} G2a={a9['G2a']:.3f} CDG={pm['episodes']} {dec_} {res['cpu_s']}s")
     print("   probes:", " | ".join(f"{p['prompt'][:30]} -> {p['output'][:50]}" for p in res["probes"][:6]))
