@@ -116,6 +116,10 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 | Word tokens only (prefix, no access to c) | 0.297 | 1.17 |
 | Original (untaught) trunk c | 0.109 | 2.31 |
 
+- **The full D1 set (K = 128, S_top1)** is G-L 0.875, G-frozen 0.852, D-attn 0.758, **G-shuf 0.750**, G-noacc 0.297 and G-orig 0.109.
+  - The trunk trained on **shuffled** definitions is almost as decodable as the correctly taught one.
+  - So decodability comes from consistent concept-identity training, not from correct definitional content. Correct content must be shown on unseen generalization (G2u, G3), not by decodability.
+- **Decoder size (D1 re-pilot, K = 1024, from b4):** Hd 128 reaches 0.073 (NLL 2.84), against 0.022 (NLL 3.91) for Hd 64. Capacity affects learning speed at this scale.
 - **Dose-matched curves.** At K = 1024 for 600 updates, G-L reaches only 0.029. Matched per exposure, though, its curve agrees with the K = 128 run (about 50 exposures: 0.062). The main A10 arms had seen about 2.8 'define' exposures per word when the stall rule fired.
 - **Pending.** The dose-matched K = 1024 extension and the Hd 64 vs 128 re-pilot (A10.4b).
 - **Interpretation (Directive 06 §9):** dictionary education produced a representation that a small decoder can **consume**, roughly 8× more readily than the untaught trunk through the same path. The generative bottleneck in A10 is exposure dose, together with a stall criterion that does not register progress, not missing access.
