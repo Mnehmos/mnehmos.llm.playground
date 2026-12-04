@@ -4684,5 +4684,316 @@
    "G3_ablate_flip_correct": 0.21323529411764705,
    "G3_ablate_flip_correct_minor": 0.7692307692307693
   }
+ },
+ "b15": {
+  "n_test": 620,
+  "n_mem": 3816,
+  "R1|real": 0.5435483870967742,
+  "R1|lex": 0.4693548387096774,
+  "R1|frame": 0.535483870967742,
+  "params": {
+   "trunk": {
+    "theta": 242.45600059729045,
+    "drift_from_prev": 3.902486089416551,
+    "adam_m_norm": 0.3293273476620759,
+    "mean_sqrt_v": 0.0018744448334514498,
+    "mean_eff_step": 0.15071683323219748,
+    "optimised_frac": 1.0
+   },
+   "decoder": {
+    "theta": 885.0985545047281,
+    "drift_from_prev": 7.135327661001759,
+    "adam_m_norm": 0.11906212823978772,
+    "mean_sqrt_v": 0.0005932170330514075,
+    "mean_eff_step": 0.2583251260299735,
+    "optimised_frac": 1.0
+   }
+  },
+  "adam_t": 5425,
+  "run": {
+   "grad_norms": {
+    "gen_total_max": 0.6900531395709361,
+    "edu_total_max": 0.1360304167684001
+   },
+   "decision": []
+  },
+  "probes": [
+   {
+    "prompt": "define research",
+    "split": "train",
+    "task": "define",
+    "output": "have or have a necessary or a form or the real of a form or the right",
+    "wellformed": false,
+    "on_topic": false
+   },
+   {
+    "prompt": "define escape",
+    "split": "train",
+    "task": "define",
+    "output": "move from a certain or the more",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define impel",
+    "split": "train",
+    "task": "define",
+    "output": "move with move",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "another word for attack",
+    "split": "train",
+    "task": "synonym",
+    "output": "attack",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what kind of thing is character ?",
+    "split": "train",
+    "task": "kind",
+    "output": "of is a kind of person",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what kind of thing is distance ?",
+    "split": "train",
+    "task": "kind",
+    "output": "work is a kind of information",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is meaning a kind of hostility ?",
+    "split": "train",
+    "task": "yesno",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is reason a kind of calculate ?",
+    "split": "train",
+    "task": "yesno",
+    "output": "no",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "what is the opposite of accept ?",
+    "split": "train",
+    "task": "opposite",
+    "output": "accept",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what is minute part of ?",
+    "split": "train",
+    "task": "part",
+    "output": "minute is part of hour",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "define take in : where an opportunity to enjoy boating has not been created by bringing bodies of water to the people , means have been found to take the people and their boats to the water .",
+    "split": "train",
+    "task": "define_ctx",
+    "output": "have a certain , or , or in a certain state , cause , or act",
+    "wellformed": false,
+    "on_topic": false
+   },
+   {
+    "prompt": "use job meaning : a specific piece of work required to be done as a duty or for a specific fee",
+    "split": "train",
+    "task": "use",
+    "output": "a general in the that",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define penalize",
+    "split": "dev",
+    "task": "G2",
+    "output": "move in size or money",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define increase",
+    "split": "dev",
+    "task": "G2",
+    "output": "a",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define ability",
+    "split": "dev",
+    "task": "G2u",
+    "output": "a period of a good or small with",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define impact",
+    "split": "dev",
+    "task": "G2u",
+    "output": "a unit that serves to be",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define tell in : we have learned much about interstellar drives since a hundred years ago ; that is all i can tell you about them .",
+    "split": "dev",
+    "task": "G3",
+    "output": "way in words",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define own in : so , for all practical purposes , it was an independent nation and by now had its own organized government ( unrecognized outside its own borders ) .",
+    "split": "dev",
+    "task": "G3",
+    "output": "be one ' s or in a",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define a level",
+    "split": "dev",
+    "task": "G4",
+    "output": "a human being",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define abstract art",
+    "split": "dev",
+    "task": "G4",
+    "output": "a of extent or record of a of extent",
+    "wellformed": false,
+    "on_topic": false
+   },
+   {
+    "prompt": "is accompany a kind of travel ?",
+    "split": "dev",
+    "task": "G5",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "is travel a kind of accompany ?",
+    "split": "dev",
+    "task": "G5",
+    "output": "no",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "what kind of thing is accompany ?",
+    "split": "dev",
+    "task": "kind",
+    "output": "in is a kind of or",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "another word for about",
+    "split": "dev",
+    "task": "synonym",
+    "output": "quantity",
+    "wellformed": true,
+    "on_topic": false
+   }
+  ],
+  "samples": {
+   "G2": [
+    {
+     "prompt": "define bank",
+     "output": "a way of a way or age",
+     "gold": "sloping land ( especially the slope beside a body of water )"
+    },
+    {
+     "prompt": "define figuring",
+     "output": "ask from the abstract",
+     "gold": "problem solving that involves numbers or quantities"
+    }
+   ],
+   "G2u": [
+    {
+     "prompt": "define publicize",
+     "output": "put in idea",
+     "gold": "make public"
+    },
+    {
+     "prompt": "define rush",
+     "output": "move one ' s",
+     "gold": "move fast"
+    }
+   ],
+   "G3": [
+    {
+     "prompt": "define person in : since mr . mckinley had to give a lecture , rachel and scotty drove home alone in the plymouth .",
+     "output": "a human being",
+     "gold": "a human being"
+    },
+    {
+     "prompt": "define begin in : one soft evening - that marvelous sea blessed time when the sun ' s departing warmth lingers and a smell of spume and wrack haunts everything - amy had picked herself off the floor and begun",
+     "output": "how how is have as a gun",
+     "gold": "take the first step or steps in carrying out an action"
+    }
+   ],
+   "G4": [
+    {
+     "prompt": "define ship building",
+     "output": "a of being",
+     "gold": "the act of constructing something"
+    },
+    {
+     "prompt": "define standing committee",
+     "output": "have as a specific aspect or for a specific",
+     "gold": "a special group delegated to consider some matter ; - milton berle"
+    }
+   ],
+   "G5": [
+    {
+     "prompt": "is amount a kind of property ?",
+     "output": "yes"
+    },
+    {
+     "prompt": "is electrode a kind of device ?",
+     "output": "yes"
+    }
+   ],
+   "kind": [
+    {
+     "prompt": "what kind of thing is reality ?",
+     "output": "reality is a kind of quality"
+    },
+    {
+     "prompt": "what kind of thing is shake ?",
+     "output": "fly is a kind of move"
+    }
+   ],
+   "synonym": [
+    {
+     "prompt": "another word for military_force",
+     "output": "time"
+    },
+    {
+     "prompt": "another word for passage",
+     "output": "part"
+    }
+   ]
+  },
+  "causal": {
+   "G3_ablate_flip_correct": 0.23357664233576642,
+   "G3_ablate_flip_correct_minor": 0.7857142857142857
+  }
  }
 }
