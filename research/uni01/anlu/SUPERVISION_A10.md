@@ -206,3 +206,11 @@ All three arms stopped at the MAXB = 40 length cap. None was stopped by the stal
    - "define child → a one of time of time"
 
    Grammatical phrase formation is established. Semantic understanding is not.
+
+## A10.5 P1 complete: G-frozen at b20
+
+At b20, G-frozen's dev G2 MRR is 0.0165, against 0.0048 for G-noacc and 0.00085 for G-orig.
+- **Ratios.** That is 3.46× G-noacc and 19.4× G-orig, so **P1 holds for both educated arms**. G-L is at 4.5× and 25×, using the same unrounded values.
+- **Margin.** G-frozen clears the 3× threshold by a thin margin, and its b20 is a dip: it fell 42% from b19 (0.0287). That is under the 50% flag, so it is not flagged. Read at b19, the ratio would have been about 6×.
+- **G-frozen is behind G-L.** The causal tests at b20 are similar for the two arms: substitution follows 0.17 vs 0.16, patch-focus follows 0.14 vs 0.10, zero-c drop 0.015 vs 0.020. G-frozen's A9 G2a stays at its frozen value of 0.887, while G-L's has risen to 0.937. Training the trunk jointly with the semantic curriculum helps preservation, not decoding.
+- **The same cautions as G-L's P1 reading apply.** G2u is 0.007, below the word-alone baseline of 0.017. G3 is 0.273, which is not above G-noacc's floor of 0.295. P1 is met at the letter, but its substance remains concept-identity retrieval only.
