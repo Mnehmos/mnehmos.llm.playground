@@ -216,3 +216,55 @@ The registered arm is therefore **T-edu** (with T-ws, per amend-2). One extra fi
   - R6 is above its own F-lex floor + 0.03.
   - follows_meaningful on the final ladder exceeds T-ctl's.
   - For T-edu, the final ladder's R1 must also rise above the F-frame floor, which shows the upstream deficit is repaired.
+
+## §A11-amend-4 (2026-12-04): a broad, balanced oracle that separates conceptual access from lexical recall
+
+Registered after the owner's guidance, before any measurement with it. It changes no A11.2 arm.
+
+**Why.** O-syn (amend-2) conditions on the whole c of `define v`, where v is a synonym whose most frequent sense is the gold sense. When v is a dictionary-taught word, that is recall of v's taught definition, not access to the concept. The subset was also narrow (19 words; "only" was 37% of items).
+
+**Population.**
+- **P-wide:** every lexicon word w with ≥ 2 same-POS senses (WordNet POS from the synset name; held-out-definition concepts excluded) such that ≥ 2 of those senses have a single-word or compound synonym v ≠ w whose most frequent sense is that sense.
+- Items are (w, gold sense g). There is at most one item per (w, g), and at most 4 senses per word, chosen with seed 1108.
+- Context is the define prompt alone, so no sentences are needed.
+- **Primary scoring:** a macro average per word, restricted to items whose gold is **not** w's most frequent sense. On those items, w's default definition cannot score by itself. All-items scores are also reported.
+
+**Conditions.** Each source's focus half replaces the focus half of c(`define w`), rescaled to its norm; the mean half stays w's own.
+
+| Code | Focus-half source | Purpose |
+|---|---|---|
+| BASE | none (c of `define w`) | floor |
+| SYN-full | the whole c of `define v` (as amend-2) | recall reference |
+| SYN-focus | `define v` | concept code transplanted into w |
+| HYP-focus | `define u`, u a lemma of a hypernym of g whose MFS is that hypernym | related concept, different identity |
+| RAND-focus | `define z`, z a random same-POS taught word whose MFS is not a sense of w | specificity control |
+
+**Lexical-shortcut controls.**
+1. **Echo strip.** Before judging, remove every output token equal to w, to v, or to a part of v (split on `_`). The stripped score is primary. The echo rate (the output contains v) is reported.
+2. **String-alone judge.** The rate at which the judge, given only v's tokens, already picks g. This is a property of the judge and the synonym, not of the model, so it bounds how much an echo can earn.
+3. **Taught and untaught split.** v ∈ the dictionary define-words (`GenTasks.def_words`) versus v never taught. Untaught synonyms cannot be recalled, so they reach the gold sense only through what the trunk computes from v's form and the decoder's use of it.
+
+**Causal transfer.**
+- For each item, a donor sense d ≠ g of w (one that also has a synonym) is chosen with seed 1109.
+- The donor's SYN-focus is transplanted into c(`define w`).
+- follows_meaningful: the output picks d, and judge sim(output, d) − sim(BASE output, d) ≥ 0.05, on stripped tokens.
+
+**Decision rule** (stripped, non-MFS gold, per-word macro; 95% CIs from 1,000 bootstrap resamples over words, seed 1110):
+- **Conceptually accessible** if SYN-focus − BASE ≥ 0.05 and SYN-focus − RAND-focus ≥ 0.05, both with CI lower bound > 0, **and** the same holds on the untaught-synonym subset. If that subset has < 30 words, the result is reported as "taught only, untaught undetermined".
+- **Lexical recall only** if SYN-full or taught SYN-focus passes but untaught SYN-focus does not (n ≥ 30 words).
+- **Graded access** is reported if HYP-focus > RAND-focus with CI > 0: related concepts move generation toward g without being g.
+- **Causal transfer passes** if donor follows_meaningful exceeds BASE's donor pick rate by ≥ 0.05 with CI > 0.
+
+**States.** G-L b40, G-orig b40 and G-conv b40 now; each A11.2 arm's final state at completion. Script `a11_oracle3.py`; output `results/a11/loc/<label>_o3.json`.
+
+## §A11-amend-5 (2026-12-04): per-boundary inspection protocol (owner request: every 25-update boundary)
+
+This is read-only on the boundary pickles and never changes a run. Script `a11_inspect.py <arm>`; output `results/a11/inspect/<arm>.json`, plus a section in `SUPERVISION_A11.md` per boundary batch. For each available boundary bN it records:
+
+- **Generated responses:** the 12 fixed probes (define, polysemous define-in-context, related word, kind-of, two-turn), read and noted by the supervisor.
+- **Contextual representations:** on a fixed 600-item subsample of the S-1 dev contrast set (seed 1111), the centroid R1 probe real, F-lex and F-frame. The full ladder runs only at the end.
+- **Workspace activity** (ws arms): mean attention entropy over the prompt (in nats, vs log length), ‖r‖/‖h_f‖ after Wv, ‖Wv‖_F, the share of attention mass on the target word, on content context words and on frame tokens, and the top-attended tokens for 6 probes.
+- **Parameters and optimizer:** per parameter group (trunk, decoder G_*, WS_*), ‖θ_bN − θ_b(N−1)‖, ‖θ‖, the Adam first-moment norm (an EMA of gradients), the mean √v, and the mean effective step |m|/(√v + ε).
+- **Causal relationships** (every 4th boundary): the run's own A10 causal battery, already in `results/a11/<arm>/bN.json`, is read and quoted.
+
+It does not alter the success rule or stop rules in amend-3.
