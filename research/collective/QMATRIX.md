@@ -35,6 +35,14 @@ The owner's comparative capability table, in the Directive 06 message, is **not*
 - **The stall criterion was insensitive.**
 
 Contextual-sense accessibility (ANLU-S-2) remains open as the Q06 bottleneck for **unseen-context** generalization.
+
+**Update (2026-12-04, A10.5; ledger ANLU-A10-6).** The bottleneck is now **ANLU-S-2, contextual-sense accessibility (Q06)**.
+- **What is no longer binding.** At Hd 128, trained-concept generation works at a low level: G-L reaches G2 MRR 0.050, with causal tests confirming that the decoder consumes c. Decoder capacity is no longer binding.
+- **What still fails.**
+  - Unseen definitions (G2u) stay below the word-alone baseline in every arm.
+  - Contextual sense (G3) never exceeds the no-access floor.
+  - The trunk holds sense information (S-1) that neither readout nor decoder uses.
+- **Next intervention:** the S-2 routing study.
 - conditioning (G-L vs D-attn);
 - trunk plasticity (G-L vs G-frozen);
 - access at all (vs G-noacc).

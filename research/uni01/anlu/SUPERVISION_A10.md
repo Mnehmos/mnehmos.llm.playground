@@ -214,3 +214,43 @@ At b20, G-frozen's dev G2 MRR is 0.0165, against 0.0048 for G-noacc and 0.00085 
 - **Margin.** G-frozen clears the 3× threshold by a thin margin, and its b20 is a dip: it fell 42% from b19 (0.0287). That is under the 50% flag, so it is not flagged. Read at b19, the ratio would have been about 6×.
 - **G-frozen is behind G-L.** The causal tests at b20 are similar for the two arms: substitution follows 0.17 vs 0.16, patch-focus follows 0.14 vs 0.10, zero-c drop 0.015 vs 0.020. G-frozen's A9 G2a stays at its frozen value of 0.887, while G-L's has risen to 0.937. Training the trunk jointly with the semantic curriculum helps preservation, not decoding.
 - **The same cautions as G-L's P1 reading apply.** G2u is 0.007, below the word-alone baseline of 0.017. G3 is 0.273, which is not above G-noacc's floor of 0.295. P1 is met at the letter, but its substance remains concept-identity retrieval only.
+
+## A10.5 complete: G-frozen, G-conv (b40) and G-shuf (stall at b20); P2–P4
+
+**Stops.**
+- G-frozen and G-conv reached the b40 length cap.
+- G-shuf was stopped at b20 by the stall rule: G2 MRR, dev NLL and G2u perplexity were all flat for 8 boundaries. Its G2 MRR peaked at 0.006 (b7).
+
+**Final readings** (last boundary; peak G2 MRR in brackets):
+
+| | G-L b40 | G-conv b40 | G-frozen b40 | G-noacc b40 | G-shuf b20 | G-orig b40 |
+|---|---|---|---|---|---|---|
+| G2 MRR (peak) | 0.050 (0.052) | 0.047 (0.054) | 0.023 (0.034) | 0.010 (0.015) | 0.005 (0.006) | 0.001 (0.004) |
+| G2 top-10 | 0.083 | **0.117** | 0.060 | 0.020 | 0.010 | 0.000 |
+| G2u MRR (word alone 0.017) | 0.010 | 0.010 | 0.006 | 0.005 | 0.001 | 0.006 |
+| G3 | 0.285 | 0.318 | 0.282 | **0.333** | 0.070 | 0.207 |
+| Substitution follows | 0.25 | 0.26 | 0.19 | – | 0.06 | 0.05 |
+| Patch focus follows | 0.18 | 0.17 | 0.12 | – | 0.07 | 0.05 |
+| Zero-c MRR drop | 0.048 | 0.045 | 0.022 | – | 0.005 | 0.001 |
+| **A9 G2a** | **0.958** | **0.628** | 0.887 (frozen) | 0.887 (frozen) | – (shuffled) | 0.001 |
+| Distinct-2 | 0.164 | 0.188 | 0.145 | 0.184 | 0.094 | 0.023 |
+| G5 well-formed / balanced | 1.00 / 0.52 | 1.00 / 0.54 | 1.00 / 0.50 | 0.99 / 0.54 | 1.00 / 0.49 | 1.00 / 0.50 |
+
+**Registered predictions.**
+- **P1 holds** (recorded at b20 above).
+- **P2 is refuted as stated.** G-shuf is not close to G-L on trained-concept G2: 0.005 against 0.050.
+  - The prediction was mis-specified. §264 registers that G-shuf's define responses *are* the shuffled definitions, and that it is scored against the true dictionary. A G-shuf decoder that learns its own curriculum perfectly must therefore score near zero on G2.
+  - P2 imported the D1 "decodability" reading (K = 128, scored against each trunk's own curriculum) into an instrument that scores correct content. The decodability finding (ANLU-A10-5) stands, and so does the registered A10-P2 ordering (G-L > G-shuf on G2, G2u, G3 by a wide margin).
+  - The amendment is noted here and not made by editing P2.
+- **P3 holds, and more strongly than at Hd 64.** G-conv's A9 G2a fell 0.887 → 0.628, against 0.702 at Hd 64, while G-L rose to 0.958. Most of the loss came in the first boundary (0.887 → 0.768), and it continued slowly after that.
+- **P4 holds.** By b1–b4, every arm has G5 well-formed = 1.00 and G1 end-of-sequence at 0.74–0.95, and G5 balanced accuracy stays at chance (0.49–0.58) in every arm through the end. Form saturates and does not discriminate. G2 discriminates the arms over a 50× range (0.001–0.050).
+
+**New finding: the semantic curriculum buys preservation, not generation.**
+- G-conv (educated start, no semantic curriculum) matches G-L on G2 MRR (0.047 vs 0.050) and beats it on top-10 (0.117 vs 0.083), with equal causal-test scores. Meanwhile it loses 29% of its A9 G2a (0.887 → 0.628).
+- Generative retrieval of trained concepts therefore comes from the **educated starting trunk plus decoder training**. Continuing the dictionary curriculum is what keeps the knowledge intact while the decoder trains.
+- Trunk plasticity helps: G-frozen reaches about half of G-L's G2.
+
+**What no arm achieved.**
+- G2u is below the word-alone baseline in every arm (best 0.010 against 0.017), so the network does not explain unseen definitions.
+- G3 does not beat the no-access floor in any arm (G-noacc 0.333 is the best).
+- This is the S-2 contextual-sense bottleneck (Q06). With decoder capacity addressed, it is now the binding constraint.

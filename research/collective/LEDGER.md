@@ -125,3 +125,18 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 - **Interpretation (Directive 06 §9):** dictionary education produced a representation that a small decoder can **consume**, roughly 8× more readily than the untaught trunk through the same path. The generative bottleneck in A10 is not missing access. It is decoder capacity at scale (Hd 64), compounded by a low exposure dose and by a stall criterion that does not register progress.
 - **Method (transfer candidate):** freeze the representation, train only the consumer on a fixed item subset, and compare learning curves across representation sources at matched dose. This separates access from exposure and capacity cheaply (about 3 minutes per run).
 - **Artifacts:** `research/uni01/anlu/a10_diag.py`, `results/a10/diag/`, `REGISTRATION_A10.md` §11.
+
+### ANLU-A10-6: At adequate decoder capacity, the educated trunk generates trained-concept definitions; the semantic curriculum preserves knowledge but does not drive generation; unseen explanation fails (appended 2026-12-04)
+
+- **Classification:** experimentally qualified (A10.5, six matched arms, registered P1–P4) · architecture-specific (hashed n-gram trunk with a GRU decoder conditioned on c, Hd 128).
+- **Statement.** With the decoder enlarged from Hd 64 to Hd 128 and cyclic coverage over 40 boundaries:
+  - Educated-access arms retrieve trained concepts from their free-running definitions. On G2 MRR, G-L reaches 0.050, about 50× the untaught trunk (0.001) and 5× word-only access (0.010).
+  - Causal tests confirm the decoder consumes c: substitution follows 0.25, and zeroing c removes the whole G2 signal.
+- **Preservation vs generation.** The conventional arm (educated start, no semantic curriculum) matches G-L on G2 (0.047, top-10 0.117), but its A9 G2a falls 0.887 → 0.628, while G-L's rises to 0.958.
+- **Limits.** No arm reaches the word-alone baseline on unseen definitions (best 0.010 vs 0.017). No arm beats the no-access floor on contextual sense (G3: G-noacc 0.333). Form saturates in every arm by b4 (P4).
+- **Prediction record:** P1 holds, P3 holds, P4 holds. P2 is refuted and was mis-specified: the shuffled arm is scored against the true dictionary.
+- **Interpretation (Directive 06 §9):**
+  - Decoder capacity was the binding constraint at Hd 64, as A10-5 diagnosed, and removing it roughly 3.5× G-L's generation.
+  - What remains is not access to trained concepts. It is generalization to unseen material and contextual sense, the ANLU-S-2 accessibility problem, now the binding constraint.
+  - Continued dictionary training is a preservation mechanism during generative training, not a generative driver.
+- **Artifacts:** `research/uni01/anlu/REPORT_A10.md` §5, `SUPERVISION_A10.md`, `results/a10_5/`.

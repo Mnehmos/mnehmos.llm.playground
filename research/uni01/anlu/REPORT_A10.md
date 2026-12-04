@@ -1,6 +1,6 @@
-# UNI01-ANLU Amendment 10: interim report (Hd 64 phase and A10.4 diagnosis)
+# UNI01-ANLU Amendment 10: report (Hd 64 phase, A10.4 diagnosis, A10.5 at Hd 128)
 
-**Status (2026-12-04).** The A10 phase is complete: all seven arms were stopped by the registered stall rule. The A10.4 diagnosis is complete. A10.5, the matched re-run at Hd 128, is running, and its results will be appended here.
+**Status (2026-12-04).** The A10 phase is complete: all seven arms were stopped by the registered stall rule. The A10.4 diagnosis is complete. A10.5, the matched re-run at Hd 128, is complete (§5).
 
 Registration: `REGISTRATION_A10.md` §1–§12. Supervision log: `SUPERVISION_A10.md`. Fixed developmental panel: `DEVELOPMENT_A10.md`. Collective records: `research/collective/LEDGER.md` (ANLU-A10-1 to A10-5, S-1, S-2).
 
@@ -89,8 +89,43 @@ The fixed 24-prompt panel (12 train, 12 unfamiliar) is regenerated at every resu
 - **Conceptual emergence:** weak. The rare correct genus words appear only in educated-access arms.
 - **Compositional emergence:** absent (G4 head top-10 ≤ 0.026).
 
-## 5. Next
+## 5. A10.5: the matched re-run at Hd 128
 
-1. **A10.5 (running).** Six arms at Hd 128 with cyclic coverage, under the same controls, measured against the registered predictions P1–P4.
-2. **The contextual-sense accessibility intervention (ANLU-S-2)** remains the Q06 bottleneck for unseen contexts. It follows A10.5.
-3. **The curriculum progression** (multi-sentence explanations, two-turn dialogue) is registered as deferred (§9.4) until the decoder is no longer the bottleneck.
+Six arms were run from their registered A10 starts.
+- **Decoder:** a fresh Hd 128 decoder (211,061 parameters).
+- **Coverage and stopping:** cyclic define coverage, the corrected stall signal, and a length cap of 40 boundaries.
+- **Stops:** G-shuf stopped by stall at b20. Every other arm reached the cap, with G-L still slowly improving.
+
+| Arm | A9 G2a | G2 MRR (peak) | G2 top-10 | G2u MRR (word alone 0.017) | G3 | Subst. follows | Patch follows | Zero-c drop | Distinct-2 |
+|---|---|---|---|---|---|---|---|---|---|
+| G-L | **0.958** | **0.050** (0.052) | 0.083 | 0.010 | 0.285 | 0.25 | 0.18 | 0.048 | 0.164 |
+| G-conv | 0.628 | 0.047 (0.054) | **0.117** | 0.010 | 0.318 | 0.26 | 0.17 | 0.045 | 0.188 |
+| G-frozen | 0.887 | 0.023 (0.034) | 0.060 | 0.006 | 0.282 | 0.19 | 0.12 | 0.022 | 0.145 |
+| G-noacc | 0.887 | 0.010 (0.015) | 0.020 | 0.005 | **0.333** | – | – | – | 0.184 |
+| G-shuf | – | 0.005 (0.006) | 0.010 | 0.001 | 0.070 | 0.06 | 0.07 | 0.005 | 0.094 |
+| G-orig | 0.001 | 0.001 (0.004) | 0.000 | 0.006 | 0.207 | 0.05 | 0.05 | 0.001 | 0.023 |
+
+**Registered predictions (§12):**
+- **P1 holds.** At b20 the educated arms beat G-noacc by 4.5× (G-L) and 3.46× (G-frozen), and G-orig by 25× and 19×.
+- **P2 is refuted as stated, and was mis-specified.** G-shuf learns the shuffled definitions and is scored against the true dictionary (§264), so G2 cannot reward it. The registered ordering G-L ≫ G-shuf holds.
+- **P3 holds.** Generation without the semantic curriculum erodes A9 G2a, 0.887 → 0.628, more than at Hd 64 (0.702). G-L rises to 0.958.
+- **P4 holds.** Form saturates by b1–b4 in every arm (G5 well-formed 1.00), and G5 stays at chance throughout. Only the semantic gates discriminate arms.
+
+**Readings.**
+1. **Capacity and dose were real limits.** Against the Hd 64 run, G-L gains about 3.5× on G2 MRR (0.014 → 0.050), 1.7× on substitution-follows (0.147 → 0.250), and 2.6× on distinct-2.
+   - The decoder consumes concepts more and memorizes language less.
+   - It remains far below the isolated-decoder ceiling (D1 Hd 128: 0.98), which was measured on 1,024 items. The full curriculum spreads exposure across 2,010 define words and the other tasks.
+2. **The semantic curriculum buys preservation, not generation.** G-conv matches G-L on trained-concept generation while losing 29% of its A9 G2a. The educated start plus decoder training produces the retrieval, and the continued curriculum keeps the knowledge intact. Trunk plasticity helps: G-frozen reaches about half of G-L.
+3. **No arm explains unseen material.**
+   - G2u is below the word-alone baseline everywhere.
+   - G3 never exceeds the no-access floor (G-noacc 0.333). Contextual sense is reachable from word tokens and frame statistics alone, without the trunk.
+   - This is the S-2 contextual-sense accessibility bottleneck (Q06). With decoder capacity removed as a cause, it is now the binding constraint.
+4. **Samples** remain grammatical frames with weak content, for example "define rush → move or move", "define escape → move from a certain or an that a certain" (G-frozen) and "define child → a one of time of time". In the owner's terms: grammatical phrase formation is present; semantic understanding is present only as weak retrieval of trained concepts.
+
+No generative gate (G1–G7) passes in any arm.
+
+## 6. Next
+
+1. **The contextual-sense accessibility intervention (ANLU-S-2)** is the registered next study. It must be registered before execution. The question is whether sense information present in the trunk can be routed to the definition readout and the decoder, measured on G3 against the G-noacc floor and on G2u.
+2. **Generation should continue with G-L (Hd 128)**, because only that arm both generates and preserves. G-conv is retired as a lineage (P3).
+3. **The curriculum progression** (multi-sentence explanations, two-turn dialogue) stays deferred (§9.4). The decoder is no longer capacity-bound, but unseen-concept explanation (G2u) is not yet above baseline.
