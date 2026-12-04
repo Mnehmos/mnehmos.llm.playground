@@ -1,0 +1,845 @@
+{
+ "label": "G-L.fresh256",
+ "hd": 256,
+ "dec_params": 514677,
+ "state": ".tmp/a10/G-L/b14.pkl",
+ "arm": "G-L.h64",
+ "t": 14,
+ "cond": "c",
+ "K": 1024,
+ "N": 4800,
+ "hist": [
+  {
+   "u": 0,
+   "S_top1": 0.0,
+   "S_top10": 0.0,
+   "S_mrr": 0.0003527336860670193,
+   "S_f1": 0.0,
+   "S_exact": 0.0,
+   "S_nll": 6.052313543537923,
+   "dev_G2_mrr": 0.00035273368606701937,
+   "samples": [
+    "define plant_organ -> ",
+    "define juvenile -> ",
+    "define doctor -> ",
+    "define feed -> "
+   ]
+  },
+  {
+   "u": 100,
+   "S_top1": 0.009765625,
+   "S_top10": 0.0400390625,
+   "S_mrr": 0.02125368669524523,
+   "S_f1": 0.05258498484833615,
+   "S_exact": 0.0,
+   "S_nll": 4.938698061528835,
+   "dev_G2_mrr": 0.007517678875041116,
+   "samples": [
+    "define plant_organ -> a who who ( or the who of a who or room )",
+    "define juvenile -> a something of being",
+    "define doctor -> a part of a something",
+    "define feed -> move the kind"
+   ],
+   "sec": 42.40397787094116
+  },
+  {
+   "u": 200,
+   "S_top1": 0.029296875,
+   "S_top10": 0.1044921875,
+   "S_mrr": 0.058134650576661354,
+   "S_f1": 0.11461331996962959,
+   "S_exact": 0.0048828125,
+   "S_nll": 3.891637743014322,
+   "dev_G2_mrr": 0.014040934498474157,
+   "samples": [
+    "define plant_organ -> a room who",
+    "define juvenile -> a person of something or more",
+    "define doctor -> a way of something",
+    "define feed -> move in"
+   ],
+   "sec": 85.30031037330627
+  },
+  {
+   "u": 300,
+   "S_top1": 0.12109375,
+   "S_top10": 0.2490234375,
+   "S_mrr": 0.1632656808362929,
+   "S_f1": 0.1919330043541965,
+   "S_exact": 0.0068359375,
+   "S_nll": 2.901885469838006,
+   "dev_G2_mrr": 0.02440627780155688,
+   "samples": [
+    "define plant_organ -> a room of any army of any or any",
+    "define juvenile -> a young person , not fully used",
+    "define doctor -> a way anatomical",
+    "define feed -> sense as"
+   ],
+   "sec": 127.87167954444885
+  },
+  {
+   "u": 400,
+   "S_top1": 0.2548828125,
+   "S_top10": 0.427734375,
+   "S_mrr": 0.31084677134070793,
+   "S_f1": 0.2937989175170193,
+   "S_exact": 0.0341796875,
+   "S_nll": 2.179190393663946,
+   "dev_G2_mrr": 0.024168865009909647,
+   "samples": [
+    "define plant_organ -> a sense ' general unit of a living or",
+    "define juvenile -> a young person , not fully and more state",
+    "define doctor -> a ordinary anatomical action",
+    "define feed -> concrete as food"
+   ],
+   "sec": 169.18041849136353
+  },
+  {
+   "u": 500,
+   "S_top1": 0.3955078125,
+   "S_top10": 0.591796875,
+   "S_mrr": 0.46236610348167817,
+   "S_f1": 0.4126972767601055,
+   "S_exact": 0.0888671875,
+   "S_nll": 1.652944068331953,
+   "dev_G2_mrr": 0.01528817121888648,
+   "samples": [
+    "define plant_organ -> a sense and general unit of a plant or fungus",
+    "define juvenile -> a young person , not fully will",
+    "define doctor -> a derive anatomical ones",
+    "define feed -> concrete as food"
+   ],
+   "sec": 209.2827250957489
+  },
+  {
+   "u": 600,
+   "S_top1": 0.546875,
+   "S_top10": 0.724609375,
+   "S_mrr": 0.60725522894829,
+   "S_f1": 0.5108179913091292,
+   "S_exact": 0.1708984375,
+   "S_nll": 1.2649681687073153,
+   "dev_G2_mrr": 0.028431776194831157,
+   "samples": [
+    "define plant_organ -> a sense and general unit of a plant or vaguely",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a ordinary anatomical actions",
+    "define feed -> expel as food"
+   ],
+   "sec": 249.60054111480713
+  },
+  {
+   "u": 700,
+   "S_top1": 0.7119140625,
+   "S_top10": 0.8447265625,
+   "S_mrr": 0.7565628021485583,
+   "S_f1": 0.6514693793543906,
+   "S_exact": 0.2890625,
+   "S_nll": 0.9092233157231008,
+   "dev_G2_mrr": 0.032370513441609475,
+   "samples": [
+    "define plant_organ -> a planned ( final by size ' room group ( especially by several",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a derive medical abstract",
+    "define feed -> expel as food"
+   ],
+   "sec": 291.62095856666565
+  },
+  {
+   "u": 800,
+   "S_top1": 0.806640625,
+   "S_top10": 0.9013671875,
+   "S_mrr": 0.841623614427474,
+   "S_f1": 0.7367733147695366,
+   "S_exact": 0.3935546875,
+   "S_nll": 0.6719804348930198,
+   "dev_G2_mrr": 0.0374034110239223,
+   "samples": [
+    "define plant_organ -> a zero any structural ' causal by musical person",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a large medical something",
+    "define feed -> size as food"
+   ],
+   "sec": 336.8248038291931
+  },
+  {
+   "u": 900,
+   "S_top1": 0.8173828125,
+   "S_top10": 0.9130859375,
+   "S_mrr": 0.8522962123309628,
+   "S_f1": 0.7646348870623318,
+   "S_exact": 0.4658203125,
+   "S_nll": 0.5746700795750168,
+   "dev_G2_mrr": 0.04048324144746664,
+   "samples": [
+    "define plant_organ -> a planned ( general of room",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a derive medical abstract",
+    "define feed -> expel as food"
+   ],
+   "sec": 380.05951595306396
+  },
+  {
+   "u": 1000,
+   "S_top1": 0.8662109375,
+   "S_top10": 0.9306640625,
+   "S_mrr": 0.8915899063596839,
+   "S_f1": 0.799209295943214,
+   "S_exact": 0.5087890625,
+   "S_nll": 0.4987447958383477,
+   "dev_G2_mrr": 0.033459758057957825,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical person",
+    "define feed -> provide as food"
+   ],
+   "sec": 424.92825841903687
+  },
+  {
+   "u": 1100,
+   "S_top1": 0.9296875,
+   "S_top10": 0.9736328125,
+   "S_mrr": 0.9459053389528471,
+   "S_f1": 0.8731368343380832,
+   "S_exact": 0.6259765625,
+   "S_nll": 0.3580550062538698,
+   "dev_G2_mrr": 0.030204634765186464,
+   "samples": [
+    "define plant_organ -> a functional and general unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical actions",
+    "define feed -> provide as food"
+   ],
+   "sec": 468.2434329986572
+  },
+  {
+   "u": 1200,
+   "S_top1": 0.974609375,
+   "S_top10": 0.986328125,
+   "S_mrr": 0.9798286384766485,
+   "S_f1": 0.9414755141643754,
+   "S_exact": 0.7861328125,
+   "S_nll": 0.20749870500391893,
+   "dev_G2_mrr": 0.03485128689474955,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical action",
+    "define feed -> provide as food"
+   ],
+   "sec": 511.85810923576355
+  },
+  {
+   "u": 1300,
+   "S_top1": 0.984375,
+   "S_top10": 0.9931640625,
+   "S_mrr": 0.9884394727330925,
+   "S_f1": 0.9692649448818575,
+   "S_exact": 0.87890625,
+   "S_nll": 0.12274963558632582,
+   "dev_G2_mrr": 0.04068220997716973,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 556.2351608276367
+  },
+  {
+   "u": 1400,
+   "S_top1": 0.98828125,
+   "S_top10": 0.99609375,
+   "S_mrr": 0.9917497451749057,
+   "S_f1": 0.9785521843256182,
+   "S_exact": 0.9052734375,
+   "S_nll": 0.10770761131457599,
+   "dev_G2_mrr": 0.039308486406816646,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 602.5788333415985
+  },
+  {
+   "u": 1500,
+   "S_top1": 0.322265625,
+   "S_top10": 0.5185546875,
+   "S_mrr": 0.3896929674521724,
+   "S_f1": 0.31782876159664075,
+   "S_exact": 0.0478515625,
+   "S_nll": 2.223231414114261,
+   "dev_G2_mrr": 0.027609955341317657,
+   "samples": [
+    "define plant_organ -> a sense and general unit of person urban",
+    "define juvenile -> a young person",
+    "define doctor -> a tax anatomical topics",
+    "define feed -> provide as food"
+   ],
+   "sec": 649.0598361492157
+  },
+  {
+   "u": 1600,
+   "S_top1": 0.6962890625,
+   "S_top10": 0.8330078125,
+   "S_mrr": 0.7430242913255836,
+   "S_f1": 0.6294373876959362,
+   "S_exact": 0.287109375,
+   "S_nll": 0.86188557656032,
+   "dev_G2_mrr": 0.03975716701796902,
+   "samples": [
+    "define plant_organ -> a functional and financial unit by a unit or mood",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical instructions",
+    "define feed -> provide as food"
+   ],
+   "sec": 694.7022290229797
+  },
+  {
+   "u": 1700,
+   "S_top1": 0.9638671875,
+   "S_top10": 0.986328125,
+   "S_mrr": 0.9726231344415333,
+   "S_f1": 0.9289202378760999,
+   "S_exact": 0.7763671875,
+   "S_nll": 0.2580944051304566,
+   "dev_G2_mrr": 0.03840857428346245,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical quantities",
+    "define feed -> provide as food"
+   ],
+   "sec": 738.9453032016754
+  },
+  {
+   "u": 1800,
+   "S_top1": 0.9892578125,
+   "S_top10": 0.9951171875,
+   "S_mrr": 0.9918555897047108,
+   "S_f1": 0.9794537919741767,
+   "S_exact": 0.9052734375,
+   "S_nll": 0.1141863990464083,
+   "dev_G2_mrr": 0.03326635761953897,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 785.3597407341003
+  },
+  {
+   "u": 1900,
+   "S_top1": 0.994140625,
+   "S_top10": 0.998046875,
+   "S_mrr": 0.9961754746748237,
+   "S_f1": 0.9888309336852084,
+   "S_exact": 0.939453125,
+   "S_nll": 0.07526468197760644,
+   "dev_G2_mrr": 0.028065972436525193,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 827.6494801044464
+  },
+  {
+   "u": 2000,
+   "S_top1": 0.9951171875,
+   "S_top10": 0.9990234375,
+   "S_mrr": 0.9970706569664903,
+   "S_f1": 0.9922162247693933,
+   "S_exact": 0.9541015625,
+   "S_nll": 0.05499209934007843,
+   "dev_G2_mrr": 0.039690994685016905,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 874.8413007259369
+  },
+  {
+   "u": 2100,
+   "S_top1": 0.9951171875,
+   "S_top10": 0.9990234375,
+   "S_mrr": 0.9970706569664903,
+   "S_f1": 0.9944329018640001,
+   "S_exact": 0.96484375,
+   "S_nll": 0.042566577438031834,
+   "dev_G2_mrr": 0.04102458161640688,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 923.409316778183
+  },
+  {
+   "u": 2200,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9960062525584445,
+   "S_exact": 0.9677734375,
+   "S_nll": 0.03479098006106146,
+   "dev_G2_mrr": 0.04422426747662854,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 968.9488520622253
+  },
+  {
+   "u": 2300,
+   "S_top1": 0.9951171875,
+   "S_top10": 0.9990234375,
+   "S_mrr": 0.997080701462766,
+   "S_f1": 0.9953733649382522,
+   "S_exact": 0.9677734375,
+   "S_nll": 0.037048052014934066,
+   "dev_G2_mrr": 0.04720231622511361,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1013.3452577590942
+  },
+  {
+   "u": 2400,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9918345733808336,
+   "S_exact": 0.955078125,
+   "S_nll": 0.04550689544876607,
+   "dev_G2_mrr": 0.03494544941285352,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1056.4079217910767
+  },
+  {
+   "u": 2500,
+   "S_top1": 0.9833984375,
+   "S_top10": 0.99609375,
+   "S_mrr": 0.9882926358024013,
+   "S_f1": 0.94352722165322,
+   "S_exact": 0.8310546875,
+   "S_nll": 0.15513596709249666,
+   "dev_G2_mrr": 0.03524191321987414,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical to 12 which tour something ' seek steps",
+    "define feed -> provide as food"
+   ],
+   "sec": 1100.8757750988007
+  },
+  {
+   "u": 2600,
+   "S_top1": 0.279296875,
+   "S_top10": 0.4853515625,
+   "S_mrr": 0.35090168966569657,
+   "S_f1": 0.28524885664203997,
+   "S_exact": 0.0439453125,
+   "S_nll": 2.3022570924457244,
+   "dev_G2_mrr": 0.034386644267267855,
+   "samples": [
+    "define plant_organ -> any shed any natural of verbal studies ( on the plant ) into person have group",
+    "define juvenile -> a young persons , not fully but processed limb",
+    "define doctor -> a reveal anatomical of people where derived into",
+    "define feed -> provide as succession on thing nothing state of 100 state"
+   ],
+   "sec": 1144.1676847934723
+  },
+  {
+   "u": 2700,
+   "S_top1": 0.701171875,
+   "S_top10": 0.83203125,
+   "S_mrr": 0.7476548356337018,
+   "S_f1": 0.6210645541698671,
+   "S_exact": 0.296875,
+   "S_nll": 0.8493053895450624,
+   "dev_G2_mrr": 0.03829346862667587,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical calculation",
+    "define feed -> provide as food"
+   ],
+   "sec": 1190.131852388382
+  },
+  {
+   "u": 2800,
+   "S_top1": 0.974609375,
+   "S_top10": 0.9873046875,
+   "S_mrr": 0.979924916337955,
+   "S_f1": 0.942124095895764,
+   "S_exact": 0.80859375,
+   "S_nll": 0.22505123088839332,
+   "dev_G2_mrr": 0.03631590986884373,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1234.7177152633667
+  },
+  {
+   "u": 2900,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.991770570030048,
+   "S_exact": 0.9462890625,
+   "S_nll": 0.08135847550964821,
+   "dev_G2_mrr": 0.0444931254973758,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1279.6276540756226
+  },
+  {
+   "u": 3000,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9958135136205883,
+   "S_exact": 0.9677734375,
+   "S_nll": 0.0496400872067857,
+   "dev_G2_mrr": 0.03760893006374525,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1322.4470403194427
+  },
+  {
+   "u": 3100,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9967223983917779,
+   "S_exact": 0.970703125,
+   "S_nll": 0.03627947519617416,
+   "dev_G2_mrr": 0.03762730289643508,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1366.8404200077057
+  },
+  {
+   "u": 3200,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9968444687042779,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.028965649113510607,
+   "dev_G2_mrr": 0.03759869893425612,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1409.572163105011
+  },
+  {
+   "u": 3300,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9968444687042779,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.024116853733921063,
+   "dev_G2_mrr": 0.031663150558271805,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1452.4270555973053
+  },
+  {
+   "u": 3400,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9968932968292779,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.020616487795543398,
+   "dev_G2_mrr": 0.035411571261124944,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1493.4451336860657
+  },
+  {
+   "u": 3500,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9968932968292779,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.017873370559619753,
+   "dev_G2_mrr": 0.03458268174815281,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1535.896104335785
+  },
+  {
+   "u": 3600,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9969656347922409,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.015719081351087388,
+   "dev_G2_mrr": 0.037465245302192786,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1577.6416392326355
+  },
+  {
+   "u": 3700,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9969656347922409,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.013946819302341103,
+   "dev_G2_mrr": 0.034458723572795585,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1619.3120300769806
+  },
+  {
+   "u": 3800,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9969656347922409,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.012451525744484365,
+   "dev_G2_mrr": 0.037615605856231686,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1661.967656135559
+  },
+  {
+   "u": 3900,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9970004712322993,
+   "S_exact": 0.97265625,
+   "S_nll": 0.012983927288934338,
+   "dev_G2_mrr": 0.03196662916995334,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1706.896322965622
+  },
+  {
+   "u": 4000,
+   "S_top1": 0.46875,
+   "S_top10": 0.6923828125,
+   "S_mrr": 0.5393355187308365,
+   "S_f1": 0.40884174684583524,
+   "S_exact": 0.095703125,
+   "S_nll": 1.6104722018636255,
+   "dev_G2_mrr": 0.03156594808118296,
+   "samples": [
+    "define plant_organ -> an zero of soon who family",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed normal instructions of",
+    "define feed -> provide through"
+   ],
+   "sec": 1748.9967501163483
+  },
+  {
+   "u": 4100,
+   "S_top1": 0.2568359375,
+   "S_top10": 0.4619140625,
+   "S_mrr": 0.32639154611173654,
+   "S_f1": 0.28638004045530563,
+   "S_exact": 0.0458984375,
+   "S_nll": 2.3655477522901265,
+   "dev_G2_mrr": 0.03495273690097342,
+   "samples": [
+    "define plant_organ -> a emotional who things many in woman ' wages logic",
+    "define juvenile -> a young person ; not now but lessen",
+    "define doctor -> rules abstract anatomical needs",
+    "define feed -> size and"
+   ],
+   "sec": 1793.9424695968628
+  },
+  {
+   "u": 4200,
+   "S_top1": 0.6689453125,
+   "S_top10": 0.8173828125,
+   "S_mrr": 0.7191596664314603,
+   "S_f1": 0.6010993990086684,
+   "S_exact": 0.2802734375,
+   "S_nll": 1.016575236642957,
+   "dev_G2_mrr": 0.02901328453587937,
+   "samples": [
+    "define plant_organ -> a move who",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical with",
+    "define feed -> provide as food"
+   ],
+   "sec": 1839.9707198143005
+  },
+  {
+   "u": 4300,
+   "S_top1": 0.8984375,
+   "S_top10": 0.9482421875,
+   "S_mrr": 0.9181208222338868,
+   "S_f1": 0.8463334321189013,
+   "S_exact": 0.6337890625,
+   "S_nll": 0.41542644242825283,
+   "dev_G2_mrr": 0.03387048782978528,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or some",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1885.1743037700653
+  },
+  {
+   "u": 4400,
+   "S_top1": 0.9892578125,
+   "S_top10": 0.998046875,
+   "S_mrr": 0.9929459653546482,
+   "S_f1": 0.9714121568291351,
+   "S_exact": 0.888671875,
+   "S_nll": 0.1572020677571221,
+   "dev_G2_mrr": 0.02962435855746037,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1930.3643407821655
+  },
+  {
+   "u": 4500,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.993089442188746,
+   "S_exact": 0.953125,
+   "S_nll": 0.07567591682475901,
+   "dev_G2_mrr": 0.030771702165130126,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 1974.528421163559
+  },
+  {
+   "u": 4600,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9964328821354647,
+   "S_exact": 0.96875,
+   "S_nll": 0.047503298286010756,
+   "dev_G2_mrr": 0.03573534789700671,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 2017.7902534008026
+  },
+  {
+   "u": 4700,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9966979843292778,
+   "S_exact": 0.970703125,
+   "S_nll": 0.03552839965813813,
+   "dev_G2_mrr": 0.0427464475167683,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 2062.4501025676727
+  },
+  {
+   "u": 4800,
+   "S_top1": 0.99609375,
+   "S_top10": 1.0,
+   "S_mrr": 0.998046875,
+   "S_f1": 0.9968932968292779,
+   "S_exact": 0.9716796875,
+   "S_nll": 0.028865720273998828,
+   "dev_G2_mrr": 0.04117164139787479,
+   "samples": [
+    "define plant_organ -> a functional and structural unit of a plant or fungus",
+    "define juvenile -> a young person , not fully developed",
+    "define doctor -> a licensed medical practitioner",
+    "define feed -> provide as food"
+   ],
+   "sec": 2106.322329759598
+  }
+ ]
+}
