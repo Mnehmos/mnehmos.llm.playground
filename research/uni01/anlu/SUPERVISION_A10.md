@@ -134,3 +134,27 @@ What the diagnosis shows:
 2. **Correct content is not what makes concepts decodable.** Shuffled-definition training gives nearly the same decodability.
 3. **Hd = 64 cannot store about 1,000 definitions**, even at matched dose. The main arms, with 2,010 define words plus contextual, relational and dialogue tasks, were therefore capacity-bound and dose-starved together. The saturated composite hid both.
 4. **Next:** A10.4c measures the capacity curve (fresh Hd 64 / 128 / 256 on the frozen G-L b14 trunk) before A10.5 re-runs anything.
+
+## A10.5 supervision (Hd 128, cyclic coverage): interim reading at G-L b11, G-orig/G-noacc b15
+
+| Arm | Boundary | G2 MRR | G2 top-10 | G2u MRR | G3 | G4 head top-10 | dev G2 NLL |
+|---|---|---|---|---|---|---|---|
+| G-L | b11 | 0.017 | 0.037 | 0.006 | 0.242 | 0.022 | 4.94 |
+| G-noacc | b15 | 0.003 | 0.010 | 0.004 | 0.278 | 0.013 | 4.74 |
+| G-orig | b15 | 0.001 | 0.000 | 0.001 | 0.170 | 0.000 | 5.63 |
+
+**What the generated text shows (G-L b11).**
+- Each definition is built on the right frame for its part of speech. Nouns get "a/the N of …" and verbs get "move …" or "ask …".
+- Some definitions hit the semantic field or the genus:
+  - define child → "a woman of the human of the"
+  - define fellow → "a person of the person of the"
+  - define rush → "move or kind or move"
+  - define natural_covering → "a natural of the ability …"
+- Most outputs are filler frames ("a part of the part of …"), some with long repetition loops ("no no no …", "the value of the value …").
+- This is still grammatical phrase formation with weak conceptual content. It is not semantic understanding.
+
+**Two cautions about the instruments:**
+1. **Dev NLL rewards definition style, not concept content.** G-noacc reaches a lower teacher-forced NLL than G-L (4.74 vs 4.94) while retrieving about 5× less (MRR 0.003 vs 0.017). NLL therefore stays only a stall signal. It is not a qualification metric, and it is never read as evidence of understanding.
+2. **G3 is reachable without concepts.** G-orig fluctuates between 0.02 and 0.25 and G-noacc reaches 0.278. As registered in ANLU-A10-4, G3 counts only relative to the G-noacc floor.
+
+**Early check against P1** (formal check at b20). At its b11, G-L's G2 MRR is about 5× G-noacc's and about 17× G-orig's. The direction holds, but the absolute level is far below the D1 ceiling (0.98 at K = 1024). That fits a dose deficit: cyclic coverage has delivered only about 3 to 4 exposures per define word so far.
