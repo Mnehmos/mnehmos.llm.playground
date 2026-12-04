@@ -1,0 +1,64 @@
+{
+  "mixed_floor05": {
+    "exact_replay": {
+      "model": true,
+      "optimizer": true,
+      "data_rng": true,
+      "torch_rng": true,
+      "python_rng": true,
+      "step": true,
+      "seed": true,
+      "arm": true,
+      "parent_sha256": true,
+      "data_sha256": true,
+      "mixed": true,
+      "floor": true
+    },
+    "replay_dev": 1,
+    "replay_syntax_unseen": 0.984375
+  },
+  "mixed_conventional": {
+    "exact_replay": {
+      "model": true,
+      "optimizer": true,
+      "data_rng": true,
+      "torch_rng": true,
+      "python_rng": true,
+      "step": true,
+      "seed": true,
+      "arm": true,
+      "parent_sha256": true,
+      "data_sha256": true,
+      "mixed": true,
+      "floor": true
+    },
+    "replay_dev": 0,
+    "replay_syntax_unseen": 0
+  },
+  "expansion": {
+    "exact_replay": {
+      "model": true,
+      "optimizer": true,
+      "data_rng": true,
+      "torch_rng": true,
+      "python_rng": true,
+      "step": true,
+      "seed": true,
+      "arm": true,
+      "parent_sha256": true,
+      "data_sha256": true,
+      "group": true,
+      "kind": true
+    }
+  },
+  "causal": {
+    "alpha": 0.08710554987192154,
+    "native_exact": 1,
+    "alpha_zero_exact": 0.25,
+    "relay_swap_exact_original": 0.5,
+    "relay_swap_exact_reversed": 1,
+    "relay_swap_changes_mixed_queries": 1,
+    "future_prefix_max_logprob_diff": 0
+  },
+  "seconds": 11.803890715000307
+}
