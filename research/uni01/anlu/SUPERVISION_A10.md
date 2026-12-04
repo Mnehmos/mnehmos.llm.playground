@@ -177,3 +177,32 @@ What the diagnosis shows:
 - **Semantic preservation holds and improves.** G-L's A9 G2a is 0.937, the highest of any generative arm so far, against 0.920 at A10 G-L. Generative training with the semantic curriculum does not erode the trunk.
 
 The probes at b20 show the same picture as b11. Verbs take "move …" frames (escape → "move from", impel → "move with"), nouns take "the act of something", and kind-questions take "X is a kind of Y" with the wrong Y. That is grammatical phrase formation with weak concept content.
+
+### A10.5 final readings at b40: G-L, G-noacc, G-orig
+
+All three arms stopped at the MAXB = 40 length cap. None was stopped by the stall rule. G-L was still slowly improving.
+
+| Arm b40 | G2 MRR | G2 top-10 | G2 genus | G2u MRR (word alone 0.017) | G3 | G4 head top-10 | Distinct-2 | Substitution follows | Patching focus: changed / follows | Zero-c MRR drop | A9 G2a |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| G-L | **0.050** | **0.083** | 0.067 | 0.010 | 0.285 | 0.026 | 0.164 | **0.250** | 0.990 / **0.183** | 0.048 | **0.958** |
+| G-noacc | 0.010 | 0.020 | 0.047 | 0.005 | **0.333** | 0.009 | 0.184 | – | – | – | 0.887 |
+| G-orig | 0.001 | 0.000 | 0.000 | 0.006 | 0.207 | 0.006 | 0.023 | 0.053 | 0.863 / 0.050 | 0.001 | 0.001 |
+
+**Against the Hd 64 A10 G-L arm** (stopped at b14): G2 MRR 0.014 → 0.050, top-10 0.030 → 0.083, substitution follows 0.147 → 0.250, distinct-2 0.063 → 0.164.
+
+**Reading.**
+1. **Capacity plus dose moved trained-concept expression about 3.5×,** as the A10.4 diagnosis predicted. Causal use of the concept state also grew:
+   - Patching the donor concept's focus state now carries its content 18% of the time, against 10% at b20.
+   - Zeroing c removes essentially all of G2.
+
+   The decoder is consuming acquired concepts more, not memorizing language more. The evidence: G-noacc, with lower NLL (4.01 vs 4.17), retrieves 5× less.
+2. **Absolute level is still far below the decodability ceiling.** The ceiling was 0.98 on a fixed set at the same Hd. The gap between a decoder trained on definitions alone and one trained on the full mixed curriculum is not closed by 40 boundaries.
+3. **No generalization: the G2u gate fails in every arm.** Unseen definitions stay below the word-alone baseline, so what G-L expresses is trained-concept identity, not compositional definition of new concepts.
+4. **No contextual-sense use: G3 fails relative to its floor.** G-L (0.285) is below G-noacc (0.333). The contextual-sense signal is not reaching the decoder, which matches the ANLU-S-2 bottleneck (Q06). This is now the binding constraint for G3 and arguably for G2u.
+5. **Semantic preservation is the best of any generative arm** (A9 G2a 0.958). The educated trunk keeps improving under generative co-training with the semantic curriculum.
+6. **Text: grammatical frames, weak content.** Examples:
+   - "define rush → move or move"
+   - "define fellow → a person to the person of the action of something"
+   - "define child → a one of time of time"
+
+   Grammatical phrase formation is established. Semantic understanding is not.
