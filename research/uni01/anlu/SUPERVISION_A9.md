@@ -102,3 +102,21 @@ sampling as a separate arm.
   that was missing.
 - Gradient-checked: worst relative error 1e-5.
 - Arms: I7, I1+I7, I1+I7+bal, 2 seeds, started while the screen's seed 1 finishes.
+
+## Screen tier A: qualification at b16 (both seeds, §5.1, registered readings)
+
+| Arm | Target | Result (mean; seed 0, seed 1) | No-harm | Decision |
+|---|---|---|---|---|
+| I1 | Q2 minor +0.10, Q6a minor +0.05 | Q2 minor −0.075 (−0.065, −0.085); Q6a minor −0.007 | ok | **not qualified** |
+| I2 | G4a +0.05, Q8 token minor +0.05 | G4a −0.023; Q8 +0.035 (+0.015, +0.055) | **G4a_T1 −0.054 fails** | **not qualified** |
+| I6 | retention +0.03, no Q2/Q6a/G4a loss > 0.03 | retention +0.008 (+0.019, −0.003) | ok | **not qualified** |
+
+- **Predictions:** A9-P1 (I1), A9-P2 (I2) and A9-P6 (I6) are refuted.
+- **I1:** reproduces in both seeds the seed-0 mechanism of §9.1. Sense choice collapses toward the
+  MFS, and minor-sense accuracy falls.
+- **I2:** gains on the sense-conditioned hierarchy (Q8) in both seeds, but too little. It costs T1
+  hierarchy retention through the rank-8 truncation.
+- **I6:** the distillation does not protect T1 against the expansion shock.
+
+None of the three joins the lineage. Tier B (I3, I4, I5, each paired with I1) and A9.2 (I7) are
+still running.
