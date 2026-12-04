@@ -195,3 +195,38 @@ tuned on dev. The 1500 SemCor dev items include 436 minor and 101 coarse; MFS ac
 - What the learned token states encode about sense is real but weak: context-only accuracy on
   coarse items is 0.39–0.47, against chance ≈ 0.32.
 - The balanced arm has the strongest context-only coarse signal (0.465 at b7) and is still rising.
+
+## A9.2: qualification at b16 (both seeds, §9.4)
+
+| Arm | Target | Result (mean; seed 0, seed 1) | No-harm | Decision |
+|---|---|---|---|---|
+| I7 vs B | Q2 coarse +0.05 and Q2 minor +0.03 | coarse −0.006 (+0.000, −0.013); minor +0.021 (+0.035, +0.007) | G2a_T1 −0.057; C+D seed 1 | **not qualified** |
+| I1+I7 vs I1 | same | coarse +0.051 (+0.089, +0.013); minor +0.017 (+0.020, +0.015) | **G2a_T1 −0.077 fails** | **not qualified** |
+| I1+I7+bal vs I1+I7 | Q2 coarse +0.05, Q2 acc ≥ −0.05 | coarse +0.063 (**−0.025**, +0.152); Q2 acc −0.259 | ok | **not qualified** |
+
+**Predictions:**
+- A9-P9 is refuted. The within-word contrast moves minor-sense accuracy by about +0.02 and costs
+  T1 definitions 0.06–0.08, because the shared heads are pulled toward fine sense distinctions.
+- A9-P10 holds as stated: balancing removes the prior and the overall accuracy goes with it.
+- A9-P11 holds: fine minor accuracy stays below 0.35 in every arm.
+
+**What the screen established, over 10 arms × 2 seeds:**
+- With this learner and these data (median 37 SemCor sentences per word), the token states carry
+  only weak context evidence for sense. Context-only coarse accuracy is 0.39–0.47 against chance
+  0.32, and combined with the prior it adds at most about +0.01 over the MFS.
+- Changes to receptive field, capacity, factorization, relation parameterization, distillation and
+  the contrast itself do not change this.
+- The limit is the evidence available per sense, not the architecture of the sense readout.
+
+## Phase 2 decision
+
+No intervention qualified, so per §6.1 the lineage is **L = B**.
+- **C-conv matching count:** L's multi-token encodings at b1 are 1063.0 sentences per update,
+  measured over 5 updates with the trunk call instrumented (single-token words-alone encodings, 391
+  per update, are excluded). This is recorded in `results/a9/lineage_cfg.json`.
+- **Gates:** the A9.1 gates are in `run_a9p2.py`.
+- **Expected outcome:** the O′ sense gates (Q2 coarse ≥ 0.50) are not expected to be reachable, so
+  the registered stall rule is expected to stop L.
+- **What phase 2 decides:** the registered question of whether L's representations are semantic
+  rather than associative. This is measured by the three controls at matched expenditure, the head
+  refit, and Claim 2.
