@@ -20,11 +20,14 @@ from a9lex import load_lex2                               # noqa: E402
 import a9qual                                             # noqa: E402
 import run_a9 as R                                        # noqa: E402
 
-CRIT = {"G1a": .95, "G1b": .95, "G1c": .90, "G2a": .80, "Q1_top10": .15, "Q2_minor_acc": .50,
-        "Q6a_minor_acc": .45, "G3a_dom": .60, "G4a": .85, "G4b": .80, "Q8_token_acc_minor": .65,
-        "Q6c_substitute_follows": .75, "Q2_ablate_flip_correct_minor": .50}
-S3 = {"syn": (("G3a_dom",), ("syn", "eq")), "isa": (("G4a", "G4b", "Q8_token_acc_minor"), ("isa",)),
-      "sense": (("Q2_minor_acc", "Q6a_minor_acc", "Q2_beats_mfs"), ("sense",))}
+# Stage O' gates; the sense, hierarchy-in-context and causal rows follow A9.1 (REGISTRATION_A9.md §8.4):
+# coarse minor-sense items, and Q2 accuracy no more than 0.02 below MFS.
+CRIT = {"G1a": .95, "G1b": .95, "G1c": .90, "G2a": .80, "Q1_top10": .15, "Q2_coarse_minor_acc": .50,
+        "Q6a_coarse_minor_acc": .45, "G3a_dom": .60, "G4a": .85, "G4b": .80, "Q8_token_acc_coarse_minor": .65,
+        "Q6c_substitute_follows": .75, "Q2_ablate_flip_correct_coarse_minor": .50}
+MFS_MARGIN = -0.02
+S3 = {"syn": (("G3a_dom",), ("syn", "eq")), "isa": (("G4a", "G4b", "Q8_token_acc_coarse_minor"), ("isa",)),
+      "sense": (("Q2_coarse_minor_acc", "Q6a_coarse_minor_acc", "Q2_beats_mfs"), ("sense",))}
 
 
 def gate_values(m):
@@ -35,13 +38,13 @@ def gate_values(m):
 
 def gate_ok(v, k):
     if k == "Q2_beats_mfs":
-        return v[k] is not None and v[k] >= 0.02
+        return v[k] is not None and v[k] >= MFS_MARGIN
     return v[k] is not None and v[k] >= CRIT[k]
 
 
 def satisfaction(v):
     s = [min(1.0, max(0.0, v[k] / CRIT[k])) if v[k] is not None else 0.0 for k in CRIT]
-    s.append(min(1.0, max(0.0, (v["Q2_beats_mfs"] + 0.4) / 0.42)) if v["Q2_beats_mfs"] is not None else 0.0)
+    s.append(min(1.0, max(0.0, (v["Q2_beats_mfs"] + 0.4) / (0.4 + MFS_MARGIN))) if v["Q2_beats_mfs"] is not None else 0.0)
     return float(np.mean(s))
 
 
