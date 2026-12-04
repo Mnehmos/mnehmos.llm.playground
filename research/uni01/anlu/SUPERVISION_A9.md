@@ -279,3 +279,32 @@ substitution, Q7 headedness and hierarchy.
   0.60.
 
 C-conv is behind; its first head refit comes at b16.
+
+## Phase 2, b9–b18
+
+**Controls stopped by the registered stall rule:**
+- C-shuffle at b11, satisfaction 0.61;
+- C-frozen at b16, satisfaction 0.74.
+
+L is still improving at b18 (satisfaction 0.79), and C-conv continues.
+
+**b16 head refit:** the trunk is frozen, then the heads are retrained for 100 updates on the true
+dictionary.
+
+| b16 | L native | L refit | C-frozen native | C-frozen refit |
+|---|---|---|---|---|
+| G2a | 0.652 | **0.701** | 0.389 | 0.392 |
+| Q1 top-10 | 0.083 | 0.079 | 0.031 | 0.035 |
+| G4a / G4b | 0.690 / 0.793 | 0.691 / 0.801 | 0.676 / 0.772 | 0.673 / 0.772 |
+| Q6c substitution follows | 0.881 | 0.873 | 0.802 | 0.786 |
+| Q7 head AUC | 0.651 | 0.662 | 0.598 | 0.596 |
+
+**Reading:**
+- **Between b8 and b16 the trunk became necessary.** L's G2a margin over C-frozen grew from 0.11 to
+  0.26, and Q1 top-10 is now 2.6× C-frozen's.
+- **Refitting the heads cannot recover it.** The frozen trunk's refit stays at 0.39, while L's
+  refit rises to 0.70.
+- **So it is the trunk's representations, not the heads, that carry the definition knowledge,**
+  and they are causally needed for definition retrieval, substitution and headedness.
+- **Claim 2 is still not supported at b16:** novel vs incoherent AUCs are 0.49–0.61, and the one
+  at 0.61 is again norm.
