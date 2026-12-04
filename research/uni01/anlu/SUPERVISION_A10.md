@@ -41,3 +41,31 @@ The output was read at every boundary. Six of the 24 probes per boundary:
 Caveat: both pilots are near the floor at b4, so the pilot does not establish sufficiency. Hd 128 has lower loss and repetition, and it was first to produce a correct genus. Under the owner's "add capacity only when limits are experimentally established", Hd is the first capacity revisit if G-L stalls.
 
 G-L continues from the Hd 64 pilot, which used the identical procedure and seeds: b0–b4 are copied, and training resumes at b5. The other six arms start at b0. All seven run concurrently.
+
+## Arms, b0–b6 (G-L) / b0–b2 (others)
+
+**Preservation.**
+- G stays at 197–200 and incumbent at 1.000 in every arm. The registered alarms are untouched.
+- G-L's D dipped from 71–73 to 66 at b5–b6, with G back at 200. This is watched, not acted on.
+
+**First substantive finding: generative training erodes the educated trunk unless the semantic curriculum continues.**
+
+| Arm | Trunk | Semantic objectives | A9 G2a b0 → b1 → b2 |
+|---|---|---|---|
+| G-conv | trainable | no | 0.887 → 0.764 → 0.747 |
+| G-L | trainable | yes | 0.887 → 0.889 → 0.902 |
+| G-frozen | frozen | no | 0.887 (unchanged by construction) |
+
+So the decoder's gradient, flowing through c into a trainable trunk, overwrites definition structure that only the dictionary objectives maintain. G-conv will therefore fail G7 (G2a must stay within 0.05 of start). It continues to its registered stop, because G7 is a gate, not an alarm.
+
+This is the owner's accessibility question seen from the other side: the decoder is not merely reading the trunk, it is reshaping it. Whether the reshaping is useful for generation is answered by G-conv against G-frozen on the G-milestones.
+
+**Generation at b2.** Every conditioned arm is at the frequent-word stage. Generative satisfaction:
+- G-L at b6: 0.347;
+- G-frozen: 0.289;
+- G-noacc: 0.286;
+- G-conv: 0.284;
+- G-orig: 0.252;
+- G-shuf at b1: 0.249.
+
+G-noacc, which has no trunk access, never repeats a token 3 or more times (repetition 0.000), but is otherwise similar. It is too early to separate the arms on content.
