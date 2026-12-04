@@ -156,3 +156,9 @@ Inspected read-only from the remote branches, without checking any out (2026-12-
 | EDI05–08 (`research/cie-edi08`) | Formal (Lean) ledger of transactional editing and preservation; no neural-language results | Background for checkpoint and rollback semantics only |
 
 These are other investigators' claims. They are used as design priors, not as verified results. None has been re-run here.
+
+## §A11.1-amend-1 (2026-12-04, before any A11.1 measurement)
+
+Two tools named in §3 are not available in this environment, so they are replaced. Nothing about the measurements changes.
+- **Logistic probe:** scikit-learn is not installed. The lin probe is a NumPy multinomial logistic regression per set: mean cross-entropy + (1/2n)‖W‖² (the sklearn C = 1 objective scaled by 1/n), 200 full-batch gradient steps at lr 0.5, on unit-normalized features.
+- **Stop words:** NLTK's stop-word corpus is not installed. The F-frame stop list is the project's fixed `a10tasks.STOP` (41 function words) plus every token with no alphanumeric character.
