@@ -442,6 +442,6 @@ The complete parameter counts of each decoder are reported with the results (own
 **§12 Hd reading (A10.4c at N = 4800, S_top1):**
 - Hd 64: 0.170.
 - Hd 128: **0.981** (exact match 0.913).
-- Hd 256: 0.996 at u = 3600 (final pending).
+- Hd 256: 0.996 at N = 4800 (with transient collapses at u = 1500 and u = 4100, both recovered).
 
 By the §11.2 rule, the smallest qualifying width is **Hd = 128**. The runner's value stands, and A10.5 starts.

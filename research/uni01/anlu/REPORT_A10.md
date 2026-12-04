@@ -69,7 +69,7 @@ The registered composite (`gen_satisfaction`) was saturated by G1_eos (about 0.9
 |---|---|---|---|---|
 | 64 | 0.050 | 0.106 | 0.159 | 0.170 |
 | 128 | 0.352 | 0.800 | 0.683 | **0.981** |
-| 256 | 0.975 | 0.996 | 0.996 | (pending) |
+| 256 | 0.975 | 0.996 | 0.996 | 0.996 (two transient collapses: u 1500 → 0.32, u 4100 → 0.26, both recovered within 300 updates) |
 
 The dose-matched Hd 64 run (inherited decoder) plateaued at 0.15.
 
