@@ -120,3 +120,23 @@ sampling as a separate arm.
 
 None of the three joins the lineage. Tier B (I3, I4, I5, each paired with I1) and A9.2 (I7) are
 still running.
+
+## A9.2 early boundaries, seed 0 (b2–b6)
+
+| b6, seed 0 | B | I7 | I1 | I1+I7 |
+|---|---|---|---|---|
+| Q2 accuracy | 0.370 | 0.380 | 0.633 | 0.649 |
+| Q2 minor | 0.331 | 0.338 | 0.284 | 0.261 |
+| Q2 coarse minor (n≈79) | — | 0.430 (b4 0.494) | — | 0.380 |
+| Q2 predicted = MFS | 0.372 | 0.379 | 0.695 | **0.730** |
+| G1a / G2a_T1 | 0.951 / 0.658 | 0.920 / 0.607 | 0.986 / 0.635 | 0.975 / 0.591 |
+
+**Reading:**
+- On WordNet examples (I7 vs B), the within-word term gives a small, unstable gain on coarse
+  senses. It costs identity (−0.03) and T1 definitions (−0.05).
+- On SemCor (I1+I7 vs I1), the within-word term *strengthens* the frequency prior: predicted = MFS
+  rises from 0.70 to 0.73. A within-word softmax trained on frequency-imbalanced data learns the
+  prior.
+- This makes the balanced arm (I1+I7+bal) the decisive test of the second cause.
+
+The recipe is registered and fixed, so there is no intervention mid-screen.
