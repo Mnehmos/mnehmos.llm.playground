@@ -163,6 +163,10 @@ class Qual:
             so = resp(D["G2"], swap=sw)
             tow = [J.sims(x, [D["G2"][sw[b]]["target"], D["G2"][b]["target"]]) for b, x in enumerate(so)]
             m["C_subst_follows"] = float(np.mean([a > b for a, b in tow]))
+            po = resp(D["G2"], patch_focus=sw)          # A10.2: focus-only activation patch
+            tp = [J.sims(x, [D["G2"][sw[b]]["target"], D["G2"][b]["target"]]) for b, x in enumerate(po)]
+            m["C_patch_focus_follows"] = float(np.mean([a > b for a, b in tp]))
+            m["C_patch_focus_changed"] = float(np.mean([x != y for x, y in zip(po, outs["G2"])]))
             zo = resp(D["G2"], zero_c=True)
             rz = np.array([J.rank(x, it["target"]) for it, x in zip(D["G2"], zo)])
             m["C_zero_c_mrr_drop"] = m["G2_mrr"] - float((1 / rz).mean())

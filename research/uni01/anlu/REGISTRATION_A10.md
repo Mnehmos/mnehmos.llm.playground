@@ -267,3 +267,42 @@ Two further details are fixed here:
 
 - **G3 credited empty output with the MFS sense.** The judge's argmax fell back to the MFS when no content word appeared, so the b0 reading was G3 = 0.67. An output with no content now makes no pick and is scored wrong.
 - **G1's `</s>` rate counted empty output.** G1_eos now requires a non-empty response ended by `</s>` before the cap. The G1 gate adds: empty-response rate ≤ 0.05.
+
+## 9. Amendment 10.2 (registered 2026-12-04, during the arms; measurement and records only, no training change)
+
+Owner checkpoint 1 asked for complete parameter accounting, early investigation of trunk-to-decoder accessibility, and a fixed developmental prompt record.
+
+**9.1 Parameter accounting.** The full block-by-block account is in `tests/a10_params.py` and `results/a10/params.json`.
+
+Corrections to §1:
+- **The existing learner is 181,254 parameters, not ≈ 350,000.** The trunk is E 98,304 + W1 43,904 + b1 128 = 142,336. The canonical heads make up the remainder.
+- **The output layer is tied.** Logits = (s Wo + bo)·e(v) + β_v, with e(v) from the trunk's E. That is a rank-48 factorization through the trunk's own lexical space.
+  - Output parameters: Hd × 48 + 48 + V. That is **8,821** at Hd 64 and **11,893** at Hd 128.
+  - An untied dense projection would need 370,565 and 735,429.
+  - Input embeddings are also E: 0 additional parameters, against V × 48 = 273,648 untied.
+
+| Configuration | Decoder | Largest block | System total |
+|---|---|---|---|
+| Hd 64, c (adopted) | 96,117 | conditioning input to the gates (256 × 3Hd = 49,152) | 277,371 |
+| Hd 64, attn | 128,885 | | |
+| Hd 64, prefix | 30,581 | | |
+| Hd 128, c | 211,061 | | |
+
+**Efficiency candidate.** The candidate identified is a factorized conditioning input: project c once (256 → r) before the gates. It is not applied. Under the owner's instruction it is a candidate for a registered change only if the A10 readings show it is needed.
+
+**9.2 Focus-only activation patching (`C_patch_focus_follows`, `C_patch_focus_changed`; every 4th boundary).** This is added to the registered causal tests.
+- For `define w`, only the concept word's trunk state is replaced by w′'s: c's focus half and the memory row at the focus position.
+- The prompt frame stays intact.
+- Reading: the fraction of outputs the judge places closer to w′'s definition, and the fraction changed.
+- Validation: the identity patch reproduces the unpatched output exactly.
+- First reading (G-L.h128 pilot, b4, 40 items): 90% of outputs change. The decoder already reads the focus state, although its content is not yet correct.
+
+**9.3 Developmental record.** `dev_panel.py` → `DEVELOPMENT_A10.md`.
+- The fixed 24-prompt G6 panel: 12 train and 12 unfamiliar dev prompts.
+- G-L is shown verbatim across boundaries 0, 1, 2, 4, 8, 12, 16, 24, 32 and 40.
+- Every arm is shown at its latest boundary.
+- It is regenerated with every results commit.
+
+**9.4 Curriculum progression (owner: meaningful sentences, definitions, contextual distinctions, simple dialogue).** No change is applied while the arms' matched comparisons are running.
+- A staged extension will be registered as A10.3 before it applies, and it will apply identically to every arm.
+- It will consist of multi-sentence explanations (definition + kind + example) and two-turn dialogue (the prior question and answer are kept in the prompt).

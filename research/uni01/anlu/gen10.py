@@ -323,7 +323,7 @@ def gen_objective(o, dec, items, g, w=1.0, train_trunk=True):
     return w * loss
 
 
-def respond(o, dec, items, max_len=24, zero_c=False, swap=None, zero_focus=False):
+def respond(o, dec, items, max_len=24, zero_c=False, swap=None, zero_focus=False, patch_focus=None):
     """Free-running greedy responses to dev items (no prefix of the answer is ever supplied).
     swap: permutation; item b is conditioned on item swap[b]'s c (substitution test)."""
     out = []
@@ -354,6 +354,13 @@ def respond(o, dec, items, max_len=24, zero_c=False, swap=None, zero_focus=False
     Mmask = np.vstack([np.pad(k, ((0, 0), (0, Tm - k.shape[1]))) for _, _, k in out])
     if swap is not None:
         C, Mpad, Mmask = C[swap], Mpad[swap], Mmask[swap]
+    if patch_focus is not None:
+        # A10.2 activation patching: only the concept word's trunk state (c's focus half and the
+        # memory row at the focus position) comes from item patch_focus[b]; the rest of the prompt stays
+        C, Mpad = C.copy(), Mpad.copy(); Hh = Mpad.shape[2]; src = np.asarray(patch_focus)
+        fo = np.array([it["focus"] for it in items])
+        C[:, Hh:] = C[src, Hh:]
+        Mpad[np.arange(len(items)), fo] = Mpad[src, fo[src]]
     if zero_c:
         C = np.zeros_like(C); Mpad = np.zeros_like(Mpad)
     res = []
