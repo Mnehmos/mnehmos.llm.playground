@@ -278,3 +278,20 @@ Read-only. The read is scaled by β, or replaced by a norm-matched random vector
 ## amend-10 determinism check: passed
 
 T-ctl b2 (the running arm, 1,422 s under contention) and P-ctl b2 (the profiled scratch copy from the same b1 state, 515 s) agree on **every** field of the boundary result: losses, all qualification metrics, samples, probes and the causal battery. The only differences are the arm name and the CPU time. Training and evaluation are deterministic at a fixed thread count, so any future difference between arms is due to their conditions, not to unseeded randomness.
+
+## A11.2 b2 (50 updates): supervisor's reading
+
+| Arm | R6 (F-lex) | G2 MRR | G2a | gen | R1 trunk real / frame | notes |
+|---|---|---|---|---|---|---|
+| T-ctl | 0.171 (0.196) | 0.042 | 0.961 | 3.330 | 0.537 / 0.531 | determinism check passed (= P-ctl) |
+| T-edu | 0.164 (0.201) | 0.052 | 0.960 | 3.309 | 0.537 / 0.531 | edu acc 0.802 |
+| T-edu-shuf | 0.160 (0.201) | 0.052 | 0.961 | 3.310 | 0.539 / 0.531 | edu acc 0.756 (random labels) |
+| T-ws | 0.142 (0.153) | 0.028 | 0.960 | 3.778 | 0.542 / 0.529 | ‖r‖/‖h_f‖ 0.79 (from 0.85); WS step 0.65 (from 1.04); attention entropy 0.68 (from 0.80); focus half of c 0.550 vs frame 0.531; WS-ablated R6 0.148 |
+| T-edu+ws | 0.144 (0.178) | 0.036 | 0.958 | 3.730 | (inspection pending) | WS-ablated R6 0.147 |
+
+**Reading.**
+- **No arm's R6 is above its own context-free floor.** On R6 the treatment arms are at or below T-ctl. T-edu is indistinguishable from its shuffled control on every measure except its own training accuracy (+0.046).
+- **The WS arms remain damaged.** G2 is 0.028–0.036 vs 0.042–0.052, and generation loss is 0.4 higher. They are not recovering yet, though ‖r‖/‖h_f‖ and the WS step size are falling.
+- **One small positive sign.** In T-ws the read's attention is sharpening, and the focus half of c now sits +0.019 above its frame floor, against +0.005 at b1. That is under the 0.03 threshold, so it is noted as a trend only.
+- **Preservation holds in every arm** (G2a ≥ 0.958).
+- **Under the registered success rule, no arm is on track.** The run continues to b20 as specified. The amend-9 regimes test whether controlled opening changes the WS picture.
