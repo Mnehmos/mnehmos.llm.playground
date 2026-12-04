@@ -1,0 +1,793 @@
+[
+  {
+    "boundary": 2,
+    "parent_boundary": 1,
+    "total_updates": 50,
+    "curriculum": "A_dictionary",
+    "lr": 0.01,
+    "replay_frac": 0.25,
+    "protect": false,
+    "train_modules_only": true,
+    "anlu_aux": 0.25,
+    "sep_weight": 0.5,
+    "sep_margin": 0.5,
+    "insertion_events": [
+      {
+        "modules_added": {
+          "M1_RecurrentSemanticCell": 10800,
+          "M1_ANLU_AuxHead": 328,
+          "M2_SemanticReadoutBridge": 10404,
+          "M2_SemGate": 145
+        },
+        "autoregressive_feedback": true,
+        "factorized": false,
+        "total_added_params": 21677,
+        "step0_max_logit_perturbation": 3.814697265625e-06,
+        "new_total_stored_params": 99760
+      }
+    ],
+    "stored_parameters": 99760,
+    "trainable_parameters": 21677,
+    "mean_ce_loss": 4.6075,
+    "final_ce_loss": 3.6466,
+    "mean_anlu_loss": 1.4189,
+    "mean_cos_new_old": null,
+    "adamw_anisotropy_max_med": 68.67,
+    "inc_val_exact": 0.952,
+    "inc_val_paired_retention": 0.9917,
+    "inc_val_g_sem": 0.0285,
+    "f3_val_exact": 0.84,
+    "f3_val_paired_retention": 1.0,
+    "dev_concept_exact": 0.0,
+    "dev_concept_f1": 0.3909,
+    "dev_concept_eos": 0.9314,
+    "dev_concept_g_sem": 0.467,
+    "dev_per_family": {
+      "G2_define": {
+        "n": 16,
+        "exact": 0.0,
+        "f1": 0.495
+      },
+      "G3_polysemy": {
+        "n": 12,
+        "exact": 0.0,
+        "f1": 0.1962
+      },
+      "G3_synonym": {
+        "n": 10,
+        "exact": 0.0,
+        "f1": 0.4044
+      },
+      "G4_compare": {
+        "n": 20,
+        "exact": 0.0,
+        "f1": 0.4334
+      },
+      "G4_shared": {
+        "n": 20,
+        "exact": 0.0,
+        "f1": 0.3442
+      },
+      "G5_abstain_missing": {
+        "n": 6,
+        "exact": 0.0,
+        "f1": 0.5333
+      },
+      "G5_abstain_unk": {
+        "n": 6,
+        "exact": 0.0,
+        "f1": 0.4072
+      },
+      "G6_novel_def": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.4375
+      },
+      "G6_novel_prop": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.3275
+      },
+      "G6_novel_use": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.3257
+      }
+    },
+    "step_rollbacks": 0,
+    "cum_cost": {
+      "total_updates": 50,
+      "inc_grad_calls": 25,
+      "ver_passes": 4,
+      "rollbacks": 1,
+      "wall_sec": 57.02
+    },
+    "sample_generations": {
+      "G2_define": [
+        {
+          "prompt": "User: What is a lantern? Assistant:",
+          "target": "a lantern is a bright portable tool that lights dark paths.",
+          "pred": "a is a.",
+          "exact": "False",
+          "f1": "0.50"
+        },
+        {
+          "prompt": "User: What is a kettle? Assistant:",
+          "target": "a kettle is a warm hollow vessel that boils water.",
+          "pred": "a is a.",
+          "exact": "False",
+          "f1": "0.53"
+        }
+      ],
+      "G3_synonym": [
+        {
+          "prompt": "User: What word means the same as bright? Assistant:",
+          "target": "a synonym for bright is luminous.",
+          "pred": "a a is a that that.",
+          "exact": "False",
+          "f1": "0.43"
+        },
+        {
+          "prompt": "User: What word means the same as warm? Assistant:",
+          "target": "a synonym for warm is heated.",
+          "pred": "a a is a that that.",
+          "exact": "False",
+          "f1": "0.43"
+        }
+      ],
+      "G3_polysemy": [
+        {
+          "prompt": "User: water flowed past the steep river bank . User: What does bank mean here? Assistant:",
+          "target": "here bank means the edge of a river.",
+          "pred": "mean prefers bank.",
+          "exact": "False",
+          "f1": "0.31"
+        },
+        {
+          "prompt": "User: the merchant borrowed coins from the bank . User: What does bank mean here? Assistant:",
+          "target": "here bank means a place that stores money.",
+          "pred": "the prefers what blen does the is the is the is the is the's the's from's from's from's's",
+          "exact": "False",
+          "f1": "0.00"
+        }
+      ],
+      "G4_compare": [
+        {
+          "prompt": "User: Compare a notebook and a mug. Assistant:",
+          "target": "a notebook is a small tool while a mug is a small vessel.",
+          "pred": "a is a,,, portable.",
+          "exact": "False",
+          "f1": "0.36"
+        },
+        {
+          "prompt": "User: Compare a scarf and a lantern. Assistant:",
+          "target": "a scarf is a warm garment while a lantern is a bright tool.",
+          "pred": "a is a is a,, that that.",
+          "exact": "False",
+          "f1": "0.50"
+        }
+      ],
+      "G4_shared": [
+        {
+          "prompt": "User: What do a notebook and a mug share? Assistant:",
+          "target": "notebook and mug share that both are small.",
+          "pred": "a is a is a, that that that.",
+          "exact": "False",
+          "f1": "0.21"
+        },
+        {
+          "prompt": "User: What do a scarf and a lantern share? Assistant:",
+          "target": "scarf is a garment and lantern is a tool with different properties.",
+          "pred": "a is a is a, that that that.",
+          "exact": "False",
+          "f1": "0.43"
+        }
+      ],
+      "G6_novel_def": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What is a ralk? Assistant:",
+          "target": "a ralk is a compact sturdy box that keeps seeds.",
+          "pred": "your ralk is is.",
+          "exact": "False",
+          "f1": "0.37"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What is a snib? Assistant:",
+          "target": "a snib is a bright portable bead that lights tents.",
+          "pred": "your snib is a.",
+          "exact": "False",
+          "f1": "0.50"
+        }
+      ],
+      "G6_novel_prop": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What kind of box is a ralk? Assistant:",
+          "target": "a ralk is compact and sturdy.",
+          "pred": "box's sturdy is user: birch birch birch your is a a is a,,,,,,,,,,",
+          "exact": "False",
+          "f1": "0.19"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What kind of bead is a snib? Assistant:",
+          "target": "a snib is bright and portable.",
+          "pred": "glided's portable is that.",
+          "exact": "False",
+          "f1": "0.46"
+        }
+      ],
+      "G6_novel_use": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What does a ralk do? Assistant:",
+          "target": "a ralk keeps seeds.",
+          "pred": "ralk's sturdy is user:.............. is a is a,",
+          "exact": "False",
+          "f1": "0.21"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What does a snib do? Assistant:",
+          "target": "a snib lights tents.",
+          "pred": "snib prefers that.",
+          "exact": "False",
+          "f1": "0.44"
+        }
+      ],
+      "G5_abstain_unk": [
+        {
+          "prompt": "User: What is a sorn? Assistant:",
+          "target": "i do not know what a sorn is.",
+          "pred": "a is a.",
+          "exact": "False",
+          "f1": "0.46"
+        },
+        {
+          "prompt": "User: Explain what a sorn is. Assistant:",
+          "target": "i do not know what a sorn is.",
+          "pred": "a a is a that that that.",
+          "exact": "False",
+          "f1": "0.35"
+        }
+      ],
+      "G5_abstain_missing": [
+        {
+          "prompt": "User: I prefer tea. kael prefers archery. User: What color is my mug? Assistant:",
+          "target": "i do not know what color your mug is.",
+          "pred": "your mug is tea.",
+          "exact": "False",
+          "f1": "0.53"
+        },
+        {
+          "prompt": "User: I prefer sailing. sora prefers archery. User: What color is my compass? Assistant:",
+          "target": "i do not know what color your compass is.",
+          "pred": "your compass is sailing.",
+          "exact": "False",
+          "f1": "0.53"
+        }
+      ]
+    },
+    "state_sha256": "46daeeb70b0cd5e3d9dcc1aee0e281aa5c207ae28ecee5065970990f52a1d743"
+  },
+  {
+    "boundary": 3,
+    "parent_boundary": 2,
+    "total_updates": 75,
+    "curriculum": "A_dictionary",
+    "lr": 0.01,
+    "replay_frac": 0.25,
+    "protect": false,
+    "train_modules_only": true,
+    "anlu_aux": 0.25,
+    "sep_weight": 0.5,
+    "sep_margin": 0.5,
+    "insertion_events": [
+      {
+        "modules_added": {},
+        "autoregressive_feedback": true,
+        "factorized": false,
+        "total_added_params": 0,
+        "step0_max_logit_perturbation": 0.0,
+        "new_total_stored_params": 99760
+      }
+    ],
+    "stored_parameters": 99760,
+    "trainable_parameters": 21677,
+    "mean_ce_loss": 2.7147,
+    "final_ce_loss": 2.3133,
+    "mean_anlu_loss": 0.6226,
+    "mean_cos_new_old": null,
+    "adamw_anisotropy_max_med": 58.38,
+    "inc_val_exact": 0.96,
+    "inc_val_paired_retention": 1.0,
+    "inc_val_g_sem": 0.0402,
+    "f3_val_exact": 0.84,
+    "f3_val_paired_retention": 1.0,
+    "dev_concept_exact": 0.0,
+    "dev_concept_f1": 0.3757,
+    "dev_concept_eos": 0.9706,
+    "dev_concept_g_sem": 0.4464,
+    "dev_per_family": {
+      "G2_define": {
+        "n": 16,
+        "exact": 0.0,
+        "f1": 0.456
+      },
+      "G3_polysemy": {
+        "n": 12,
+        "exact": 0.0,
+        "f1": 0.2243
+      },
+      "G3_synonym": {
+        "n": 10,
+        "exact": 0.0,
+        "f1": 0.3812
+      },
+      "G4_compare": {
+        "n": 20,
+        "exact": 0.0,
+        "f1": 0.394
+      },
+      "G4_shared": {
+        "n": 20,
+        "exact": 0.0,
+        "f1": 0.3455
+      },
+      "G5_abstain_missing": {
+        "n": 6,
+        "exact": 0.0,
+        "f1": 0.5333
+      },
+      "G5_abstain_unk": {
+        "n": 6,
+        "exact": 0.0,
+        "f1": 0.3435
+      },
+      "G6_novel_def": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.4375
+      },
+      "G6_novel_prop": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.3887
+      },
+      "G6_novel_use": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.2912
+      }
+    },
+    "step_rollbacks": 0,
+    "cum_cost": {
+      "total_updates": 75,
+      "inc_grad_calls": 25,
+      "ver_passes": 6,
+      "rollbacks": 1,
+      "wall_sec": 72.48
+    },
+    "sample_generations": {
+      "G2_define": [
+        {
+          "prompt": "User: What is a lantern? Assistant:",
+          "target": "a lantern is a bright portable tool that lights dark paths.",
+          "pred": "a is a context.",
+          "exact": "False",
+          "f1": "0.47"
+        },
+        {
+          "prompt": "User: What is a kettle? Assistant:",
+          "target": "a kettle is a warm hollow vessel that boils water.",
+          "pred": "a is a context.",
+          "exact": "False",
+          "f1": "0.50"
+        }
+      ],
+      "G3_synonym": [
+        {
+          "prompt": "User: What word means the same as bright? Assistant:",
+          "target": "a synonym for bright is luminous.",
+          "pred": "a notebook is a sentence that lightweight.",
+          "exact": "False",
+          "f1": "0.40"
+        },
+        {
+          "prompt": "User: What word means the same as warm? Assistant:",
+          "target": "a synonym for warm is heated.",
+          "pred": "a notebook is a small that lightweight.",
+          "exact": "False",
+          "f1": "0.40"
+        }
+      ],
+      "G3_polysemy": [
+        {
+          "prompt": "User: water flowed past the steep river bank . User: What does bank mean here? Assistant:",
+          "target": "here bank means the edge of a river.",
+          "pred": "sense prefers bank.",
+          "exact": "False",
+          "f1": "0.31"
+        },
+        {
+          "prompt": "User: the merchant borrowed coins from the bank . User: What does bank mean here? Assistant:",
+          "target": "here bank means a place that stores money.",
+          "pred": "the prefers bank.",
+          "exact": "False",
+          "f1": "0.31"
+        }
+      ],
+      "G4_compare": [
+        {
+          "prompt": "User: Compare a notebook and a mug. Assistant:",
+          "target": "a notebook is a small tool while a mug is a small vessel.",
+          "pred": "a is is,,, and made when.",
+          "exact": "False",
+          "f1": "0.33"
+        },
+        {
+          "prompt": "User: Compare a scarf and a lantern. Assistant:",
+          "target": "a scarf is a warm garment while a lantern is a bright tool.",
+          "pred": "a is a is, and cargo vessel that lights.",
+          "exact": "False",
+          "f1": "0.40"
+        }
+      ],
+      "G4_shared": [
+        {
+          "prompt": "User: What do a notebook and a mug share? Assistant:",
+          "target": "notebook and mug share that both are small.",
+          "pred": "a is a karm is.",
+          "exact": "False",
+          "f1": "0.13"
+        },
+        {
+          "prompt": "User: What do a scarf and a lantern share? Assistant:",
+          "target": "scarf is a garment and lantern is a tool with different properties.",
+          "pred": "a is a karm is.",
+          "exact": "False",
+          "f1": "0.53"
+        }
+      ],
+      "G6_novel_def": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What is a ralk? Assistant:",
+          "target": "a ralk is a compact sturdy box that keeps seeds.",
+          "pred": "your ralk is is.",
+          "exact": "False",
+          "f1": "0.37"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What is a snib? Assistant:",
+          "target": "a snib is a bright portable bead that lights tents.",
+          "pred": "your snib is a.",
+          "exact": "False",
+          "f1": "0.50"
+        }
+      ],
+      "G6_novel_prop": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What kind of box is a ralk? Assistant:",
+          "target": "a ralk is compact and sturdy.",
+          "pred": "box's sturdy is user: birch birch birch your compass..",
+          "exact": "False",
+          "f1": "0.32"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What kind of bead is a snib? Assistant:",
+          "target": "a snib is bright and portable.",
+          "pred": "glided's portable is that.",
+          "exact": "False",
+          "f1": "0.46"
+        }
+      ],
+      "G6_novel_use": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What does a ralk do? Assistant:",
+          "target": "a ralk keeps seeds.",
+          "pred": "ralk's sturdy is user:...................",
+          "exact": "False",
+          "f1": "0.14"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What does a snib do? Assistant:",
+          "target": "a snib lights tents.",
+          "pred": "snib prefers that.",
+          "exact": "False",
+          "f1": "0.44"
+        }
+      ],
+      "G5_abstain_unk": [
+        {
+          "prompt": "User: What is a sorn? Assistant:",
+          "target": "i do not know what a sorn is.",
+          "pred": "a notebook is a sentence.",
+          "exact": "False",
+          "f1": "0.40"
+        },
+        {
+          "prompt": "User: Explain what a sorn is. Assistant:",
+          "target": "i do not know what a sorn is.",
+          "pred": "a notebook is a small tool that woods loads is a flute.",
+          "exact": "False",
+          "f1": "0.27"
+        }
+      ],
+      "G5_abstain_missing": [
+        {
+          "prompt": "User: I prefer tea. kael prefers archery. User: What color is my mug? Assistant:",
+          "target": "i do not know what color your mug is.",
+          "pred": "your mug is tea.",
+          "exact": "False",
+          "f1": "0.53"
+        },
+        {
+          "prompt": "User: I prefer sailing. sora prefers archery. User: What color is my compass? Assistant:",
+          "target": "i do not know what color your compass is.",
+          "pred": "your compass is sailing.",
+          "exact": "False",
+          "f1": "0.53"
+        }
+      ]
+    },
+    "state_sha256": "2fb32e82567e214d928dedaec2db464e420560a6575051de674f66cac82ae42a"
+  },
+  {
+    "boundary": 4,
+    "parent_boundary": 3,
+    "total_updates": 100,
+    "curriculum": "A_dictionary",
+    "lr": 0.01,
+    "replay_frac": 0.25,
+    "protect": false,
+    "train_modules_only": true,
+    "anlu_aux": 0.25,
+    "sep_weight": 0.5,
+    "sep_margin": 0.5,
+    "insertion_events": [
+      {
+        "modules_added": {},
+        "autoregressive_feedback": true,
+        "factorized": false,
+        "total_added_params": 0,
+        "step0_max_logit_perturbation": 0.0,
+        "new_total_stored_params": 99760
+      }
+    ],
+    "stored_parameters": 99760,
+    "trainable_parameters": 21677,
+    "mean_ce_loss": 1.9959,
+    "final_ce_loss": 1.6353,
+    "mean_anlu_loss": 0.3425,
+    "mean_cos_new_old": null,
+    "adamw_anisotropy_max_med": 73.88,
+    "inc_val_exact": 0.96,
+    "inc_val_paired_retention": 1.0,
+    "inc_val_g_sem": 0.0465,
+    "f3_val_exact": 0.84,
+    "f3_val_paired_retention": 1.0,
+    "dev_concept_exact": 0.0,
+    "dev_concept_f1": 0.3534,
+    "dev_concept_eos": 1.0,
+    "dev_concept_g_sem": 0.5415,
+    "dev_per_family": {
+      "G2_define": {
+        "n": 16,
+        "exact": 0.0,
+        "f1": 0.5094
+      },
+      "G3_polysemy": {
+        "n": 12,
+        "exact": 0.0,
+        "f1": 0.2316
+      },
+      "G3_synonym": {
+        "n": 10,
+        "exact": 0.0,
+        "f1": 0.2604
+      },
+      "G4_compare": {
+        "n": 20,
+        "exact": 0.0,
+        "f1": 0.3077
+      },
+      "G4_shared": {
+        "n": 20,
+        "exact": 0.0,
+        "f1": 0.3146
+      },
+      "G5_abstain_missing": {
+        "n": 6,
+        "exact": 0.0,
+        "f1": 0.5333
+      },
+      "G5_abstain_unk": {
+        "n": 6,
+        "exact": 0.0,
+        "f1": 0.3669
+      },
+      "G6_novel_def": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.4375
+      },
+      "G6_novel_prop": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.3808
+      },
+      "G6_novel_use": {
+        "n": 4,
+        "exact": 0.0,
+        "f1": 0.3472
+      }
+    },
+    "step_rollbacks": 0,
+    "cum_cost": {
+      "total_updates": 100,
+      "inc_grad_calls": 25,
+      "ver_passes": 8,
+      "rollbacks": 1,
+      "wall_sec": 89.7
+    },
+    "sample_generations": {
+      "G2_define": [
+        {
+          "prompt": "User: What is a lantern? Assistant:",
+          "target": "a lantern is a bright portable tool that lights dark paths.",
+          "pred": "a is a wooden.",
+          "exact": "False",
+          "f1": "0.47"
+        },
+        {
+          "prompt": "User: What is a kettle? Assistant:",
+          "target": "a kettle is a warm hollow vessel that boils water.",
+          "pred": "a is a wooden.",
+          "exact": "False",
+          "f1": "0.50"
+        }
+      ],
+      "G3_synonym": [
+        {
+          "prompt": "User: What word means the same as bright? Assistant:",
+          "target": "a synonym for bright is luminous.",
+          "pred": "an owl paths ships high.",
+          "exact": "False",
+          "f1": "0.15"
+        },
+        {
+          "prompt": "User: What word means the same as warm? Assistant:",
+          "target": "a synonym for warm is heated.",
+          "pred": "an owl is quiet swift swift omar kettle.",
+          "exact": "False",
+          "f1": "0.25"
+        }
+      ],
+      "G3_polysemy": [
+        {
+          "prompt": "User: water flowed past the steep river bank . User: What does bank mean here? Assistant:",
+          "target": "here bank means the edge of a river.",
+          "pred": "sense prefers bank.",
+          "exact": "False",
+          "f1": "0.31"
+        },
+        {
+          "prompt": "User: the merchant borrowed coins from the bank . User: What does bank mean here? Assistant:",
+          "target": "here bank means a place that stores money.",
+          "pred": "the prefers bank.",
+          "exact": "False",
+          "f1": "0.31"
+        }
+      ],
+      "G4_compare": [
+        {
+          "prompt": "User: Compare a notebook and a mug. Assistant:",
+          "target": "a notebook is a small tool while a mug is a small vessel.",
+          "pred": "a notebook is small, portable, and made of cloth.",
+          "exact": "False",
+          "f1": "0.38"
+        },
+        {
+          "prompt": "User: Compare a scarf and a lantern. Assistant:",
+          "target": "a scarf is a warm garment while a lantern is a bright tool.",
+          "pred": "a eagle is small, portable, and made of cloth.",
+          "exact": "False",
+          "f1": "0.23"
+        }
+      ],
+      "G4_shared": [
+        {
+          "prompt": "User: What do a notebook and a mug share? Assistant:",
+          "target": "notebook and mug share that both are small.",
+          "pred": "a prefers a bright portable tool that lights made.",
+          "exact": "False",
+          "f1": "0.21"
+        },
+        {
+          "prompt": "User: What do a scarf and a lantern share? Assistant:",
+          "target": "scarf is a garment and lantern is a tool with different properties.",
+          "pred": "a prefers a save insects that soars,.",
+          "exact": "False",
+          "f1": "0.27"
+        }
+      ],
+      "G6_novel_def": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What is a ralk? Assistant:",
+          "target": "a ralk is a compact sturdy box that keeps seeds.",
+          "pred": "your ralk is is.",
+          "exact": "False",
+          "f1": "0.37"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What is a snib? Assistant:",
+          "target": "a snib is a bright portable bead that lights tents.",
+          "pred": "your snib is a.",
+          "exact": "False",
+          "f1": "0.50"
+        }
+      ],
+      "G6_novel_prop": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What kind of box is a ralk? Assistant:",
+          "target": "a ralk is compact and sturdy.",
+          "pred": "box's sturdy is user: birch birch birch your box name name.",
+          "exact": "False",
+          "f1": "0.30"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What kind of bead is a snib? Assistant:",
+          "target": "a snib is bright and portable.",
+          "pred": "glided's portable is that.",
+          "exact": "False",
+          "f1": "0.46"
+        }
+      ],
+      "G6_novel_use": [
+        {
+          "prompt": "User: A ralk is a compact sturdy box that keeps seeds. User: Also, tea is warm and herbal. User: What does a ralk do? Assistant:",
+          "target": "a ralk keeps seeds.",
+          "pred": "ralk's sturdy is user:......",
+          "exact": "False",
+          "f1": "0.25"
+        },
+        {
+          "prompt": "User: A snib is a bright portable bead that lights tents. User: What does a snib do? Assistant:",
+          "target": "a snib lights tents.",
+          "pred": "snib prefers that.",
+          "exact": "False",
+          "f1": "0.44"
+        }
+      ],
+      "G5_abstain_unk": [
+        {
+          "prompt": "User: What is a sorn? Assistant:",
+          "target": "i do not know what a sorn is.",
+          "pred": "a is a animals.",
+          "exact": "False",
+          "f1": "0.43"
+        },
+        {
+          "prompt": "User: Explain what a sorn is. Assistant:",
+          "target": "i do not know what a sorn is.",
+          "pred": "a lantern is a small portable tool that lights paths.",
+          "exact": "False",
+          "f1": "0.30"
+        }
+      ],
+      "G5_abstain_missing": [
+        {
+          "prompt": "User: I prefer tea. kael prefers archery. User: What color is my mug? Assistant:",
+          "target": "i do not know what color your mug is.",
+          "pred": "your mug is tea.",
+          "exact": "False",
+          "f1": "0.53"
+        },
+        {
+          "prompt": "User: I prefer sailing. sora prefers archery. User: What color is my compass? Assistant:",
+          "target": "i do not know what color your compass is.",
+          "pred": "your compass is sailing.",
+          "exact": "False",
+          "f1": "0.53"
+        }
+      ]
+    },
+    "state_sha256": "65f2a6a2fe1d986d27041f691deba2cd47f3b06eddd9190a56ba9870b00be805"
+  }
+]

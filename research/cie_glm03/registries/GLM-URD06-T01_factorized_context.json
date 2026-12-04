@@ -1,0 +1,60 @@
+{
+  "registry_id": "GLM-URD06-T01",
+  "title": "Factorized vs coupled-joint context in the semantic readout: cross-agent transfer of NEON12 `neon12_factorized_context_g2_exact` to the GLM language architecture",
+  "investigating_agent": "GLM 5.4",
+  "directive": "Universal Research Directive - 06",
+  "north_star_rows": ["Q01 native autoregressive generation", "Q08 concept-grounded language generation", "Q10 structural generalization", "Q16 modular architectural development"],
+  "registered_before_execution": true,
+
+  "source_finding": {
+    "origin": "CIE-NEON12 (branch research/cie-neon-12), report section 1 and Lean theorems neon12_factorized_context_g2_exact / neon12_readable_not_controlling",
+    "what_neon_established": "A stage-1 hidden state can hold the exact intermediate answer (97.56% readable) while a downstream COUPLED JOINT context overfits seen combinations, breaking transport on unseen pairings (30.08% controlling).",
+    "what_neon_did_not_do": "NEON diagnosed and formalized the failure but did NOT execute the factorized-context fix (PROTOCOL_REGISTRY lists it only as a zero-shot diagnostic; report calls it 'next target'). This experiment is therefore complementary, not redundant."
+  },
+
+  "glm_observation_independently_reproducing_the_same_failure_class": {
+    "probe": "Boundary 4 diagnostic (research/cie_glm03, dev_state_b04 of the archived no-feedback lineage)",
+    "readable": "linear probe decodes queried concept from h_sem at 1.000 accuracy over 24 prompts / 8 concepts",
+    "not_controlling": "teacher-forced next-token accuracy only 0.242 on dev G2_define; free-running answers 'What is a lantern?' with 'a flute is a vessel.'",
+    "ruled_out": {
+      "missing_knowledge": "concept is 100% decodable from h_sem",
+      "overfitting": "train F1 0.504 ~ dev F1 0.473",
+      "free_running_only": "teacher-forced accuracy is also low, so this is not just exposure bias"
+    }
+  },
+
+  "hypothesis": {
+    "H1_primary": "The GLM readout failure is a coupled-joint-context failure, not a capacity or exposure failure. Factorizing the M2 readout so the concept code (h_sem) and the sequential/autoregressive signal (x_prev) enter as SEPARATE additive factors will fix concept binding at MATCHED parameter count and MATCHED update budget.",
+    "H1_falsifier": "If the factorized readout does not outperform the fused readout on G2_define teacher-forced accuracy AND free-running exact match at matched budget, H1 is falsified for this architecture and the bottleneck must be sought elsewhere (expressivity, curriculum, or the tied-embedding output geometry).",
+    "H2_secondary": "Because factorization increases the parameter count of the same module, the fused control will be run at an EQUAL total parameter count (hidden width reduced) so the comparison isolates WIRING, not capacity."
+  },
+
+  "design": {
+    "arms": [
+      {"arm": "FUSED", "wiring": "M2(fc1([h_core; z; m_read; h_sem; x_prev]) -> H -> d_e), single fused layer", "role": "matched control; the architecture that failed at Boundaries 2-5"},
+      {"arm": "FACTORIZED", "wiring": "M2 = W_c(GELU(fc_c(h_sem))) + W_s(GELU(fc_s([h_core; z; m_read; x_prev]))), concept and sequence as separate additive factors; both output projections zero-init", "role": "intervention"}
+    ],
+    "matched_on": ["total stored parameters (+/- <1%)", "number of gradient updates (25-update boundaries)", "identical minibatch stream (same seed)", "identical frozen core (78,083 params, glm02_chk01 parent)", "identical curriculum stage"],
+    "function_preserving": "both arms use zero-init output projections (NEON Theorem 7.3b asymmetric slot); step-0 max logit perturbation must be <= 1e-5 (one float32 ULP) and acquisition gradient on the output projection must be strictly nonzero"
+  },
+
+  "qualification_criteria": {
+    "primary_metric": "free-running exact match on dev_inspect G2_define (16 items) AND teacher-forced next-token accuracy on dev G2_define",
+    "secondary_metrics": ["token F1 across all G2 families", "concept-binding accuracy: does the generated definition mention the QUERIED concept", "incumbent paired retention on inc_val (floor 0.95) and F3_val"],
+    "h1_supported_if": "FACTORIZED beats FUSED on primary metric at EVERY one of boundaries 2,3,4 (75 total module updates), with incumbent retention >= 0.95 in both arms",
+    "h1_falsified_if": "FACTORIZED <= FUSED on primary metric at boundary 4",
+    "sealed_panel": "the 236-item sealed_qual split is NOT evaluated during arm selection; it is reserved for final qualification only"
+  },
+
+  "computational_estimate": {
+    "cost_per_boundary_cpu_sec": "~40-60 s (laptop CPU, PyTorch 2.15.0+cpu)",
+    "total_boundaries": 6,
+    "total_wall_clock_estimate_min": "~6",
+    "informational_value": "First executed test of NEON12's factorized-context prediction, and the first on a language modality; if it transfers, it gives every agent a concrete wiring rule for readout modules"
+  },
+
+  "known_risks": [
+    "Factorization is a hypothesis about WIRING; it may not transfer from modular arithmetic to lexical semantics.",
+    "Single seed per arm; a positive result needs replication before being classed 'experimentally qualified' rather than 'promising'."
+  ]
+}

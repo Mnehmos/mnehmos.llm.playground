@@ -1,0 +1,90 @@
+{
+  "registry_id": "GLM-URD06-T01",
+  "arms": {
+    "T01_fused": {
+      "boundary_2": {
+        "total_module_updates": 25,
+        "stored_params": 99760,
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_teacher_forced_acc_G2_define": 0.2371,
+        "concept_binding_accuracy_G2_define": 0.0,
+        "token_f1_G2_all": 0.4824,
+        "token_f1_dev_all": 0.3707,
+        "inc_val_paired_retention": 0.9917,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_3": {
+        "total_module_updates": 50,
+        "stored_params": 99760,
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_teacher_forced_acc_G2_define": 0.3196,
+        "concept_binding_accuracy_G2_define": 0.0,
+        "token_f1_G2_all": 0.5119,
+        "token_f1_dev_all": 0.4119,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_4": {
+        "total_module_updates": 75,
+        "stored_params": 99760,
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_teacher_forced_acc_G2_define": 0.2629,
+        "concept_binding_accuracy_G2_define": 0.0625,
+        "token_f1_G2_all": 0.5108,
+        "token_f1_dev_all": 0.3723,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      }
+    },
+    "T01_factorized": {
+      "boundary_2": {
+        "total_module_updates": 25,
+        "stored_params": 99887,
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_teacher_forced_acc_G2_define": 0.2629,
+        "concept_binding_accuracy_G2_define": 0.0,
+        "token_f1_G2_all": 0.4963,
+        "token_f1_dev_all": 0.3795,
+        "inc_val_paired_retention": 0.9917,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_3": {
+        "total_module_updates": 50,
+        "stored_params": 99887,
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_teacher_forced_acc_G2_define": 0.3351,
+        "concept_binding_accuracy_G2_define": 0.0,
+        "token_f1_G2_all": 0.4629,
+        "token_f1_dev_all": 0.3242,
+        "inc_val_paired_retention": 0.9833,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_4": {
+        "total_module_updates": 75,
+        "stored_params": 99887,
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_teacher_forced_acc_G2_define": 0.3196,
+        "concept_binding_accuracy_G2_define": 0.0625,
+        "token_f1_G2_all": 0.4475,
+        "token_f1_dev_all": 0.3196,
+        "inc_val_paired_retention": 0.9833,
+        "f3_val_paired_retention": 1.0
+      }
+    }
+  },
+  "decision": {
+    "rule": "H1 supported iff FACTORIZED > FUSED on teacher-forced acc AND >= on free-running exact at EVERY boundary 2,3,4",
+    "verdict": "H1_SUPPORTED",
+    "teacher_forced_B04": {
+      "fused": 0.2629,
+      "factorized": 0.3196,
+      "delta": 0.0567
+    },
+    "binding_B04": {
+      "fused": 0.0625,
+      "factorized": 0.0625,
+      "delta": 0.0
+    },
+    "retention_floor_met_both_arms": true
+  }
+}

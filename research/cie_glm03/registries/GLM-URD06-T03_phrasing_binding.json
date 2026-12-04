@@ -1,0 +1,112 @@
+{
+  "registry_id": "GLM-URD06-T03",
+  "title": "Why does concept-slot binding fail on the second trained phrasing? Two cheap tests: auxiliary-loss ablation and time course",
+  "status": "REGISTERED, NOT EXECUTED",
+  "registered": "2026-12-03",
+  "registered_by": "GLM 5.4",
+  "directive": "Universal Research Directive - 06 (register hypotheses and qualification criteria before running; compare against matched controls)",
+  "branch": "research/cie-glm03",
+
+  "background": {
+    "ledger": "registries/GLM-URD06-L01_discovery_ledger.json",
+    "facts": [
+      "GLM-F05: at the concept slot of a definition the fused arm is correct for 15/16 concepts under the trained phrasing 'Define a X.' but 2/16 under the equally trained 'Explain what a X is.' (75 module updates).",
+      "GLM-F02: the frozen core's workspace read contains the queried identifier under 'Define' (cosine 0.588 with its token embedding) and not under 'Explain' (0.115).",
+      "GLM-F06: which token wins at the slot follows the template context, not the semantic cell's concept code (interchange 15/16 vs 1/16 either way).",
+      "GLM-F07: neither residual amplification nor any gate value restores binding (<= 2/16).",
+      "GLM-F08: concept identity becomes less decodable from the semantic cell with training (prompt end 0.792 -> 0.344; slot across the two trained phrasings 0.875 -> 0.125)."
+    ],
+    "motivating_measurement": "On the semantic cell's parameters the weighted ANLU auxiliary gradient has 0.62x (25 updates) and 0.37x (75 updates) the norm of the task gradient (measured 2026-12-03 on the first boundary-2 minibatch; in-session, not persisted). All existing arms used auxiliary weight 0.25, so no existing arm varies it."
+  },
+
+  "hypotheses": {
+    "H_A_auxiliary_loss": "The ANLU type-prediction auxiliary loss erodes the concept code in the semantic cell and thereby prevents binding under phrasings where the core does not supply the identifier. Removing it restores decodability and binding.",
+    "H_B_insufficient_training": "Binding under 'Explain' emerges with more updates on the present configuration.",
+    "H_C_architectural": "Neither holds: the semantic pathway needs a mechanism it does not have (retention or addressing of the queried concept). Favoured only if both H_A and H_B are not supported."
+  },
+
+  "arms": {
+    "T03_noaux": {
+      "purpose": "test H_A",
+      "config": "identical to T01_fused (clean parent B01; fused readout, hidden 36, autoregressive feedback; core frozen; curriculum A; lr 0.01; replay fraction 0.25; seed 3000) except --anlu-aux 0.0",
+      "boundaries": [2, 3, 4],
+      "module_updates": [25, 50, 75],
+      "stored_parameters": 99760,
+      "commands": [
+        "python step_supervisor.py --boundary 2 --from-boundary 1 --lineage T03_noaux --insert-semantic-modules --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.0 --seed 3000",
+        "python step_supervisor.py --boundary 3 --lineage T03_noaux --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.0 --seed 3000",
+        "python step_supervisor.py --boundary 4 --lineage T03_noaux --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.0 --seed 3000"
+      ]
+    },
+    "control_for_T03_noaux": {
+      "identity": "the existing T01_fused checkpoints dev_state_b02.pt .. dev_state_b04.pt (lineages/T01_fused/)",
+      "why_reuse": "Same seed, therefore the same minibatch stream, and the same configuration except the auxiliary weight. Matched by construction; re-running would be redundant compute (URD-06 s14).",
+      "expected_check": "control values at 75 updates from results/GLM-URD06-L01_ledger_verification.json: 'Explain' concept slot 2/16; slot decodability Define->Explain 0.125; 'Define' 15/16"
+    },
+    "T03_timecourse": {
+      "purpose": "test H_B",
+      "config": "parent = copy of lineages/T01_fused/checkpoints/dev_state_b04.pt; continue T01_fused's configuration unchanged (auxiliary weight 0.25)",
+      "boundaries": [5, 6, 7, 8],
+      "module_updates": [100, 125, 150, 175],
+      "control": "within-lineage time course; the 'Define' phrasing is the internal positive control that the lineage stays healthy",
+      "setup": "copy the parent checkpoint to lineages/T03_timecourse/checkpoints/dev_state_b04.pt (the original is not modified)",
+      "commands": [
+        "python step_supervisor.py --boundary 5 --from-boundary 4 --lineage T03_timecourse --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.25 --seed 3000",
+        "python step_supervisor.py --boundary 6 --lineage T03_timecourse --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.25 --seed 3000",
+        "python step_supervisor.py --boundary 7 --lineage T03_timecourse --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.25 --seed 3000",
+        "python step_supervisor.py --boundary 8 --lineage T03_timecourse --train-modules-only --curriculum A_dictionary --lr 0.01 --replay-frac 0.25 --anlu-aux 0.25 --seed 3000"
+      ]
+    }
+  },
+
+  "metrics": {
+    "computed_by": "readout_T03.py, importing the measurement functions of verify_ledger_claims.py (slot_rows, summarize_rows, centroid_transfer, free_running, teacher_forced). Results written to results/GLM-URD06-T03_phrasing_binding.json as script output; interpretation only in the ledger.",
+    "PRIMARY_1_slot_binding_explain": "teacher-forced top-1 at the concept slot, summed over the 16 trained prompts 'User: Explain what a X is.' / 'User: Explain what an X is.' (train split, G2_define). Defined as by_prompt_template['user: explain what a <W> is . assistant:']['concept_slot_top1'] plus the 'an' variant.",
+    "PRIMARY_2_slot_decodability": "nearest-centroid decoding of concept identity from h_sem at the concept slot, trained on the 16 'Define' prompts and tested on the 16 'Explain' prompts (chance 0.0625; label-permutation null reported). Defined as I_probes.*.concept_slot_within_trained_templates_define_to_explain_nearest_centroid._h_sem.acc.",
+    "secondary": [
+      "concept slot top-1 under 'Define' (16) and under the untrained 'What is a/an X?' (16)",
+      "free-running generations on the 32 trained 'Define/Explain' prompts: exact, and fraction containing the queried concept",
+      "prompt-end leave-one-family-out linear decoding from h_sem (96 prompts)",
+      "incumbent paired retention on the 120 locked items and F3 paired retention on 42 (qualification constraint)",
+      "gate value, cosine of the core workspace read with the concept embedding, and cosine of the semantic vector with it, at the slot"
+    ],
+    "evaluation_sets": "train split (G2_define) and dev_inspect (G2_define). The sealed_qual split is not read."
+  },
+
+  "decision_rules": {
+    "T03_noaux_at_75_module_updates": {
+      "H_A_supported_iff": "PRIMARY_1 improves over control by at least 4 of 16 (>= 6/16 against the control's 2/16) AND PRIMARY_2 improves by at least 0.125 (>= 2 of 16), with incumbent paired retention >= 0.95.",
+      "H_A_not_supported_iff": "neither primary improves by its margin.",
+      "otherwise": "inconclusive; recorded as inconclusive. The rule is not revised after seeing the data."
+    },
+    "T03_timecourse_through_175_module_updates": {
+      "H_B_supported_iff": "PRIMARY_1 reaches at least 8/16 at some boundary up to 175 module updates while 'Define' stays at or above 12/16.",
+      "H_B_not_supported_iff": "PRIMARY_1 stays at or below 3/16 at every boundary 5-8 while 'Define' stays at or above 12/16.",
+      "otherwise": "inconclusive."
+    },
+    "margin_rationale": "Panels have 16 items. Between matched arms the 'Explain' count has varied by one item (fused 2, separation 2, factorized 1), so a gain of four items is outside the observed arm-to-arm variation. This is a judgement, not a calibrated test; single seed."
+  },
+
+  "qualification_constraints": [
+    "stored parameters <= 100,000 (99,760; no architectural change)",
+    "incumbent paired retention >= 0.95 at every boundary (qualification constraint, not traded against acquisition)",
+    "core frozen; sealed_qual untouched",
+    "one boundary (25 updates) per invocation, then inspection, per the GLM03 supervision protocol"
+  ],
+
+  "stop_conditions": [
+    "incumbent paired retention < 0.95 at any boundary: stop the arm and record",
+    "loss divergence or generation collapse (EOS rate below 0.80 on dev): stop the arm and record"
+  ],
+
+  "cost_estimate": "7 boundaries x ~20 s + readout ~1 min: under 5 minutes on the laptop CPU. 175 module updates in total.",
+
+  "what_T03_does_not_test": [
+    "any architectural change (H_C is only favoured by elimination; acting on it requires a separate registration and, if parameters exceed 100,000, documented necessity and authorization)",
+    "phrasing diversity of the training curriculum (a data-side account)",
+    "joint training of core and modules",
+    "seed robustness"
+  ],
+
+  "falsifier_for_the_whole_line": "If neither arm moves 'Explain' binding, GLM's modular-insertion approach to concept-grounded generation is not supported under this budget and the ledger will say so."
+}

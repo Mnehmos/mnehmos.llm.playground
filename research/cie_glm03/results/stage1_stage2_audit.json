@@ -1,0 +1,312 @@
+{
+  "historical_integrity_all_pass": true,
+  "parent_comparison": {
+    "chk02b_canonical_ccsr.pt": {
+      "stored_parameters": 78083,
+      "has_optimizer_state": true,
+      "panel_scores": {
+        "inc_val_125": 0.896,
+        "inc_sealed_std_150": 0.9667,
+        "inc_sealed_adv_150": 0.6933,
+        "F1_double_corr_60": 1.0,
+        "F2_gift_transfer_60": 0.6,
+        "F3_3entity_pref_60": 0.4,
+        "F4_distractor_60": 1.0
+      },
+      "mean_across_7_panels": 0.7937
+    },
+    "glm02_chk01_exp1_verified_preserv.pt": {
+      "stored_parameters": 78083,
+      "has_optimizer_state": true,
+      "panel_scores": {
+        "inc_val_125": 0.968,
+        "inc_sealed_std_150": 0.9267,
+        "inc_sealed_adv_150": 0.64,
+        "F1_double_corr_60": 0.9667,
+        "F2_gift_transfer_60": 0.6,
+        "F3_3entity_pref_60": 0.75,
+        "F4_distractor_60": 1.0
+      },
+      "mean_across_7_panels": 0.8359
+    }
+  },
+  "selected_continuation_parent": "glm02_chk01_exp1_verified_preserv.pt",
+  "gevp_11_vs_16_audit": {
+    "chk02b_canonical_ccsr.pt": {
+      "n_pure_value_gt_08": 11,
+      "n_pure_prefix_lt_02": 44,
+      "top_20_eigenvalues": [
+        0.5669,
+        0.6074,
+        0.6267,
+        0.6399,
+        0.6612,
+        0.6885,
+        0.7082,
+        0.7624,
+        0.7825,
+        0.8225,
+        0.8463,
+        0.886,
+        0.9076,
+        0.9507,
+        0.9719,
+        0.9818,
+        0.9906,
+        0.9964,
+        0.999,
+        0.9994
+      ],
+      "ablations": {
+        "baseline": {
+          "exact": 0.9667,
+          "prefix": 1.0,
+          "value": 0.9667
+        },
+        "strict_pure_value_k11_gt08": {
+          "exact": 0.8867,
+          "prefix": 1.0,
+          "value": 0.8867,
+          "value_drop": 0.08,
+          "n_axes": 11
+        },
+        "spillover_5_mixed_axes_ranks64_68": {
+          "exact": 0.96,
+          "prefix": 1.0,
+          "value": 0.96,
+          "value_drop": 0.0067,
+          "n_axes": 5
+        },
+        "top_16_axes_glm02_original": {
+          "exact": 0.88,
+          "prefix": 1.0,
+          "value": 0.88,
+          "value_drop": 0.0867,
+          "n_axes": 16
+        },
+        "matched_pure_prefix_k11": {
+          "exact": 0.96,
+          "prefix": 1.0,
+          "value": 0.96,
+          "value_drop": 0.0067,
+          "n_axes": 11
+        },
+        "matched_mixed_center_k11": {
+          "exact": 0.94,
+          "prefix": 1.0,
+          "value": 0.94,
+          "value_drop": 0.0267,
+          "n_axes": 11
+        },
+        "pure_prefix_k16_glm02_original": {
+          "exact": 0.96,
+          "prefix": 1.0,
+          "value": 0.96,
+          "value_drop": 0.0067,
+          "n_axes": 16
+        }
+      }
+    },
+    "glm02_chk01_exp1_verified_preserv.pt": {
+      "n_pure_value_gt_08": 11,
+      "n_pure_prefix_lt_02": 44,
+      "top_20_eigenvalues": [
+        0.5818,
+        0.5866,
+        0.615,
+        0.6489,
+        0.6723,
+        0.6959,
+        0.7316,
+        0.7717,
+        0.781,
+        0.8357,
+        0.8665,
+        0.893,
+        0.9079,
+        0.956,
+        0.9759,
+        0.9776,
+        0.9915,
+        0.9958,
+        0.999,
+        0.9993
+      ],
+      "ablations": {
+        "baseline": {
+          "exact": 0.9267,
+          "prefix": 0.9867,
+          "value": 0.94
+        },
+        "strict_pure_value_k11_gt08": {
+          "exact": 0.8867,
+          "prefix": 0.98,
+          "value": 0.9,
+          "value_drop": 0.04,
+          "n_axes": 11
+        },
+        "spillover_5_mixed_axes_ranks64_68": {
+          "exact": 0.9067,
+          "prefix": 0.9867,
+          "value": 0.92,
+          "value_drop": 0.02,
+          "n_axes": 5
+        },
+        "top_16_axes_glm02_original": {
+          "exact": 0.9133,
+          "prefix": 1.0,
+          "value": 0.9133,
+          "value_drop": 0.0267,
+          "n_axes": 16
+        },
+        "matched_pure_prefix_k11": {
+          "exact": 0.88,
+          "prefix": 0.98,
+          "value": 0.88,
+          "value_drop": 0.06,
+          "n_axes": 11
+        },
+        "matched_mixed_center_k11": {
+          "exact": 0.92,
+          "prefix": 0.98,
+          "value": 0.94,
+          "value_drop": 0.0,
+          "n_axes": 11
+        },
+        "pure_prefix_k16_glm02_original": {
+          "exact": 0.9,
+          "prefix": 0.98,
+          "value": 0.92,
+          "value_drop": 0.02,
+          "n_axes": 16
+        }
+      }
+    }
+  },
+  "stage2_free_running_linguistic_baseline": {
+    "1_free_running_fluency": [
+      {
+        "prompt": "User: I own a amber lantern. kael owns a teal lantern. User: What color is my lantern? Assistant:",
+        "generated": "your lantern is amber.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      },
+      {
+        "prompt": "User: I prefer archery. sora prefers sailing. User: What does sora prefer? Assistant:",
+        "generated": "sora prefers sailing.",
+        "terminated_eos": "True",
+        "n_tokens": "5"
+      }
+    ],
+    "2_unfamiliar_vocab_and_syntax": [
+      {
+        "prompt": "User: My name is zeph and I carry a cobalt flute. User: What color is my flute? Assistant:",
+        "generated": "your flute is zeph.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      },
+      {
+        "prompt": "User: A bronze chalice sits on my desk while lyra holds a jade chalice. User: Which color is lyra 's chalice? Assistant:",
+        "generated": "lyra's my is while.",
+        "terminated_eos": "True",
+        "n_tokens": "7"
+      }
+    ],
+    "3_entity_property_binding": [
+      {
+        "prompt": "User: I own a crimson cloak. orin owns a ochre cloak. User: What color is orin 's cloak? Assistant:",
+        "generated": "orin's cloak is ochre.",
+        "terminated_eos": "True",
+        "n_tokens": "7"
+      },
+      {
+        "prompt": "User: vex owns a indigo kettle. I own a jade kettle. User: What color is my kettle? Assistant:",
+        "generated": "your kettle is indigo.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      }
+    ],
+    "4_multiturn_memory": [
+      {
+        "prompt": "User: I prefer archery. kael prefers sailing. sora prefers origami. User: Actually, kael prefers fencing now. User: What does sora prefer? Assistant:",
+        "generated": "sora prefers origami.",
+        "terminated_eos": "True",
+        "n_tokens": "5"
+      },
+      {
+        "prompt": "User: I prefer archery. kael prefers sailing. sora prefers origami. User: Actually, kael prefers fencing now. User: What does kael prefer? Assistant:",
+        "generated": "kael prefers origami.",
+        "terminated_eos": "True",
+        "n_tokens": "5"
+      }
+    ],
+    "5_corrections_and_revisions": [
+      {
+        "prompt": "User: I own a amber locket. lyra owns a teal locket. User: Actually, my locket is crimson now. User: Actually, lyra 's locket is jade now. User: What color is my locket? Assistant:",
+        "generated": "your locket is crimson.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      },
+      {
+        "prompt": "User: I own a amber locket. lyra owns a teal locket. User: Actually, my locket is crimson now. User: Actually, lyra 's locket is jade now. User: What color is lyra 's locket? Assistant:",
+        "generated": "lyra's locket is jade.",
+        "terminated_eos": "True",
+        "n_tokens": "7"
+      }
+    ],
+    "6_semantic_equivalence_paraphrase": [
+      {
+        "prompt": "User: My name is kael. sora owns a amber lantern. User: What is my name? Assistant:",
+        "generated": "your name is kael.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      },
+      {
+        "prompt": "User: My name is kael and sora has a amber lantern. User: Who am I? Assistant:",
+        "generated": "your am is kael.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      },
+      {
+        "prompt": "User: I own a teal satchel. vex owns a jade satchel. User: Which color is my satchel? Assistant:",
+        "generated": "your satchel is teal.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      }
+    ],
+    "7_unfamiliar_concept_combinations": [
+      {
+        "prompt": "User: Explain what a lantern is. Assistant:",
+        "generated": "",
+        "terminated_eos": "True",
+        "n_tokens": "1"
+      },
+      {
+        "prompt": "User: What is a bright portable light used in darkness? Assistant:",
+        "generated": "is is",
+        "terminated_eos": "True",
+        "n_tokens": "3"
+      },
+      {
+        "prompt": "User: A glim is a small glowing stone. User: What is a glim? Assistant:",
+        "generated": "stone is a.",
+        "terminated_eos": "True",
+        "n_tokens": "5"
+      }
+    ],
+    "8_abstention_missing_info": [
+      {
+        "prompt": "User: I prefer tea. mira prefers coffee. User: What color is my bicycle? Assistant:",
+        "generated": "your bicycle is tea.",
+        "terminated_eos": "True",
+        "n_tokens": "6"
+      },
+      {
+        "prompt": "User: What is a vrix? Assistant:",
+        "generated": "purple fencing's fencing's fencing's's's's's's is is.",
+        "terminated_eos": "True",
+        "n_tokens": "16"
+      }
+    ]
+  }
+}
