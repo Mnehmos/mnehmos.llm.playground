@@ -365,3 +365,60 @@ Two further interventions are under consideration and are not registered by A9.1
   representations, not only from their surface n-grams.
 
 Either would be registered, with its own criteria, before it runs.
+
+## 9. Amendment A9.2: within-word sense contrast (I7) and sense-balanced sampling
+
+**When registered:** during the screen, after seed 0 had finished and seed 1 was part-way through.
+The diagnosis relies on seed-0 data only.
+
+### 9.1 Diagnosis
+
+`obj_sense` is a multi-positive InfoNCE over the union of every batch item's senses. That is about
+250 candidates, of which about 3 are other senses of the item's own word. The gradient therefore
+mostly separates *words*: the token moves toward any concept of its own word and away from other
+words' concepts. The evaluation (`a9qual.choose`), however, chooses *among one word's senses*. This
+mismatch accounts for what was observed at seed 0:
+- sense loss stays high, yet the token drifts toward its word's identity (cosine 0.65 → 0.80);
+- minor senses do not separate even on training items.
+
+It also explains why gold SemCor contexts (I1) improve word identity and unseen-definition
+retrieval rather than sense choice.
+
+A second, separate cause applies to I1. SemCor's frequency imbalance pulls the choice toward the
+MFS. In the A9.1 secondary rescoring at b16, seed 0, Q2 coarse minor accuracy is 0.46 in B (WordNet
+examples) and 0.37 in I1 (SemCor).
+
+### 9.2 Interventions
+
+- **I7, within-word sense contrast.** The sense objective adds a second InfoNCE term per item,
+  restricted to the item's own word's senses: candidates outside `senses_nh[w]` get zero
+  probability. Weight 1, alongside the unchanged global term. This is the evaluation decision made
+  into a training signal. Switch: `wsense`.
+- **Sense-balanced sampling (bal), I1 only.** A SemCor item is drawn by choosing a polysemous word
+  uniformly, then one of its senses attested in SemCor train uniformly, then a sentence with that
+  word in that sense. Switch: `sbal`. Neither switch adds parameters.
+
+### 9.3 Arms (2 seeds each, 16 boundaries, same recipe as §5)
+
+| Arm | Configuration | Comparator |
+|---|---|---|
+| I7 | B + `wsense` | B |
+| I1+I7 | I1 + `wsense` | I1 |
+| I1+I7+bal | I1 + `wsense` + `sbal` | I1+I7 |
+
+### 9.4 Qualification (mean of 2 seeds, same sign in both; §5.1 no-harm constraints apply)
+
+| Arm | Target over comparator |
+|---|---|
+| I7 | Q2 coarse minor +0.05 **and** Q2 minor +0.03 |
+| I1+I7 | Q2 coarse minor +0.05 **and** Q2 minor +0.03 |
+| I1+I7+bal | Q2 coarse minor +0.05, with Q2 accuracy no more than 0.05 below the comparator |
+
+Q6a coarse minor and Q8 token on coarse minor items are reported as secondary readings.
+
+### 9.5 Predictions
+
+- **A9-P9.** I7 qualifies in both forms. The token-to-own-word cosine falls below its comparator's.
+- **A9-P10.** Balancing raises coarse minor accuracy and lowers overall Q2 accuracy toward chance on
+  frequent words. It qualifies only if the loss stays within 0.05.
+- **A9-P11.** Fine minor accuracy stays below 0.35 in every arm.
