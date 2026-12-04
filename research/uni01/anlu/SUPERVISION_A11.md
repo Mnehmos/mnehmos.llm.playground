@@ -247,3 +247,30 @@ Read-only. The read is scaled by β, or replaced by a norm-matched random vector
 - The magnitude half of the explanation now has causal support at one boundary.
 - The optimizer half (fresh Adam moments) remains untested until A11.10 R5.
 - The read carries no usable sense signal at any scale. That is consistent with the module reading only ±3-token trunk states (A11.1).
+
+## A11.9 (amend-8): computational substitutability on G-L b40 (`results/a11/subst/G-L_b40.json`)
+
+- **Population:** 157 items over 73 words (amend-4 P-wide).
+- **Measure:** "follow" = picks the donor sense *and* raises judge similarity to it by ≥ 0.05; echo-stripped; per-word macro average.
+- **Baseline:** the unedited output's donor-pick rate, 0.199.
+
+| Edit | follow | Δ vs baseline [95% CI] | no-content rise |
+|---|---|---|---|
+| E0 input-level (`define <donor synonym>`) | 0.139 | −0.059 [−0.148, 0.032] | +0.134 |
+| E2 focus half of c, α 0.25 / 0.5 / 0.75 / 1 | 0.089 / 0.142 / 0.128 / 0.112 | −0.11 … −0.06 (α 0.25 and 1: CI < 0) | +0.01 … +0.08 |
+| E2 decoder s0, α 0.25 / 0.5 / 0.75 / 1 | 0.032 / 0.103 / 0.121 / 0.126 | −0.17 … −0.07 (all CI < 0) | 0 … +0.06 |
+| E3 mean-difference direction, 49 items | 0.10–0.14 | −0.05 … −0.09 (CIs span 0) | −0.02 … +0.10 |
+| E4 discriminant-subspace swap, 49 items (effective k = 1 at every k) | 0.12 | −0.073 | −0.02 |
+
+**Registered verdict: no edit is substitutable, and E0 also fails.** The generative path does not follow a sense change by *any* route, including the model's own input computation.
+- The decoder produces a generic definition shape for the word form ("the act of something"). Neither the conditioning code nor the input word's sense controls which definition comes out.
+- This is stronger than "internal codes are entangled". The capability to express *which* sense is absent at the output side as well as at the trunk (A11.1).
+
+**Caveats.**
+- The baseline counts accidental donor matches, including donors that are the word's most frequent sense. That makes the comparison conservative.
+- E3 and E4 cover only 49 items with S-1 centroids, so they are underpowered.
+- E4's LDA subspace is rank-limited to 1 for 2–3 senses, so its k-levels are not distinct.
+
+**Implication for the North Star work.** Substitutability cannot be studied downstream until some path makes generation sense-dependent.
+- The binding, variable and reference domains of A11.8 should first establish a positive control: a case where an input-level change *is* followed, such as different words entirely. The substitution protocol is meaningful only relative to that control.
+- This is added as A11.8's pre-condition. It is a measurement, not a design change.
