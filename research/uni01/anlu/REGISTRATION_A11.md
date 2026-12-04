@@ -178,3 +178,41 @@ Two tools named in §3 are not available in this environment, so they are replac
 **Reading.**
 - If O-syn pick_gold is above floor (≥ F-lex + 0.03), and O-syn donor follows_meaningful is ≥ 0.10 above the real-c rate of picking the donor, the decoder **can** consume a sense code. The failure is then upstream (absent, as A11.1 found), and A11.2 runs **T-edu** with T-ws.
 - If not, the decoder cannot express sense distinctions even from codes it was trained on, and A11.2 runs **T-dec**.
+
+## §A11.2-amend-3 (2026-12-04): A11.2 arms as executed, fixed before any training
+
+**Verdict.** A11.1 on G-L b40, together with amend-2, gives:
+- upstream **absent**: R1 is not above the F-frame floor;
+- the decoder **can consume** a sense code: O-syn passes both thresholds.
+
+The registered arm is therefore **T-edu** (with T-ws, per amend-2). One extra finding bears on the design: the trunk's receptive field is ±3 tokens (cfg K = 3), so content words further from the target are invisible to h_f. That is a mechanistic reason for T-ws, whose read spans the whole prompt.
+
+**Arms** (all from G-L b40, `run_a11.py`; 20 boundaries of 25 updates; fixed length, no stall rule):
+
+| Arm | Addition |
+|---|---|
+| T-ctl | none; the A10.5 G-L recipe with the contextual-definition share at 0.25 |
+| T-edu | sense-contrast objective (below) |
+| T-edu-shuf | T-edu with each word's sense labels permuted by a fixed derangement (seed 31338) |
+| T-ws | workspace read (below) |
+| T-edu+ws | both |
+
+- **T-edu objective.** Groups are (word, POS) pairs with ≥ 2 senses having ≥ 3 *train* sentences each (s_sense.pool train; dev sentences never used).
+  - 64 items per update: a uniform group, then a uniform sense, then a uniform example.
+  - Prompt: `define w in : sentence`, focus on the target.
+  - Loss: cross-entropy over the group's senses of cos(h_f, prototype)/0.1.
+  - Prototypes: EMA 0.9 of unit h_f (no gradient), initialized from ≤ 20 train examples per sense.
+  - Gradient: separately clipped at total norm 5.
+- **T-ws.** r = s · (a M Wv), where a = softmax((M Wk)(h_f Wq)/√32) over the prompt and s = ‖h_f‖/‖a M‖. The scale s is detached; gradient check rel. err. 1.4e-7 (`tests/a11_ws_grad.py`). r is added to c's focus half.
+  - Initialization: Wq, Wk ~ N(0, 1/128), Wv = 0.
+  - 24,576 added parameters.
+  - Insertion is asserted bitwise function preserving on 64 prompts.
+  - Its gradient joins the generative group (clip 5).
+- **Per-boundary measures:** the full A10 Qual (causal battery every 4th boundary), A9 qualification and the C/D/G panel. The A11 sense endpoint is R6 on all 3,000 contrast items, with its F-lex floor, plus R6 with the WS read ablated in ws arms.
+- **Preservation:** an arm stops at the first boundary with A9 G2a < 0.938. Its result is its last passing boundary.
+- **Final:** the full A11.1 ladder (`a11_loc.py`) and O-syn on each arm's final state.
+- **Success rule (§4):**
+  - The intervention's R6 beats T-ctl and its shuffled control by ≥ 0.03.
+  - R6 is above its own F-lex floor + 0.03.
+  - follows_meaningful on the final ladder exceeds T-ctl's.
+  - For T-edu, the final ladder's R1 must also rise above the F-frame floor, which shows the upstream deficit is repaired.
