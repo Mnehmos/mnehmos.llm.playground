@@ -306,3 +306,25 @@ Corrections to §1:
 **9.4 Curriculum progression (owner: meaningful sentences, definitions, contextual distinctions, simple dialogue).** No change is applied while the arms' matched comparisons are running.
 - A staged extension will be registered as A10.3 before it applies, and it will apply identically to every arm.
 - It will consist of multi-sentence explanations (definition + kind + example) and two-turn dialogue (the prior question and answer are kept in the prompt).
+
+## 10. Amendment 10.3 (registered 2026-12-04, at D-attn b6; optimization only)
+
+**Observation (D-attn b5).** This was an exploding gradient.
+- The mean generative gradient norms jumped 20–30× in one boundary: G_Wu 0.59 → 12.2, G_Wc0 0.30 → 10.9, G_Wa 0.30 → 9.2.
+- The spike propagated into the trunk through the conditioning and attention paths: W1 0.40 → 11.6.
+- The Adam second moments rose about 30× (decoder 0.48 → 13.9, trunk 1.34 → 10.9).
+
+Consequences:
+- G1_eos fell from 0.84 to 0.44.
+- The G5 first-token accuracy fell from 0.52 to 0.02.
+- The A9 G2a fell from 0.890 to 0.746, with the semantic losses up (def 0.71 → 1.11 at b6).
+
+**Diagnosis.** An optimization failure, not missing capacity, data or representation: BPTT through a GRU with unbounded additive-attention logits, and no clipping in the registered design. The other arms showed no spike, and their per-block norms stay at 0.1–1.
+
+**Intervention.**
+1. **Gradient clipping.** The generative gradient of each update is clipped to total norm 5.0, before it is combined with the semantic and replay gradients. The clip applies to every arm from its next boundary.
+   - It is expected to be inert for healthy arms. Every update's pre-clip total norm (`grad_norms.gen_total_max`) and the clip count (`cost.clipped`) are logged, so inertness is verified rather than assumed.
+   - If any other arm clips, the boundary at which it began is reported with every comparison.
+2. **Transactional rollback of D-attn to b4.** The collapsed b5–b7 are preserved in `results/a10/D-attn.collapsed/` and `.tmp/a10/D-attn.collapsed/`, as evidence. D-attn re-runs from b5 with the clip.
+
+The collapse itself is a finding: it is recorded in the ledger as an architecture-specific failure mode of the directed-transport arm.

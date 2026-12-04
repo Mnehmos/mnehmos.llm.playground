@@ -20,6 +20,7 @@ from a10qual import Qual                                  # noqa: E402
 import run_a9 as R                                        # noqa: E402
 
 UPD, NGEN, MAXB = 25, 64, 40
+CLIP = 5.0          # A10.3: total-norm clip on the generative gradient (inert below 5)
 STARTS = {"L": ("a9p2/L", 41), "shuf": ("a9p2/C-shuffle", 11), "orig": ("canonical", 0)}
 ARMS = {
     "G-L":      dict(start="L", trainable=True, semantic=True, cond="c"),
@@ -64,6 +65,10 @@ def train(r, lx, cs, gen, cfg, spec, T, dec, proj):
                     add(rel, o.obj_rel(g, w[rel], rho, rel, n=64 if rel == "isa" else 32)); cost["items"] += 64 if rel == "isa" else 32
         gg = {}
         add("gen", gen10.gen_objective(o, dec, T.batch(NGEN, rng), gg, 1.0, train_trunk=spec["trainable"]))
+        tn = float(np.sqrt(sum(float((v ** 2).sum()) for v in gg.values())))
+        gn["gen_total_max"] = max(gn.get("gen_total_max", 0.0), tn)
+        if tn > CLIP:                                     # A10.3
+            gg = {k: v * (CLIP / tn) for k, v in gg.items()}; cost["clipped"] = cost.get("clipped", 0) + 1
         cost["gen_items"] += NGEN; cost["items"] += NGEN
         for k, v in gg.items():
             gn["gen/" + k] = gn.get("gen/" + k, 0.0) + float(np.linalg.norm(v)) / UPD

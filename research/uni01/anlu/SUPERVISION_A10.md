@@ -69,3 +69,18 @@ This is the owner's accessibility question seen from the other side: the decoder
 - G-shuf at b1: 0.249.
 
 G-noacc, which has no trunk access, never repeats a token 3 or more times (repetition 0.000), but is otherwise similar. It is too early to separate the arms on content.
+
+## D-attn collapse (b5) → A10.3
+
+At b5, D-attn's output degenerated:
+- b4: "the kind of the", "people is a kind of part";
+- b5: "the of a", empty responses;
+- b6: "the the or the or the or the or…".
+
+At the same time, the mean gradient norms jumped 20–30× and the Adam state ~30×. The A9 knowledge in the trunk was damaged (G2a 0.890 → 0.746) through the attention path.
+
+The diagnosis is an exploding gradient. Considered and rejected: more training (it would compound the damage), capacity (the norms show a numerical event, not saturation), and the curriculum (identical across arms).
+
+Intervention: clip plus rollback (REGISTRATION_A10.md §10). D-attn resumes from b4.
+
+**Also noted for the report: G3 does not isolate concept access.** G-noacc reached G3 = 0.278 at b6 (same-POS minor 0.163) with no trunk access, above G-L (0.220). So the G3 contextual-sense reading is attainable from surface statistics of the prompt sentence alone. G3 claims must be made against G-noacc, never in absolute terms, together with the context-ablation and activation-patching tests.
