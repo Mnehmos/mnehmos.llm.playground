@@ -120,17 +120,19 @@ class SenseEdu:
             if len(cs) >= 2:
                 self.groups.append((key[0], cs, {c: d[c] for c in cs}))
         self.shuffle = shuffle
-        if shuffle:                                             # fixed within-word permutation of labels
-            rng = np.random.default_rng(31338)
-            self.perm = []
-            for _, cs, _ in self.groups:
-                pm = rng.permutation(len(cs))
-                while len(cs) > 1 and np.all(pm == np.arange(len(cs))):
-                    pm = rng.permutation(len(cs))
-                self.perm.append(pm)
+        if shuffle:
+            # amend-7: a per-class label permutation is a consistent renaming (prototypes are keyed by the same
+            # label), so it is identical to T-edu. Instead reassign examples to senses at random within each word,
+            # preserving class sizes: the context-sense correspondence is destroyed, the objective's form is kept.
+            rng = np.random.default_rng(31339)
+            for gi, (w, cs, d) in enumerate(self.groups):
+                xs = [x for c in cs for x in d[c]]
+                lab = np.array([j for j, c in enumerate(cs) for _ in d[c]])
+                lab = lab[rng.permutation(len(lab))]
+                self.groups[gi] = (w, cs, {c: [x for x, l in zip(xs, lab) if l == j] for j, c in enumerate(cs)})
 
     def label(self, gi, ci):
-        return int(self.perm[gi][ci]) if self.shuffle else ci
+        return ci
 
     def prompt(self, x):
         return ["define", x["word"], "in", ":"] + list(x["tokens"]), 4 + x["pos"]

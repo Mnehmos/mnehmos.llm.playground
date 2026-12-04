@@ -1,0 +1,588 @@
+{
+ "arm": "T-edu-shuf",
+ "boundary": 1,
+ "spec": {
+  "edu": "shuf",
+  "ws": false
+ },
+ "loss": {
+  "type_id": 0.11221124776801422,
+  "def": 0.5320433088065608,
+  "syn": 0.29345225673581177,
+  "eq": 0.0749322540131441,
+  "sense": 0.3030343468212461,
+  "isa": 0.09791152017058515,
+  "ant": 0.008440510103750794,
+  "part": 0.00720404030125781,
+  "attr": 0.1110372852637022,
+  "gen": 3.4387541441447422,
+  "edu": 0.47553874698565896,
+  "edu_acc": 0.8200000000000001
+ },
+ "cost": {
+  "updates": 25,
+  "items": 18400
+ },
+ "cum_cost": {
+  "updates": 25,
+  "items": 18400
+ },
+ "gen": {
+  "G1_eos": 0.9838879159369527,
+  "G1_len": 4.117338003502627,
+  "G1_empty": 0.0021015761821366026,
+  "G1_distinct2": 0.20087581405793847,
+  "G1_repeat": 0.07355516637478109,
+  "G1_ppl_G2u": 337.12111195291175,
+  "G2_mrr": 0.05482640653894362,
+  "G2_top1": 0.03666666666666667,
+  "G2_top10": 0.09333333333333334,
+  "G2_f1": 0.08337323585863093,
+  "G2_genus": 0.06666666666666667,
+  "G2_genus_n": 150,
+  "G2u_mrr": 0.006664318944252947,
+  "G2u_top1": 0.0,
+  "G2u_top10": 0.03333333333333333,
+  "G2u_f1": 0.02960477793811127,
+  "G2u_genus": 0.043478260869565216,
+  "G2u_genus_n": 46,
+  "G2u_word_alone_mrr": 0.01701156182637664,
+  "G3_acc": 0.31,
+  "G3_mfs_baseline": 0.67,
+  "G3_pred_mfs_rate": 0.3425,
+  "G3_minor_acc": 0.11363636363636363,
+  "G3_samepos_minor_acc": 0.1346153846153846,
+  "G3_samepos_minor_n": 104,
+  "G3_samepos_acc": 0.33064516129032256,
+  "G3_samepos_n": 372,
+  "G3_ablate_flip_correct": 0.3709677419354839,
+  "G3_ablate_flip_correct_minor": 0.7333333333333333,
+  "G4_head_mrr": 0.02360772546321722,
+  "G4_head_top10": 0.04329004329004329,
+  "G4_head_hit": 0.13852813852813853,
+  "G4_modifier_influence": 0.974025974025974,
+  "G4_mod_mention": 0.012987012987012988,
+  "G5_acc_direct": 0.24456521739130435,
+  "G5_acc_hop2": 0.16167664670658682,
+  "G5_acc_reversed": 0.8369565217391305,
+  "G5_acc_random": 0.7540983606557377,
+  "G5_bal_direct": 0.5201027721833906,
+  "G5_bal_hop2": 0.47865848684103185,
+  "G5_yes_rate": 0.20473537604456823,
+  "G5_wellformed": 1.0,
+  "G5_kind_parent_hit": 0.0918918918918919,
+  "G5_synonym_hit": 0.07988165680473373,
+  "G6_pass": 3,
+  "gen_satisfaction": 0.40917043199636305
+ },
+ "a9": {
+  "G1a": 0.9407954203073214,
+  "G1b": 0.9886225111743194,
+  "G1c": 0.9014375952951427,
+  "G2a": 0.9602888086642599,
+  "Q1_mrr": 0.039042385726453424,
+  "Q1_top10": 0.06692913385826772,
+  "G3a_dom": 0.6080246913580247,
+  "G4a": 0.7041774020958746,
+  "G4b": 0.8278326363664112,
+  "Q2_acc": 0.42133333333333334,
+  "Q2_mfs": 0.732,
+  "Q2_minor_acc": 0.3034825870646766,
+  "Q6a_acc": 0.2793333333333333,
+  "Q6a_minor_acc": 0.21547799696509864,
+  "Q8_token_acc_minor": 0.5522388059701493,
+  "Q8_word_acc_minor": 0.5074626865671642,
+  "Q6c_substitute_follows": 0.8888888888888888,
+  "Q7_head_auc": 0.6679691160210641,
+  "Q7_headedness": 0.577922077922078
+ },
+ "sense": {
+  "R6_real": 0.16866666666666666,
+  "R6_real_nocontent": 0.5843333333333334,
+  "R6_acc_given_content": 0.4057738572574178,
+  "R6_lex": 0.19966666666666666,
+  "R6_lex_nocontent": 0.509
+ },
+ "preservation": {
+  "episodes": {
+   "C": 80,
+   "D": 70,
+   "G": 199
+  },
+  "incumbent_unchanged": 1.0
+ },
+ "parent_unmodified": true,
+ "grad_norms": {
+  "gen_total_max": 0.646418902085276,
+  "edu_total_max": 0.11569393974638809
+ },
+ "decision": [],
+ "samples": {
+  "G2": [
+   {
+    "prompt": "define bank",
+    "output": "a way of the way or for or for or for",
+    "gold": "sloping land ( especially the slope beside a body of water )"
+   },
+   {
+    "prompt": "define figuring",
+    "output": "a manner that express or ask from",
+    "gold": "problem solving that involves numbers or quantities"
+   },
+   {
+    "prompt": "define plus",
+    "output": "a spatial being or the",
+    "gold": "a useful or valuable quality"
+   },
+   {
+    "prompt": "define child",
+    "output": "a one person of time",
+    "gold": "a young person of either sex"
+   },
+   {
+    "prompt": "define fellow",
+    "output": "a person to a person or person or person",
+    "gold": "a boy or man"
+   },
+   {
+    "prompt": "define alternative",
+    "output": "a structure of a army or or complex",
+    "gold": "one of a number of things from which only one can be chosen"
+   },
+   {
+    "prompt": "define utter",
+    "output": "judge a certain or or the",
+    "gold": "express audibly ; utter sounds ( not necessarily words )"
+   },
+   {
+    "prompt": "define investigation",
+    "output": "the act of something or something",
+    "gold": "the work of inquiring into something thoroughly and systematically"
+   }
+  ],
+  "G2u": [
+   {
+    "prompt": "define publicize",
+    "output": "an idea of something",
+    "gold": "make public"
+   },
+   {
+    "prompt": "define rush",
+    "output": "move for",
+    "gold": "move fast"
+   },
+   {
+    "prompt": "define natural_covering",
+    "output": "a natural who",
+    "gold": "a natural object that covers or envelops"
+   },
+   {
+    "prompt": "define somewhat",
+    "output": "in something",
+    "gold": "to a small degree or extent"
+   },
+   {
+    "prompt": "define multitude",
+    "output": "a unit of a good be or a specific state or value",
+    "gold": "the common people generally"
+   },
+   {
+    "prompt": "define ordering",
+    "output": "an act of a way or something",
+    "gold": "logical or comprehensible arrangement of separate elements"
+   },
+   {
+    "prompt": "define persuade",
+    "output": "a person of something or or",
+    "gold": "cause somebody to adopt a certain position , belief , or course of action ; twist somebody ' s arm"
+   },
+   {
+    "prompt": "define soon",
+    "output": "one no no no no no no no no no no no no no",
+    "gold": "in the near future"
+   }
+  ],
+  "G3": [
+   {
+    "prompt": "define person in : since mr . mckinley had to give a lecture , rachel and scotty drove home alone in the plymouth .",
+    "output": "a extent of being",
+    "gold": "a human being"
+   },
+   {
+    "prompt": "define begin in : one soft evening - that marvelous sea blessed time when the sun ' s departing warmth lingers and a smell of spume and wrack haunts everything - amy had picked herself off the floor and begun",
+    "output": "how way ; do do",
+    "gold": "take the first step or steps in carrying out an action"
+   },
+   {
+    "prompt": "define be in : citizens of the united states who , on april 15 , are not in the united states or puerto rico , are allowed an extension of time until june 15 for filing the return for the",
+    "output": "have the quality of being ; ( copula , used with an adjective or a predicate noun )",
+    "gold": "occupy a certain position or area ; be somewhere"
+   },
+   {
+    "prompt": "define be in : it was responsible and sometimes dangerous work because the thieving is awful in the port of new york .",
+    "output": "have the quality of being ; ( copula , used with an adjective or a predicate noun )",
+    "gold": "have the quality of being ; ( copula , used with an adjective or a predicate noun )"
+   },
+   {
+    "prompt": "define be in : wisconsin dells , where fantastically scenic rocks carved by the wisconsin river are overgrown with fern and other foliage , rates a stopover when traveling from chicago .",
+    "output": "have the quality of being ; ( copula , used with an adjective or a predicate noun )",
+    "gold": "have the quality of being ; ( copula , used with an adjective or a predicate noun )"
+   },
+   {
+    "prompt": "define be in : obviously , if colloidal particles bear charges of opposite sign or , if one kind is charged and the other kind is not , the attraction will be intensified and the tendency to agglomerate will be",
+    "output": "have the quality of being ; ( copula , used with an adjective or a predicate noun )",
+    "gold": "have the quality of being ; ( copula , used with an adjective or a predicate noun )"
+   },
+   {
+    "prompt": "define wait in : squatting , as if waiting .",
+    "output": "have a certain",
+    "gold": "stay in one place and anticipate or expect something"
+   },
+   {
+    "prompt": "define eye in : ` ` i imagine the old girl has n ' t missed us much ' ' , mark added , his eyes on the road .",
+    "output": "any period of the period of a time",
+    "gold": "the organ of sight"
+   }
+  ],
+  "G4": [
+   {
+    "prompt": "define ship building",
+    "output": "a part of a unit",
+    "gold": "the act of constructing something"
+   },
+   {
+    "prompt": "define standing committee",
+    "output": "a specific of something out a specific",
+    "gold": "a special group delegated to consider some matter ; - milton berle"
+   },
+   {
+    "prompt": "define data rate",
+    "output": "have a person , or act",
+    "gold": "a magnitude or frequency relative to a time unit"
+   },
+   {
+    "prompt": "define touch modality",
+    "output": "the human be or in a of",
+    "gold": "a particular sense"
+   },
+   {
+    "prompt": "define military formation",
+    "output": "the help of the people or the mind of the mind of something",
+    "gold": "an arrangement of people or things acting as a unit"
+   },
+   {
+    "prompt": "define offer price",
+    "output": "a general of general is or describes",
+    "gold": "the amount of money needed to purchase something"
+   },
+   {
+    "prompt": "define power unit",
+    "output": "unit of unit",
+    "gold": "any division of quantity accepted as a standard of measurement or exchange"
+   },
+   {
+    "prompt": "define war party",
+    "output": "someone who is long",
+    "gold": "an organization to gain political power"
+   }
+  ],
+  "G5": [
+   {
+    "prompt": "is amount a kind of property ?",
+    "output": "yes"
+   },
+   {
+    "prompt": "is electrode a kind of device ?",
+    "output": "no"
+   },
+   {
+    "prompt": "is enemy a kind of imaginary_being ?",
+    "output": "no"
+   },
+   {
+    "prompt": "is match a kind of connect ?",
+    "output": "no"
+   },
+   {
+    "prompt": "is rate a kind of magnitude_relation ?",
+    "output": "yes"
+   },
+   {
+    "prompt": "is sample a kind of name ?",
+    "output": "yes"
+   },
+   {
+    "prompt": "is statement a kind of position ?",
+    "output": "no"
+   },
+   {
+    "prompt": "is query a kind of address ?",
+    "output": "yes"
+   }
+  ],
+  "kind": [
+   {
+    "prompt": "what kind of thing is reality ?",
+    "output": "reality is a kind of being"
+   },
+   {
+    "prompt": "what kind of thing is shake ?",
+    "output": "fly is a kind of move"
+   },
+   {
+    "prompt": "what kind of thing is decoration ?",
+    "output": "action is a kind of activity"
+   },
+   {
+    "prompt": "what kind of thing is say ?",
+    "output": "say is a kind of be"
+   },
+   {
+    "prompt": "what kind of thing is member ?",
+    "output": "members is a kind of which"
+   },
+   {
+    "prompt": "what kind of thing is movable_barrier ?",
+    "output": "rank is a kind of move"
+   },
+   {
+    "prompt": "what kind of thing is person ?",
+    "output": "person is a kind of action"
+   },
+   {
+    "prompt": "what kind of thing is substance ?",
+    "output": "subject is a kind of state"
+   }
+  ],
+  "synonym": [
+   {
+    "prompt": "another word for military_force",
+    "output": "time"
+   },
+   {
+    "prompt": "another word for passage",
+    "output": "part"
+   },
+   {
+    "prompt": "another word for bump",
+    "output": "bump"
+   },
+   {
+    "prompt": "another word for rag",
+    "output": "razz"
+   },
+   {
+    "prompt": "another word for get_out",
+    "output": "as"
+   },
+   {
+    "prompt": "another word for health_care_provider",
+    "output": "part"
+   },
+   {
+    "prompt": "another word for intuition",
+    "output": "intuition"
+   },
+   {
+    "prompt": "another word for resolution",
+    "output": "problem"
+   }
+  ]
+ },
+ "probes": [
+  {
+   "prompt": "define research",
+   "split": "train",
+   "task": "define",
+   "output": "a act or information or place to be the act of",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define escape",
+   "split": "train",
+   "task": "define",
+   "output": "move from a certain or an act",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define impel",
+   "split": "train",
+   "task": "define",
+   "output": "move with",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "another word for attack",
+   "split": "train",
+   "task": "synonym",
+   "output": "of",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "what kind of thing is character ?",
+   "split": "train",
+   "task": "kind",
+   "output": "of is a kind of action",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "what kind of thing is distance ?",
+   "split": "train",
+   "task": "kind",
+   "output": "real is a kind of property",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "is meaning a kind of hostility ?",
+   "split": "train",
+   "task": "yesno",
+   "output": "no",
+   "wellformed": true,
+   "on_topic": true
+  },
+  {
+   "prompt": "is reason a kind of calculate ?",
+   "split": "train",
+   "task": "yesno",
+   "output": "yes",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "what is the opposite of accept ?",
+   "split": "train",
+   "task": "opposite",
+   "output": "accept",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "what is minute part of ?",
+   "split": "train",
+   "task": "part",
+   "output": "minute is part of hour",
+   "wellformed": true,
+   "on_topic": true
+  },
+  {
+   "prompt": "define take in : where an opportunity to enjoy boating has not been created by bringing bodies of water to the people , means have been found to take the people and their boats to the water .",
+   "split": "train",
+   "task": "define_ctx",
+   "output": "be in a certain state , cause , or act",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "use job meaning : a specific piece of work required to be done as a duty or for a specific fee",
+   "split": "train",
+   "task": "use",
+   "output": "a disturb that",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define penalize",
+   "split": "dev",
+   "task": "G2",
+   "output": "move in a or or or time",
+   "wellformed": false,
+   "on_topic": false
+  },
+  {
+   "prompt": "define increase",
+   "split": "dev",
+   "task": "G2",
+   "output": "a property or extent",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define ability",
+   "split": "dev",
+   "task": "G2u",
+   "output": "a period of a good of time or amount",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define impact",
+   "split": "dev",
+   "task": "G2u",
+   "output": "a action of something that is a soon",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define tell in : we have learned much about interstellar drives since a hundred years ago ; that is all i can tell you about them .",
+   "split": "dev",
+   "task": "G3",
+   "output": "make or is a",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define own in : so , for all practical purposes , it was an independent nation and by now had its own organized government ( unrecognized outside its own borders ) .",
+   "split": "dev",
+   "task": "G3",
+   "output": "be or the",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define a level",
+   "split": "dev",
+   "task": "G4",
+   "output": "a natural of extent",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "define abstract art",
+   "split": "dev",
+   "task": "G4",
+   "output": "work of",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "is accompany a kind of travel ?",
+   "split": "dev",
+   "task": "G5",
+   "output": "no",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "is travel a kind of accompany ?",
+   "split": "dev",
+   "task": "G5",
+   "output": "no",
+   "wellformed": true,
+   "on_topic": true
+  },
+  {
+   "prompt": "what kind of thing is accompany ?",
+   "split": "dev",
+   "task": "kind",
+   "output": "in is a kind of change",
+   "wellformed": true,
+   "on_topic": false
+  },
+  {
+   "prompt": "another word for about",
+   "split": "dev",
+   "task": "synonym",
+   "output": "quantity",
+   "wellformed": true,
+   "on_topic": false
+  }
+ ],
+ "ws_insert_maxdiff": null,
+ "cpu_s": 828.2
+}

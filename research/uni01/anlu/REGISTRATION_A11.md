@@ -292,3 +292,13 @@ The owner's formulation: z = f_θ(e_w, c). The same form in different contexts m
 - A result above floor in D2, D3 or D5 would falsify the receptive-field explanation and must be investigated before any claim.
 
 **Gating.** No architectural expansion (e.g. trunk-level attention or a binding store) is authorized by this registration. A11.8 measures only. Any mechanism proposal goes to the owner with A11.2 and A11.8 results.
+
+## §A11.2-amend-7 (2026-12-04): the T-edu-shuf control was a no-op; corrected and relaunched
+
+**Defect.** Amend-3 permuted each word's sense labels with one fixed derangement. Prototypes were initialized and EMA-updated under the same permuted labels, so the permutation is a consistent renaming of classes. The objective is mathematically identical to T-edu, and with the same seeds the run is identical: at b1 every loss term and every sense endpoint agrees to about 1e-17.
+
+**Correction.** Within each word group, the *examples* are reassigned to senses by one random permutation of the label vector (seed 31339). Class sizes are preserved, the objective's form is unchanged, and the correspondence between context and sense is destroyed.
+- 0.606 of examples keep their true sense, against 0.605 expected by chance under a size-preserving permutation.
+- `SenseEdu.label` is now the identity for both arms. The T-edu code path is unchanged.
+
+**Execution.** The old arm was stopped after b1, and its outputs moved to `results/a11/T-edu-shuf_amend3_noop/` as evidence. The corrected arm restarts from G-L b40 at b0 with the same 20-boundary length, preservation stop and success rule. It runs about one boundary behind the other arms. The comparison is per boundary, so this does not affect it.
