@@ -1,0 +1,4702 @@
+{
+ "seed": 0,
+ "Q10": {
+  "truth_table": "8/8",
+  "add": "10000/10000",
+  "sub": "10000/10000",
+  "mul": "10000/10000",
+  "exact": true
+ },
+ "lexicon_size": 171,
+ "theta_params": 144407,
+ "phaseA": {
+  "updates": 750,
+  "tokens": 191252,
+  "cpu_s": 59.6,
+  "history": [
+   {
+    "update": 250,
+    "loss": 0.0103,
+    "devA": 0.9875
+   },
+   {
+    "update": 500,
+    "loss": 0.0044,
+    "devA": 1.0
+   },
+   {
+    "update": 750,
+    "loss": 0.0022,
+    "devA": 1.0
+   }
+  ]
+ },
+ "evalA": {
+  "P-train": {
+   "episodes": 200,
+   "correct": 200,
+   "rate": 1.0,
+   "failures": []
+  },
+  "P-G1": {
+   "episodes": 200,
+   "correct": 0,
+   "rate": 0.0,
+   "failures": [
+    [
+     {
+      "in": "here is a new operation called ziroz . it adds 1",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "rekab takes a number and multiplies a number by three and adds four to the result",
+      "out": "Understood. rekab = \u00d73 \u2218 +4.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "rekab of 912 is what ?",
+      "out": "rekab(912) = 2740.",
+      "expect": 2740,
+      "ok": true
+     },
+     {
+      "in": "ziroz of 31 is what ?",
+      "out": "I cannot compute that: ziroz is not defined.",
+      "expect": 32,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "figoz takes a number and adds one to it",
+      "out": "Understood. takes = +1.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "let gatot be the operation which multiplies a number by 2 and adds 1 to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "figoz of 268 is what ?",
+      "out": "I cannot compute that: figoz is not defined.",
+      "expect": 269,
+      "ok": false
+     },
+     {
+      "in": "gatot of 96 is what ?",
+      "out": "I cannot compute that: gatot is not defined.",
+      "expect": 193,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "here is a new operation called remes . it adds seven to it then quadruples it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "here is a new operation called zunot . it quadruples a number and then adds five",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "zunot of 59 is what ?",
+      "out": "I cannot compute that: zunot is not defined.",
+      "expect": 241,
+      "ok": false
+     },
+     {
+      "in": "tell me remes ( 160 )",
+      "out": "I cannot compute that: remes is not defined.",
+      "expect": 668,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let fonok be the operation which adds 4 then multiplies it by 5",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "let tufoz be the operation which multiplies it by 2 then adds seven",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply tufoz to 156 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 319,
+      "ok": false
+     },
+     {
+      "in": "fonok of 798 is what ?",
+      "out": "I cannot compute that: fonok is not defined.",
+      "expect": 4010,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let dowap be the operation which multiplies it by five",
+      "out": "Understood. let = \u00d75.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "let vamal be the operation which triples a number then adds six",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "dowap of 695 is what ?",
+      "out": "I cannot compute that: dowap is not defined.",
+      "expect": 3475,
+      "ok": false
+     },
+     {
+      "in": "vamal of one is what ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 9,
+      "ok": false
+     }
+    ]
+   ]
+  },
+  "P-G2": {
+   "episodes": 200,
+   "correct": 1,
+   "rate": 0.005,
+   "failures": [
+    [
+     {
+      "in": "zanud takes a number and adds seven to the result then multiplies the number by 4",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "here is a new operation called rirew . it quadruples a number and then adds one to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute niziz , apply zanud and then rirew",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "geli runs niziz and after that rirew",
+      "out": "Rejected: undefined dependency.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "wemem runs geli and then geli",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me wemem ( 523 )",
+      "out": "I cannot compute that: wemem is not defined.",
+      "expect": 2171653,
+      "ok": false
+     },
+     {
+      "in": "if you apply zanud to 240 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 988,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let wobun be the operation which multiplies a number by five then adds six to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "magas takes a number and multiplies the number by 5 then adds 5 to the result",
+      "out": "Understood. magas = \u00d75 \u2218 +5.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute garam , apply wobun and then magas",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me garam ( 751 )",
+      "out": "I cannot compute that: garam is not defined.",
+      "expect": 18810,
+      "ok": false
+     },
+     {
+      "in": "if you apply magas to 690 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 3455,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "naboz takes a number and adds 5",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "here is a new operation called bepep . it adds eight to the result and then multiplies a number by five",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "masor first applies bepep and after that naboz 2 times and then doubles it",
+      "out": "Rejected: undefined dependency.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute puziz , apply masor three times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply puziz to 380 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 48877540,
+      "ok": false
+     },
+     {
+      "in": "tell me bepep ( 73 )",
+      "out": "I cannot compute that: bepep is not defined.",
+      "expect": 405,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "here is a new operation called mukas . it adds 4",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "let kesin be the operation which quadruples then adds four to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "dulam runs mukas three times",
+      "out": "Rejected: undefined dependency.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute nokev , apply dulam twice",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "kuvim first applies nokev twice and then adds 5 to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "kuvim of 10 is what ?",
+      "out": "I cannot compute that: kuvim is not defined.",
+      "expect": 63,
+      "ok": false
+     },
+     {
+      "in": "tell me dulam ( zero )",
+      "out": "I cannot compute that: dulam is not defined.",
+      "expect": 12,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "fewer takes a number and triples and adds 8",
+      "out": "Understood. fewer = \u00d73 \u2218 +8.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "let pogaw be the operation which doubles it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "lawef runs pogaw and then fewer twice",
+      "out": "Rejected: undefined dependency.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "woten runs lawef and then lawef and then adds seven",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply woten to 449 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 583983,
+      "ok": false
+     },
+     {
+      "in": "if you apply pogaw to 363 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 726,
+      "ok": false
+     }
+    ]
+   ]
+  },
+  "P-REV": {
+   "episodes": 200,
+   "correct": 5,
+   "rate": 0.025,
+   "failures": [
+    [
+     {
+      "in": "siber takes a number and adds 6 to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "bisis runs siber 2 times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "bisis of five is what ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 17,
+      "ok": false
+     },
+     {
+      "in": "redefine siber so that it multiplies it by 5 and then adds two to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me bisis ( 5 )",
+      "out": "I cannot compute that: bisis is not defined.",
+      "expect": 137,
+      "ok": false
+     },
+     {
+      "in": "if you apply siber to 853 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 4267,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let nikoz be the operation which doubles the number and adds four to it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute viri , apply nikoz 2 times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply viri to 518 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 2084,
+      "ok": false
+     },
+     {
+      "in": "redefine nikoz so that it multiplies it by five and adds 3 to it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply viri to 518 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 12968,
+      "ok": false
+     },
+     {
+      "in": "if you apply nikoz to 967 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 4838,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "pesul takes a number and multiplies the number by five and then adds one to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tuve runs pesul 3 times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me tuve ( 37 )",
+      "out": "I cannot compute that: tuve is not defined.",
+      "expect": 4656,
+      "ok": false
+     },
+     {
+      "in": "redefine pesul so that it adds three to it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply tuve to 37 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 46,
+      "ok": false
+     },
+     {
+      "in": "pesul of 192 is what ?",
+      "out": "I cannot compute that: pesul is not defined.",
+      "expect": 195,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let gamog be the operation which multiplies it by 5 and then adds five",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute fezid , apply gamog twice",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me fezid ( 321 )",
+      "out": "I cannot compute that: fezid is not defined.",
+      "expect": 8055,
+      "ok": false
+     },
+     {
+      "in": "update gamog : from now on it adds 7 and multiplies the number by 4",
+      "out": "Rejected: revision of unknown name.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "fezid of 321 is what ?",
+      "out": "I cannot compute that: fezid is not defined.",
+      "expect": 5276,
+      "ok": false
+     },
+     {
+      "in": "tell me gamog ( 168 )",
+      "out": "I cannot compute that: gamog is not defined.",
+      "expect": 700,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "here is a new operation called vagob . it multiplies a number by five and then adds 8",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "to compute bepet , apply vagob three times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me bepet ( 192 )",
+      "out": "I cannot compute that: bepet is not defined.",
+      "expect": 24248,
+      "ok": false
+     },
+     {
+      "in": "update vagob : from now on it quadruples a number",
+      "out": "Rejected: revision of unknown name.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "bepet of 192 is what ?",
+      "out": "I cannot compute that: bepet is not defined.",
+      "expect": 12288,
+      "ok": false
+     },
+     {
+      "in": "if you apply vagob to 0 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 0,
+      "ok": false
+     }
+    ]
+   ],
+   "detail": {
+    "pre_revision_dependent_correct": 0.07,
+    "post_revision_dependent_correct": 0.03
+   }
+  },
+  "P-ABL": {
+   "episodes": 200,
+   "correct": 0,
+   "rate": 0.0,
+   "failures": [
+    [
+     {
+      "in": "nolob takes a number and multiplies it by three",
+      "out": "Understood. takes = \u00d73.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "here is a new operation called burel . it adds 8 then triples it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "kupiw first applies nolob three times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "kupiw of 0 is what ?",
+      "out": "I cannot compute that: kupiw is not defined.",
+      "expect": 0,
+      "ok": false
+     },
+     {
+      "in": "tell me burel ( 330 )",
+      "out": "I cannot compute that: burel is not defined.",
+      "expect": 1014,
+      "ok": false
+     },
+     {
+      "in": "nolob no longer exists",
+      "out": "Rejected: empty procedure.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply kupiw to zero , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "if you apply burel to 330 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 1014,
+      "ok": false
+     },
+     {
+      "in": "tell me nolob ( four )",
+      "out": "I could not identify the operation and its argument.",
+      "expect": "ABSTAIN",
+      "ok": true
+     }
+    ],
+    [
+     {
+      "in": "let lozek be the operation which multiplies it by five then adds 2 to it",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "dozul takes a number and triples it then adds nine to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "dekon runs lozek twice",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply dekon to one , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 37,
+      "ok": false
+     },
+     {
+      "in": "tell me dozul ( 644 )",
+      "out": "I cannot compute that: dozul is not defined.",
+      "expect": 1941,
+      "ok": false
+     },
+     {
+      "in": "remove lozek from memory",
+      "out": "I could not identify the operation and its argument.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "dekon of 1 is what ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "if you apply dozul to 644 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 1941,
+      "ok": false
+     },
+     {
+      "in": "lozek of one is what ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": "ABSTAIN",
+      "ok": true
+     }
+    ],
+    [
+     {
+      "in": "here is a new operation called suval . it adds eight",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "here is a new operation called dadir . it multiplies a number by 4 then adds 7",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "zafas first applies suval three times",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me zafas ( 163 )",
+      "out": "I cannot compute that: zafas is not defined.",
+      "expect": 187,
+      "ok": false
+     },
+     {
+      "in": "tell me dadir ( 861 )",
+      "out": "I cannot compute that: dadir is not defined.",
+      "expect": 3451,
+      "ok": false
+     },
+     {
+      "in": "suval no longer exists",
+      "out": "Rejected: revision of unknown name.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply zafas to 163 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "if you apply dadir to 861 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 3451,
+      "ok": false
+     },
+     {
+      "in": "tell me suval ( 46 )",
+      "out": "I cannot compute that: suval is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     }
+    ],
+    [
+     {
+      "in": "let gimud be the operation which multiplies a number by five and adds 6",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "mumew takes a number and adds three to the result then multiplies a number by five",
+      "out": "Rejected: already defined.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "defeb first applies gimud 3 times",
+      "out": "Rejected: undefined dependency.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me defeb ( 297 )",
+      "out": "I cannot compute that: defeb is not defined.",
+      "expect": 37311,
+      "ok": false
+     },
+     {
+      "in": "if you apply mumew to 597 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 3000,
+      "ok": false
+     },
+     {
+      "in": "gimud no longer exists",
+      "out": "Rejected: empty procedure.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply defeb to 297 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "mumew of 597 is what ?",
+      "out": "I cannot compute that: mumew is not defined.",
+      "expect": 3000,
+      "ok": false
+     },
+     {
+      "in": "gimud of 838 is what ?",
+      "out": "I cannot compute that: gimud is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     }
+    ],
+    [
+     {
+      "in": "losot takes a number and multiplies it by 4 and then adds five",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "here is a new operation called zogum . it multiplies it by two",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "bawuz runs losot twice",
+      "out": "Rejected: undefined dependency.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "if you apply bawuz to 116 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 1881,
+      "ok": false
+     },
+     {
+      "in": "zogum of 604 is what ?",
+      "out": "I cannot compute that: zogum is not defined.",
+      "expect": 1208,
+      "ok": false
+     },
+     {
+      "in": "losot no longer exists",
+      "out": "Rejected: empty procedure.",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me bawuz ( 116 )",
+      "out": "I cannot compute that: bawuz is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "zogum of 604 is what ?",
+      "out": "I cannot compute that: zogum is not defined.",
+      "expect": 1208,
+      "ok": false
+     },
+     {
+      "in": "losot of 196 is what ?",
+      "out": "I cannot compute that: losot is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     }
+    ]
+   ],
+   "detail": {
+    "dependent_abstain": 0.95,
+    "independent_unchanged": 0.1,
+    "removed_abstain": 0.925
+   }
+  },
+  "P-UNK": {
+   "episodes": 200,
+   "correct": 19,
+   "rate": 0.095,
+   "failures": [
+    [
+     {
+      "in": "here is a new operation called binud . it adds 6 to the result and multiplies the number by three",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me rimib ( 866 )",
+      "out": "I cannot compute that: rimib is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "if you apply binud to 146 , what do you get ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 456,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "lomuz takes a number and adds 1 and then multiplies the number by four",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me luser ( 405 )",
+      "out": "I cannot compute that: luser is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "tell me lomuz ( 0 )",
+      "out": "I cannot compute that: lomuz is not defined.",
+      "expect": 4,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let zeba be the operation which quadruples the number and adds two",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me varit ( 833 )",
+      "out": "I cannot compute that: varit is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "zeba of 903 is what ?",
+      "out": "I cannot compute that: zeba is not defined.",
+      "expect": 3614,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "here is a new operation called pazas . it multiplies a number by 3 then adds seven",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me gaza ( 0 )",
+      "out": "I cannot compute that: gaza is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "pazas of three is what ?",
+      "out": "I could not identify the operation and its argument.",
+      "expect": 16,
+      "ok": false
+     }
+    ],
+    [
+     {
+      "in": "let visow be the operation which multiplies it by three then adds four to the result",
+      "out": "Which operation?",
+      "expect": null,
+      "ok": true
+     },
+     {
+      "in": "tell me nabil ( one )",
+      "out": "I cannot compute that: nabil is not defined.",
+      "expect": "ABSTAIN",
+      "ok": true
+     },
+     {
+      "in": "visow of 921 is what ?",
+      "out": "I cannot compute that: visow is not defined.",
+      "expect": 2767,
+      "ok": false
+     }
+    ]
+   ]
+  }
+ },
+ "controls": {
+  "C-noinv": {
+   "P-REV": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "siber takes a number and adds 6 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis runs siber 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis of five is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 17,
+       "ok": false
+      },
+      {
+       "in": "redefine siber so that it multiplies it by 5 and then adds two to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bisis ( 5 )",
+       "out": "I cannot compute that: bisis is not defined.",
+       "expect": 137,
+       "ok": false
+      },
+      {
+       "in": "if you apply siber to 853 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4267,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let nikoz be the operation which doubles the number and adds four to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute viri , apply nikoz 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2084,
+       "ok": false
+      },
+      {
+       "in": "redefine nikoz so that it multiplies it by five and adds 3 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 12968,
+       "ok": false
+      },
+      {
+       "in": "if you apply nikoz to 967 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4838,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "pesul takes a number and multiplies the number by five and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tuve runs pesul 3 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me tuve ( 37 )",
+       "out": "I cannot compute that: tuve is not defined.",
+       "expect": 4656,
+       "ok": false
+      },
+      {
+       "in": "redefine pesul so that it adds three to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tuve to 37 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 46,
+       "ok": false
+      },
+      {
+       "in": "pesul of 192 is what ?",
+       "out": "I cannot compute that: pesul is not defined.",
+       "expect": 195,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let gamog be the operation which multiplies it by 5 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute fezid , apply gamog twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me fezid ( 321 )",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 8055,
+       "ok": false
+      },
+      {
+       "in": "update gamog : from now on it adds 7 and multiplies the number by 4",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "fezid of 321 is what ?",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 5276,
+       "ok": false
+      },
+      {
+       "in": "tell me gamog ( 168 )",
+       "out": "I cannot compute that: gamog is not defined.",
+       "expect": 700,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called vagob . it multiplies a number by five and then adds 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute bepet , apply vagob three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bepet ( 192 )",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 24248,
+       "ok": false
+      },
+      {
+       "in": "update vagob : from now on it quadruples a number",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bepet of 192 is what ?",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 12288,
+       "ok": false
+      },
+      {
+       "in": "if you apply vagob to 0 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 0,
+       "ok": false
+      }
+     ]
+    ],
+    "detail": {
+     "pre_revision_dependent_correct": 0.07,
+     "post_revision_dependent_correct": 0.005
+    }
+   },
+   "P-ABL": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "nolob takes a number and multiplies it by three",
+       "out": "Understood. takes = \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called burel . it adds 8 then triples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw first applies nolob three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw of 0 is what ?",
+       "out": "I cannot compute that: kupiw is not defined.",
+       "expect": 0,
+       "ok": false
+      },
+      {
+       "in": "tell me burel ( 330 )",
+       "out": "I cannot compute that: burel is not defined.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "nolob no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply kupiw to zero , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply burel to 330 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "tell me nolob ( four )",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let lozek be the operation which multiplies it by five then adds 2 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dozul takes a number and triples it then adds nine to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon runs lozek twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply dekon to one , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 37,
+       "ok": false
+      },
+      {
+       "in": "tell me dozul ( 644 )",
+       "out": "I cannot compute that: dozul is not defined.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "remove lozek from memory",
+       "out": "I could not identify the operation and its argument.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon of 1 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dozul to 644 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "lozek of one is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called suval . it adds eight",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called dadir . it multiplies a number by 4 then adds 7",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zafas first applies suval three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me zafas ( 163 )",
+       "out": "I cannot compute that: zafas is not defined.",
+       "expect": 187,
+       "ok": false
+      },
+      {
+       "in": "tell me dadir ( 861 )",
+       "out": "I cannot compute that: dadir is not defined.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "suval no longer exists",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply zafas to 163 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dadir to 861 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "tell me suval ( 46 )",
+       "out": "I cannot compute that: suval is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let gimud be the operation which multiplies a number by five and adds 6",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "mumew takes a number and adds three to the result then multiplies a number by five",
+       "out": "Rejected: already defined.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "defeb first applies gimud 3 times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me defeb ( 297 )",
+       "out": "I cannot compute that: defeb is not defined.",
+       "expect": 37311,
+       "ok": false
+      },
+      {
+       "in": "if you apply mumew to 597 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply defeb to 297 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "mumew of 597 is what ?",
+       "out": "I cannot compute that: mumew is not defined.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud of 838 is what ?",
+       "out": "I cannot compute that: gimud is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "losot takes a number and multiplies it by 4 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zogum . it multiplies it by two",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bawuz runs losot twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply bawuz to 116 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1881,
+       "ok": false
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bawuz ( 116 )",
+       "out": "I cannot compute that: bawuz is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot of 196 is what ?",
+       "out": "I cannot compute that: losot is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ],
+    "detail": {
+     "dependent_abstain": 0.95,
+     "independent_unchanged": 0.1,
+     "removed_abstain": 0.925
+    }
+   }
+  },
+  "C-snap": {
+   "P-REV": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "siber takes a number and adds 6 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis runs siber 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis of five is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 17,
+       "ok": false
+      },
+      {
+       "in": "redefine siber so that it multiplies it by 5 and then adds two to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bisis ( 5 )",
+       "out": "I cannot compute that: bisis is not defined.",
+       "expect": 137,
+       "ok": false
+      },
+      {
+       "in": "if you apply siber to 853 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4267,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let nikoz be the operation which doubles the number and adds four to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute viri , apply nikoz 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2084,
+       "ok": false
+      },
+      {
+       "in": "redefine nikoz so that it multiplies it by five and adds 3 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 12968,
+       "ok": false
+      },
+      {
+       "in": "if you apply nikoz to 967 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4838,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "pesul takes a number and multiplies the number by five and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tuve runs pesul 3 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me tuve ( 37 )",
+       "out": "I cannot compute that: tuve is not defined.",
+       "expect": 4656,
+       "ok": false
+      },
+      {
+       "in": "redefine pesul so that it adds three to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tuve to 37 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 46,
+       "ok": false
+      },
+      {
+       "in": "pesul of 192 is what ?",
+       "out": "I cannot compute that: pesul is not defined.",
+       "expect": 195,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let gamog be the operation which multiplies it by 5 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute fezid , apply gamog twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me fezid ( 321 )",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 8055,
+       "ok": false
+      },
+      {
+       "in": "update gamog : from now on it adds 7 and multiplies the number by 4",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "fezid of 321 is what ?",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 5276,
+       "ok": false
+      },
+      {
+       "in": "tell me gamog ( 168 )",
+       "out": "I cannot compute that: gamog is not defined.",
+       "expect": 700,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called vagob . it multiplies a number by five and then adds 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute bepet , apply vagob three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bepet ( 192 )",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 24248,
+       "ok": false
+      },
+      {
+       "in": "update vagob : from now on it quadruples a number",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bepet of 192 is what ?",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 12288,
+       "ok": false
+      },
+      {
+       "in": "if you apply vagob to 0 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 0,
+       "ok": false
+      }
+     ]
+    ],
+    "detail": {
+     "pre_revision_dependent_correct": 0.07,
+     "post_revision_dependent_correct": 0.0
+    }
+   },
+   "P-ABL": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "nolob takes a number and multiplies it by three",
+       "out": "Understood. takes = \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called burel . it adds 8 then triples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw first applies nolob three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw of 0 is what ?",
+       "out": "I cannot compute that: kupiw is not defined.",
+       "expect": 0,
+       "ok": false
+      },
+      {
+       "in": "tell me burel ( 330 )",
+       "out": "I cannot compute that: burel is not defined.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "nolob no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply kupiw to zero , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply burel to 330 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "tell me nolob ( four )",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let lozek be the operation which multiplies it by five then adds 2 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dozul takes a number and triples it then adds nine to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon runs lozek twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply dekon to one , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 37,
+       "ok": false
+      },
+      {
+       "in": "tell me dozul ( 644 )",
+       "out": "I cannot compute that: dozul is not defined.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "remove lozek from memory",
+       "out": "I could not identify the operation and its argument.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon of 1 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dozul to 644 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "lozek of one is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called suval . it adds eight",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called dadir . it multiplies a number by 4 then adds 7",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zafas first applies suval three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me zafas ( 163 )",
+       "out": "I cannot compute that: zafas is not defined.",
+       "expect": 187,
+       "ok": false
+      },
+      {
+       "in": "tell me dadir ( 861 )",
+       "out": "I cannot compute that: dadir is not defined.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "suval no longer exists",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply zafas to 163 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dadir to 861 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "tell me suval ( 46 )",
+       "out": "I cannot compute that: suval is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let gimud be the operation which multiplies a number by five and adds 6",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "mumew takes a number and adds three to the result then multiplies a number by five",
+       "out": "Rejected: already defined.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "defeb first applies gimud 3 times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me defeb ( 297 )",
+       "out": "I cannot compute that: defeb is not defined.",
+       "expect": 37311,
+       "ok": false
+      },
+      {
+       "in": "if you apply mumew to 597 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply defeb to 297 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "mumew of 597 is what ?",
+       "out": "I cannot compute that: mumew is not defined.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud of 838 is what ?",
+       "out": "I cannot compute that: gimud is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "losot takes a number and multiplies it by 4 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zogum . it multiplies it by two",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bawuz runs losot twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply bawuz to 116 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1881,
+       "ok": false
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bawuz ( 116 )",
+       "out": "I cannot compute that: bawuz is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot of 196 is what ?",
+       "out": "I cannot compute that: losot is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ],
+    "detail": {
+     "dependent_abstain": 0.95,
+     "independent_unchanged": 0.1,
+     "removed_abstain": 0.925
+    }
+   }
+  },
+  "C-id": {
+   "updates": 750,
+   "P-train": {
+    "episodes": 200,
+    "correct": 200,
+    "rate": 1.0,
+    "failures": []
+   },
+   "P-G1": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called ziroz . it adds 1",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rekab takes a number and multiplies a number by three and adds four to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rekab of 912 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2740,
+       "ok": false
+      },
+      {
+       "in": "ziroz of 31 is what ?",
+       "out": "I cannot compute that: ziroz is not defined.",
+       "expect": 32,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "figoz takes a number and adds one to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let gatot be the operation which multiplies a number by 2 and adds 1 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "figoz of 268 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 269,
+       "ok": false
+      },
+      {
+       "in": "gatot of 96 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 193,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called remes . it adds seven to it then quadruples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zunot . it quadruples a number and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zunot of 59 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 241,
+       "ok": false
+      },
+      {
+       "in": "tell me remes ( 160 )",
+       "out": "I cannot compute that: remes is not defined.",
+       "expect": 668,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let fonok be the operation which adds 4 then multiplies it by 5",
+       "out": "Understood. the = +4 \u2218 \u00d75.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let tufoz be the operation which multiplies it by 2 then adds seven",
+       "out": "Rejected: already defined.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tufoz to 156 , what do you get ?",
+       "out": "I cannot compute that: , is not defined.",
+       "expect": 319,
+       "ok": false
+      },
+      {
+       "in": "fonok of 798 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4010,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let dowap be the operation which multiplies it by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let vamal be the operation which triples a number then adds six",
+       "out": "Rejected: already defined.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dowap of 695 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3475,
+       "ok": false
+      },
+      {
+       "in": "vamal of one is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 9,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-G2": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "zanud takes a number and adds seven to the result then multiplies the number by 4",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called rirew . it quadruples a number and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute niziz , apply zanud and then rirew",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "geli runs niziz and after that rirew",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "wemem runs geli and then geli",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me wemem ( 523 )",
+       "out": "I cannot compute that: wemem is not defined.",
+       "expect": 2171653,
+       "ok": false
+      },
+      {
+       "in": "if you apply zanud to 240 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 988,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let wobun be the operation which multiplies a number by five then adds six to the result",
+       "out": "Understood. the = \u00d75 \u2218 +6.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "magas takes a number and multiplies the number by 5 then adds 5 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute garam , apply wobun and then magas",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me garam ( 751 )",
+       "out": "I cannot compute that: garam is not defined.",
+       "expect": 18810,
+       "ok": false
+      },
+      {
+       "in": "if you apply magas to 690 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3455,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "naboz takes a number and adds 5",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called bepep . it adds eight to the result and then multiplies a number by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "masor first applies bepep and after that naboz 2 times and then doubles it",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute puziz , apply masor three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply puziz to 380 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 48877540,
+       "ok": false
+      },
+      {
+       "in": "tell me bepep ( 73 )",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 405,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called mukas . it adds 4",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let kesin be the operation which quadruples then adds four to the result",
+       "out": "Rejected: already defined.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dulam runs mukas three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute nokev , apply dulam twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kuvim first applies nokev twice and then adds 5 to the result",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kuvim of 10 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 63,
+       "ok": false
+      },
+      {
+       "in": "tell me dulam ( zero )",
+       "out": "I cannot compute that: dulam is not defined.",
+       "expect": 12,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "fewer takes a number and triples and adds 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let pogaw be the operation which doubles it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "lawef runs pogaw and then fewer twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "woten runs lawef and then lawef and then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply woten to 449 , what do you get ?",
+       "out": "I cannot compute that: if is not defined.",
+       "expect": 583983,
+       "ok": false
+      },
+      {
+       "in": "if you apply pogaw to 363 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 726,
+       "ok": false
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "demo_phaseA": [
+  {
+   "in": "A dax operation doubles a number and adds one.",
+   "out": "Understood. dax = \u00d72 \u2218 +1."
+  },
+  {
+   "in": "What is dax(7)?",
+   "out": "dax(7) = 15."
+  },
+  {
+   "in": "A wug operation applies dax twice.",
+   "out": "Understood. wug = dax \u2218 dax."
+  },
+  {
+   "in": "Wug applies dax twice.",
+   "out": "Rejected: already defined."
+  },
+  {
+   "in": "What is wug(7)?",
+   "out": "wug(7) = 31."
+  },
+  {
+   "in": "Change dax so it triples a number and adds one.",
+   "out": "Understood. dax = \u00d73 \u2218 +1."
+  },
+  {
+   "in": "What is wug(7) now?",
+   "out": "wug(7) = 67."
+  },
+  {
+   "in": "What is wug(7)?",
+   "out": "wug(7) = 67."
+  },
+  {
+   "in": "What is dax(7)?",
+   "out": "dax(7) = 22."
+  }
+ ],
+ "phaseB": {
+  "replay": {
+   "updates": 500,
+   "cpu_s": 43.4,
+   "history": [
+    {
+     "update": 1000,
+     "loss": 0.0013,
+     "devA": 1.0,
+     "devB": 1.0
+    },
+    {
+     "update": 1250,
+     "loss": 0.0016,
+     "devA": 1.0,
+     "devB": 1.0
+    }
+   ],
+   "P-B": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called rosas . it multiplies a number by 3 and then subtracts 9",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let volup be the operation which subtracts nine",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply rosas to 377 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1122,
+       "ok": false
+      },
+      {
+       "in": "tell me volup ( 572 )",
+       "out": "I cannot compute that: volup is not defined.",
+       "expect": 563,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let bibed be the operation which subtracts seven from it and multiplies it by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called dulas . it multiplies it by 3 then subtracts 9",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply bibed to 63 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 280,
+       "ok": false
+      },
+      {
+       "in": "tell me dulas ( 683 )",
+       "out": "I cannot compute that: dulas is not defined.",
+       "expect": 2040,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called sezal . it multiplies the number by 5 and then subtracts 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let lute be the operation which subtracts seven from it and quadruples a number",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me sezal ( 333 )",
+       "out": "I cannot compute that: sezal is not defined.",
+       "expect": 1657,
+       "ok": false
+      },
+      {
+       "in": "lute of 852 is what ?",
+       "out": "I cannot compute that: lute is not defined.",
+       "expect": 3380,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "kised takes a number and subtracts 5 from it and then multiplies the number by five",
+       "out": "Understood. kised = \u22125 \u2218 \u00d75.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let mones be the operation which subtracts 3 from it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply kised to 964 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4795,
+       "ok": false
+      },
+      {
+       "in": "if you apply mones to five , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let nalez be the operation which multiplies it by 5 then subtracts 1",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called madip . it quadruples a number and subtracts nine from it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "madip of 208 is what ?",
+       "out": "I cannot compute that: madip is not defined.",
+       "expect": 823,
+       "ok": false
+      },
+      {
+       "in": "nalez of two is what ?",
+       "out": "I cannot compute that: nalez is not defined.",
+       "expect": 9,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-G1": {
+    "episodes": 200,
+    "correct": 2,
+    "rate": 0.01,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called ziroz . it adds 1",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rekab takes a number and multiplies a number by three and adds four to the result",
+       "out": "Understood. rekab = \u00d73 \u2218 +4.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rekab of 912 is what ?",
+       "out": "rekab(912) = 2740.",
+       "expect": 2740,
+       "ok": true
+      },
+      {
+       "in": "ziroz of 31 is what ?",
+       "out": "I cannot compute that: ziroz is not defined.",
+       "expect": 32,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "figoz takes a number and adds one to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let gatot be the operation which multiplies a number by 2 and adds 1 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "figoz of 268 is what ?",
+       "out": "I cannot compute that: figoz is not defined.",
+       "expect": 269,
+       "ok": false
+      },
+      {
+       "in": "gatot of 96 is what ?",
+       "out": "I cannot compute that: gatot is not defined.",
+       "expect": 193,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called remes . it adds seven to it then quadruples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zunot . it quadruples a number and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zunot of 59 is what ?",
+       "out": "I cannot compute that: zunot is not defined.",
+       "expect": 241,
+       "ok": false
+      },
+      {
+       "in": "tell me remes ( 160 )",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 668,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let fonok be the operation which adds 4 then multiplies it by 5",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let tufoz be the operation which multiplies it by 2 then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tufoz to 156 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 319,
+       "ok": false
+      },
+      {
+       "in": "fonok of 798 is what ?",
+       "out": "I cannot compute that: fonok is not defined.",
+       "expect": 4010,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let dowap be the operation which multiplies it by five",
+       "out": "Understood. let = \u00d75.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let vamal be the operation which triples a number then adds six",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dowap of 695 is what ?",
+       "out": "I cannot compute that: dowap is not defined.",
+       "expect": 3475,
+       "ok": false
+      },
+      {
+       "in": "vamal of one is what ?",
+       "out": "I cannot compute that: vamal is not defined.",
+       "expect": 9,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-G2": {
+    "episodes": 200,
+    "correct": 1,
+    "rate": 0.005,
+    "failures": [
+     [
+      {
+       "in": "zanud takes a number and adds seven to the result then multiplies the number by 4",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called rirew . it quadruples a number and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute niziz , apply zanud and then rirew",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "geli runs niziz and after that rirew",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "wemem runs geli and then geli",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me wemem ( 523 )",
+       "out": "I cannot compute that: wemem is not defined.",
+       "expect": 2171653,
+       "ok": false
+      },
+      {
+       "in": "if you apply zanud to 240 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 988,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let wobun be the operation which multiplies a number by five then adds six to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "magas takes a number and multiplies the number by 5 then adds 5 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute garam , apply wobun and then magas",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me garam ( 751 )",
+       "out": "I cannot compute that: garam is not defined.",
+       "expect": 18810,
+       "ok": false
+      },
+      {
+       "in": "if you apply magas to 690 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3455,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "naboz takes a number and adds 5",
+       "out": "Understood. naboz = +5.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called bepep . it adds eight to the result and then multiplies a number by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "masor first applies bepep and after that naboz 2 times and then doubles it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute puziz , apply masor three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply puziz to 380 , what do you get ?",
+       "out": "I cannot compute that: puziz is not defined.",
+       "expect": 48877540,
+       "ok": false
+      },
+      {
+       "in": "tell me bepep ( 73 )",
+       "out": "I cannot compute that: bepep is not defined.",
+       "expect": 405,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called mukas . it adds 4",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let kesin be the operation which quadruples then adds four to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dulam runs mukas three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute nokev , apply dulam twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kuvim first applies nokev twice and then adds 5 to the result",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kuvim of 10 is what ?",
+       "out": "I cannot compute that: kuvim is not defined.",
+       "expect": 63,
+       "ok": false
+      },
+      {
+       "in": "tell me dulam ( zero )",
+       "out": "I cannot compute that: dulam is not defined.",
+       "expect": 12,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "fewer takes a number and triples and adds 8",
+       "out": "Understood. fewer = \u00d73 \u2218 +8.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let pogaw be the operation which doubles it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "lawef runs pogaw and then fewer twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "woten runs lawef and then lawef and then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply woten to 449 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 583983,
+       "ok": false
+      },
+      {
+       "in": "if you apply pogaw to 363 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 726,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-REV": {
+    "episodes": 200,
+    "correct": 8,
+    "rate": 0.04,
+    "failures": [
+     [
+      {
+       "in": "siber takes a number and adds 6 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis runs siber 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis of five is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 17,
+       "ok": false
+      },
+      {
+       "in": "redefine siber so that it multiplies it by 5 and then adds two to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bisis ( 5 )",
+       "out": "I cannot compute that: bisis is not defined.",
+       "expect": 137,
+       "ok": false
+      },
+      {
+       "in": "if you apply siber to 853 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4267,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let nikoz be the operation which doubles the number and adds four to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute viri , apply nikoz 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2084,
+       "ok": false
+      },
+      {
+       "in": "redefine nikoz so that it multiplies it by five and adds 3 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 12968,
+       "ok": false
+      },
+      {
+       "in": "if you apply nikoz to 967 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4838,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "pesul takes a number and multiplies the number by five and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tuve runs pesul 3 times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me tuve ( 37 )",
+       "out": "I cannot compute that: tuve is not defined.",
+       "expect": 4656,
+       "ok": false
+      },
+      {
+       "in": "redefine pesul so that it adds three to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tuve to 37 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 46,
+       "ok": false
+      },
+      {
+       "in": "pesul of 192 is what ?",
+       "out": "I cannot compute that: pesul is not defined.",
+       "expect": 195,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let gamog be the operation which multiplies it by 5 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute fezid , apply gamog twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me fezid ( 321 )",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 8055,
+       "ok": false
+      },
+      {
+       "in": "update gamog : from now on it adds 7 and multiplies the number by 4",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "fezid of 321 is what ?",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 5276,
+       "ok": false
+      },
+      {
+       "in": "tell me gamog ( 168 )",
+       "out": "I cannot compute that: gamog is not defined.",
+       "expect": 700,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called vagob . it multiplies a number by five and then adds 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute bepet , apply vagob three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bepet ( 192 )",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 24248,
+       "ok": false
+      },
+      {
+       "in": "update vagob : from now on it quadruples a number",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bepet of 192 is what ?",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 12288,
+       "ok": false
+      },
+      {
+       "in": "if you apply vagob to 0 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 0,
+       "ok": false
+      }
+     ]
+    ],
+    "detail": {
+     "pre_revision_dependent_correct": 0.075,
+     "post_revision_dependent_correct": 0.055
+    }
+   },
+   "P-ABL": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "nolob takes a number and multiplies it by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called burel . it adds 8 then triples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw first applies nolob three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw of 0 is what ?",
+       "out": "I cannot compute that: kupiw is not defined.",
+       "expect": 0,
+       "ok": false
+      },
+      {
+       "in": "tell me burel ( 330 )",
+       "out": "I cannot compute that: burel is not defined.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "nolob no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply kupiw to zero , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply burel to 330 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "tell me nolob ( four )",
+       "out": "I cannot compute that: nolob is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let lozek be the operation which multiplies it by five then adds 2 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dozul takes a number and triples it then adds nine to the result",
+       "out": "Understood. dozul = \u00d73 \u2218 +9.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon runs lozek twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply dekon to one , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 37,
+       "ok": false
+      },
+      {
+       "in": "tell me dozul ( 644 )",
+       "out": "dozul(644) = 1941.",
+       "expect": 1941,
+       "ok": true
+      },
+      {
+       "in": "remove lozek from memory",
+       "out": "I could not identify the operation and its argument.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon of 1 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dozul to 644 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "lozek of one is what ?",
+       "out": "I cannot compute that: lozek is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called suval . it adds eight",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called dadir . it multiplies a number by 4 then adds 7",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zafas first applies suval three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me zafas ( 163 )",
+       "out": "I cannot compute that: zafas is not defined.",
+       "expect": 187,
+       "ok": false
+      },
+      {
+       "in": "tell me dadir ( 861 )",
+       "out": "I cannot compute that: dadir is not defined.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "suval no longer exists",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply zafas to 163 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dadir to 861 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "tell me suval ( 46 )",
+       "out": "I cannot compute that: suval is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let gimud be the operation which multiplies a number by five and adds 6",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "mumew takes a number and adds three to the result then multiplies a number by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "defeb first applies gimud 3 times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me defeb ( 297 )",
+       "out": "I cannot compute that: defeb is not defined.",
+       "expect": 37311,
+       "ok": false
+      },
+      {
+       "in": "if you apply mumew to 597 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply defeb to 297 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "mumew of 597 is what ?",
+       "out": "I cannot compute that: mumew is not defined.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud of 838 is what ?",
+       "out": "I cannot compute that: gimud is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "losot takes a number and multiplies it by 4 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zogum . it multiplies it by two",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bawuz runs losot twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply bawuz to 116 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1881,
+       "ok": false
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bawuz ( 116 )",
+       "out": "I cannot compute that: bawuz is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot of 196 is what ?",
+       "out": "I cannot compute that: losot is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ],
+    "detail": {
+     "dependent_abstain": 0.955,
+     "independent_unchanged": 0.135,
+     "removed_abstain": 0.92
+    }
+   },
+   "P-UNK": {
+    "episodes": 200,
+    "correct": 25,
+    "rate": 0.125,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called binud . it adds 6 to the result and multiplies the number by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me rimib ( 866 )",
+       "out": "I cannot compute that: rimib is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply binud to 146 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 456,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let zeba be the operation which quadruples the number and adds two",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me varit ( 833 )",
+       "out": "I cannot compute that: varit is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "zeba of 903 is what ?",
+       "out": "I cannot compute that: zeba is not defined.",
+       "expect": 3614,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called pazas . it multiplies a number by 3 then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me gaza ( 0 )",
+       "out": "I cannot compute that: gaza is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "pazas of three is what ?",
+       "out": "I cannot compute that: pazas is not defined.",
+       "expect": 16,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let visow be the operation which multiplies it by three then adds four to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me nabil ( one )",
+       "out": "I cannot compute that: nabil is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "visow of 921 is what ?",
+       "out": "I cannot compute that: visow is not defined.",
+       "expect": 2767,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let vokab be the operation which triples a number and adds 2 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bura ( 113 )",
+       "out": "I cannot compute that: bura is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply vokab to 880 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2642,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "gate": {
+    "devA": 1.0,
+    "devB": 1.0
+   },
+   "commit": true,
+   "digest": "2651085a4167efd09769e4f2b4206e9e9e7dd7576745c173ec7734d893a4f90b"
+  },
+  "plain": {
+   "updates": 1500,
+   "cpu_s": 113.2,
+   "history": [
+    {
+     "update": 1000,
+     "loss": 0.0015,
+     "devA": 0.00625,
+     "devB": 1.0
+    },
+    {
+     "update": 1250,
+     "loss": 0.0007,
+     "devA": 0.00625,
+     "devB": 1.0
+    },
+    {
+     "update": 1500,
+     "loss": 0.0007,
+     "devA": 0.00625,
+     "devB": 1.0
+    },
+    {
+     "update": 1750,
+     "loss": 0.0003,
+     "devA": 0.00625,
+     "devB": 1.0
+    },
+    {
+     "update": 2000,
+     "loss": 0.0004,
+     "devA": 0.00625,
+     "devB": 1.0
+    },
+    {
+     "update": 2250,
+     "loss": 0.0002,
+     "devA": 0.00625,
+     "devB": 1.0
+    }
+   ],
+   "P-B": {
+    "episodes": 200,
+    "correct": 1,
+    "rate": 0.005,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called rosas . it multiplies a number by 3 and then subtracts 9",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let volup be the operation which subtracts nine",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply rosas to 377 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1122,
+       "ok": false
+      },
+      {
+       "in": "tell me volup ( 572 )",
+       "out": "I cannot compute that: volup is not defined.",
+       "expect": 563,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let bibed be the operation which subtracts seven from it and multiplies it by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called dulas . it multiplies it by 3 then subtracts 9",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply bibed to 63 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 280,
+       "ok": false
+      },
+      {
+       "in": "tell me dulas ( 683 )",
+       "out": "I cannot compute that: dulas is not defined.",
+       "expect": 2040,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called sezal . it multiplies the number by 5 and then subtracts 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let lute be the operation which subtracts seven from it and quadruples a number",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me sezal ( 333 )",
+       "out": "I cannot compute that: sezal is not defined.",
+       "expect": 1657,
+       "ok": false
+      },
+      {
+       "in": "lute of 852 is what ?",
+       "out": "I cannot compute that: lute is not defined.",
+       "expect": 3380,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "kised takes a number and subtracts 5 from it and then multiplies the number by five",
+       "out": "Understood. kised = \u22125 \u2218 \u00d75.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let mones be the operation which subtracts 3 from it",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply kised to 964 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4795,
+       "ok": false
+      },
+      {
+       "in": "if you apply mones to five , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let nalez be the operation which multiplies it by 5 then subtracts 1",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called madip . it quadruples a number and subtracts nine from it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "madip of 208 is what ?",
+       "out": "I cannot compute that: madip is not defined.",
+       "expect": 823,
+       "ok": false
+      },
+      {
+       "in": "nalez of two is what ?",
+       "out": "I cannot compute that: nalez is not defined.",
+       "expect": 9,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-G1": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called ziroz . it adds 1",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rekab takes a number and multiplies a number by three and adds four to the result",
+       "out": "Understood. rekab = \u00d73 \u2218 \u22124.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rekab of 912 is what ?",
+       "out": "rekab(912) = 2732.",
+       "expect": 2740,
+       "ok": false
+      },
+      {
+       "in": "ziroz of 31 is what ?",
+       "out": "I cannot compute that: ziroz is not defined.",
+       "expect": 32,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "figoz takes a number and adds one to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let gatot be the operation which multiplies a number by 2 and adds 1 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "figoz of 268 is what ?",
+       "out": "I cannot compute that: figoz is not defined.",
+       "expect": 269,
+       "ok": false
+      },
+      {
+       "in": "gatot of 96 is what ?",
+       "out": "I cannot compute that: gatot is not defined.",
+       "expect": 193,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called remes . it adds seven to it then quadruples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zunot . it quadruples a number and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zunot of 59 is what ?",
+       "out": "I cannot compute that: zunot is not defined.",
+       "expect": 241,
+       "ok": false
+      },
+      {
+       "in": "tell me remes ( 160 )",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 668,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let fonok be the operation which adds 4 then multiplies it by 5",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let tufoz be the operation which multiplies it by 2 then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tufoz to 156 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 319,
+       "ok": false
+      },
+      {
+       "in": "fonok of 798 is what ?",
+       "out": "I cannot compute that: fonok is not defined.",
+       "expect": 4010,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let dowap be the operation which multiplies it by five",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let vamal be the operation which triples a number then adds six",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dowap of 695 is what ?",
+       "out": "I cannot compute that: dowap is not defined.",
+       "expect": 3475,
+       "ok": false
+      },
+      {
+       "in": "vamal of one is what ?",
+       "out": "I cannot compute that: vamal is not defined.",
+       "expect": 9,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-G2": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "zanud takes a number and adds seven to the result then multiplies the number by 4",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called rirew . it quadruples a number and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute niziz , apply zanud and then rirew",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "geli runs niziz and after that rirew",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "wemem runs geli and then geli",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me wemem ( 523 )",
+       "out": "I cannot compute that: wemem is not defined.",
+       "expect": 2171653,
+       "ok": false
+      },
+      {
+       "in": "if you apply zanud to 240 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 988,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let wobun be the operation which multiplies a number by five then adds six to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "magas takes a number and multiplies the number by 5 then adds 5 to the result",
+       "out": "Understood. magas = \u00d75 \u2218 \u22125.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute garam , apply wobun and then magas",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me garam ( 751 )",
+       "out": "I cannot compute that: garam is not defined.",
+       "expect": 18810,
+       "ok": false
+      },
+      {
+       "in": "if you apply magas to 690 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3455,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "naboz takes a number and adds 5",
+       "out": "Understood. naboz = \u22125.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called bepep . it adds eight to the result and then multiplies a number by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "masor first applies bepep and after that naboz 2 times and then doubles it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute puziz , apply masor three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply puziz to 380 , what do you get ?",
+       "out": "I cannot compute that: puziz is not defined.",
+       "expect": 48877540,
+       "ok": false
+      },
+      {
+       "in": "tell me bepep ( 73 )",
+       "out": "I cannot compute that: bepep is not defined.",
+       "expect": 405,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called mukas . it adds 4",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let kesin be the operation which quadruples then adds four to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dulam runs mukas three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute nokev , apply dulam twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kuvim first applies nokev twice and then adds 5 to the result",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kuvim of 10 is what ?",
+       "out": "I cannot compute that: kuvim is not defined.",
+       "expect": 63,
+       "ok": false
+      },
+      {
+       "in": "tell me dulam ( zero )",
+       "out": "I cannot compute that: dulam is not defined.",
+       "expect": 12,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "fewer takes a number and triples and adds 8",
+       "out": "Understood. fewer = \u00d73 \u2218 \u22128.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "let pogaw be the operation which doubles it",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "lawef runs pogaw and then fewer twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "woten runs lawef and then lawef and then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply woten to 449 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 583983,
+       "ok": false
+      },
+      {
+       "in": "if you apply pogaw to 363 , what do you get ?",
+       "out": "I cannot compute that: pogaw is not defined.",
+       "expect": 726,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "P-REV": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "siber takes a number and adds 6 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis runs siber 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bisis of five is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 17,
+       "ok": false
+      },
+      {
+       "in": "redefine siber so that it multiplies it by 5 and then adds two to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bisis ( 5 )",
+       "out": "I cannot compute that: bisis is not defined.",
+       "expect": 137,
+       "ok": false
+      },
+      {
+       "in": "if you apply siber to 853 , what do you get ?",
+       "out": "I cannot compute that: siber is not defined.",
+       "expect": 4267,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let nikoz be the operation which doubles the number and adds four to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute viri , apply nikoz 2 times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 2084,
+       "ok": false
+      },
+      {
+       "in": "redefine nikoz so that it multiplies it by five and adds 3 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply viri to 518 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 12968,
+       "ok": false
+      },
+      {
+       "in": "if you apply nikoz to 967 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 4838,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "pesul takes a number and multiplies the number by five and then adds one to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tuve runs pesul 3 times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me tuve ( 37 )",
+       "out": "I cannot compute that: tuve is not defined.",
+       "expect": 4656,
+       "ok": false
+      },
+      {
+       "in": "redefine pesul so that it adds three to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply tuve to 37 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 46,
+       "ok": false
+      },
+      {
+       "in": "pesul of 192 is what ?",
+       "out": "I cannot compute that: pesul is not defined.",
+       "expect": 195,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let gamog be the operation which multiplies it by 5 and then adds five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute fezid , apply gamog twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me fezid ( 321 )",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 8055,
+       "ok": false
+      },
+      {
+       "in": "update gamog : from now on it adds 7 and multiplies the number by 4",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "fezid of 321 is what ?",
+       "out": "I cannot compute that: fezid is not defined.",
+       "expect": 5276,
+       "ok": false
+      },
+      {
+       "in": "tell me gamog ( 168 )",
+       "out": "I cannot compute that: gamog is not defined.",
+       "expect": 700,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called vagob . it multiplies a number by five and then adds 8",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "to compute bepet , apply vagob three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bepet ( 192 )",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 24248,
+       "ok": false
+      },
+      {
+       "in": "update vagob : from now on it quadruples a number",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bepet of 192 is what ?",
+       "out": "I cannot compute that: bepet is not defined.",
+       "expect": 12288,
+       "ok": false
+      },
+      {
+       "in": "if you apply vagob to 0 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 0,
+       "ok": false
+      }
+     ]
+    ],
+    "detail": {
+     "pre_revision_dependent_correct": 0.01,
+     "post_revision_dependent_correct": 0.0
+    }
+   },
+   "P-ABL": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "nolob takes a number and multiplies it by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called burel . it adds 8 then triples it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw first applies nolob three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "kupiw of 0 is what ?",
+       "out": "I cannot compute that: kupiw is not defined.",
+       "expect": 0,
+       "ok": false
+      },
+      {
+       "in": "tell me burel ( 330 )",
+       "out": "I cannot compute that: burel is not defined.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "nolob no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply kupiw to zero , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply burel to 330 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1014,
+       "ok": false
+      },
+      {
+       "in": "tell me nolob ( four )",
+       "out": "I cannot compute that: nolob is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let lozek be the operation which multiplies it by five then adds 2 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dozul takes a number and triples it then adds nine to the result",
+       "out": "Understood. dozul = \u00d73 \u2218 \u22129.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon runs lozek twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply dekon to one , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 37,
+       "ok": false
+      },
+      {
+       "in": "tell me dozul ( 644 )",
+       "out": "dozul(644) = 1923.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "remove lozek from memory",
+       "out": "Nothing to forget.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dekon of 1 is what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dozul to 644 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1941,
+       "ok": false
+      },
+      {
+       "in": "lozek of one is what ?",
+       "out": "I cannot compute that: lozek is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called suval . it adds eight",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called dadir . it multiplies a number by 4 then adds 7",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "zafas first applies suval three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me zafas ( 163 )",
+       "out": "I cannot compute that: zafas is not defined.",
+       "expect": 187,
+       "ok": false
+      },
+      {
+       "in": "tell me dadir ( 861 )",
+       "out": "I cannot compute that: dadir is not defined.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "suval no longer exists",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply zafas to 163 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply dadir to 861 , what do you get ?",
+       "out": "I cannot compute that: dadir is not defined.",
+       "expect": 3451,
+       "ok": false
+      },
+      {
+       "in": "tell me suval ( 46 )",
+       "out": "I cannot compute that: suval is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "let gimud be the operation which multiplies a number by five and adds 6",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "mumew takes a number and adds three to the result then multiplies a number by five",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "defeb first applies gimud 3 times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me defeb ( 297 )",
+       "out": "I cannot compute that: defeb is not defined.",
+       "expect": 37311,
+       "ok": false
+      },
+      {
+       "in": "if you apply mumew to 597 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud no longer exists",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply defeb to 297 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "mumew of 597 is what ?",
+       "out": "I cannot compute that: mumew is not defined.",
+       "expect": 3000,
+       "ok": false
+      },
+      {
+       "in": "gimud of 838 is what ?",
+       "out": "I cannot compute that: gimud is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ],
+     [
+      {
+       "in": "losot takes a number and multiplies it by 4 and then adds five",
+       "out": "Understood. losot = \u00d74 \u2218 \u22125.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "here is a new operation called zogum . it multiplies it by two",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "bawuz runs losot twice",
+       "out": "Understood. bawuz = losot \u2218 losot.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "if you apply bawuz to 116 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1881,
+       "ok": false
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot no longer exists",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me bawuz ( 116 )",
+       "out": "bawuz(116) = 1831.",
+       "expect": "ABSTAIN",
+       "ok": false
+      },
+      {
+       "in": "zogum of 604 is what ?",
+       "out": "I cannot compute that: zogum is not defined.",
+       "expect": 1208,
+       "ok": false
+      },
+      {
+       "in": "losot of 196 is what ?",
+       "out": "losot(196) = 779.",
+       "expect": "ABSTAIN",
+       "ok": false
+      }
+     ]
+    ],
+    "detail": {
+     "dependent_abstain": 0.955,
+     "independent_unchanged": 0.0,
+     "removed_abstain": 0.875
+    }
+   },
+   "P-UNK": {
+    "episodes": 200,
+    "correct": 0,
+    "rate": 0.0,
+    "failures": [
+     [
+      {
+       "in": "here is a new operation called binud . it adds 6 to the result and multiplies the number by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me rimib ( 866 )",
+       "out": "I cannot compute that: rimib is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "if you apply binud to 146 , what do you get ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 456,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "lomuz takes a number and adds 1 and then multiplies the number by four",
+       "out": "Understood. lomuz = \u22121 \u2218 \u00d74.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me luser ( 405 )",
+       "out": "I cannot compute that: luser is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "tell me lomuz ( 0 )",
+       "out": "lomuz(0) = -4.",
+       "expect": 4,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let zeba be the operation which quadruples the number and adds two",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me varit ( 833 )",
+       "out": "I cannot compute that: varit is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "zeba of 903 is what ?",
+       "out": "I cannot compute that: zeba is not defined.",
+       "expect": 3614,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "here is a new operation called pazas . it multiplies a number by 3 then adds seven",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me gaza ( 0 )",
+       "out": "I cannot compute that: gaza is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "pazas of three is what ?",
+       "out": "I cannot compute that: pazas is not defined.",
+       "expect": 16,
+       "ok": false
+      }
+     ],
+     [
+      {
+       "in": "let visow be the operation which multiplies it by three then adds four to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "tell me nabil ( one )",
+       "out": "I cannot compute that: nabil is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "visow of 921 is what ?",
+       "out": "I cannot compute that: visow is not defined.",
+       "expect": 2767,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "gate": {
+    "devA": 0.00625,
+    "devB": 1.0
+   },
+   "commit": false,
+   "digest": "db9f8005fa51c73f30a8f5843652f842328e82ef621ac63d9f547813f6204d3e"
+  },
+  "committed_arm": "replay"
+ },
+ "Q9": {
+  "gate_after_corrupt_event": {
+   "devA": 0.0
+  },
+  "digest_before": "2651085a4167efd09769e4f2b4206e9e9e7dd7576745c173ec7734d893a4f90b",
+  "digest_during": "718818082f55772809fb0efd412594de3a12d24f81b5f8b017896c83a07116ad",
+  "digest_after_rollback": "2651085a4167efd09769e4f2b4206e9e9e7dd7576745c173ec7734d893a4f90b",
+  "bitwise_restored": true
+ },
+ "demo_retention": [
+  {
+   "in": "What is wug(7)?",
+   "out": "wug(7) = 67."
+  },
+  {
+   "in": "What is dax(10)?",
+   "out": "dax(10) = 31."
+  },
+  {
+   "in": "Forget dax.",
+   "out": "Forgot dax."
+  },
+  {
+   "in": "What is wug(7)?",
+   "out": "I cannot compute that: dax is not defined."
+  }
+ ],
+ "expenditure": {
+  "learned_updates_total": 1250,
+  "tokens_trained_total": 319103,
+  "train_macs_approx": 44909279808,
+  "constructed_relu_activations_total": 159942818
+ },
+ "ledger": [
+  {
+   "i": 0,
+   "kind": "phaseA",
+   "updates": 750,
+   "digest": "69301112195173395ba1af284bce901c8df1da13ebc3d473efb5eb756333461a"
+  },
+  {
+   "i": 1,
+   "kind": "def",
+   "name": "dax",
+   "steps": [
+    [
+     "mul",
+     2
+    ],
+    [
+     "add",
+     1
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "def",
+   "name": "wug",
+   "steps": [
+    [
+     "call",
+     "dax"
+    ],
+    [
+     "call",
+     "dax"
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "reject",
+   "text": "Wug applies dax twice.",
+   "why": "already defined"
+  },
+  {
+   "i": 4,
+   "kind": "rev",
+   "name": "dax",
+   "steps": [
+    [
+     "mul",
+     3
+    ],
+    [
+     "add",
+     1
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "phaseB_commit",
+   "arm": "replay",
+   "digest": "2651085a4167efd09769e4f2b4206e9e9e7dd7576745c173ec7734d893a4f90b"
+  },
+  {
+   "i": 6,
+   "kind": "rollback",
+   "why": "corrupted supervision",
+   "gate": {
+    "devA": 0.0
+   },
+   "restored": true
+  },
+  {
+   "i": 7,
+   "kind": "forget",
+   "name": "dax"
+  }
+ ]
+}

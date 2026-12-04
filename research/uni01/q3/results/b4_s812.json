@@ -1,0 +1,980 @@
+{
+ "boundary": 4,
+ "seed": 812,
+ "arms": {
+  "A": {
+   "A_role_acc_CD": 0.9794396961063627,
+   "B_intent_acc_CD": 0.9634581105169341,
+   "C_value_acc": 0.999149177538287,
+   "D_ratio_novel": 0.549,
+   "incumbent_unchanged": 1.0,
+   "episodes": {
+    "C": 99,
+    "D": 102,
+    "G": 200
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0106,
+    "d_paraphrase_train_train": 0.0079,
+    "d_change_value": 0.0133,
+    "d_change_operation": 0.0254,
+    "d_change_name": 0.0014
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 100
+   },
+   "incumbent_unchanged_vs_prev": 1.0,
+   "probes": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.05,
+     "wrong_rule": 0.5
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 0.5833,
+     "wrong_rule": 0.4167
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.5167,
+     "wrong_rule": 0.4833
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.0167,
+     "wrong_rule": 0.9833
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 0.9667,
+     "wrong_rule": 0.0333
+    },
+    "HT_order/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    }
+   },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.05,
+     "wrong_rule": 0.35
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.9333,
+     "wrong_rule": 0.0667
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    }
+   },
+   "geometry": {
+    "scale_mean_norm": 5.256,
+    "effective_rank": 1.624
+   },
+   "cf_membership": {
+    "intent_invariance": 1.0,
+    "role_invariance": 0.6881
+   },
+   "step_norm": 3.0779762021611483,
+   "cost_to_date": {
+    "added_sentences": 800,
+    "updates": 100,
+    "train_tokens": 32027,
+    "selection_passes": 0,
+    "protection_passes": 0,
+    "edited_params": 0,
+    "compiled_rules": 0,
+    "eval_measurements": 4
+   },
+   "cpu_s": 18.3
+  },
+  "B": {
+   "A_role_acc_CD": 0.9872269705603038,
+   "B_intent_acc_CD": 0.9634581105169341,
+   "C_value_acc": 0.9954622802041974,
+   "D_ratio_novel": 0.601,
+   "incumbent_unchanged": 1.0,
+   "episodes": {
+    "C": 99,
+    "D": 104,
+    "G": 200
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0101,
+    "d_paraphrase_train_train": 0.0076,
+    "d_change_value": 0.0104,
+    "d_change_operation": 0.0231,
+    "d_change_name": 0.0013
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 100
+   },
+   "incumbent_unchanged_vs_prev": 1.0,
+   "probes": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.5
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 0.5167,
+     "wrong_rule": 0.4833
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.4,
+     "wrong_rule": 0.6
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.05,
+     "wrong_rule": 0.95
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 0.9667,
+     "wrong_rule": 0.0333
+    },
+    "HT_order/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    }
+   },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.45
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.0333,
+     "wrong_rule": 0.9667
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.9333,
+     "wrong_rule": 0.0667
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    }
+   },
+   "geometry": {
+    "scale_mean_norm": 5.4773,
+    "effective_rank": 1.689
+   },
+   "cf_membership": {
+    "intent_invariance": 1.0,
+    "role_invariance": 0.9029
+   },
+   "step_norm": 3.4620745247836395,
+   "cost_to_date": {
+    "added_sentences": 800,
+    "updates": 100,
+    "train_tokens": 31179,
+    "selection_passes": 0,
+    "protection_passes": 0,
+    "edited_params": 0,
+    "compiled_rules": 0,
+    "eval_measurements": 4
+   },
+   "cpu_s": 18.2
+  },
+  "C": {
+   "A_role_acc_CD": 0.9816714150047483,
+   "B_intent_acc_CD": 0.982620320855615,
+   "C_value_acc": 0.9988655700510494,
+   "D_ratio_novel": 1.011,
+   "incumbent_unchanged": 1.0,
+   "episodes": {
+    "C": 116,
+    "D": 111,
+    "G": 200
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0181,
+    "d_paraphrase_train_train": 0.0086,
+    "d_change_value": 0.0146,
+    "d_change_operation": 0.0213,
+    "d_change_name": 0.0012
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 100
+   },
+   "incumbent_unchanged_vs_prev": 1.0,
+   "probes": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.5
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.2833,
+     "wrong_rule": 0.7167
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 0.9167,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 0.9833,
+     "wrong_rule": 0.0167
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.9167,
+     "wrong_rule": 0.0833
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.4333,
+     "wrong_rule": 0.5667
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    }
+   },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.3
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.4333,
+     "wrong_rule": 0.5667
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 0.9167,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    }
+   },
+   "geometry": {
+    "scale_mean_norm": 5.2508,
+    "effective_rank": 1.595
+   },
+   "cf_membership": {
+    "intent_invariance": 1.0,
+    "role_invariance": 0.6693
+   },
+   "step_norm": 3.122247026966414,
+   "cost_to_date": {
+    "added_sentences": 800,
+    "updates": 100,
+    "train_tokens": 31737,
+    "selection_passes": 0,
+    "protection_passes": 0,
+    "edited_params": 0,
+    "compiled_rules": 0,
+    "eval_measurements": 4
+   },
+   "cpu_s": 17.9
+  },
+  "D": {
+   "A_role_acc_CD": 0.9857549857549858,
+   "B_intent_acc_CD": 0.982174688057041,
+   "C_value_acc": 0.9988655700510494,
+   "D_ratio_novel": 0.759,
+   "incumbent_unchanged": 0.9998001598721022,
+   "episodes": {
+    "C": 124,
+    "D": 99,
+    "G": 200
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.012,
+    "d_paraphrase_train_train": 0.0076,
+    "d_change_value": 0.0126,
+    "d_change_operation": 0.019,
+    "d_change_name": 0.001
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 100
+   },
+   "incumbent_unchanged_vs_prev": 1.0,
+   "probes": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.1167,
+     "wrong_rule": 0.5
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 0.7333,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.0333,
+     "wrong_rule": 0.9667
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 0.1,
+     "wrong_rule": 0.9
+    }
+   },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.25,
+     "wrong_rule": 0.25
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 0.7333,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.9,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    }
+   },
+   "geometry": {
+    "scale_mean_norm": 5.2429,
+    "effective_rank": 1.615
+   },
+   "cf_membership": {
+    "intent_invariance": 1.0,
+    "role_invariance": 0.6613
+   },
+   "step_norm": 2.890055836369455,
+   "cost_to_date": {
+    "added_sentences": 800,
+    "updates": 100,
+    "train_tokens": 32965,
+    "selection_passes": 89534,
+    "protection_passes": 0,
+    "edited_params": 0,
+    "compiled_rules": 0,
+    "eval_measurements": 4
+   },
+   "selected_kinds": {
+    "HN_now_nonrev": 48,
+    "HK_rev_unknown": 10,
+    "HN_rev_without_now": 24,
+    "HK_def_known": 6,
+    "HT_order": 6,
+    "HK_forget_unknown": 6
+   },
+   "cpu_s": 21.7
+  },
+  "E": {
+   "A_role_acc_CD": 0.9620132953466287,
+   "B_intent_acc_CD": 0.982620320855615,
+   "C_value_acc": 0.9988655700510494,
+   "D_ratio_novel": 1.206,
+   "incumbent_unchanged": 1.0,
+   "episodes": {
+    "C": 33,
+    "D": 31,
+    "G": 200
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.017,
+    "d_paraphrase_train_train": 0.0082,
+    "d_change_value": 0.0122,
+    "d_change_operation": 0.0159,
+    "d_change_name": 0.0015
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 100
+   },
+   "incumbent_unchanged_vs_prev": 0.999974025974026,
+   "probes": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.4333
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.5,
+     "wrong_rule": 0.5
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.4333,
+     "wrong_rule": 0.5667
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 0.0,
+     "wrong_rule": 1.0
+    }
+   },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.4333
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.5,
+     "wrong_rule": 0.5
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.9167,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.8667,
+     "wrong_rule": 0.1333
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    }
+   },
+   "geometry": {
+    "scale_mean_norm": 4.9118,
+    "effective_rank": 1.533
+   },
+   "cf_membership": {
+    "intent_invariance": 1.0,
+    "role_invariance": 1.0
+   },
+   "step_norm": 3.678032358318607,
+   "cost_to_date": {
+    "added_sentences": 800,
+    "updates": 100,
+    "train_tokens": 32027,
+    "selection_passes": 0,
+    "protection_passes": 0,
+    "edited_params": 896,
+    "compiled_rules": 1,
+    "eval_measurements": 4
+   },
+   "cpu_s": 18.0
+  },
+  "F": {
+   "A_role_acc_CD": 0.9913105413105413,
+   "B_intent_acc_CD": 0.983957219251337,
+   "C_value_acc": 0.9980147475893364,
+   "D_ratio_novel": 0.977,
+   "incumbent_unchanged": 0.9997741858461282,
+   "episodes": {
+    "C": 137,
+    "D": 125,
+    "G": 200
+   },
+   "paraphrase_abs": {
+    "d_paraphrase_train_novel": 0.0171,
+    "d_paraphrase_train_train": 0.0078,
+    "d_change_value": 0.0151,
+    "d_change_operation": 0.0199,
+    "d_change_name": 0.0012
+   },
+   "G_by_kind": {
+    "simple6": 100,
+    "comp5": 100
+   },
+   "incumbent_unchanged_vs_prev": 0.9966027178257394,
+   "probes": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.4833
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.8667,
+     "wrong_rule": 0.1333
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 0.8333,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.8833,
+     "wrong_rule": 0.1167
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 0.9167,
+     "wrong_rule": 0.0833
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 0.25,
+     "wrong_rule": 0.75
+    }
+   },
+   "controls": {
+    "HK_def_known/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_def_known/novel": {
+     "intended": 0.0,
+     "wrong_rule": 0.1
+    },
+    "HK_rev_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_rev_unknown/novel": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HK_forget_unknown/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HK_forget_unknown/novel": {
+     "intended": 0.8833,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_now_nonrev/novel": {
+     "intended": 0.95,
+     "wrong_rule": 0.05
+    },
+    "HN_rev_without_now/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HN_rev_without_now/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_numword_arg/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/familiar": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    },
+    "HT_order/novel": {
+     "intended": 1.0,
+     "wrong_rule": 0.0
+    }
+   },
+   "geometry": {
+    "scale_mean_norm": 5.1851,
+    "effective_rank": 1.777
+   },
+   "cf_membership": {
+    "intent_invariance": 0.9893,
+    "role_invariance": 0.836
+   },
+   "step_norm": 4.777466438252124,
+   "cost_to_date": {
+    "added_sentences": 800,
+    "updates": 100,
+    "train_tokens": 33941,
+    "selection_passes": 89871,
+    "protection_passes": 1805568,
+    "edited_params": 0,
+    "compiled_rules": 0,
+    "eval_measurements": 4
+   },
+   "selected_kinds": {
+    "HK_rev_unknown": 56,
+    "HN_rev_without_now": 43,
+    "HK_def_known": 1
+   },
+   "cpu_s": 22.9
+  }
+ },
+ "cpu_s": 130.2
+}

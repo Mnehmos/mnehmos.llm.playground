@@ -1,0 +1,230 @@
+{
+ "arm": "C-conv",
+ "boundary": 8,
+ "cfg": {
+  "ctx": "wn",
+  "rel": "bilinear",
+  "K": 3,
+  "H2": 0,
+  "factor": false,
+  "keep": false,
+  "conv": true
+ },
+ "rho": 0.5,
+ "weights": {
+  "conv": 1.0
+ },
+ "loss": {
+  "conv": 5.363895104817333
+ },
+ "cost": {
+  "updates": 25,
+  "items": 26575,
+  "replay_sentences": 1600,
+  "protection_projections": 25
+ },
+ "cum_cost": {
+  "updates": 200,
+  "items": 212600,
+  "replay_sentences": 12800
+ },
+ "measures": {
+  "G1a": 0.9801144923169629,
+  "G1a_T1": 0.9887640449438202,
+  "G1c": 0.8841211065127423,
+  "G1b": 0.8443722064201544,
+  "G2a": 0.2075812274368231,
+  "G2a_T1": 0.3904653802497162,
+  "G2a_new": 0.0012804097311139564,
+  "Q1_n": 254,
+  "Q1_mrr": 0.014005922344047309,
+  "Q1_top10": 0.047244094488188976,
+  "Q1_top50": 0.12992125984251968,
+  "Q1_median_rank": 592.5,
+  "Q1_pure_n": 62,
+  "Q1_pure_mrr": 0.012508952600295095,
+  "Q1_chance_mrr": 0.003407453015431382,
+  "G3a": 0.16494082840236687,
+  "G3a_dom": 0.23148148148148148,
+  "G3a_minor": 0.10369318181818182,
+  "G3a_dom_T1": 0.5918367346938775,
+  "G4a": 0.6039060024748776,
+  "Q5_isa_forward_gt_reverse": 0.6039119804400978,
+  "G4a_T1": 0.6762283737024222,
+  "G4a_heldout_n": 100,
+  "G4a_heldout": 0.5947,
+  "G4b": 0.6789360825371631,
+  "Q3_part_n": 17,
+  "Q3_part_auc_vs_random": 0.5,
+  "Q3_part_forward_gt_reverse": 0.0,
+  "Q3_attr_n": 8,
+  "Q3_attr_auc_vs_random": 0.5,
+  "Q3_attr_forward_gt_reverse": 0.0,
+  "Q3_ant_n": 26,
+  "Q3_ant_auc_vs_random": 0.5,
+  "Q5_ant_symmetric": 0.0,
+  "Q3_inherited_n": 14,
+  "Q3_inherited_auc_vs_random": 0.5,
+  "Q3_inherited_forward_gt_reverse": 0.0,
+  "Q2_n": 1500,
+  "Q2_n_minor": 402,
+  "Q2_acc": 0.30933333333333335,
+  "Q2_mfs": 0.732,
+  "Q2_minor_acc": 0.30845771144278605,
+  "Q2_minor_ci": [
+   0.265,
+   0.355
+  ],
+  "Q2_pred_is_mfs": 0.312,
+  "Q2_n_coarse_minor": 79,
+  "Q2_coarse_minor_acc": 0.4050632911392405,
+  "Q2_coarse_minor_ci": [
+   0.304,
+   0.515
+  ],
+  "Q2_n_fine_minor": 323,
+  "Q2_fine_minor_acc": 0.2848297213622291,
+  "Q2_fine_minor_ci": [
+   0.238,
+   0.336
+  ],
+  "Q2_ablate_acc": 0.294,
+  "Q2_ablate_flip_correct_minor": 0.21774193548387097,
+  "Q2_ablate_flip_correct_mfs": 0.18529411764705883,
+  "Q2_ablate_flip_correct_coarse_minor": 0.28125,
+  "Q2_ablate_flip_correct_fine_minor": 0.1956521739130435,
+  "G5_n": 556,
+  "G5_n_minor": 338,
+  "G5_acc": 0.3597122302158273,
+  "G5_mfs": 0.3920863309352518,
+  "G5_minor_acc": 0.3431952662721893,
+  "G5_minor_ci": [
+   0.295,
+   0.395
+  ],
+  "G5_pred_is_mfs": 0.35251798561151076,
+  "G5_n_coarse_minor": 115,
+  "G5_coarse_minor_acc": 0.3130434782608696,
+  "G5_coarse_minor_ci": [
+   0.235,
+   0.403
+  ],
+  "G5_n_fine_minor": 223,
+  "G5_fine_minor_acc": 0.35874439461883406,
+  "G5_fine_minor_ci": [
+   0.299,
+   0.424
+  ],
+  "Q6a_n": 1500,
+  "Q6a_n_minor": 659,
+  "Q6a_acc": 0.25133333333333335,
+  "Q6a_mfs": 0.5606666666666666,
+  "Q6a_minor_acc": 0.2549317147192716,
+  "Q6a_minor_ci": [
+   0.223,
+   0.29
+  ],
+  "Q6a_pred_is_mfs": 0.31733333333333336,
+  "Q6a_n_coarse_minor": 248,
+  "Q6a_coarse_minor_acc": 0.3185483870967742,
+  "Q6a_coarse_minor_ci": [
+   0.264,
+   0.379
+  ],
+  "Q6a_n_fine_minor": 411,
+  "Q6a_fine_minor_acc": 0.21654501216545013,
+  "Q6a_fine_minor_ci": [
+   0.179,
+   0.259
+  ],
+  "Q8_n": 631,
+  "Q8_n_minor": 201,
+  "Q8_token_acc": 0.554675118858954,
+  "Q8_word_acc": 0.5705229793977813,
+  "Q8_ablated_acc": 0.5578446909667195,
+  "Q8_token_acc_minor": 0.472636815920398,
+  "Q8_word_acc_minor": 0.48258706467661694,
+  "Q8_ablated_acc_minor": 0.4975124378109453,
+  "Q8_n_coarse_minor": 48,
+  "Q8_token_acc_coarse_minor": 0.4791666666666667,
+  "Q8_word_acc_coarse_minor": 0.3958333333333333,
+  "Q8_n_fine_minor": 153,
+  "Q8_token_acc_fine_minor": 0.47058823529411764,
+  "Q8_word_acc_fine_minor": 0.5098039215686274,
+  "Q6c_n": 126,
+  "Q6c_ablate_genus": -1.0235678903232306,
+  "Q6c_ablate_random": -0.4618139225296438,
+  "Q6c_substitute_genus": 0.9014866495810073,
+  "Q6c_substitute_random": 0.33331294763309577,
+  "Q6c_substitute_follows": 0.7698412698412699,
+  "Q7_n": 462,
+  "Q7_head_auc": 0.5502989074417646,
+  "Q7_headedness": 0.538961038961039,
+  "Q7_head_over_modifier_n": 334,
+  "Q7_head_over_modifier": 0.5089820359281437,
+  "geo_ctx_same_sense": 0.6523088957398935,
+  "geo_ctx_diff_sense": 0.6438423934749236,
+  "geo_effrank_words": 11.679868348388094,
+  "geo_effrank_tokens": 11.24000865623078,
+  "geo_tok_to_own_word": 0.7291572912272976
+ },
+ "gates": {
+  "G1a": 0.9801144923169629,
+  "G1b": 0.8443722064201544,
+  "G1c": 0.8841211065127423,
+  "G2a": 0.2075812274368231,
+  "Q1_top10": 0.047244094488188976,
+  "Q2_coarse_minor_acc": 0.4050632911392405,
+  "Q6a_coarse_minor_acc": 0.3185483870967742,
+  "G3a_dom": 0.23148148148148148,
+  "G4a": 0.6039060024748776,
+  "G4b": 0.6789360825371631,
+  "Q8_token_acc_coarse_minor": 0.4791666666666667,
+  "Q6c_substitute_follows": 0.7698412698412699,
+  "Q2_ablate_flip_correct_coarse_minor": 0.28125,
+  "Q2_beats_mfs": -0.42266666666666663
+ },
+ "satisfaction": 0.6577320281778525,
+ "preservation": {
+  "episodes": {
+   "C": 58,
+   "D": 62,
+   "G": 200
+  },
+  "incumbent_unchanged": 1.0,
+  "G_by_kind": {
+   "simple6": 100,
+   "comp5": 100
+  }
+ },
+ "parent_unmodified": true,
+ "claim2": {
+  "known": {
+   "familiarity": 0.8230108603151954,
+   "entropy": 6.280327591155683,
+   "norm": 8.934861046454259
+  },
+  "novel": {
+   "familiarity": 0.8267455606917049,
+   "entropy": 6.4947431288939095,
+   "norm": 6.586409230053133
+  },
+  "incoherent": {
+   "familiarity": 0.8254505386361476,
+   "entropy": 6.404048827140999,
+   "norm": 6.134868863728734
+  },
+  "auc_novel_vs_incoherent_familiarity": 0.5140036730945822,
+  "auc_known_vs_novel_familiarity": 0.4773476883866494,
+  "auc_novel_vs_incoherent_entropy": 0.6038586233391429,
+  "auc_known_vs_novel_entropy": 0.29667734862540057,
+  "auc_novel_vs_incoherent_norm": 0.6140252244148348,
+  "auc_known_vs_novel_norm": 0.8833839320852308
+ },
+ "decision": [],
+ "next_rho": 0.5,
+ "next_weights": {
+  "conv": 1.0
+ },
+ "cpu_s": 48.5
+}

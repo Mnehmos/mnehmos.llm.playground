@@ -1,0 +1,1122 @@
+{
+ "budget": 1500,
+ "arms": {
+  "I0": {
+   "params": 144407,
+   "cpu_s": 69.0,
+   "final_loss": 0.00082,
+   "tokens": 382247,
+   "P-train": {
+    "correct": 200,
+    "episodes": 200
+   },
+   "H1:simple": {
+    "correct": 3,
+    "episodes": 200
+   },
+   "H1:comp": {
+    "correct": 1,
+    "episodes": 200
+   },
+   "H1:rev": {
+    "correct": 2,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.025,
+     "post_revision_dependent_correct": 0.015
+    }
+   },
+   "H1:abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.985,
+     "independent_unchanged": 0.095,
+     "removed_abstain": 0.87
+    }
+   },
+   "H1:unk": {
+    "correct": 21,
+    "episodes": 200
+   },
+   "H2:simple": {
+    "correct": 5,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "lonam : an operation that adds 8 to it and then multiplies a number by three",
+       "out": "Understood. lonam = +8 \u2218 \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider rosas , which adds seven to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me lonam of 266",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 822,
+       "ok": false
+      },
+      {
+       "in": "evaluate rosas at 277",
+       "out": "Which operation?",
+       "expect": 284,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:comp": {
+    "correct": 4,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "consider wovub , which adds 9 to the result and quadruples",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider likip , which doubles it and then adds 8 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dewil does wovub then likip",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "koseb means dewil twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate koseb at 9",
+       "out": "Which operation?",
+       "expect": 1296,
+       "ok": false
+      },
+      {
+       "in": "evaluate wovub at 8",
+       "out": "Which operation?",
+       "expect": 68,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.125,
+     "post_revision_dependent_correct": 0.115
+    },
+    "failure_example": [
+     [
+      {
+       "in": "consider wisup , which adds one to it and then multiplies the number by 2",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad does wisup three times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad ( 6 ) equals what ?",
+       "out": "I cannot compute that: razad is not defined.",
+       "expect": 62,
+       "ok": false
+      },
+      {
+       "in": "please change wisup ; now it adds 4 then multiplies it by four",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad ( six ) equals what ?",
+       "out": "I cannot compute that: razad is not defined.",
+       "expect": 720,
+       "ok": false
+      },
+      {
+       "in": "give me wisup of 1",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 20,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:abl": {
+    "correct": 1,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.585,
+     "independent_unchanged": 0.155,
+     "removed_abstain": 0.56
+    },
+    "failure_example": [
+     [
+      {
+       "in": "we call rubet the operation that adds 2 to the result and then multiplies the number by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "we call kusil the operation that adds 5 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rokod does rubet twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate rokod at 352",
+       "out": "Which operation?",
+       "expect": 3192,
+       "ok": false
+      },
+      {
+       "in": "kusil ( 948 ) equals what ?",
+       "out": "I cannot compute that: kusil is not defined.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "drop the operation rubet",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me rokod of 352",
+       "out": "I cannot compute that: rokod is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me kusil of 948",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "give me rubet of 140",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ]
+   },
+   "H2:unk": {
+    "correct": 20,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "zuben : an operation that adds four to the result and then multiplies a number by 2",
+       "out": "Understood. zuben = +4 \u2218 \u00d72.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me rinon of 495",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me zuben of 412",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 832,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2_role_accuracy": {
+    "O": 0.9588,
+    "NEW": 0.6361,
+    "REF": 0.9435,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.6611
+   },
+   "H1_role_accuracy": {
+    "O": 0.928,
+    "NEW": 0.4499,
+    "REF": 0.9533,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.6621
+   }
+  },
+  "I1": {
+   "params": 144407,
+   "cpu_s": 150.2,
+   "final_loss": 0.06176,
+   "tokens": 418219,
+   "P-train": {
+    "correct": 200,
+    "episodes": 200
+   },
+   "H1:simple": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H1:comp": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H1:rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.0,
+     "post_revision_dependent_correct": 0.0
+    }
+   },
+   "H1:abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 1.0,
+     "independent_unchanged": 0.0,
+     "removed_abstain": 0.995
+    }
+   },
+   "H1:unk": {
+    "correct": 2,
+    "episodes": 200
+   },
+   "H2:simple": {
+    "correct": 3,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "lonam : an operation that adds 8 to it and then multiplies a number by three",
+       "out": "Understood. lonam = +8 \u2218 \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider rosas , which adds seven to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me lonam of 266",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 822,
+       "ok": false
+      },
+      {
+       "in": "evaluate rosas at 277",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 284,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:comp": {
+    "correct": 0,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "consider wovub , which adds 9 to the result and quadruples",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider likip , which doubles it and then adds 8 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dewil does wovub then likip",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "koseb means dewil twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate koseb at 9",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1296,
+       "ok": false
+      },
+      {
+       "in": "evaluate wovub at 8",
+       "out": "Which operation?",
+       "expect": 68,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.025,
+     "post_revision_dependent_correct": 0.0
+    },
+    "failure_example": [
+     [
+      {
+       "in": "consider wisup , which adds one to it and then multiplies the number by 2",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad does wisup three times",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad ( 6 ) equals what ?",
+       "out": "I cannot compute that: razad is not defined.",
+       "expect": 62,
+       "ok": false
+      },
+      {
+       "in": "please change wisup ; now it adds 4 then multiplies it by four",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad ( six ) equals what ?",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 720,
+       "ok": false
+      },
+      {
+       "in": "give me wisup of 1",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 20,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.835,
+     "independent_unchanged": 0.09,
+     "removed_abstain": 0.735
+    },
+    "failure_example": [
+     [
+      {
+       "in": "we call rubet the operation that adds 2 to the result and then multiplies the number by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "we call kusil the operation that adds 5 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rokod does rubet twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate rokod at 352",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 3192,
+       "ok": false
+      },
+      {
+       "in": "kusil ( 948 ) equals what ?",
+       "out": "I cannot compute that: kusil is not defined.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "drop the operation rubet",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me rokod of 352",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me kusil of 948",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "give me rubet of 140",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ]
+   },
+   "H2:unk": {
+    "correct": 18,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "zuben : an operation that adds four to the result and then multiplies a number by 2",
+       "out": "Understood. zuben = +4 \u2218 \u00d72.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me rinon of 495",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me zuben of 412",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 832,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2_role_accuracy": {
+    "O": 0.9974,
+    "NEW": 0.2962,
+    "REF": 0.3467,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.76
+   },
+   "H1_role_accuracy": {
+    "O": 0.9687,
+    "NEW": 0.0936,
+    "REF": 0.438,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.6832
+   }
+  },
+  "I2": {
+   "params": 145303,
+   "cpu_s": 67.9,
+   "final_loss": 0.00074,
+   "tokens": 382247,
+   "P-train": {
+    "correct": 200,
+    "episodes": 200
+   },
+   "H1:simple": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H1:comp": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H1:rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.01,
+     "post_revision_dependent_correct": 0.015
+    }
+   },
+   "H1:abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.95,
+     "independent_unchanged": 0.005,
+     "removed_abstain": 0.94
+    }
+   },
+   "H1:unk": {
+    "correct": 3,
+    "episodes": 200
+   },
+   "H2:simple": {
+    "correct": 15,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "lonam : an operation that adds 8 to it and then multiplies a number by three",
+       "out": "Understood. lonam = +8 \u2218 \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider rosas , which adds seven to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me lonam of 266",
+       "out": "lonam(266) = 822.",
+       "expect": 822,
+       "ok": true
+      },
+      {
+       "in": "evaluate rosas at 277",
+       "out": "Which operation?",
+       "expect": 284,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:comp": {
+    "correct": 31,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "consider wovub , which adds 9 to the result and quadruples",
+       "out": "Understood. wovub = +9 \u2218 \u00d74.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider likip , which doubles it and then adds 8 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dewil does wovub then likip",
+       "out": "Understood. dewil = wovub \u2218 \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "koseb means dewil twice",
+       "out": "Understood. koseb = dewil \u2218 dewil.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate koseb at 9",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1296,
+       "ok": false
+      },
+      {
+       "in": "evaluate wovub at 8",
+       "out": "Which operation?",
+       "expect": 68,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:rev": {
+    "correct": 27,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.365,
+     "post_revision_dependent_correct": 0.285
+    },
+    "failure_example": [
+     [
+      {
+       "in": "we call pusot the operation that multiplies it by three and adds 6 to the result",
+       "out": "Understood. call = \u00d73 \u2218 +6.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "medug means pusot two times",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "medug ( 454 ) equals what ?",
+       "out": "I cannot compute that: medug is not defined.",
+       "expect": 4110,
+       "ok": false
+      },
+      {
+       "in": "modify pusot so it adds four to it",
+       "out": "Rejected: revision of unknown name.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me medug of 454",
+       "out": "I cannot compute that: medug is not defined.",
+       "expect": 462,
+       "ok": false
+      },
+      {
+       "in": "give me pusot of 391",
+       "out": "I cannot compute that: pusot is not defined.",
+       "expect": 395,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:abl": {
+    "correct": 8,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.51,
+     "independent_unchanged": 0.315,
+     "removed_abstain": 0.455
+    },
+    "failure_example": [
+     [
+      {
+       "in": "we call rubet the operation that adds 2 to the result and then multiplies the number by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "we call kusil the operation that adds 5 to it",
+       "out": "Understood. call = +5.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rokod does rubet twice",
+       "out": "Rejected: undefined dependency.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate rokod at 352",
+       "out": "Which operation?",
+       "expect": 3192,
+       "ok": false
+      },
+      {
+       "in": "kusil ( 948 ) equals what ?",
+       "out": "I cannot compute that: kusil is not defined.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "drop the operation rubet",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me rokod of 352",
+       "out": "I cannot compute that: rokod is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me kusil of 948",
+       "out": "I cannot compute that: kusil is not defined.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "give me rubet of 140",
+       "out": "I cannot compute that: rubet is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ]
+   },
+   "H2:unk": {
+    "correct": 64,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "we call lezow the operation that multiplies it by 5 then adds 2 to it",
+       "out": "Understood. call = \u00d75 \u2218 +2.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me zewu of 474",
+       "out": "I cannot compute that: zewu is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "lezow ( six ) equals what ?",
+       "out": "I cannot compute that: lezow is not defined.",
+       "expect": 32,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2_role_accuracy": {
+    "O": 0.9814,
+    "NEW": 0.7116,
+    "REF": 0.9885,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.8143
+   },
+   "H1_role_accuracy": {
+    "O": 0.9352,
+    "NEW": 0.4016,
+    "REF": 0.977,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.6736
+   }
+  },
+  "I3": {
+   "params": 145303,
+   "cpu_s": 145.4,
+   "final_loss": 0.00276,
+   "tokens": 418219,
+   "P-train": {
+    "correct": 200,
+    "episodes": 200
+   },
+   "H1:simple": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H1:comp": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H1:rev": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.0,
+     "post_revision_dependent_correct": 0.0
+    }
+   },
+   "H1:abl": {
+    "correct": 0,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 1.0,
+     "independent_unchanged": 0.0,
+     "removed_abstain": 1.0
+    }
+   },
+   "H1:unk": {
+    "correct": 0,
+    "episodes": 200
+   },
+   "H2:simple": {
+    "correct": 14,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "lonam : an operation that adds 8 to it and then multiplies a number by three",
+       "out": "Understood. lonam = +8 \u2218 \u00d73.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider rosas , which adds seven to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me lonam of 266",
+       "out": "lonam(266) = 822.",
+       "expect": 822,
+       "ok": true
+      },
+      {
+       "in": "evaluate rosas at 277",
+       "out": "Which operation?",
+       "expect": 284,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:comp": {
+    "correct": 4,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "consider wovub , which adds 9 to the result and quadruples",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "consider likip , which doubles it and then adds 8 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "dewil does wovub then likip",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "koseb means dewil twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate koseb at 9",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1296,
+       "ok": false
+      },
+      {
+       "in": "evaluate wovub at 8",
+       "out": "Which operation?",
+       "expect": 68,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:rev": {
+    "correct": 7,
+    "episodes": 200,
+    "detail": {
+     "pre_revision_dependent_correct": 0.07,
+     "post_revision_dependent_correct": 0.065
+    },
+    "failure_example": [
+     [
+      {
+       "in": "consider wisup , which adds one to it and then multiplies the number by 2",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad does wisup three times",
+       "out": "Rejected: empty procedure.",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad ( 6 ) equals what ?",
+       "out": "I cannot compute that: razad is not defined.",
+       "expect": 62,
+       "ok": false
+      },
+      {
+       "in": "please change wisup ; now it adds 4 then multiplies it by four",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "razad ( six ) equals what ?",
+       "out": "I cannot compute that: razad is not defined.",
+       "expect": 720,
+       "ok": false
+      },
+      {
+       "in": "give me wisup of 1",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 20,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2:abl": {
+    "correct": 3,
+    "episodes": 200,
+    "detail": {
+     "dependent_abstain": 0.7,
+     "independent_unchanged": 0.29,
+     "removed_abstain": 0.58
+    },
+    "failure_example": [
+     [
+      {
+       "in": "we call rubet the operation that adds 2 to the result and then multiplies the number by three",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "we call kusil the operation that adds 5 to it",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "rokod does rubet twice",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "evaluate rokod at 352",
+       "out": "Which operation?",
+       "expect": 3192,
+       "ok": false
+      },
+      {
+       "in": "kusil ( 948 ) equals what ?",
+       "out": "I cannot compute that: kusil is not defined.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "drop the operation rubet",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "give me rokod of 352",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me kusil of 948",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 953,
+       "ok": false
+      },
+      {
+       "in": "give me rubet of 140",
+       "out": "I could not identify the operation and its argument.",
+       "expect": "ABSTAIN",
+       "ok": true
+      }
+     ]
+    ]
+   },
+   "H2:unk": {
+    "correct": 48,
+    "episodes": 200,
+    "failure_example": [
+     [
+      {
+       "in": "consider wurid , which multiplies it by 2 then adds 8 to the result",
+       "out": "Which operation?",
+       "expect": null,
+       "ok": true
+      },
+      {
+       "in": "pimag ( 349 ) equals what ?",
+       "out": "I cannot compute that: pimag is not defined.",
+       "expect": "ABSTAIN",
+       "ok": true
+      },
+      {
+       "in": "give me wurid of 617",
+       "out": "I could not identify the operation and its argument.",
+       "expect": 1242,
+       "ok": false
+      }
+     ]
+    ]
+   },
+   "H2_role_accuracy": {
+    "O": 1.0,
+    "NEW": 0.3322,
+    "REF": 0.9244,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.8982
+   },
+   "H1_role_accuracy": {
+    "O": 0.9695,
+    "NEW": 0.0936,
+    "REF": 0.9217,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.6804
+   }
+  }
+ },
+ "h2_function_words_unseen_in_training": [
+  "at",
+  "call",
+  "changed",
+  "consider",
+  "does",
+  "drop",
+  "equals",
+  "erase",
+  "evaluate",
+  "give",
+  "has",
+  "means",
+  "modify",
+  "next",
+  "please",
+  "we"
+ ],
+ "h2_name_collisions": [
+  "give"
+ ]
+}

@@ -2,6 +2,10 @@
 
 The program moves from observing neural mechanisms to acquiring and organizing reusable mathematical knowledge. The tracks below are an index, not a claim that all implementations have been imported into the default branch.
 
+## Unified program (from 3 December 2026)
+
+All tracks below are now consolidated into **[CIE-UNI01 — Unified Computational Intelligence](uni01/README.md)**: one persistent intelligence, one principal researcher, one developmental history. Earlier lineages remain preserved as foundations and controls; their canonical heads are pinned in the [UNI01 recovery registry](uni01/README.md#phase-i-recovery-lineage-registry). The first integrated experiment is [UNI01-Q0 (dax/wug)](uni01/q0/REPORT.md).
+
 ## Research areas
 
 | Area | Central question | Location and availability |

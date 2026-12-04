@@ -1,0 +1,12 @@
+{
+ "note": "REGISTRATION_A9.md section 6.1; no screen or A9.2 intervention qualified, so L = B",
+ "arms": {
+  "L": {},
+  "C-shuffle": {"shuffle": true},
+  "C-frozen": {"frozen": true},
+  "C-conv": {"conv": true}
+ },
+ "conv_n": 1063,
+ "conv_n_measurement": "multi-token trunk encodings per update of L at b1, mean of 5 updates; words-alone (391/update) excluded",
+ "max_boundaries": 60
+}

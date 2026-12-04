@@ -1,0 +1,111 @@
+{
+ "state": "../state/q0_run1_final",
+ "digest": "f44c63bc17f4c1d431656aa0616ef8bccdc34833736adfd9d91fe9889aeee389",
+ "suite": "test",
+ "results": {
+  "A": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 1.0
+  },
+  "B": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 1.0
+  },
+  "C": {
+   "episodes": "0/200",
+   "episode_acc": 0.0,
+   "intent_acc": 0.7919642857142857,
+   "role_acc": {
+    "O": 0.9957,
+    "NEW": 0.6731,
+    "REF": 0.6058,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.5089
+   },
+   "program_exact": 0.6730769230769231
+  },
+  "D": {
+   "episodes": "0/200",
+   "episode_acc": 0.0,
+   "intent_acc": 0.8118811881188119,
+   "role_acc": {
+    "O": 0.9949,
+    "NEW": 0.6086,
+    "REF": 0.5995,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.5214
+   },
+   "program_exact": 0.6086105675146771
+  },
+  "E": {
+   "episodes": "127/200",
+   "episode_acc": 0.635,
+   "intent_acc": 0.9578853046594982,
+   "role_acc": {
+    "O": 0.9871,
+    "NEW": 0.9709,
+    "REF": 0.9762,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 0.8837209302325582
+  },
+  "F": {
+   "episodes": "0/200",
+   "episode_acc": 0.0,
+   "intent_acc": 0.8826164874551972,
+   "role_acc": {
+    "O": 0.9123,
+    "NEW": 0.5388,
+    "REF": 0.5804,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.525
+   },
+   "program_exact": 0.4631782945736434
+  },
+  "G": {
+   "episodes": "164/200",
+   "episode_acc": 0.82,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 0.8709,
+    "ADD": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 0.95125
+  }
+ }
+}

@@ -1,0 +1,657 @@
+{
+ "parent": "q1_b100",
+ "parent_digest": "85439fbb016b3e7be0e300acbbb52febb596e42e50a772f90d3d5daa7670d648",
+ "parent_metrics": {
+  "A_role_acc_CD": 0.9933048433048433,
+  "B_intent_acc_CD": 0.9634581105169341,
+  "C_value_acc": 0.9920589903573455,
+  "D_ratio_novel": 0.66,
+  "incumbent_unchanged": 1.0,
+  "episodes": {
+   "C": 127,
+   "D": 130,
+   "G": 197
+  }
+ },
+ "C1": {
+  "drift_norm": 4.734698836025041,
+  "R1_zero_grad": {
+   "metrics": {
+    "A_role_acc_CD": 0.9947768281101614,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9872376630743052,
+    "D_ratio_novel": 0.701,
+    "incumbent_unchanged": 0.999974025974026,
+    "episodes": {
+     "C": 133,
+     "D": 136,
+     "G": 198
+    }
+   }
+  },
+  "A": {
+   "sgd_lr": 39.135208730685555,
+   "inherit": {
+    "norm": 5.480863144225473,
+    "metrics": {
+     "A_role_acc_CD": 0.9955840455840456,
+     "B_intent_acc_CD": 0.9634581105169341,
+     "C_value_acc": 0.9892229154849688,
+     "D_ratio_novel": 0.689,
+     "incumbent_unchanged": 1.0,
+     "episodes": {
+      "C": 141,
+      "D": 141,
+      "G": 199
+     }
+    }
+   },
+   "reset_m": {
+    "norm": 4.030358320204195,
+    "metrics": {
+     "A_role_acc_CD": 0.9937796771130104,
+     "B_intent_acc_CD": 0.9634581105169341,
+     "C_value_acc": 0.9909245604083948,
+     "D_ratio_novel": 0.648,
+     "incumbent_unchanged": 1.0,
+     "episodes": {
+      "C": 134,
+      "D": 134,
+      "G": 199
+     }
+    }
+   },
+   "reset_v": {
+    "norm": 44003.930159990654,
+    "metrics": {
+     "A_role_acc_CD": 0.7555555555555555,
+     "B_intent_acc_CD": 0.059269162210338684,
+     "C_value_acc": 0.26091888825865,
+     "D_ratio_novel": 0.611,
+     "incumbent_unchanged": 0.4161588339717836,
+     "episodes": {
+      "C": 0,
+      "D": 0,
+      "G": 0
+     }
+    }
+   },
+   "fresh": {
+    "norm": 5.667615595828228,
+    "metrics": {
+     "A_role_acc_CD": 0.9891737891737892,
+     "B_intent_acc_CD": 0.9634581105169341,
+     "C_value_acc": 0.9849688031764039,
+     "D_ratio_novel": 0.597,
+     "incumbent_unchanged": 1.0,
+     "episodes": {
+      "C": 103,
+      "D": 106,
+      "G": 200
+     }
+    }
+   },
+   "sgd": {
+    "norm": 31260.13413477763,
+    "metrics": {
+     "A_role_acc_CD": 0.7472934472934473,
+     "B_intent_acc_CD": 0.49910873440285203,
+     "C_value_acc": 0.06182643221781055,
+     "D_ratio_novel": 3.0,
+     "incumbent_unchanged": 0.5834704911395558,
+     "episodes": {
+      "C": 0,
+      "D": 0,
+      "G": 0
+     }
+    }
+   },
+   "direct_edit": {
+    "norm": 5.66761559582823,
+    "metrics": {
+     "A_role_acc_CD": 0.97326685660019,
+     "B_intent_acc_CD": 0.9634581105169341,
+     "C_value_acc": 0.9892229154849688,
+     "D_ratio_novel": 0.667,
+     "incumbent_unchanged": 0.9988831168831169,
+     "episodes": {
+      "C": 75,
+      "D": 68,
+      "G": 179
+     }
+    }
+   },
+   "cos": {
+    "inherit_minus_drift_vs_fresh": 0.23432043660932653,
+    "reset_m_vs_fresh": 0.27000535111396423,
+    "reset_v_vs_fresh": 0.014080949166186263,
+    "sgd_vs_fresh": 0.008474928083651051,
+    "edit_vs_fresh": 0.20961679328922267,
+    "inherit_vs_drift": 0.8793640536343648
+   }
+  },
+  "D": {
+   "sgd_lr": 2.901887400595261,
+   "inherit": {
+    "norm": 12.960919343297672,
+    "metrics": {
+     "A_role_acc_CD": 0.9813390313390313,
+     "B_intent_acc_CD": 0.9665775401069518,
+     "C_value_acc": 0.9988655700510494,
+     "D_ratio_novel": 0.082,
+     "incumbent_unchanged": 0.9866875538530215,
+     "episodes": {
+      "C": 74,
+      "D": 77,
+      "G": 111
+     }
+    }
+   },
+   "reset_m": {
+    "norm": 15.34294666971613,
+    "metrics": {
+     "A_role_acc_CD": 0.9754036087369421,
+     "B_intent_acc_CD": 0.9679144385026738,
+     "C_value_acc": 1.0,
+     "D_ratio_novel": 0.067,
+     "incumbent_unchanged": 0.9768656970527474,
+     "episodes": {
+      "C": 75,
+      "D": 63,
+      "G": 56
+     }
+    }
+   },
+   "reset_v": {
+    "norm": 58881.05347249127,
+    "metrics": {
+     "A_role_acc_CD": 0.37421652421652424,
+     "B_intent_acc_CD": 0.10026737967914438,
+     "C_value_acc": 0.39307997731140104,
+     "D_ratio_novel": 0.443,
+     "incumbent_unchanged": 0.19092426837750578,
+     "episodes": {
+      "C": 0,
+      "D": 0,
+      "G": 0
+     }
+    }
+   },
+   "fresh": {
+    "norm": 8.7536846450846,
+    "metrics": {
+     "A_role_acc_CD": 0.9678062678062678,
+     "B_intent_acc_CD": 0.9692513368983957,
+     "C_value_acc": 1.0,
+     "D_ratio_novel": 0.124,
+     "incumbent_unchanged": 0.996429370789083,
+     "episodes": {
+      "C": 60,
+      "D": 61,
+      "G": 160
+     }
+    }
+   },
+   "sgd": {
+    "norm": 4.733753230442551,
+    "metrics": {
+     "A_role_acc_CD": 0.9707502374169041,
+     "B_intent_acc_CD": 0.966131907308378,
+     "C_value_acc": 0.9997163925127623,
+     "D_ratio_novel": 0.17,
+     "incumbent_unchanged": 0.9995064935064935,
+     "episodes": {
+      "C": 67,
+      "D": 61,
+      "G": 188
+     }
+    }
+   },
+   "direct_edit": {
+    "norm": 8.7536846450846,
+    "metrics": {
+     "A_role_acc_CD": 0.9951092117758784,
+     "B_intent_acc_CD": 0.9447415329768271,
+     "C_value_acc": 0.9963131026659103,
+     "D_ratio_novel": 0.4,
+     "incumbent_unchanged": 0.9912611002107405,
+     "episodes": {
+      "C": 123,
+      "D": 123,
+      "G": 163
+     }
+    }
+   },
+   "cos": {
+    "inherit_minus_drift_vs_fresh": 0.788398696396658,
+    "reset_m_vs_fresh": 0.6871604910970771,
+    "reset_v_vs_fresh": -0.00029363666794994563,
+    "sgd_vs_fresh": 0.7541656026551343,
+    "edit_vs_fresh": 0.5427940594517484,
+    "inherit_vs_drift": 0.36018150907753055
+   }
+  }
+ },
+ "C1_compose": {
+  "inherit": {
+   "interaction_residual": 0.02833501227793881,
+   "joint_vs_sum_cos": 0.9909368730165122,
+   "joint_vs_sum_rel": 0.13451417347905473,
+   "sum": {
+    "A_role_acc_CD": 0.9770655270655271,
+    "B_intent_acc_CD": 0.966131907308378,
+    "C_value_acc": 0.999149177538287,
+    "D_ratio_novel": 0.084,
+    "incumbent_unchanged": 0.9853406210096858,
+    "episodes": {
+     "C": 66,
+     "D": 76,
+     "G": 105
+    }
+   },
+   "joint": {
+    "A_role_acc_CD": 0.9901709401709402,
+    "B_intent_acc_CD": 0.9656862745098039,
+    "C_value_acc": 0.9977311401020987,
+    "D_ratio_novel": 0.084,
+    "incumbent_unchanged": 0.9889048968617313,
+    "episodes": {
+     "C": 111,
+     "D": 112,
+     "G": 146
+    }
+   }
+  },
+  "fresh": {
+   "interaction_residual": 0.05553243897534362,
+   "joint_vs_sum_cos": 0.8756215602868758,
+   "joint_vs_sum_rel": 0.4830536180249144,
+   "sum": {
+    "A_role_acc_CD": 0.9754510921177588,
+    "B_intent_acc_CD": 0.9598930481283422,
+    "C_value_acc": 0.9994327850255247,
+    "D_ratio_novel": 0.128,
+    "incumbent_unchanged": 0.9953278727667216,
+    "episodes": {
+     "C": 76,
+     "D": 77,
+     "G": 171
+    }
+   },
+   "joint": {
+    "A_role_acc_CD": 0.99002849002849,
+    "B_intent_acc_CD": 0.9688057040998217,
+    "C_value_acc": 0.9997163925127623,
+    "D_ratio_novel": 0.125,
+    "incumbent_unchanged": 0.9989748253345376,
+    "episodes": {
+     "C": 128,
+     "D": 110,
+     "G": 185
+    }
+   }
+  },
+  "sgd": {
+   "interaction_residual": 0.003972083280688937,
+   "joint_vs_sum_cos": 0.07877194178622603,
+   "joint_vs_sum_rel": 0.9999880346363325,
+   "sum": {
+    "A_role_acc_CD": 0.7472934472934473,
+    "B_intent_acc_CD": 0.49910873440285203,
+    "C_value_acc": 0.06182643221781055,
+    "D_ratio_novel": 3.0,
+    "incumbent_unchanged": 0.5834704911395558,
+    "episodes": {
+     "C": 0,
+     "D": 0,
+     "G": 0
+    }
+   },
+   "joint": {
+    "A_role_acc_CD": 0.9762108262108262,
+    "B_intent_acc_CD": 0.966131907308378,
+    "C_value_acc": 0.9997163925127623,
+    "D_ratio_novel": 0.171,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 82,
+     "D": 75,
+     "G": 193
+    }
+   }
+  }
+ },
+ "C1_seeds": {
+  "A_fresh": [
+   0.6679610785862066,
+   0.6428771503804056,
+   0.6707800764074914
+  ],
+  "A_sgd": [
+   -0.0276906610810011,
+   0.06422167029329785,
+   0.009383085235251255
+  ],
+  "D_fresh": [
+   0.840941921765839,
+   0.8385856206941483,
+   0.8496671081972925
+  ],
+  "D_sgd": [
+   0.9438989947015007,
+   0.9446776049364533,
+   0.9425090936917216
+  ]
+ },
+ "C2": {
+  "sketch_cpu_s": 211.5,
+  "sketch_token_passes": 1805568,
+  "spectrum": [
+   10548.521484375,
+   9598.1474609375,
+   8812.6806640625,
+   8009.798828125,
+   6778.658203125,
+   4599.77685546875,
+   3493.405517578125,
+   2478.321533203125,
+   1592.7235107421875,
+   1038.5203857421875
+  ],
+  "fraction_in_sensitive_subspace": {
+   "u_A_fresh": {
+    "32": 0.004155271058107077,
+    "128": 0.026300012290520685,
+    "384": 0.06785467497372345
+   },
+   "u_D_fresh": {
+    "32": 0.011546955296859679,
+    "128": 0.03533358909336396,
+    "384": 0.08795699603768897
+   },
+   "drift": {
+    "32": 0.002100466416692383,
+    "128": 0.017588628495667478,
+    "384": 0.04064765081241659
+   },
+   "u_A_edit": {
+    "32": 0.04738646818382916,
+    "128": 0.10621354045795124,
+    "384": 0.16955944601785186
+   },
+   "u_D_edit": {
+    "32": 0.01888046421844663,
+    "128": 0.09587541723021924,
+    "384": 0.20931942816450888
+   },
+   "random_0": {
+    "32": 0.00023127571342109225,
+    "128": 0.001091971904078539,
+    "384": 0.003047763120223653
+   },
+   "random_1": {
+    "32": 0.00016716417590268408,
+    "128": 0.0008848285572359489,
+    "384": 0.0024467439396999796
+   },
+   "random_2": {
+    "32": 0.00026438596910504053,
+    "128": 0.0008551830385853698,
+    "384": 0.002682973221635216
+   }
+  }
+ },
+ "C3": {
+  "A_k32": {
+   "norm_kept": 0.9979202016924945,
+   "metrics": {
+    "A_role_acc_CD": 0.9882241215574549,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9849688031764039,
+    "D_ratio_novel": 0.608,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 103,
+     "D": 103,
+     "G": 200
+    }
+   }
+  },
+  "D_k32": {
+   "norm_kept": 0.9942097589025645,
+   "metrics": {
+    "A_role_acc_CD": 0.994017094017094,
+    "B_intent_acc_CD": 0.9652406417112299,
+    "C_value_acc": 0.9997163925127623,
+    "D_ratio_novel": 0.112,
+    "incumbent_unchanged": 0.9991948051948052,
+    "episodes": {
+     "C": 148,
+     "D": 140,
+     "G": 181
+    }
+   }
+  },
+  "A_k128": {
+   "norm_kept": 0.9867623765212795,
+   "metrics": {
+    "A_role_acc_CD": 0.9909306742640076,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9866704480998298,
+    "D_ratio_novel": 0.607,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 110,
+     "D": 107,
+     "G": 200
+    }
+   }
+  },
+  "D_k128": {
+   "norm_kept": 0.9821743281647752,
+   "metrics": {
+    "A_role_acc_CD": 0.9929249762583096,
+    "B_intent_acc_CD": 0.9679144385026738,
+    "C_value_acc": 0.9985819625638117,
+    "D_ratio_novel": 0.115,
+    "incumbent_unchanged": 0.9995064935064935,
+    "episodes": {
+     "C": 144,
+     "D": 138,
+     "G": 182
+    }
+   }
+  },
+  "A_k384": {
+   "norm_kept": 0.9654767345987523,
+   "metrics": {
+    "A_role_acc_CD": 0.9910256410256411,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9858196256381169,
+    "D_ratio_novel": 0.603,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 110,
+     "D": 108,
+     "G": 200
+    }
+   }
+  },
+  "D_k384": {
+   "norm_kept": 0.9550094261234139,
+   "metrics": {
+    "A_role_acc_CD": 0.9939696106362773,
+    "B_intent_acc_CD": 0.964795008912656,
+    "C_value_acc": 0.9985819625638117,
+    "D_ratio_novel": 0.128,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 142,
+     "D": 137,
+     "G": 188
+    }
+   }
+  }
+ },
+ "C4": {
+  "A_720": {
+   "norm": 6.050841502365279,
+   "metrics": {
+    "A_role_acc_CD": 0.9879867046533714,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9861032331253545,
+    "D_ratio_novel": 0.604,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 101,
+     "D": 102,
+     "G": 200
+    }
+   }
+  },
+  "A_721": {
+   "norm": 6.0322903287169805,
+   "metrics": {
+    "A_role_acc_CD": 0.9898385565052231,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9869540555870675,
+    "D_ratio_novel": 0.612,
+    "incumbent_unchanged": 0.999974025974026,
+    "episodes": {
+     "C": 108,
+     "D": 106,
+     "G": 200
+    }
+   }
+  },
+  "A_721_ordinary": {
+   "metrics": {
+    "A_role_acc_CD": 0.9832383665716999,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9889393079977311,
+    "D_ratio_novel": 0.58,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 87,
+     "D": 89,
+     "G": 200
+    }
+   }
+  },
+  "A_722": {
+   "norm": 5.875109760618198,
+   "metrics": {
+    "A_role_acc_CD": 0.99002849002849,
+    "B_intent_acc_CD": 0.9634581105169341,
+    "C_value_acc": 0.9875212705615428,
+    "D_ratio_novel": 0.575,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 112,
+     "D": 109,
+     "G": 200
+    }
+   }
+  },
+  "A_722_ordinary": {
+   "metrics": {
+    "A_role_acc_CD": 0.9924026590693258,
+    "B_intent_acc_CD": 0.9630124777183601,
+    "C_value_acc": 0.9892229154849688,
+    "D_ratio_novel": 0.54,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 119,
+     "D": 120,
+     "G": 200
+    }
+   }
+  },
+  "D_720": {
+   "norm": 8.705365330853875,
+   "metrics": {
+    "A_role_acc_CD": 0.9943019943019943,
+    "B_intent_acc_CD": 0.9674688057040999,
+    "C_value_acc": 0.9988655700510494,
+    "D_ratio_novel": 0.126,
+    "incumbent_unchanged": 0.999974025974026,
+    "episodes": {
+     "C": 142,
+     "D": 142,
+     "G": 189
+    }
+   }
+  },
+  "D_721": {
+   "norm": 8.490256275498854,
+   "metrics": {
+    "A_role_acc_CD": 0.9921177587844254,
+    "B_intent_acc_CD": 0.964349376114082,
+    "C_value_acc": 0.9980147475893364,
+    "D_ratio_novel": 0.108,
+    "incumbent_unchanged": 1.0,
+    "episodes": {
+     "C": 126,
+     "D": 127,
+     "G": 199
+    }
+   }
+  },
+  "D_721_ordinary": {
+   "metrics": {
+    "A_role_acc_CD": 0.9753086419753086,
+    "B_intent_acc_CD": 0.9710338680926917,
+    "C_value_acc": 0.9997163925127623,
+    "D_ratio_novel": 0.114,
+    "incumbent_unchanged": 0.9950342064011128,
+    "episodes": {
+     "C": 88,
+     "D": 75,
+     "G": 176
+    }
+   }
+  },
+  "D_722": {
+   "norm": 8.493057111267067,
+   "metrics": {
+    "A_role_acc_CD": 0.9935897435897436,
+    "B_intent_acc_CD": 0.964349376114082,
+    "C_value_acc": 0.998298355076574,
+    "D_ratio_novel": 0.12,
+    "incumbent_unchanged": 0.999974025974026,
+    "episodes": {
+     "C": 134,
+     "D": 136,
+     "G": 199
+    }
+   }
+  },
+  "D_722_ordinary": {
+   "metrics": {
+    "A_role_acc_CD": 0.9761633428300095,
+    "B_intent_acc_CD": 0.9688057040998217,
+    "C_value_acc": 0.9994327850255247,
+    "D_ratio_novel": 0.122,
+    "incumbent_unchanged": 0.9982136265013963,
+    "episodes": {
+     "C": 91,
+     "D": 75,
+     "G": 187
+    }
+   }
+  }
+ },
+ "cost_tokens": {
+  "A_inherit": 6444,
+  "A_reset_m": 6444,
+  "A_reset_v": 6444,
+  "A_fresh": 6444,
+  "A_sgd": 6444,
+  "D_inherit": 13726,
+  "D_reset_m": 13726,
+  "D_reset_v": 13726,
+  "D_fresh": 13726,
+  "D_sgd": 13726
+ },
+ "cpu_s": 1328.5
+}

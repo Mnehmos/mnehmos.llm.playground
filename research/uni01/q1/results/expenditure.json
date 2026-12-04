@@ -1,0 +1,581 @@
+{
+ "totals": {
+  "sprints_attempted": 44,
+  "interventions": 19,
+  "controls": 25,
+  "promoted": 4,
+  "updates_attempted": 1050,
+  "updates_accepted": 75,
+  "cpu_train_s": 195.5,
+  "cpu_diag_s": 3498.7,
+  "inserted_components": [
+   "add_kbit",
+   "add_type_head",
+   "add_value_identity_head",
+   "type_scale_2.0"
+  ],
+  "researcher_modifications": {
+   "amendments": 9,
+   "instrument_corrections": 4,
+   "function_changing_edits_promoted": 1,
+   "insertions_promoted": 3
+  },
+  "diag_to_train_cpu_ratio": 17.9
+ },
+ "extra_measurements_cpu_s": {
+  "boundary-0 diagnosis dev+test (estimate)": 254.0,
+  "b050 extended instruments": 137.4,
+  "S09 paraphrase geometry, 5 states (estimate)": 60.0,
+  "s10_edit_selection (alpha search)": 10.77,
+  "s10b_selection (alpha search)": 10.47
+ },
+ "sprints": [
+  {
+   "sprint": "c13_713",
+   "parent": "q1_b100",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.11,
+   "cpu_diag_s": 115.4,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "c13_714",
+   "parent": "q1_b100",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.83,
+   "cpu_diag_s": 27.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "c13_715",
+   "parent": "q1_b100",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.53,
+   "cpu_diag_s": 27.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "f000",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.71,
+   "cpu_diag_s": 19.4,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "f000_r703",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.97,
+   "cpu_diag_s": 18.7,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "f000_r704",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.94,
+   "cpu_diag_s": 19.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "f000_r705",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.23,
+   "cpu_diag_s": 19.4,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "f001",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.34,
+   "cpu_diag_s": 19.2,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "f010",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.69,
+   "cpu_diag_s": 17.7,
+   "diag_estimated": false,
+   "inserted": [
+    "type"
+   ]
+  },
+  {
+   "sprint": "f011",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.95,
+   "cpu_diag_s": 19.4,
+   "diag_estimated": false,
+   "inserted": [
+    "type"
+   ]
+  },
+  {
+   "sprint": "f100",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.45,
+   "cpu_diag_s": 19.2,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit"
+   ]
+  },
+  {
+   "sprint": "f101",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.18,
+   "cpu_diag_s": 19.4,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit"
+   ]
+  },
+  {
+   "sprint": "f110",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.99,
+   "cpu_diag_s": 19.3,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f110_r703",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.96,
+   "cpu_diag_s": 20.6,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f110_r704",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.76,
+   "cpu_diag_s": 20.9,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f110_r705",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.04,
+   "cpu_diag_s": 21.1,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f111",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.63,
+   "cpu_diag_s": 20.5,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f111_r703",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.3,
+   "cpu_diag_s": 20.9,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f111_r704",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.8,
+   "cpu_diag_s": 20.7,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "f111_r705",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.94,
+   "cpu_diag_s": 20.2,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit",
+    "type"
+   ]
+  },
+  {
+   "sprint": "s01",
+   "parent": "q0_run1_final",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 1.0,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": [
+    "add_type_head"
+   ]
+  },
+  {
+   "sprint": "s02",
+   "parent": "q0_run1_final",
+   "role": "intervention",
+   "verdict": "promote",
+   "updates": 25,
+   "cpu_train_s": 1.71,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": [
+    "add_kbit",
+    "add_type_head"
+   ]
+  },
+  {
+   "sprint": "s02a",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 1.72,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": [
+    "add_kbit",
+    "add_type_head"
+   ]
+  },
+  {
+   "sprint": "s02b",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 1.5,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": []
+  },
+  {
+   "sprint": "s02c",
+   "parent": "q0_run1_final",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 1.6,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": [
+    "add_kbit"
+   ]
+  },
+  {
+   "sprint": "s03",
+   "parent": "q0_run1_final",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 1.23,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": [
+    "add_kbit",
+    "add_type_head"
+   ]
+  },
+  {
+   "sprint": "s04",
+   "parent": "q1_b025",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 3.08,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": []
+  },
+  {
+   "sprint": "s05",
+   "parent": "q1_b025",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 1.57,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": []
+  },
+  {
+   "sprint": "s06",
+   "parent": "q1_b025",
+   "role": "intervention",
+   "verdict": "promote",
+   "updates": 25,
+   "cpu_train_s": 1.33,
+   "cpu_diag_s": 127.0,
+   "diag_estimated": true,
+   "inserted": [
+    "add_value_identity_head"
+   ]
+  },
+  {
+   "sprint": "s07",
+   "parent": "q1_b050",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.28,
+   "cpu_diag_s": 118.2,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s07_conv",
+   "parent": "q1_b050",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.48,
+   "cpu_diag_s": 119.9,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s07b",
+   "parent": "q1_b050",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.55,
+   "cpu_diag_s": 106.5,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s07c",
+   "parent": "q1_b050",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.28,
+   "cpu_diag_s": 103.6,
+   "diag_estimated": false,
+   "inserted": [
+    "kbit_quarantine"
+   ]
+  },
+  {
+   "sprint": "s08",
+   "parent": "q1_b050",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.2,
+   "cpu_diag_s": 115.7,
+   "diag_estimated": false,
+   "inserted": [
+    "operand"
+   ]
+  },
+  {
+   "sprint": "s08a",
+   "parent": "q1_b050",
+   "role": "control",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 4.89,
+   "cpu_diag_s": 123.6,
+   "diag_estimated": false,
+   "inserted": [
+    "operand"
+   ]
+  },
+  {
+   "sprint": "s10_edit",
+   "parent": "q1_b050",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 0,
+   "cpu_train_s": 4.2,
+   "cpu_diag_s": 116.6,
+   "diag_estimated": false,
+   "inserted": [
+    "type_scale_6.0"
+   ]
+  },
+  {
+   "sprint": "s10_grad",
+   "parent": "q1_b050",
+   "role": "intervention",
+   "verdict": "promote",
+   "updates": 25,
+   "cpu_train_s": 4.14,
+   "cpu_diag_s": 114.1,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s10b",
+   "parent": "q1_b075",
+   "role": "intervention",
+   "verdict": "promote",
+   "updates": 0,
+   "cpu_train_s": 3.37,
+   "cpu_diag_s": 112.6,
+   "diag_estimated": false,
+   "inserted": [
+    "type_scale_2.0"
+   ]
+  },
+  {
+   "sprint": "s13_713",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.27,
+   "cpu_diag_s": 121.9,
+   "diag_estimated": false,
+   "inserted": [
+    "token_intent"
+   ]
+  },
+  {
+   "sprint": "s13_714",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.76,
+   "cpu_diag_s": 28.6,
+   "diag_estimated": false,
+   "inserted": [
+    "token_intent"
+   ]
+  },
+  {
+   "sprint": "s13_715",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 7.94,
+   "cpu_diag_s": 28.5,
+   "diag_estimated": false,
+   "inserted": [
+    "token_intent"
+   ]
+  },
+  {
+   "sprint": "s14_713",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.57,
+   "cpu_diag_s": 111.5,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s14_714",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.23,
+   "cpu_diag_s": 27.6,
+   "diag_estimated": false,
+   "inserted": []
+  },
+  {
+   "sprint": "s14_715",
+   "parent": "q1_b100",
+   "role": "intervention",
+   "verdict": "reject",
+   "updates": 25,
+   "cpu_train_s": 8.22,
+   "cpu_diag_s": 27.4,
+   "diag_estimated": false,
+   "inserted": []
+  }
+ ]
+}

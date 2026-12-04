@@ -1,0 +1,35 @@
+{
+ "Hd": 64,
+ "rule": "REGISTRATION_A10.md \u00a71/\u00a75.0: smallest Hd within 0.02 of the larger at b4 (generative satisfaction)",
+ "h64_b4": {
+  "gen_satisfaction": 0.32270058160864046,
+  "G1_eos": 0.9246935201401051,
+  "G1_repeat": 0.09281961471103327,
+  "G2_mrr": 0.0013554918131033831,
+  "G2_top10": 0.0033333333333333335,
+  "G2_genus": 0.0,
+  "G2u_mrr": 0.0010895551636292376,
+  "G3_acc": 0.155,
+  "G4_head_top10": 0.006493506493506494,
+  "G4_head_hit": 0.012987012987012988,
+  "G5_bal_direct": 0.5174890415827509,
+  "G5_bal_hop2": 0.49285352999722626,
+  "G6_pass": 3
+ },
+ "h128_b4": {
+  "gen_satisfaction": 0.32796829073629474,
+  "G1_eos": 0.9215411558669002,
+  "G1_repeat": 0.05779334500875657,
+  "G2_mrr": 0.004470079895557844,
+  "G2_top10": 0.02,
+  "G2_genus": 0.013333333333333334,
+  "G2u_mrr": 0.007381932196747012,
+  "G3_acc": 0.1875,
+  "G4_head_top10": 0.01948051948051948,
+  "G4_head_hit": 0.010822510822510822,
+  "G5_bal_direct": 0.4999777869920625,
+  "G5_bal_hop2": 0.494819625055067,
+  "G6_pass": 3
+ },
+ "note": "both near floor at b4; h128 lower gen loss (4.444 vs 4.523) and repetition; Hd is the first capacity revisit if G-L stalls"
+}

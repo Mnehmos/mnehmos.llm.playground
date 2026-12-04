@@ -1,0 +1,127 @@
+{
+ "V": 5701,
+ "lexical_width": 48,
+ "trunk_blocks": {
+  "E": 98304,
+  "W1": 43904,
+  "b1": 128
+ },
+ "trunk_total": 142336,
+ "A9_learner_total_before_D": 181254,
+ "configs": {
+  "Hd64_c": {
+   "blocks": {
+    "input_gates G_Wu (lexical part, 48 x 3Hd)": 9216,
+    "input_gates G_Wu (conditioning part)": 49152,
+    "input_gates G_Wu (attention-context part)": 0,
+    "recurrent G_Wszr + G_Wsn": 12288,
+    "gate biases G_b": 192,
+    "initial state G_Wc0 + G_b0": 16448,
+    "attention G_Wa": 0,
+    "output map G_Wo + G_bo (Hd -> 48, tied to E)": 3120,
+    "output bias G_beta (one per vocab token)": 5701,
+    "embeddings (E, shared with trunk: input and output)": 0
+   },
+   "decoder_total": 96117,
+   "output_layer_total_tied": 8821,
+   "output_layer_if_untied_dense": 370565,
+   "input_embeddings_if_untied": 273648,
+   "system_total_with_trunk_and_heads": 277371
+  },
+  "Hd64_attn": {
+   "blocks": {
+    "input_gates G_Wu (lexical part, 48 x 3Hd)": 9216,
+    "input_gates G_Wu (conditioning part)": 49152,
+    "input_gates G_Wu (attention-context part)": 24576,
+    "recurrent G_Wszr + G_Wsn": 12288,
+    "gate biases G_b": 192,
+    "initial state G_Wc0 + G_b0": 16448,
+    "attention G_Wa": 8192,
+    "output map G_Wo + G_bo (Hd -> 48, tied to E)": 3120,
+    "output bias G_beta (one per vocab token)": 5701,
+    "embeddings (E, shared with trunk: input and output)": 0
+   },
+   "decoder_total": 128885,
+   "output_layer_total_tied": 8821,
+   "output_layer_if_untied_dense": 370565,
+   "input_embeddings_if_untied": 273648,
+   "system_total_with_trunk_and_heads": 310139
+  },
+  "Hd64_prefix": {
+   "blocks": {
+    "input_gates G_Wu (lexical part, 48 x 3Hd)": 9216,
+    "input_gates G_Wu (conditioning part)": 0,
+    "input_gates G_Wu (attention-context part)": 0,
+    "recurrent G_Wszr + G_Wsn": 12288,
+    "gate biases G_b": 192,
+    "initial state G_Wc0 + G_b0": 64,
+    "attention G_Wa": 0,
+    "output map G_Wo + G_bo (Hd -> 48, tied to E)": 3120,
+    "output bias G_beta (one per vocab token)": 5701,
+    "embeddings (E, shared with trunk: input and output)": 0
+   },
+   "decoder_total": 30581,
+   "output_layer_total_tied": 8821,
+   "output_layer_if_untied_dense": 370565,
+   "input_embeddings_if_untied": 273648,
+   "system_total_with_trunk_and_heads": 211835
+  },
+  "Hd128_c": {
+   "blocks": {
+    "input_gates G_Wu (lexical part, 48 x 3Hd)": 18432,
+    "input_gates G_Wu (conditioning part)": 98304,
+    "input_gates G_Wu (attention-context part)": 0,
+    "recurrent G_Wszr + G_Wsn": 49152,
+    "gate biases G_b": 384,
+    "initial state G_Wc0 + G_b0": 32896,
+    "attention G_Wa": 0,
+    "output map G_Wo + G_bo (Hd -> 48, tied to E)": 6192,
+    "output bias G_beta (one per vocab token)": 5701,
+    "embeddings (E, shared with trunk: input and output)": 0
+   },
+   "decoder_total": 211061,
+   "output_layer_total_tied": 11893,
+   "output_layer_if_untied_dense": 735429,
+   "input_embeddings_if_untied": 273648,
+   "system_total_with_trunk_and_heads": 392315
+  },
+  "Hd128_attn": {
+   "blocks": {
+    "input_gates G_Wu (lexical part, 48 x 3Hd)": 18432,
+    "input_gates G_Wu (conditioning part)": 98304,
+    "input_gates G_Wu (attention-context part)": 49152,
+    "recurrent G_Wszr + G_Wsn": 49152,
+    "gate biases G_b": 384,
+    "initial state G_Wc0 + G_b0": 32896,
+    "attention G_Wa": 16384,
+    "output map G_Wo + G_bo (Hd -> 48, tied to E)": 6192,
+    "output bias G_beta (one per vocab token)": 5701,
+    "embeddings (E, shared with trunk: input and output)": 0
+   },
+   "decoder_total": 276597,
+   "output_layer_total_tied": 11893,
+   "output_layer_if_untied_dense": 735429,
+   "input_embeddings_if_untied": 273648,
+   "system_total_with_trunk_and_heads": 457851
+  },
+  "Hd128_prefix": {
+   "blocks": {
+    "input_gates G_Wu (lexical part, 48 x 3Hd)": 18432,
+    "input_gates G_Wu (conditioning part)": 0,
+    "input_gates G_Wu (attention-context part)": 0,
+    "recurrent G_Wszr + G_Wsn": 49152,
+    "gate biases G_b": 384,
+    "initial state G_Wc0 + G_b0": 128,
+    "attention G_Wa": 0,
+    "output map G_Wo + G_bo (Hd -> 48, tied to E)": 6192,
+    "output bias G_beta (one per vocab token)": 5701,
+    "embeddings (E, shared with trunk: input and output)": 0
+   },
+   "decoder_total": 79989,
+   "output_layer_total_tied": 11893,
+   "output_layer_if_untied_dense": 735429,
+   "input_embeddings_if_untied": 273648,
+   "system_total_with_trunk_and_heads": 261243
+  }
+ }
+}

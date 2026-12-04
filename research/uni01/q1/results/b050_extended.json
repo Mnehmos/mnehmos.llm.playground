@@ -1,0 +1,235 @@
+{
+ "state": "../state/q1_b050",
+ "digest": "df7761cb89acdbf1fd46fe9defb7c76f9fabd855ab0d26689678d3790d4ef417",
+ "cross_construction": {
+  "fit_on": "A",
+  "xcons_probe_h": {
+   "A": 1.0,
+   "B": 1.0,
+   "C": 0.9343,
+   "D": 0.9335,
+   "E": 0.907,
+   "F": 0.8295,
+   "G": 1.0
+  },
+  "xcons_probe_e": {
+   "A": 0.9035,
+   "B": 0.9009,
+   "C": 0.9164,
+   "D": 0.9176,
+   "E": 0.7348,
+   "F": 0.796,
+   "G": 0.8566
+  },
+  "native": {
+   "A": 1.0,
+   "B": 1.0,
+   "C": 0.987,
+   "D": 0.9866,
+   "E": 0.9956,
+   "F": 0.969,
+   "G": 0.9992
+  },
+  "loco_probe_h": 0.9998,
+  "loco_constructions": 13,
+  "loco_worst": [
+   [
+    "delete the [REF] operation",
+    0.9875
+   ],
+   [
+    "what is [REF] (",
+    0.9993
+   ],
+   [
+    " [NEW] applies",
+    1.0
+   ]
+  ]
+ },
+ "cf_membership": {
+  "A": {
+   "intent_invariance": 1.0,
+   "intent_invariance_by_gold": {
+    "DEF": 1.0,
+    "REV": 1.0,
+    "QRY": 1.0,
+    "FORGET": 1.0
+   },
+   "role_invariance": 0.9991,
+   "intent_flips": {}
+  },
+  "B": {
+   "intent_invariance": 1.0,
+   "intent_invariance_by_gold": {
+    "DEF": 1.0,
+    "REV": 1.0,
+    "QRY": 1.0,
+    "FORGET": 1.0
+   },
+   "role_invariance": 0.9982,
+   "intent_flips": {}
+  },
+  "C": {
+   "intent_invariance": 1.0,
+   "intent_invariance_by_gold": {
+    "DEF": 1.0,
+    "REV": 1.0,
+    "QRY": 1.0,
+    "FORGET": 1.0
+   },
+   "role_invariance": 0.5392,
+   "intent_flips": {}
+  },
+  "D": {
+   "intent_invariance": 1.0,
+   "intent_invariance_by_gold": {
+    "DEF": 1.0,
+    "REV": 1.0,
+    "QRY": 1.0,
+    "FORGET": 1.0
+   },
+   "role_invariance": 0.5258,
+   "intent_flips": {}
+  },
+  "E": {
+   "intent_invariance": 0.992,
+   "intent_invariance_by_gold": {
+    "DEF": 0.9958,
+    "REV": 1.0,
+    "QRY": 1.0,
+    "FORGET": 0.825
+   },
+   "role_invariance": 0.917,
+   "intent_flips": {
+    "DEF->FORGET": 9
+   }
+  },
+  "F": {
+   "intent_invariance": 0.992,
+   "intent_invariance_by_gold": {
+    "DEF": 1.0,
+    "REV": 1.0,
+    "QRY": 1.0,
+    "FORGET": 0.775
+   },
+   "role_invariance": 0.4603,
+   "intent_flips": {
+    "DEF->FORGET": 9
+   }
+  },
+  "G": {
+   "intent_invariance": 1.0,
+   "intent_invariance_by_gold": {
+    "DEF": 1.0,
+    "QRY": 1.0
+   },
+   "role_invariance": 0.9967,
+   "intent_flips": {}
+  }
+ },
+ "cf_values": {
+  "A": {
+   "role_invariance": 1.0,
+   "value_follows": 0.9759,
+   "n_substituted": 373
+  },
+  "B": {
+   "role_invariance": 1.0,
+   "value_follows": 0.9788,
+   "n_substituted": 378
+  },
+  "C": {
+   "role_invariance": 0.9938,
+   "value_follows": 0.9796,
+   "n_substituted": 393
+  },
+  "D": {
+   "role_invariance": 0.9929,
+   "value_follows": 0.9682,
+   "n_substituted": 377
+  },
+  "E": {
+   "role_invariance": 0.9973,
+   "value_follows": 0.9841,
+   "n_substituted": 377
+  },
+  "F": {
+   "role_invariance": 0.9715,
+   "value_follows": 0.986,
+   "n_substituted": 356
+  },
+  "G": {
+   "role_invariance": 0.9958,
+   "value_follows": 0.9807,
+   "n_substituted": 363
+  }
+ },
+ "cf_verb": {
+  "A": {
+   "sentences": 345,
+   "operand_role_follows": 1.0,
+   "other_roles_unchanged": 1.0
+  },
+  "B": {
+   "sentences": 346,
+   "operand_role_follows": 1.0,
+   "other_roles_unchanged": 1.0
+  },
+  "C": {
+   "sentences": 330,
+   "operand_role_follows": 1.0,
+   "other_roles_unchanged": 0.997
+  },
+  "D": {
+   "sentences": 348,
+   "operand_role_follows": 1.0,
+   "other_roles_unchanged": 0.9971
+  },
+  "E": {
+   "sentences": 348,
+   "operand_role_follows": 1.0,
+   "other_roles_unchanged": 0.9856
+  },
+  "F": {
+   "sentences": 349,
+   "operand_role_follows": 0.9914,
+   "other_roles_unchanged": 0.9971
+  },
+  "G": {
+   "sentences": 371,
+   "operand_role_follows": 1.0,
+   "other_roles_unchanged": 0.9865
+  }
+ },
+ "causal_ablation": {
+  "kbit": {
+   "A": 200,
+   "B": 199,
+   "C": 12,
+   "D": 9,
+   "E": 99,
+   "F": 7,
+   "G": 192
+  },
+  "type": {
+   "A": 200,
+   "B": 200,
+   "C": 58,
+   "D": 65,
+   "E": 125,
+   "F": 48,
+   "G": 193
+  },
+  "value_identity": {
+   "A": 200,
+   "B": 200,
+   "C": 121,
+   "D": 126,
+   "E": 125,
+   "F": 80,
+   "G": 171
+  }
+ },
+ "cpu_s": 137.4
+}

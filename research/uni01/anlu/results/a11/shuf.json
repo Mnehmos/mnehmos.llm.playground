@@ -1,0 +1,98 @@
+{
+ "G-shuf_b20": {
+  "taught_dictionary": "shuffled",
+  "M1_recall_taught": {
+   "mrr": 0.004887467453072854,
+   "top1": 0.0,
+   "top10": 0.013333333333333334
+  },
+  "M1x_G2_vs_true": {
+   "mrr": 0.005070705152834242,
+   "top1": 0.0033333333333333335,
+   "top10": 0.01
+  },
+  "M1x_G2_vs_shuffled": {
+   "mrr": 0.004887467453072854,
+   "top1": 0.0,
+   "top10": 0.013333333333333334
+  },
+  "M2_G2u_true": {
+   "mrr": 0.0007646697730329749,
+   "top1": 0.0,
+   "top10": 0.0
+  },
+  "M3_G4_head_top10": 0.0021645021645021645,
+  "samples": [
+   "define penalize -> be or be or be  ||taught: be identical or equivalent to",
+   "define increase -> be a time of something  ||taught: assert or affirm strongly ; state to be true or existing",
+   "define facility -> a  ||taught: a point on the surface of the earth",
+   "define entity -> a  ||taught: the activity of exerting your muscles in various ways to keep fit",
+   "define linear_measure -> a  ||taught: the somatic sensation of cold or heat",
+   "define asseveration -> an group of people who work together  ||taught: any body part visible externally"
+  ]
+ },
+ "G-L_b40": {
+  "taught_dictionary": "true",
+  "M1_recall_taught": {
+   "mrr": 0.049594577424636306,
+   "top1": 0.03,
+   "top10": 0.08333333333333333
+  },
+  "M1x_G2_vs_true": {
+   "mrr": 0.049594577424636306,
+   "top1": 0.03,
+   "top10": 0.08333333333333333
+  },
+  "M1x_G2_vs_shuffled": {
+   "mrr": 0.003091221361697371,
+   "top1": 0.0,
+   "top10": 0.0033333333333333335
+  },
+  "M2_G2u_true": {
+   "mrr": 0.00960715150257634,
+   "top1": 0.0,
+   "top10": 0.044444444444444446
+  },
+  "M3_G4_head_top10": 0.025974025974025976,
+  "samples": [
+   "define penalize -> move in a or cause to the money  ||taught: impose a penalty on ; inflict punishment on",
+   "define increase -> a  ||taught: become bigger or greater in amount",
+   "define facility -> a act of act or involved  ||taught: a building or place that provides a particular service or is used for a particular industry",
+   "define entity -> that act or in the act of something or is or to is  ||taught: that which is perceived or known or inferred to have its own distinct existence ( living or nonliving )",
+   "define linear_measure -> a human being  ||taught: a unit of measurement of length",
+   "define asseveration -> a stage of being or  ||taught: a declaration that is made emphatically ( as if no supporting evidence were necessary )"
+  ]
+ },
+ "G-orig_b40": {
+  "taught_dictionary": "true",
+  "M1_recall_taught": {
+   "mrr": 0.0012249819493650596,
+   "top1": 0.0,
+   "top10": 0.0
+  },
+  "M1x_G2_vs_true": {
+   "mrr": 0.0012249819493650596,
+   "top1": 0.0,
+   "top10": 0.0
+  },
+  "M1x_G2_vs_shuffled": {
+   "mrr": 0.000978509080519394,
+   "top1": 0.0,
+   "top10": 0.0033333333333333335
+  },
+  "M2_G2u_true": {
+   "mrr": 0.006278530923451074,
+   "top1": 0.0,
+   "top10": 0.011111111111111112
+  },
+  "M3_G4_head_top10": 0.006493506493506494,
+  "samples": [
+   "define penalize -> a something of the or or the  ||taught: impose a penalty on ; inflict punishment on",
+   "define increase -> a person of the or or the  ||taught: become bigger or greater in amount",
+   "define facility -> a human of the or something  ||taught: a building or place that provides a particular service or is used for a particular industry",
+   "define entity -> a person of the or something  ||taught: that which is perceived or known or inferred to have its own distinct existence ( living or nonliving )",
+   "define linear_measure -> a person of the or or the  ||taught: a unit of measurement of length",
+   "define asseveration -> a person of the or something  ||taught: a declaration that is made emphatically ( as if no supporting evidence were necessary )"
+  ]
+ }
+}

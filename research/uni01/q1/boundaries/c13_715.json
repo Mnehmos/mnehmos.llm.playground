@@ -1,0 +1,237 @@
+{
+ "sprint": "c13_715",
+ "parent": "q1_b100",
+ "parent_digest": "85439fbb016b3e7be0e300acbbb52febb596e42e50a772f90d3d5daa7670d648",
+ "candidate": "c13_715_candidate",
+ "candidate_digest": "bb36331fad3e068e1de05415062f569b9e23e44caf6b6e4df251f83105b761dd",
+ "spec": {
+  "intervention": "matched conventional control for S13/S14, seed 715",
+  "lr": 0.003,
+  "updates": 25,
+  "families": [
+   "A",
+   "B"
+  ],
+  "stream_seed": 715
+ },
+ "inserted": [],
+ "params": 145880,
+ "cpu_train_s": 7.53,
+ "loss_first_last": [
+  0.0011768680473747673,
+  0.0009763595041231182
+ ],
+ "preservation": {
+  "insertion_exact": null,
+  "insertion_decisions_exact": null,
+  "insertion_max_logit_change": null,
+  "transactional_parent_restore": true,
+  "reconstruction_bitwise": true,
+  "incumbent": {
+   "role_decisions_unchanged": 1.0,
+   "value_decisions_unchanged": 1.0,
+   "intent_decisions_unchanged": 1.0,
+   "max_role_logit_drift": 4.247,
+   "sentences": 2502
+  }
+ },
+ "instruments_before": {
+  "grad_cos_identity_vs_semantic": 0.14037615806644946,
+  "grad_norm_identity": 0.0021583051225118654,
+  "grad_norm_semantic": 0.0016360237969593814
+ },
+ "instruments_after": {
+  "grad_cos_identity_vs_semantic": 0.005118109391883554,
+  "grad_norm_identity": 0.0011437935728553343,
+  "grad_norm_semantic": 0.0006940335039992517
+ },
+ "interference_before": {
+  "cos_sprint_vs_plain": 1.0000000000000002,
+  "norm_sprint": 0.01055713397842517,
+  "norm_plain": 0.01055713397842517
+ },
+ "interference_after": {
+  "cos_sprint_vs_plain": 0.9999999999999999,
+  "norm_sprint": 0.0023848414312645067,
+  "norm_plain": 0.0023848414312645067
+ },
+ "displacement_norm": {
+  "E": 5.257875393195184,
+  "W1": 0.6936368322893818,
+  "b1": 0.01849396685763075,
+  "Wr": 0.16653730665528102,
+  "br": 0.004933913637569457,
+  "Wv": 0.0028050928967107004,
+  "bv": 0.00010114115192604717,
+  "Wi": 0.029087205200825025,
+  "bi": 0.00030633624188808735,
+  "Wt": 0.09120266951772452,
+  "bt": 0.0018072914971029586,
+  "Wve": 0.36372771727404224
+ },
+ "adam_moment_norms": {
+  "E": [
+   0.008725518874770403,
+   0.028924422275754973
+  ],
+  "W1": [
+   0.0007921297260706596,
+   0.055719893480773795
+  ],
+  "b1": [
+   0.0002609719333718554,
+   0.043931308251099636
+  ],
+  "Wr": [
+   0.0009353886014673929,
+   0.04083723349223729
+  ],
+  "br": [
+   0.00011837000369902628,
+   0.023134123366045273
+  ],
+  "Wv": [
+   1.4372769243124152e-05,
+   0.08564934622720395
+  ],
+  "bv": [
+   1.9482550899687237e-06,
+   0.026875443457815507
+  ],
+  "Wi": [
+   0.0004933893439708842,
+   0.042568209826794795
+  ],
+  "bi": [
+   8.502235250483646e-05,
+   0.020502550536105533
+  ],
+  "Wt": [
+   0.0016510733615299068,
+   0.022531685495499824
+  ],
+  "bt": [
+   0.0009581581986749224,
+   0.02094791234955672
+  ],
+  "Wve": [
+   0.0012502791520021305,
+   0.026749277329118432
+  ]
+ },
+ "q0_gate": {
+  "q0_devA": 1.0,
+  "q0_devB": 1.0
+ },
+ "dev": {
+  "A": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 1.0
+  },
+  "B": {
+   "episodes": "200/200",
+   "episode_acc": 1.0,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 1.0,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 1.0
+  },
+  "C": {
+   "episodes": "135/200",
+   "episode_acc": 0.675,
+   "intent_acc": 0.9616755793226381,
+   "role_acc": {
+    "O": 0.998,
+    "NEW": 0.954,
+    "REF": 0.9877,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.9964
+   },
+   "program_exact": 0.9137931034482759
+  },
+  "D": {
+   "episodes": "139/200",
+   "episode_acc": 0.695,
+   "intent_acc": 0.9652406417112299,
+   "role_acc": {
+    "O": 0.9986,
+    "NEW": 0.9444,
+    "REF": 0.99,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.9946
+   },
+   "program_exact": 0.9061302681992337
+  },
+  "E": {
+   "episodes": "132/200",
+   "episode_acc": 0.66,
+   "intent_acc": 0.9482142857142857,
+   "role_acc": {
+    "O": 0.9965,
+    "NEW": 0.9731,
+    "REF": 0.9987,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 0.9153846153846154
+  },
+  "F": {
+   "episodes": "49/200",
+   "episode_acc": 0.245,
+   "intent_acc": 0.9411239964317574,
+   "role_acc": {
+    "O": 0.9639,
+    "NEW": 0.8464,
+    "REF": 0.9864,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "REP": 1.0,
+    "ARG": 0.9946
+   },
+   "program_exact": 0.7696737044145874
+  },
+  "G": {
+   "episodes": "199/200",
+   "episode_acc": 0.995,
+   "intent_acc": 1.0,
+   "role_acc": {
+    "O": 1.0,
+    "NEW": 0.9988,
+    "REF": 1.0,
+    "MUL": 1.0,
+    "ADD": 1.0,
+    "ARG": 1.0
+   },
+   "program_exact": 0.95
+  }
+ },
+ "cpu_diagnostic_s": 27.6,
+ "type_head": {
+  "Wt_norm": 18.906704096033504,
+  "bt": -0.26894331855343956
+ }
+}

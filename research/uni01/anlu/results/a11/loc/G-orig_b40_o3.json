@@ -1,0 +1,133 @@
+{
+ "label": "G-orig_b40",
+ "n_items": 157,
+ "n_words": 73,
+ "n_nonmfs_items": 103,
+ "taught_syn_items": 157,
+ "hyp_available": 0.3057324840764331,
+ "pick_gold_stripped_macro_nonmfs": {
+  "BASE": 0.017123287671232876,
+  "SYN-full": 0.00684931506849315,
+  "SYN-focus": 0.0136986301369863,
+  "HYP-focus": 0.030821917808219176,
+  "RAND-focus": 0.02054794520547945,
+  "DONOR-focus": 0.0136986301369863
+ },
+ "pick_gold_raw_macro_nonmfs": {
+  "BASE": 0.017123287671232876,
+  "SYN-full": 0.00684931506849315,
+  "SYN-focus": 0.0136986301369863,
+  "HYP-focus": 0.030821917808219176,
+  "RAND-focus": 0.02054794520547945,
+  "DONOR-focus": 0.0136986301369863
+ },
+ "pick_gold_stripped_macro_all": {
+  "BASE": 0.04680365296803653,
+  "SYN-full": 0.0273972602739726,
+  "SYN-focus": 0.057077625570776246,
+  "HYP-focus": 0.05365296803652968,
+  "RAND-focus": 0.0273972602739726,
+  "DONOR-focus": 0.0228310502283105
+ },
+ "no_content_rate": {
+  "BASE": 0.8726114649681529,
+  "SYN-full": 0.9363057324840764,
+  "SYN-focus": 0.910828025477707,
+  "HYP-focus": 0.8726114649681529,
+  "RAND-focus": 0.9363057324840764,
+  "DONOR-focus": 0.910828025477707
+ },
+ "echo_rate_SYN-full": 0.0,
+ "echo_rate_SYN-focus": 0.0,
+ "string_alone_judge_picks_gold": 0.18446601941747573,
+ "tests": {
+  "SYN-focus_vs_BASE": {
+   "n_words": 73,
+   "a": 0.0136986301369863,
+   "b": 0.017123287671232876,
+   "diff": -0.003424657534246575,
+   "ci": [
+    -0.010273972602739725,
+    0.0
+   ]
+  },
+  "SYN-focus_vs_RAND": {
+   "n_words": 73,
+   "a": 0.0136986301369863,
+   "b": 0.02054794520547945,
+   "diff": -0.00684931506849315,
+   "ci": [
+    -0.0410958904109589,
+    0.0273972602739726
+   ]
+  },
+  "SYN-full_vs_BASE": {
+   "n_words": 73,
+   "a": 0.00684931506849315,
+   "b": 0.017123287671232876,
+   "diff": -0.010273972602739725,
+   "ci": [
+    -0.0273972602739726,
+    0.0
+   ]
+  },
+  "untaught_SYN-focus_vs_BASE": {
+   "n_words": 0
+  },
+  "untaught_SYN-focus_vs_RAND": {
+   "n_words": 0
+  },
+  "taught_SYN-focus_vs_BASE": {
+   "n_words": 73,
+   "a": 0.0136986301369863,
+   "b": 0.017123287671232876,
+   "diff": -0.003424657534246575,
+   "ci": [
+    -0.010273972602739725,
+    0.0
+   ]
+  },
+  "untaught_SYN-full_vs_BASE": {
+   "n_words": 0
+  },
+  "HYP_vs_RAND": {
+   "n_words": 30,
+   "a": 0.03333333333333333,
+   "b": 0.06666666666666667,
+   "diff": -0.03333333333333333,
+   "ci": [
+    -0.1,
+    0.0
+   ]
+  },
+  "donor_follows_meaningful_vs_BASE_picks_donor": {
+   "n_words": 73,
+   "a": 0.0365296803652968,
+   "b": 0.05365296803652968,
+   "diff": -0.017123287671232876,
+   "ci": [
+    -0.057077625570776246,
+    0.02625570776255708
+   ]
+  }
+ },
+ "verdict": "not accessible",
+ "graded_access_HYP": false,
+ "transfer_pass": false,
+ "samples": [
+  "abstraction gold=abstraction.n.06 v=abstract_entity (taught) | BASE: a person of the or something | SYN-focus: a person of the or something | SYN-full: a person of the or something | RAND(music): a",
+  "action gold=action.n.02 v=activity (taught) | BASE: an act of the or something | SYN-focus: a that of the or something | SYN-full: a human of the or something | RAND(humour): a for of a or or something",
+  "action gold=natural_process.n.01 v=natural_process (taught) | BASE: an act of the or something | SYN-focus: a person of the or | SYN-full: a person of the or or the | RAND(magnitude_relation): a person of the or",
+  "admit gold=accommodate.v.04 v=accommodate (taught) | BASE: a | SYN-focus: a human of the or something | SYN-full: a human of the or something | RAND(sight): the quality of being",
+  "admit gold=admit.v.03 v=let_in (taught) | BASE: a | SYN-focus: a person of the or something | SYN-full: a person of the or or the | RAND(suffer): a",
+  "affirm gold=affirm.v.02 v=verify (taught) | BASE: a | SYN-focus: a | SYN-full: a | RAND(feel): a",
+  "allow gold=permit.v.01 v=permit (taught) | BASE: a person of the or something | SYN-focus: a person of the or | SYN-full: a person of the or | RAND(fasten): a person of the or being",
+  "answer gold=suffice.v.01 v=suffice (taught) | BASE: a person of the or something | SYN-focus: a | SYN-full: a perceive | RAND(pass): a",
+  "assemblage gold=gathering.n.01 v=gathering (taught) | BASE: a person of the or | SYN-focus: a person of the or something | SYN-full: a person of the or something | RAND(workman): a part of the or something",
+  "assert gold=affirm.v.02 v=verify (taught) | BASE: a person of the or something | SYN-focus: a person of the or | SYN-full: a | RAND(get_out): a part of a or or something",
+  "choice gold=option.n.02 v=alternative (taught) | BASE: a of the quality of a | SYN-focus: a that of the as of a | SYN-full: a person of the or something | RAND(attribute): a",
+  "cod gold=tease.v.02 v=tease (taught) | BASE: a human of a or | SYN-focus: a | SYN-full: a person of the or being | RAND(create_from_raw_material): a",
+  "communicate gold=communicate.v.02 v=intercommunicate (taught) | BASE: a human of the or something | SYN-focus: a person of the or something | SYN-full: a person of the or something | RAND(refer): a",
+  "conclude gold=conclude.v.03 v=resolve (taught) | BASE: a person of the or | SYN-focus: a person of the or | SYN-full: a person of the or something | RAND(say): a person of the being"
+ ]
+}

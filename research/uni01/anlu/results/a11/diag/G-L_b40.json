@@ -1,0 +1,61 @@
+{
+ "label": "G-L_b40",
+ "A11_6": {
+  "real": {
+   "mrr": 0.04381642520230217,
+   "top10": 0.08695652173913043,
+   "n_test": 46,
+   "n_train": 1030,
+   "n_genera": 472
+  },
+  "shuffled_genus": {
+   "mrr": 0.0123699952409277,
+   "top10": 0.021739130434782608,
+   "n_test": 46,
+   "n_train": 1030,
+   "n_genera": 472
+  },
+  "no_map_identity": {
+   "mrr": 0.11338182108130047,
+   "top10": 0.21739130434782608
+  }
+ },
+ "A11_7a": {
+  "single_turn": {
+   "bal_direct": 0.5159933657149627,
+   "yes_rate": 0.24233983286908078,
+   "wellformed": 1.0
+  },
+  "two_turn": {
+   "bal_direct": 0.11437477786992062,
+   "yes_rate": 0.04735376044568245,
+   "wellformed": 0.2298050139275766
+  },
+  "history_ablated": {
+   "bal_direct": 0.5,
+   "yes_rate": 0.0,
+   "wellformed": 1.0
+  },
+  "n": 718,
+  "samples": [
+   "define accompany an act is it a kind of travel ? -> a",
+   "define travel change or change is it a kind of accompany ? -> change",
+   "define accompany an act is it a kind of confirm ? -> a",
+   "define achromatic_color a great black or black of the black of the black is it a kind of color ? -> great",
+   "define color a great of the kind ( or the kind of the kind of the kind of the human a size ) is it a kind of achromatic_color ? -> great",
+   "define achromatic_color a great black or black of the black of the black is it a kind of industry ? -> great"
+  ]
+ },
+ "A11_7b": {
+  "hit": 0.02,
+  "any_number": 0.25,
+  "samples": [
+   "what is 0 plus 0 ? -> ; - at",
+   "what is 1 plus 7 ? -> or is",
+   "what is 3 plus 4 ? -> ` the is that is a ) of ` ` of with ` ` of ` ` ` is or is ; ` `",
+   "what is 5 plus 1 ? -> 55 or the ) of being ; ( copula , used with an adjective or a predicate noun or an perceive or being ;",
+   "what is 6 plus 8 ? -> ` can",
+   "what is 8 plus 5 ? -> number of number"
+  ]
+ }
+}

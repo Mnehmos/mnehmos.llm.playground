@@ -1,0 +1,87 @@
+{
+ "boundary": 0,
+ "branch": "canonical",
+ "stage": 1,
+ "rho": 0.5,
+ "weights": {},
+ "loss": {},
+ "cost": {},
+ "gates": {
+  "G1a": 0.3359144542772861,
+  "G1c": 0.28421052631578947,
+  "G1b": 0.5555555555555556,
+  "G2a": 0.0012330456226880395,
+  "G2b_retrieval": 0.8042328042328042,
+  "G2b": 0.5343915343915344,
+  "G3b": 0.5343915343915344,
+  "G3a": 0.053763440860215055,
+  "G4a": 0.5,
+  "G4b": 0.5,
+  "G5": 0.311178247734139
+ },
+ "gates_scaffolded": {},
+ "geometry": {
+  "d_synonym_dev": 0.361409920680817,
+  "d_random_words": 0.4436745905480491,
+  "d_isa_dev": 0.26312037048044035,
+  "d_random_concepts": 0.31867127430827435,
+  "d_context_same_sense": 0.26756777006485244,
+  "d_context_diff_sense": 0.362262840633303,
+  "scale_h_words": 2.738093645758622,
+  "scale_z_words": 1.9223923129548848,
+  "scale_z_defs": 2.3957502393199226,
+  "eff_rank_z_words": 5.967826957538264,
+  "eff_rank_z_defs": 3.62003245710602,
+  "type_probe_acc": 0.6558823529411765,
+  "route_def_word_mono": -0.08473102022732881,
+  "route_context_def": -0.08793149485962941
+ },
+ "reuse_wordlevel_isa": {
+  "n": 33,
+  "auc": 0.5
+ },
+ "causal": {
+  "CI_n": 62,
+  "CI1_d_isa_genus": 0.0,
+  "CI1_d_isa_random": 0.0,
+  "CI1_d_lemma_cos_genus": 0.0026559089157713795,
+  "CI1_d_lemma_cos_random": 0.0013373835680837714,
+  "CI2_shift_genus": 0.0,
+  "CI2_shift_random": 0.0,
+  "CI3_type": {
+   "G1b": 0.5555555555555556,
+   "G1c": 0.28421052631578947,
+   "G2a": 0.0012330456226880395,
+   "G3a": 0.053763440860215055,
+   "G4a": 0.5,
+   "G5": 0.27794561933534745
+  },
+  "CI3_random": {
+   "G1b": 0.5555555555555556,
+   "G1c": 0.28421052631578947,
+   "G2a": 0.0,
+   "G3a": 0.053763440860215055,
+   "G4a": 0.5,
+   "G5": 0.30513595166163143
+  },
+  "CI4_flip_content": 0.14695945945945946,
+  "CI4_flip_function": 0.1614497528830313
+ },
+ "preservation": {
+  "episodes": {
+   "C": 127,
+   "D": 130,
+   "G": 197
+  },
+  "incumbent_unchanged": 1.0,
+  "G_by_kind": {
+   "simple6": 100,
+   "comp5": 97
+  }
+ },
+ "decision": [],
+ "next_stage": 1,
+ "next_rho": 0.5,
+ "parent_unmodified": true,
+ "cpu_s": 28.7
+}

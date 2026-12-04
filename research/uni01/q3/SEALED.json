@@ -1,0 +1,125 @@
+{
+ "q3test_digest": "070470dddd9d520896c2e9801691ec8930225ce24f73889568d46fa7ec581921",
+ "probes_digest": "523f26dd47fbc0a51bfdcf03fa522d21ace4b709f7a70400321bf371e533b714",
+ "curriculum_digest": "f611fe0ef56cdc6e5e412bb3959011031076ef1c8d684f67cd8f568239645bb1",
+ "audit": {
+  "q3test_design": {
+   "A": {
+    "episodes": 200,
+    "sentences": 1122,
+    "unseen_function_words": [],
+    "sentences_with_unseen_word": 0.0
+   },
+   "B": {
+    "episodes": 200,
+    "sentences": 1120,
+    "unseen_function_words": [],
+    "sentences_with_unseen_word": 0.0
+   },
+   "C": {
+    "episodes": 200,
+    "sentences": 1117,
+    "unseen_function_words": [],
+    "sentences_with_unseen_word": 0.0
+   },
+   "D": {
+    "episodes": 200,
+    "sentences": 1109,
+    "unseen_function_words": [],
+    "sentences_with_unseen_word": 0.0
+   },
+   "E": {
+    "episodes": 200,
+    "sentences": 1122,
+    "unseen_function_words": [
+     "accordingly",
+     "amend",
+     "chased",
+     "executes",
+     "expunge",
+     "figure",
+     "introduce",
+     "mapping",
+     "nowadays",
+     "subsequently",
+     "unlearn",
+     "wot"
+    ],
+    "sentences_with_unseen_word": 0.966
+   },
+   "F": {
+    "episodes": 200,
+    "sentences": 1125,
+    "unseen_function_words": [
+     "accordingly",
+     "amend",
+     "executes",
+     "expunge",
+     "figure",
+     "introduce",
+     "mapping",
+     "nowadays",
+     "subsequently",
+     "unlearn",
+     "wot"
+    ],
+    "sentences_with_unseen_word": 1.0
+   },
+   "G": {
+    "episodes": 200,
+    "sentences": 1200,
+    "unseen_function_words": [],
+    "sentences_with_unseen_word": 0.0
+   }
+  },
+  "probe_counts": {
+   "HK_def_known/familiar": 100,
+   "HK_def_known/novel": 100,
+   "HK_rev_unknown/familiar": 100,
+   "HK_rev_unknown/novel": 100,
+   "HK_forget_unknown/familiar": 100,
+   "HK_forget_unknown/novel": 100,
+   "HN_now_nonrev/familiar": 100,
+   "HN_now_nonrev/novel": 100,
+   "HN_rev_without_now/familiar": 100,
+   "HN_rev_without_now/novel": 100,
+   "HT_numword_arg/familiar": 100,
+   "HT_numword_arg/novel": 100
+  },
+  "probe_unseen_function_words": [],
+  "curriculum_pairs": {
+   "HK_def_known": 200,
+   "HK_rev_unknown": 200,
+   "HK_forget_unknown": 200,
+   "HN_now_nonrev": 200,
+   "HN_rev_without_now": 200,
+   "HT_numword_arg": 200
+  },
+  "curriculum_unseen_function_words": [],
+  "curriculum_sealed_identical_sentences": 0,
+  "curriculum_sealed_shared_names": 0,
+  "q3_names_shared_with": {
+   "test": 0,
+   "q2test": 0
+  },
+  "q3_novel_skeletons": 608,
+  "q3_novel_skeletons_in_training": 0,
+  "q3_novel_skeletons_shared_with": {
+   "test": 0,
+   "q2test": 0
+  }
+ },
+ "note": "Digests and aggregate audits only. q3test and the probes are sealed until Q3 qualification.",
+ "probes_order_digest": "0d0d784916c3ffbcb3cf99b9b6942375613e86be270370d269b26efa2e14fe28",
+ "audit_amendment2": {
+  "order_counts": {
+   "HT_order/familiar": 100,
+   "HT_order/novel": 100
+  },
+  "order_unseen_function_words": [],
+  "dev_probe_names_shared_with_sealed": 0,
+  "dev_probe_sentences_identical_to_sealed": 0,
+  "curriculum_v2_names_shared_with_sealed_or_dev": 0,
+  "curriculum_v2_sentences_identical_to_sealed_or_dev": 0
+ }
+}

@@ -1,0 +1,85 @@
+Fri Dec  4 14:24:30 2026    /tmp/claude-0/s/450280913402/scratchpad/prof_a11.out
+
+         49498599 function calls (49447691 primitive calls) in 515.200 seconds
+
+   Ordered by: cumulative time
+   List reduced from 3154 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    353/1    0.006    0.000  515.284  515.284 {built-in method builtins.exec}
+        1    0.037    0.037  515.203  515.203 anlu/run_a11.py:202(main)
+        1    0.149    0.149  265.279  265.279 anlu/run_a11.py:267(train)
+       25    0.004    0.000  185.934    7.437 anlu/run_a11.py:95(gen_obj)
+       59   40.267    0.682  154.212    2.614 anlu/./gen10.py:207(generate)
+       25  115.757    4.630  116.273    4.651 anlu/./gen10.py:152(backward)
+        1    0.040    0.040   92.227   92.227 anlu/./a10qual.py:97(measure)
+       10    0.000    0.000   88.926    8.893 anlu/./a10qual.py:99(<lambda>)
+       10    0.015    0.002   88.926    8.893 anlu/./gen10.py:326(respond)
+     1107   80.318    0.073   81.230    0.073 anlu/./gen10.py:217(step)
+        1    0.013    0.013   77.642   77.642 anlu/run_a11.py:180(sense_endpoint)
+       26   61.780    2.376   71.336    2.744 anlu/./gen10.py:103(forward)
+        2    0.009    0.005   68.072   34.036 anlu/./a11_loc.py:86(generate)
+   198134   52.109    0.000   52.109    0.000 {method 'at' of 'numpy.ufunc' objects}
+        1    0.014    0.014   43.560   43.560 anlu/../q2/c5.py:122(__call__)
+      549    0.359    0.001   40.635    0.074 anlu/./onto2.py:199(trunk)
+      549   20.303    0.037   40.275    0.073 anlu/./onto2.py:78(__init__)
+     1242   15.756    0.013   38.283    0.031 anlu/./gen10.py:30(embed)
+        1    0.065    0.065   31.825   31.825 q2/./geometry.py:71(metrics)
+      475    0.022    0.000   30.936    0.065 anlu/./onto2.py:234(bw)
+      475   17.664    0.037   30.914    0.065 anlu/./onto2.py:134(backward)
+      100    0.097    0.001   28.745    0.287 anlu/./onto2.py:453(obj_rel)
+       85    0.001    0.000   26.968    0.317 anlu/./gen10.py:79(eout)
+        4    0.006    0.002   24.949    6.237 q1/../q0/episodes.py:11(__init__)
+        4    5.470    1.368   24.942    6.236 q0/lang.py:174(name_pool)
+        5    0.006    0.001   20.550    4.110 q1/../q0/run.py:34(eval_panel)
+      800    0.038    0.000   20.543    0.026 q1/../q0/run.py:24(run_episode)
+     4644    0.175    0.000   20.473    0.004 q0/system.py:126(turn)
+        1    0.515    0.515   18.653   18.653 anlu/./a9qual.py:151(measure)
+   763633    0.675    0.000   16.980    0.000 {method 'join' of 'str' objects}
+  1016620    9.240    0.000   16.305    0.000 q0/lang.py:178(<genexpr>)
+        1    0.001    0.001   15.813   15.813 anlu/../q2/c5.py:115(__init__)
+      100    0.016    0.000   15.646    0.156 anlu/./onto2.py:272(back)
+        3    0.025    0.008   15.005    5.002 anlu/./a9qual.py:107(sense_block)
+        1    0.000    0.000   14.527   14.527 q2/./geometry.py:60(__init__)
+5000/1843    0.031    0.000   13.755    0.007 q0/system.py:93(run)
+     4902    0.030    0.000   13.720    0.003 q0/arith.py:74(_lift)
+     9362    1.475    0.000   12.726    0.001 q0/arith.py:46(add_bits)
+        2    0.037    0.019   12.258    6.129 q2/../q1/instruments.py:220(paraphrase_geometry)
+       25    0.042    0.002   12.058    0.482 anlu/./onto2.py:407(obj_sense)
+
+
+Fri Dec  4 14:24:30 2026    /tmp/claude-0/s/450280913402/scratchpad/prof_a11.out
+
+         49498599 function calls (49447691 primitive calls) in 515.200 seconds
+
+   Ordered by: internal time
+   List reduced from 3154 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       25  115.757    4.630  116.273    4.651 anlu/./gen10.py:152(backward)
+     1107   80.318    0.073   81.230    0.073 anlu/./gen10.py:217(step)
+       26   61.780    2.376   71.336    2.744 anlu/./gen10.py:103(forward)
+   198134   52.109    0.000   52.109    0.000 {method 'at' of 'numpy.ufunc' objects}
+       59   40.267    0.682  154.212    2.614 anlu/./gen10.py:207(generate)
+      549   20.303    0.037   40.275    0.073 anlu/./onto2.py:78(__init__)
+      475   17.664    0.037   30.914    0.065 anlu/./onto2.py:134(backward)
+     1242   15.756    0.013   38.283    0.031 anlu/./gen10.py:30(embed)
+  1016620    9.240    0.000   16.305    0.000 q0/lang.py:178(<genexpr>)
+   599168    7.326    0.000   11.142    0.000 q0/arith.py:40(full_adder)
+        4    5.470    1.368   24.942    6.236 q0/lang.py:174(name_pool)
+   202437    5.400    0.000    8.288    0.000 q0/model.py:16(feats)
+      200    5.340    0.027    6.368    0.032 anlu/./onto2.py:222(back_def)
+    36037    4.897    0.000    4.897    0.000 {built-in method numpy.array}
+     4671    4.449    0.001    9.902    0.002 q0/model.py:139(forward)
+  1692587    4.341    0.000    4.341    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+  1804171    3.831    0.000    3.831    0.000 q0/arith.py:21(relu)
+    27407    3.485    0.000    3.485    0.000 {method 'argmax' of 'numpy.ndarray' objects}
+  1643721    3.163    0.000    7.868    0.000 /usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:66(_wrapreduction)
+        4    2.364    0.591   10.264    2.566 q2/../q1/diagnose.py:30(run_reader)
+      225    2.200    0.010    2.254    0.010 anlu/./onto2.py:215(back_h)
+8864991/8863416    2.135    0.000    2.135    0.000 {built-in method builtins.len}
+   598777    2.125    0.000    5.114    0.000 /usr/local/lib/python3.13/site-packages/nltk/data.py:2332(readline)
+     1184    1.873    0.002    4.963    0.004 anlu/./gen10.py:23(ids)
+       25    1.859    0.074    3.773    0.151 q0/model.py:192(step)
+
+
