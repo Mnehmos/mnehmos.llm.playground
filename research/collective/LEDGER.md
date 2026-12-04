@@ -104,3 +104,20 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 - **Interpretation (Directive 06 §9):** contextual sense information is **present and readable** in the trunk, but not **accessible** to the definition-matching consumer. Dictionary education did not create it: C-shuffle has the same amount, so it comes from the original trunk. A9's sense failure (ANLU-A9-2) is therefore an accessibility failure layered on a weak signal, not a pure absence.
 - **Implication:** the intervention is a readout or routing intervention (the definition side must represent what distinguishes senses in context), or richer context computation, rather than more of the same dictionary training.
 - **Artifacts:** `research/uni01/anlu/s_sense_learner.py`, `results/a10/s_sense/learners.json`.
+
+### ANLU-A10-5: The educated trunk makes concept identity decodable; the generation stall was dose-starved, not caused by broken access (appended 2026-12-04)
+
+- **Classification:** experimentally qualified (registered diagnostic D1, A10.4) · architecture-specific (hashed n-gram trunk with a GRU decoder conditioned on c) · transfer candidate (the method).
+- **Statement:** the trunk was frozen and only the decoder trained (Hd 64), on a fixed set of 128 definition items for 600 updates. The free-running definition was then scored by whether it retrieved the right concept (top-1):
+
+| Conditioning source | S_top1 | NLL |
+|---|---|---|
+| Educated trunk (L lineage) c | **0.875** | 0.46 |
+| Word tokens only (prefix, no access to c) | 0.297 | 1.17 |
+| Original (untaught) trunk c | 0.109 | 2.31 |
+
+- **Dose-matched curves.** At K = 1024 for 600 updates, G-L reaches only 0.029. Matched per exposure, though, its curve agrees with the K = 128 run (about 50 exposures: 0.062). The main A10 arms had seen about 2.8 'define' exposures per word when the stall rule fired.
+- **Pending.** The dose-matched K = 1024 extension and the Hd 64 vs 128 re-pilot (A10.4b).
+- **Interpretation (Directive 06 §9):** dictionary education produced a representation that a small decoder can **consume**, roughly 8× more readily than the untaught trunk through the same path. The generative bottleneck in A10 is exposure dose, together with a stall criterion that does not register progress, not missing access.
+- **Method (transfer candidate):** freeze the representation, train only the consumer on a fixed item subset, and compare learning curves across representation sources at matched dose. This separates access from exposure and capacity cheaply (about 3 minutes per run).
+- **Artifacts:** `research/uni01/anlu/a10_diag.py`, `results/a10/diag/`, `REGISTRATION_A10.md` §11.

@@ -28,6 +28,13 @@ The owner's comparative capability table, in the Directive 06 message, is **not*
 | Q19 | Autonomous intellectual development | Unassessed | — | not entered |
 
 **Most consequential bottleneck for UNI01-ANLU: Q06/Q08 accessibility.** The decoder demonstrably reads the trunk's concept state (activation patching), yet emits frame words rather than concept content. Under the Directive 06 §11 diagnosis list, this is computational inaccessibility or optimization, not missing knowledge: the trunk retrieves definitions at 0.92. The A10 arms are the registered test, and they separate the candidate causes:
+
+**Update (2026-12-04, A10.4 D1; ledger ANLU-A10-5).** The diagnosis is revised.
+- **Access is not the bottleneck** for trained concepts: a decoder trained in isolation reaches top-1 0.875 from the educated trunk, against 0.109 from the untaught trunk.
+- **The binding constraint is exposure dose.** About 2.8 define exposures per word at the stall; at matched dose, K = 1024 agrees with K = 128.
+- **The stall criterion was insensitive.**
+
+Contextual-sense accessibility (ANLU-S-2) remains open as the Q06 bottleneck for **unseen-context** generalization.
 - conditioning (G-L vs D-attn);
 - trunk plasticity (G-L vs G-frozen);
 - access at all (vs G-noacc).
