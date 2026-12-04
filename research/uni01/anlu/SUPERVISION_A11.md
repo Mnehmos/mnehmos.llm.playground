@@ -344,3 +344,9 @@ T-edu-shuf runs faster (it has a core to itself) and is at b10. Its b3–b10 tra
 - **Preservation.** G2a is lowest in the WS arms (0.953–0.956), within 0.01 of T-ctl's 0.963 and above the 0.938 stop line. To watch.
 - **T-ctl's yes/no relation samples (G5) flip polarity between boundaries.** b3: 7/8 "no". b4: 7/8 "yes". The decoder's answer follows a training-phase bias, not the question. This is relevant to the A11.7 native-computation diagnostics: yes/no accuracy at any single boundary can be a bias artifact. It must be read against the base rate of "yes" in that boundary's outputs.
 - **Supervisor's judgement.** Unchanged from b3. No condition change is warranted under amend-3. The run continues to b20.
+
+**Addendum: T-edu+ws b4 inspection.**
+- **Trunk:** R1 0.539 vs frame 0.537 (+0.002).
+- **R3f vs its frame floor:** R3f 0.547 vs 0.527 (+0.020). This is the first time this arm's R3f has been above its frame floor; at b3 it was −0.016.
+- **Workspace:** ‖r‖/‖h_f‖ 0.72, WS step 0.43, entropy 0.84.
+- **Interpretation:** the swing from −0.016 to +0.020 is within the ±0.02 noise band set by T-edu-shuf. Ablating the workspace has no effect on R6 at this boundary. It is recorded as a trend to re-check at b5–b6, not as a result.
