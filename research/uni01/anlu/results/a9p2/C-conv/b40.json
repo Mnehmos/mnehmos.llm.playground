@@ -1,0 +1,230 @@
+{
+ "arm": "C-conv",
+ "boundary": 40,
+ "cfg": {
+  "ctx": "wn",
+  "rel": "bilinear",
+  "K": 3,
+  "H2": 0,
+  "factor": false,
+  "keep": false,
+  "conv": true
+ },
+ "rho": 0.5,
+ "weights": {
+  "conv": 1.0
+ },
+ "loss": {
+  "conv": 4.697443083298683
+ },
+ "cost": {
+  "updates": 25,
+  "items": 26575,
+  "replay_sentences": 1600,
+  "protection_projections": 25
+ },
+ "cum_cost": {
+  "updates": 1000,
+  "items": 1063000,
+  "replay_sentences": 64000
+ },
+ "measures": {
+  "G1a": 0.8966556191623983,
+  "G1a_T1": 0.9249152844658463,
+  "G1c": 0.8681115225441081,
+  "G1b": 0.8573750507923609,
+  "G2a": 0.029482551143200964,
+  "G2a_T1": 0.05448354143019296,
+  "G2a_new": 0.0012804097311139564,
+  "Q1_n": 254,
+  "Q1_mrr": 0.00884105689227717,
+  "Q1_top10": 0.015748031496062992,
+  "Q1_top50": 0.07480314960629922,
+  "Q1_median_rank": 519.0,
+  "Q1_pure_n": 62,
+  "Q1_pure_mrr": 0.0059318961426596765,
+  "Q1_chance_mrr": 0.003407453015431382,
+  "G3a": 0.11316568047337278,
+  "G3a_dom": 0.16820987654320987,
+  "G3a_minor": 0.0625,
+  "G3a_dom_T1": 0.3469387755102041,
+  "G4a": 0.6075435943113683,
+  "Q5_isa_forward_gt_reverse": 0.5574572127139364,
+  "G4a_T1": 0.6669204152249135,
+  "G4a_heldout_n": 100,
+  "G4a_heldout": 0.5846,
+  "G4b": 0.6365686334360978,
+  "Q3_part_n": 17,
+  "Q3_part_auc_vs_random": 0.5,
+  "Q3_part_forward_gt_reverse": 0.0,
+  "Q3_attr_n": 8,
+  "Q3_attr_auc_vs_random": 0.5,
+  "Q3_attr_forward_gt_reverse": 0.0,
+  "Q3_ant_n": 26,
+  "Q3_ant_auc_vs_random": 0.5,
+  "Q5_ant_symmetric": 0.0,
+  "Q3_inherited_n": 14,
+  "Q3_inherited_auc_vs_random": 0.5,
+  "Q3_inherited_forward_gt_reverse": 0.0,
+  "Q2_n": 1500,
+  "Q2_n_minor": 402,
+  "Q2_acc": 0.33266666666666667,
+  "Q2_mfs": 0.732,
+  "Q2_minor_acc": 0.2736318407960199,
+  "Q2_minor_ci": [
+   0.232,
+   0.319
+  ],
+  "Q2_pred_is_mfs": 0.346,
+  "Q2_n_coarse_minor": 79,
+  "Q2_coarse_minor_acc": 0.2911392405063291,
+  "Q2_coarse_minor_ci": [
+   0.203,
+   0.399
+  ],
+  "Q2_n_fine_minor": 323,
+  "Q2_fine_minor_acc": 0.2693498452012384,
+  "Q2_fine_minor_ci": [
+   0.224,
+   0.32
+  ],
+  "Q2_ablate_acc": 0.3233333333333333,
+  "Q2_ablate_flip_correct_minor": 0.20909090909090908,
+  "Q2_ablate_flip_correct_mfs": 0.1928020565552699,
+  "Q2_ablate_flip_correct_coarse_minor": 0.21739130434782608,
+  "Q2_ablate_flip_correct_fine_minor": 0.20689655172413793,
+  "G5_n": 556,
+  "G5_n_minor": 338,
+  "G5_acc": 0.3255395683453237,
+  "G5_mfs": 0.3920863309352518,
+  "G5_minor_acc": 0.28106508875739644,
+  "G5_minor_ci": [
+   0.236,
+   0.331
+  ],
+  "G5_pred_is_mfs": 0.38848920863309355,
+  "G5_n_coarse_minor": 115,
+  "G5_coarse_minor_acc": 0.26956521739130435,
+  "G5_coarse_minor_ci": [
+   0.197,
+   0.357
+  ],
+  "G5_n_fine_minor": 223,
+  "G5_fine_minor_acc": 0.28699551569506726,
+  "G5_fine_minor_ci": [
+   0.232,
+   0.35
+  ],
+  "Q6a_n": 1500,
+  "Q6a_n_minor": 659,
+  "Q6a_acc": 0.37333333333333335,
+  "Q6a_mfs": 0.5606666666666666,
+  "Q6a_minor_acc": 0.30349013657056145,
+  "Q6a_minor_ci": [
+   0.27,
+   0.34
+  ],
+  "Q6a_pred_is_mfs": 0.37266666666666665,
+  "Q6a_n_coarse_minor": 248,
+  "Q6a_coarse_minor_acc": 0.3951612903225806,
+  "Q6a_coarse_minor_ci": [
+   0.336,
+   0.457
+  ],
+  "Q6a_n_fine_minor": 411,
+  "Q6a_fine_minor_acc": 0.24817518248175183,
+  "Q6a_fine_minor_ci": [
+   0.209,
+   0.292
+  ],
+  "Q8_n": 631,
+  "Q8_n_minor": 201,
+  "Q8_token_acc": 0.4849445324881141,
+  "Q8_word_acc": 0.589540412044374,
+  "Q8_ablated_acc": 0.5007923930269413,
+  "Q8_token_acc_minor": 0.472636815920398,
+  "Q8_word_acc_minor": 0.4577114427860697,
+  "Q8_ablated_acc_minor": 0.46766169154228854,
+  "Q8_n_coarse_minor": 48,
+  "Q8_token_acc_coarse_minor": 0.4791666666666667,
+  "Q8_word_acc_coarse_minor": 0.4375,
+  "Q8_n_fine_minor": 153,
+  "Q8_token_acc_fine_minor": 0.47058823529411764,
+  "Q8_word_acc_fine_minor": 0.46405228758169936,
+  "Q6c_n": 126,
+  "Q6c_ablate_genus": -0.30634546623315934,
+  "Q6c_ablate_random": -0.09081774847629978,
+  "Q6c_substitute_genus": 0.534116355002762,
+  "Q6c_substitute_random": 0.22554408603650233,
+  "Q6c_substitute_follows": 0.7619047619047619,
+  "Q7_n": 462,
+  "Q7_head_auc": 0.5539204662581286,
+  "Q7_headedness": 0.5497835497835498,
+  "Q7_head_over_modifier_n": 334,
+  "Q7_head_over_modifier": 0.5389221556886228,
+  "geo_ctx_same_sense": 0.6282319850105963,
+  "geo_ctx_diff_sense": 0.6193229307685632,
+  "geo_effrank_words": 10.982446613500839,
+  "geo_effrank_tokens": 11.906814595873554,
+  "geo_tok_to_own_word": 0.6389919294001094
+ },
+ "gates": {
+  "G1a": 0.8966556191623983,
+  "G1b": 0.8573750507923609,
+  "G1c": 0.8681115225441081,
+  "G2a": 0.029482551143200964,
+  "Q1_top10": 0.015748031496062992,
+  "Q2_coarse_minor_acc": 0.2911392405063291,
+  "Q6a_coarse_minor_acc": 0.3951612903225806,
+  "G3a_dom": 0.16820987654320987,
+  "G4a": 0.6075435943113683,
+  "G4b": 0.6365686334360978,
+  "Q8_token_acc_coarse_minor": 0.4791666666666667,
+  "Q6c_substitute_follows": 0.7619047619047619,
+  "Q2_ablate_flip_correct_coarse_minor": 0.21739130434782608,
+  "Q2_beats_mfs": -0.3993333333333333
+ },
+ "satisfaction": 0.5984075297835566,
+ "preservation": {
+  "episodes": {
+   "C": 55,
+   "D": 56,
+   "G": 197
+  },
+  "incumbent_unchanged": 1.0,
+  "G_by_kind": {
+   "simple6": 98,
+   "comp5": 99
+  }
+ },
+ "parent_unmodified": true,
+ "claim2": {
+  "known": {
+   "familiarity": 0.816850472708829,
+   "entropy": 6.357220081734979,
+   "norm": 8.995110572565128
+  },
+  "novel": {
+   "familiarity": 0.8270195621971103,
+   "entropy": 6.669039588798302,
+   "norm": 6.99015186270607
+  },
+  "incoherent": {
+   "familiarity": 0.826898634930752,
+   "entropy": 6.632818139917338,
+   "norm": 6.436372376061038
+  },
+  "auc_novel_vs_incoherent_familiarity": 0.5065965780251495,
+  "auc_known_vs_novel_familiarity": 0.44592492644440695,
+  "auc_novel_vs_incoherent_entropy": 0.5405773879799853,
+  "auc_known_vs_novel_entropy": 0.2543571147467251,
+  "auc_novel_vs_incoherent_norm": 0.6408097674331441,
+  "auc_known_vs_novel_norm": 0.8295759074979854
+ },
+ "decision": [],
+ "next_rho": 0.5,
+ "next_weights": {
+  "conv": 1.0
+ },
+ "cpu_s": 48.6
+}

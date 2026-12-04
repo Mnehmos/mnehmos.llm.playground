@@ -308,3 +308,30 @@ dictionary.
   and they are causally needed for definition retrieval, substitution and headedness.
 - **Claim 2 is still not supported at b16:** novel vs incoherent AUCs are 0.49–0.61, and the one
   at 0.61 is again norm.
+
+## Phase 2, b19–b41: end
+
+- **L:**
+  - G2a rose to 0.89 (T1 0.91), G3a_dom to 0.48 and G1b to 0.97.
+  - G1c stayed at 0.88–0.89, so the scaffold never halved.
+  - Q1 top-10 peaked at 0.09 at b16–b32, and was 0.055 at b41.
+  - G4a stayed between 0.69 and 0.71.
+  - Satisfaction peaked at 0.80 at b31–b32, then the stall rule fired at b41: no 0.01 gain in 8
+    boundaries.
+- **C-conv** was stopped at L's length. Its native G2a is 0.03. Its head refit fell from 0.38 at b16
+  to 0.25 at b32: conventional training on the same text erodes the definition knowledge that was
+  in the start state.
+- **A9.3 split:** on same-POS items, L never exceeds C-shuffle (Q2 0.26 against 0.32 at b11, n = 31).
+  No semantic sense competence is established.
+
+**Stall diagnosis.**
+- **The gates still open:**
+  - Q1 top-10: 0.055–0.09 against 0.15;
+  - G3a_dom: 0.48 against 0.60;
+  - G4a: 0.71 against 0.85;
+  - the sense gates, which A9.3 shows cannot be read as semantic.
+- **What the next amendment needs is in REPORT_A9.md §7:**
+  - sense data at a scale where a learner-free reference beats the MFS;
+  - a trunk-carried hierarchy objective;
+  - a generative pathway.
+- None is registered or run here.
