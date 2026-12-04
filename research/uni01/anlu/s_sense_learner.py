@@ -20,15 +20,15 @@ STATES = {"L_b41": "a9p2/L/b41", "Cshuffle_b11": "a9p2/C-shuffle/b11", "Cfrozen_
 
 def states(en, xs, ablate=False):
     toks = [x["tokens"] for x in xs]; pos = [x["pos"] for x in xs]
-    zero = None
-    if ablate:
-        st = np.concatenate([[0], np.cumsum([len(t) for t in toks])[:-1]])
-        zero = [int(st[i] + j) for i, t in enumerate(toks) for j in range(len(t)) if j != pos[i]]
     Z, H = [], []
     for i in range(0, len(xs), 512):
-        tr = en.sents(toks[i:i + 512], None if zero is None else [z - int(np.sum([len(t) for t in toks[:i]])) for z in zero
-                                                                   if np.sum([len(t) for t in toks[:i]]) <= z < np.sum([len(t) for t in toks[:i + 512]])])
-        idx = [tr.starts[j] + p for j, p in enumerate(pos[i:i + 512])]
+        tk, ps = toks[i:i + 512], pos[i:i + 512]
+        zero = None
+        if ablate:              # every token but the target is zeroed (chunk-local offsets)
+            st = np.concatenate([[0], np.cumsum([len(t) for t in tk])[:-1]])
+            zero = [int(st[j] + k) for j, t in enumerate(tk) for k in range(len(t)) if k != ps[j]]
+        tr = en.sents(tk, zero)
+        idx = [tr.starts[j] + p for j, p in enumerate(ps)]
         Z.append(nrm(en.o.zh(tr, idx))[0]); H.append(nrm(tr.h[idx])[0])
     return np.vstack(Z), np.vstack(H)
 
