@@ -1,0 +1,89 @@
+# Collective discovery ledger
+
+Classifications follow Directive 06 §15. Evidence links are relative to the repository root, on the branch that holds them. Costs are CPU-seconds on the 4-core cloud container unless stated otherwise.
+
+## UNI01-ANLU (investigator: Claude; branch `claude/cie-unified-consolidation-3lmd0j`; PR #233)
+
+### ANLU-A9-1: Dictionary-taught definition knowledge is carried by the trunk and is causal
+
+- **Classification:** experimentally qualified · architecture-specific.
+- **Statement:** after dictionary-first education, a word-alone trunk encoding retrieves its concept's definition encoding among 2,835 at G2a = 0.89. The controls are:
+  - shuffled definitions: 0.01;
+  - frozen trunk with trained heads: 0.39;
+  - conventional objective with a head refit: erodes from 0.51 to 0.25.
+- **Conditions:** Reader trunk (E 2048×48 hashed n-grams, ±3 window, W1 343×128), 41 boundaries × 25 updates, replay and block-local protection; a single seed for the lineage, two seeds for the screen.
+- **Causal evidence:** the definition counterfactuals (Q6c substitution follows 0.85) and the shuffled control.
+- **Limitations:**
+  - unseen definitions are weak (Q1 MRR 0.039, chance 0.003);
+  - hierarchy is weak (G4a 0.71).
+- **Artifacts:** `research/uni01/anlu/REPORT_A9.md`; state `research/uni01/state/anlu_a9_L_b41`, digest `751c69fd…e487`.
+- **Transfer:** the shuffled-definition and frozen-trunk controls are a general test of "knowledge in the trunk versus the head".
+
+### ANLU-A9-2: Dictionary-first objectives do not produce contextual sense discrimination
+
+- **Classification:** falsified (as mechanism) · unresolved (cause).
+- **Statement:** none of 10 interventions (SemCor contexts, concept-level relations, keep-teacher, wider window, side capacity, factorized heads, within-word contrast, sense-balanced sampling) made sense choice beat the frequency prior. The A9.1 coarse-sense gate was mostly part of speech.
+- **Artifacts:** `REPORT_A9.md`, `REGISTRATION_A9.md` §8–§10.
+- **Follow-up:** S-sense (ANLU-S-1) tests the data-sufficiency explanation directly, rather than assuming it.
+
+### ANLU-S-1: Balanced same-POS sense contrasts carry weak but real contextual information; it grows with examples per sense
+
+- **Classification:** experimentally qualified (learner-free reference) · general (architecture-independent).
+- **Statement:**
+  - Contrast set: 444 words with ≥ 2 same-POS senses, 3,000 unseen dev sentences balanced per sense, chance 0.412.
+  - A nearest-centroid TF-IDF reference over context words reaches 0.562 with all train memory and 0.530 at the trunk's ±3 window.
+  - It is monotone in memory per sense: 1 → 0.43–0.45, 3 → 0.45–0.47, 10 → 0.48–0.51, all → 0.53–0.56.
+  - Definition (gloss) overlap is at chance (0.41–0.43).
+  - WordNet examples alone are near chance.
+- **Implication:** data quantity per sense is one real cause, but even the full data caps a lexical reference at +15 points. The task needs a representation that does better than context-word overlap. "Data scarcity is the sole cause" is not supported.
+- **Cost:** 10 s.
+- **Artifacts:** `research/uni01/anlu/s_sense.py`, `results/a10/s_sense/info_sufficiency.json`.
+- **Pending:** the A9 learners on the same sets (`s_sense_learner.py`, running).
+
+### ANLU-A10-1: An open-vocabulary output layer tied through the trunk's own lexical space
+
+- **Classification:** experimentally qualified (initialization and parameters) · capability unqualified.
+- **Statement:** logits = (s Wo + bo)·e(v) + β_v, with e(v) the trunk's hashed-n-gram embedding of v. This is a rank-48 factorization of the output through the learner's lexicon.
+  - Output parameters: Hd·48 + 48 + V = 8,821 at Hd 64, against 370,565 dense.
+  - Input embeddings: 0 additional parameters, against 273,648.
+- **Verification:**
+  - inserting the decoder leaves every A9 measure bitwise unchanged;
+  - b0 CE is within 0.002 nats of the β prior;
+  - gradient check rel. err. 8e-8.
+- **Artifacts:** `gen10.py`, `tests/a10_init.py`, `tests/a10_params.py`, `results/a10/params.json`.
+
+### ANLU-A10-2: A generative objective trained through the conditioning path erodes semantic knowledge unless the semantic curriculum continues
+
+- **Classification:** promising but unqualified (one seed, early boundaries).
+- **Statement:** A9 G2a, starting from 0.887:
+
+| Arm | Description | A9 G2a |
+|---|---|---|
+| G-conv | generation only, trainable trunk | 0.764 at b1; 0.735 at b9 |
+| G-L | generation plus continued dictionary objectives | 0.889 → 0.925 at b12 |
+| G-frozen | frozen trunk | 0.887 |
+
+  - The C/D/G preservation panel stays at G 197–200 in all arms. The erosion is specific to semantic structure and invisible to the canonical-episode panel.
+- **Causal evidence:** a matched arm differing only in the semantic objectives.
+- **Transfer:** any architecture adding a language decoder over an educated representation should keep that representation's objectives running, or measure their erosion. The episode-preservation panel is not sufficient.
+
+### ANLU-A10-3: Rare attention-pathway gradient spikes collapse a concept-conditioned GRU decoder and damage the trunk; norm clipping prevents it
+
+- **Classification:** experimentally qualified (matched counterfactual) · general mechanism (standard practice, now evidenced here).
+- **Statement:** D-attn at b5, without the clip:
+  - generative gradient norms ×20–30;
+  - G1_eos 0.84 → 0.44;
+  - trunk G2a 0.890 → 0.746.
+
+  Re-running the same boundary from b4 with the same RNG and data, clipping at total norm 5 (2 of 25 updates clipped, peak 31.5): G2a 0.894 and satisfaction 0.285, against 0.104.
+- **Artifacts:** `REGISTRATION_A10.md` §10; `results/a10/D-attn.collapsed/`; `results/a10/D-attn/b5.json`.
+
+### ANLU-A10-4: Free-generation "contextual sense" scores are reachable without concept access
+
+- **Classification:** experimentally qualified (instrument caveat).
+- **Statement:** G-noacc, a decoder with the prompt as prefix and no trunk access, reaches G3 = 0.25–0.28, above G-L (0.21–0.22).
+- **Implication:** sense claims from generated text must be made against a no-access control, with context ablation and activation patching. Absolute scores are not evidence.
+
+## Other lineages
+
+*Not yet entered by their investigators.* The NEON, GLM, CDC, EDI, G05, NRI and CIE-universal lineages: see REGISTRY.md for what is present in this repository.
