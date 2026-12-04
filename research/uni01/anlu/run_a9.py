@@ -32,6 +32,10 @@ ARMS = {
     "I1+I3": {"ctx": "semcor", "K": 6},
     "I1+I4": {"ctx": "semcor", "H2": 64},
     "I1+I5": {"ctx": "semcor", "factor": True},
+    # A9.2 (REGISTRATION_A9.md §9): within-word sense contrast, sense-balanced sampling
+    "I7": {"wsense": True},
+    "I1+I7": {"ctx": "semcor", "wsense": True},
+    "I1+I7+bal": {"ctx": "semcor", "wsense": True, "sbal": True},
 }
 W = {"type": 0.5, "id": 0.5, "def": 1.0, "syn": 0.5, "eq": 0.5, "sense": 1.0,
      "isa": 1.0, "ant": 0.5, "part": 0.5, "attr": 0.5, "keep": 1.0, "orth": 0.1, "conv": 1.0}

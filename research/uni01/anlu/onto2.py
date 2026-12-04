@@ -175,6 +175,19 @@ def head_grad(g, p, k, dW):
         g[k + "_x"] = g.get(k + "_x", 0) + dW[H:]
 
 
+def nce_within(Q, Kc, pos, allow):
+    """InfoNCE restricted per row to allowed candidates (A9.2 I7). Returns loss, dQ, dK."""
+    qn, qa = nrm(Q); kn, ka = nrm(Kc)
+    S = np.where(allow, qn @ kn.T / TAU, -np.inf)
+    S = S - S.max(1, keepdims=True)
+    P = np.exp(S); P /= P.sum(1, keepdims=True)
+    pp = np.where(pos, P, 0); ps = pp.sum(1, keepdims=True) + 1e-30
+    loss = -np.log(ps).mean()
+    dS = (P - pp / ps) / len(Q)
+    dqn = dS @ kn / TAU; dkn = dS.T @ qn / TAU
+    return float(loss), dnrm(dqn, qn, qa), dnrm(dkn, kn, ka)
+
+
 class Onto2:
     def __init__(self, r, lex, cfg, seed, teacher=None):
         self.r, self.lex, self.cfg = r, lex, cfg
@@ -393,7 +406,22 @@ class Onto2:
 
     def obj_sense(self, g, w, rho, n=64):
         lx, rng = self.lex, self.rng
-        if self.cfg.get("ctx") == "semcor":
+        if self.cfg.get("ctx") == "semcor" and self.cfg.get("sbal"):     # A9.2 sense-balanced sampling
+            if not hasattr(lx, "_sbal"):
+                ix = {}
+                for si, s in enumerate(lx.semtr):
+                    for t in s["targets"]:
+                        if t["concept"] not in lx.HD and len(lx.senses_nh[lx.wi[t["word"]]]) >= 2:
+                            ix.setdefault(t["word"], {}).setdefault(t["concept"], []).append((si, t["pos"]))
+                lx._sbal = (sorted(ix), ix)
+            ws, ix = lx._sbal
+            items = []
+            for _ in range(n):
+                wd = ws[int(rng.integers(len(ws)))]; cs = sorted(ix[wd]); c = cs[int(rng.integers(len(cs)))]
+                si, ps = ix[wd][c][int(rng.integers(len(ix[wd][c])))]; s = lx.semtr[si]
+                items.append({"tokens": s["tokens"], "types": s["types"], "pos": ps, "word": wd, "concept": c})
+            types = [x["types"] for x in items]
+        elif self.cfg.get("ctx") == "semcor":
             items = []
             while len(items) < n:
                 s = lx.semtr[int(rng.integers(len(lx.semtr)))]
@@ -414,6 +442,10 @@ class Onto2:
         Zc = self.zdef(trc)
         pos = np.array([[c == lx.ci[x["concept"]] for c in cand] for x in items])
         loss, dQ, dK = nce(Zq, Zc, pos)
+        if self.cfg.get("wsense"):                                         # A9.2 I7: within-word contrast
+            allow = np.array([[c in lx.senses_nh[lx.wi[x["word"]]] or c == lx.ci[x["concept"]] for c in cand] for x in items])
+            l2, dQ2, dK2 = nce_within(Zq, Zc, pos, allow)
+            loss, dQ, dK = loss + l2, dQ + dQ2, dK + dK2
         self.bw(tr, self.back_h(tr, idx, w * dQ, g), g)
         self.bw(trc, self.back_def(trc, w * dK, g), g)
         return w * loss

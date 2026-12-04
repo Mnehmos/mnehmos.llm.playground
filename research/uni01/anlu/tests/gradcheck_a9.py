@@ -29,6 +29,8 @@ checks = [
     ("orth", cfg, lambda o, g: o.obj_orth(g, 1.0), ["Wl", "Wz"]),
     ("def", cfg, lambda o, g: o.obj_def(g, 1.0, 0.0, n=16), ["Wd", "Wz_x", "W1x"]),
     ("sense(semcor)", cfg, lambda o, g: o.obj_sense(g, 1.0, 0.0, n=16), ["Wz", "Wd", "W1"]),
+    ("sense(semcor,I7,bal)", dict(cfg, wsense=True, sbal=True), lambda o, g: o.obj_sense(g, 1.0, 0.0, n=16), ["Wz", "Wd", "W1"]),
+    ("sense(wn,I7)", dict(cfg, ctx="wn", wsense=True), lambda o, g: o.obj_sense(g, 1.0, 0.0, n=16), ["Wz", "Wd", "W1x"]),
     ("rel isa (concept)", cfg, lambda o, g: o.obj_rel(g, 1.0, 0.0, "isa", n=16), ["U_isa", "V_isa", "Wz", "Wd", "W1x"]),
     ("rel part (concept)", cfg, lambda o, g: o.obj_rel(g, 1.0, 0.0, "part", n=16), ["U_part", "V_part"]),
     ("keep", cfg, lambda o, g: o.obj_keep(g, 1.0, 0.0, n=16), ["Wz", "Wd", "W2"]),
