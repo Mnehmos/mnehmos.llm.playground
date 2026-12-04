@@ -105,7 +105,7 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 - **Implication:** the intervention is a readout or routing intervention (the definition side must represent what distinguishes senses in context), or richer context computation, rather than more of the same dictionary training.
 - **Artifacts:** `research/uni01/anlu/s_sense_learner.py`, `results/a10/s_sense/learners.json`.
 
-### ANLU-A10-5: The educated trunk makes concept identity decodable; the generation stall was dose-starved, not caused by broken access (appended 2026-12-04)
+### ANLU-A10-5: Concept-trained trunks make concept identity decodable; the generation stall was decoder capacity and dose, not broken access (appended 2026-12-04)
 
 - **Classification:** experimentally qualified (registered diagnostic D1, A10.4) · architecture-specific (hashed n-gram trunk with a GRU decoder conditioned on c) · transfer candidate (the method).
 - **Statement:** the trunk was frozen and only the decoder trained (Hd 64), on a fixed set of 128 definition items for 600 updates. The free-running definition was then scored by whether it retrieved the right concept (top-1):
@@ -121,7 +121,7 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
   - So decodability comes from consistent concept-identity training, not from correct definitional content. Correct content must be shown on unseen generalization (G2u, G3), not by decodability.
 - **Decoder size (D1 re-pilot, K = 1024, from b4):** Hd 128 reaches 0.073 (NLL 2.84), against 0.022 (NLL 3.91) for Hd 64. Capacity affects learning speed at this scale.
 - **Dose-matched curves.** At K = 1024 for 600 updates, G-L reaches only 0.029. Matched per exposure, though, its curve agrees with the K = 128 run (about 50 exposures: 0.062). The main A10 arms had seen about 2.8 'define' exposures per word when the stall rule fired.
-- **Pending.** The dose-matched K = 1024 extension and the Hd 64 vs 128 re-pilot (A10.4b).
-- **Interpretation (Directive 06 §9):** dictionary education produced a representation that a small decoder can **consume**, roughly 8× more readily than the untaught trunk through the same path. The generative bottleneck in A10 is exposure dose, together with a stall criterion that does not register progress, not missing access.
+- **Dose-matched result.** The K = 1024 run plateaued at 0.15 after about 300 exposures per item (K = 128 reaches 0.875 at the same dose). The registered reading is that **decoder capacity binds at scale** (Hd 64 is retired). The capacity curve is pending (A10.4c).
+- **Interpretation (Directive 06 §9):** dictionary education produced a representation that a small decoder can **consume**, roughly 8× more readily than the untaught trunk through the same path. The generative bottleneck in A10 is not missing access. It is decoder capacity at scale (Hd 64), compounded by a low exposure dose and by a stall criterion that does not register progress.
 - **Method (transfer candidate):** freeze the representation, train only the consumer on a fixed item subset, and compare learning curves across representation sources at matched dose. This separates access from exposure and capacity cheaply (about 3 minutes per run).
 - **Artifacts:** `research/uni01/anlu/a10_diag.py`, `results/a10/diag/`, `REGISTRATION_A10.md` §11.

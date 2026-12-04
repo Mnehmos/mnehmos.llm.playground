@@ -111,3 +111,26 @@ So the collapse was caused by rare gradient spikes in the attention pathway, and
 - **Unseen definitions.** G-noacc has the lowest perplexity on unseen definitions (245): a prefix language model learns definition style from the prompt tokens alone. Its concept retrieval is still zero, so the educated-trunk arms are the only ones that retrieve trained concepts at all.
 - **Why the rule fired.** The composite is dominated by a saturated G1_eos and chance-level G5. Each define word had been seen about 2.8 times by b14.
 - **What happens next.** Before anything resumes, A10.4 (registration §11) runs diagnostic D1 to separate the exposure, capacity and access explanations.
+
+## A10.4 diagnosis: what limits generation (D1, A10.4b)
+
+**Decoder-only training on a fixed set of definition items (S_top1 = the free-running definition retrieves the right concept):**
+
+| Source of conditioning | K = 128, 600 updates | K = 1024, 600 updates |
+|---|---|---|
+| G-L b14 (educated, trainable) | 0.875 | 0.029 |
+| G-frozen b14 | 0.852 | 0.023 |
+| D-attn b15 | 0.758 | 0.023 |
+| G-shuf b10 (shuffled definitions) | 0.750 | 0.011 |
+| G-noacc b14 (word tokens only) | 0.297 | 0.001 |
+| G-orig b22 (untaught trunk) | 0.109 | 0.002 |
+
+**Dose-matched run** (G-L b14, K = 1024): 0.029 / 0.047 / 0.109 / 0.161 / 0.150 at 600 / 1200 / 2400 / 3600 / 4800 updates. It plateaus near 0.15 after about 300 exposures per item, while K = 128 reaches 0.875 at the same dose.
+
+**Decoder size** (b4, K = 1024, 600 updates): Hd 128 reaches 0.073 against 0.022 for Hd 64.
+
+What the diagnosis shows:
+1. **Access works.** Through c, the decoder can consume the educated trunk's concept identity, 8× more readily than from the untaught trunk.
+2. **Correct content is not what makes concepts decodable.** Shuffled-definition training gives nearly the same decodability.
+3. **Hd = 64 cannot store about 1,000 definitions**, even at matched dose. The main arms, with 2,010 define words plus contextual, relational and dialogue tasks, were therefore capacity-bound and dose-starved together. The saturated composite hid both.
+4. **Next:** A10.4c measures the capacity curve (fresh Hd 64 / 128 / 256 on the frozen G-L b14 trunk) before A10.5 re-runs anything.
