@@ -1,0 +1,85 @@
+{
+  "glm02_hash_checks": {
+    "glm02_chk01_exp1_verified_preserv.pt": {
+      "ok": true,
+      "sha256": "b34675856c185bb62f8508ec4c07fcf39b02c37bb3256cb60f8834320c8c59b6",
+      "bytes": 996371
+    },
+    "glm02_chk02_exp3_asymmetric_reclaimed.pt": {
+      "ok": true,
+      "sha256": "207a178b88f1ca77ec4cf19e52aaebdd48fc21b8bd6fd4d4ac80b6f44363f69e",
+      "bytes": 540566
+    }
+  },
+  "glm01_preservation_checks": {
+    "chk01_baseline_conventional.pt": {
+      "ok": true,
+      "sha256": "a099f1df577b1bce53c43d8eaf11d225bfb71f320d7e59915dac281bc8a6db8a"
+    },
+    "chk02_canonical_ccsr.pt": {
+      "ok": true,
+      "sha256": "f6d4c6e7ba7c4dc8e948b913467689429f2811d64e54ec38585c8c781a0bdde5"
+    },
+    "chk02b_canonical_ccsr.pt": {
+      "ok": true,
+      "sha256": "97feca9bc813e1f5a55adcb3a1e41204a215399e4c81e0a997957b8d24f07723"
+    },
+    "chk03_canonical_math.pt": {
+      "ok": true,
+      "sha256": "5f1c565058ddb1d2cc4ba7de69fcee0134b12243d421adf921bd677d56712afd"
+    },
+    "chk04_canonical_compositional.pt": {
+      "ok": true,
+      "sha256": "57a57f4cc71450f13023a84af158f519803214e43399bf10aa3ca6367485a67c"
+    },
+    "chk05_best_geometry.pt": {
+      "ok": true,
+      "sha256": "57e5033aafdb867274dc53aed58b6e70b352219ea5f2057555eb93c3a390ae41"
+    },
+    "chk06_canonical_dev_transfer.pt": {
+      "ok": true,
+      "sha256": "014929238e65eb1a091776bee15a8dafa0dcf6e8270cbb1be8070f1f47f28f66"
+    }
+  },
+  "budget_checks": {
+    "glm02_chk01_exp1_verified_preserv.pt": {
+      "stored_parameters": 78083,
+      "under_100k": true
+    },
+    "glm02_chk02_exp3_asymmetric_reclaimed.pt": {
+      "stored_parameters": 78083,
+      "under_100k": true
+    }
+  },
+  "replayed_metrics": {
+    "glm02_chk01_exp1_verified_preserv.pt": {
+      "incumbent_sealed_std_exact": 0.9267,
+      "F3_new_task_sealed_exact": 0.75
+    },
+    "glm02_chk02_exp3_asymmetric_reclaimed.pt": {
+      "incumbent_sealed_std_exact": 0.9533,
+      "F3_new_task_sealed_exact": 0.4667
+    }
+  },
+  "theorem_correspondence_checks": {
+    "T2_2_metric_pcgrad_harm": {
+      "value": -227.49098205566406,
+      "satisfied_le_0": true
+    },
+    "CE2_2_euclidean_pcgrad_metric_harm": {
+      "value": -227.49098205566406,
+      "violates_le_0": false
+    },
+    "P2a_total_disp_safe_dot": {
+      "value": -1.0000005960464478,
+      "satisfied_le_minus_slack": true
+    },
+    "T6_1_nullspace": {
+      "nullspace_ratio": 0.8976058725772569,
+      "cos_new_old": 0.44080125180347424,
+      "g_new_norm": 14.828567504882812,
+      "g_old_norm": 1.15403151512146
+    }
+  },
+  "all_passed": true
+}
