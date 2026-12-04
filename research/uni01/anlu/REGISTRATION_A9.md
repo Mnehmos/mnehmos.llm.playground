@@ -302,3 +302,66 @@ with Q7 as its entry measure, and pragmatics and conversation follow it.
   and Q6c. C-conv after head refit learns synonymy-like geometry, but fails Q1, Q6c and Q8 by a
   wide margin. C-frozen fails sense selection.
 - **A9-P8.** The procedural panel holds G ≥ 190 throughout. C / D do not recover without I4.
+
+## 8. Amendment A9.1: coarse and fine sense distinctions
+
+**When registered:** during the screen, after seed 0 of every arm reached b16 and before any arm's
+seed 1 did. Seed-0 results are therefore known. Nothing below changes a registered value or a
+registered screen decision; it adds readings and replaces the phase-2 sense gates before phase 2
+starts.
+
+### 8.1 Why
+
+The seed-0 diagnosis (`SUPERVISION_A9.md`) found that no arm learns minor senses, not even on its
+training sentences. Three learner-free and probe references on SemCor dev, taken on the shared
+start `anlu_o_b068` and on the data alone:
+
+| Reference | Overall | Minor-sense items |
+|---|---|---|
+| MFS (from SemCor train) | 0.711 | 0 by definition |
+| kNN on context-word overlap, train sentences as memory | 0.728 | 0.297 |
+| linear probe on the trunk's token state (train fit / dev) | — | 0.53–0.56 / 0.27–0.30 |
+| b068 native choice | — | coarse 0.349, fine 0.286 |
+| chance on coarse minor items (mean 1/k) | — | 0.321 |
+
+Of 434 dev minor-sense items, 308 are **fine** distinctions: the gold sense and the MFS share a part
+of speech and have WordNet path similarity ≥ 0.1. The training data have a median of 37 sentences
+per word. Fine WordNet senses are beyond what these data support for any surface method tried, and
+the registered Q2 minor ≥ 0.50 gate mixes a distinction that is learnable in principle (bank: shore
+vs institution) with one that annotators themselves dispute.
+
+### 8.2 Definition
+
+A minor-sense item is **coarse** when the gold concept and the MFS concept differ in part of
+speech, or their WordNet 3.0 path similarity is below 0.1. Otherwise it is **fine**. The split is
+computed from WordNet alone, never from the learner.
+
+### 8.3 New readings (added keys; no existing key changes)
+
+For Q2, Q6a, G5 and Q8: `<prefix>_coarse_minor_acc`, `<prefix>_fine_minor_acc` and their counts
+and Wilson intervals. Q2's ablation flip is also split by coarse and fine.
+
+### 8.4 Phase-2 sense gates (replace §6.2's sense row)
+
+| Competence | Gate |
+|---|---|
+| Senses | Q2 accuracy ≥ MFS − 0.02; **Q2 coarse minor ≥ 0.50; Q6a coarse minor ≥ 0.45** |
+| Hierarchy | Q8 token on coarse minor items ≥ 0.65 (replaces Q8 token minor) |
+| Causal use | Q6b flip on correct coarse minor items ≥ 0.50 |
+
+Fine-sense accuracy is reported at every boundary and is not gated. These gates sit well above
+every reference in §8.1 (kNN coarse ≈ 0.35), so they are not a relaxation in practice.
+
+### 8.5 The screen
+
+Its §5.1 decisions are taken on the registered readings, unchanged. Coarse-split rescoring of the
+screen checkpoints is a **secondary analysis** and cannot qualify an intervention.
+
+### 8.6 Not registered here
+
+Two further interventions are under consideration and are not registered by A9.1:
+- **I7, type-conditioned sense selection:** ANLU's "polysemy via context-dependent typing";
+- **I8, a meaning-level context layer:** the token's sense is read from its neighbours' concept
+  representations, not only from their surface n-grams.
+
+Either would be registered, with its own criteria, before it runs.
