@@ -1,0 +1,129 @@
+{
+ "label": "D-attn",
+ "state": ".tmp/a10/D-attn/b15.pkl",
+ "arm": "D-attn",
+ "t": 15,
+ "cond": "attn",
+ "K": 1024,
+ "N": 600,
+ "hist": [
+  {
+   "u": 0,
+   "S_top1": 0.0068359375,
+   "S_top10": 0.0166015625,
+   "S_mrr": 0.011489627466914742,
+   "S_f1": 0.02187620672473224,
+   "S_exact": 0.0,
+   "S_nll": 5.419216703710447,
+   "dev_G2_mrr": 0.007222519275855784,
+   "samples": [
+    "define plant_organ -> a part of the people",
+    "define juvenile -> a of something",
+    "define doctor -> a part of",
+    "define feed -> have the or or or or or or or or or or or or or or or or or or or or or or"
+   ]
+  },
+  {
+   "u": 100,
+   "S_top1": 0.005859375,
+   "S_top10": 0.0283203125,
+   "S_mrr": 0.014973971433765032,
+   "S_f1": 0.04290992242336386,
+   "S_exact": 0.0,
+   "S_nll": 5.1166680569639444,
+   "dev_G2_mrr": 0.007954798407158329,
+   "samples": [
+    "define plant_organ -> a of who ( used or the",
+    "define juvenile -> a person of a",
+    "define doctor -> a part of a part",
+    "define feed -> be the be or"
+   ],
+   "sec": 47.729249715805054
+  },
+  {
+   "u": 200,
+   "S_top1": 0.0078125,
+   "S_top10": 0.04296875,
+   "S_mrr": 0.01978427249943578,
+   "S_f1": 0.050671702010706254,
+   "S_exact": 0.0,
+   "S_nll": 4.906211883486929,
+   "dev_G2_mrr": 0.010541447733575439,
+   "samples": [
+    "define plant_organ -> a who who the people of the",
+    "define juvenile -> a person of something",
+    "define doctor -> a part of the part of the part of the part of the part",
+    "define feed -> be the be or"
+   ],
+   "sec": 93.38662815093994
+  },
+  {
+   "u": 300,
+   "S_top1": 0.01171875,
+   "S_top10": 0.0478515625,
+   "S_mrr": 0.02478573843972507,
+   "S_f1": 0.06223951446911013,
+   "S_exact": 0.0,
+   "S_nll": 4.716556839951777,
+   "dev_G2_mrr": 0.0095735441490098,
+   "samples": [
+    "define plant_organ -> a person who",
+    "define juvenile -> a person of something",
+    "define doctor -> a which",
+    "define feed -> be the be or be or"
+   ],
+   "sec": 136.50684261322021
+  },
+  {
+   "u": 400,
+   "S_top1": 0.0166015625,
+   "S_top10": 0.0595703125,
+   "S_mrr": 0.032227447857377446,
+   "S_f1": 0.07348699525328124,
+   "S_exact": 0.0,
+   "S_nll": 4.535569494914908,
+   "dev_G2_mrr": 0.011652887084003805,
+   "samples": [
+    "define plant_organ -> a person who",
+    "define juvenile -> a person of something",
+    "define doctor -> a way something",
+    "define feed -> have the be or be or"
+   ],
+   "sec": 178.19694209098816
+  },
+  {
+   "u": 500,
+   "S_top1": 0.0234375,
+   "S_top10": 0.0771484375,
+   "S_mrr": 0.041958093587343495,
+   "S_f1": 0.08574918839333703,
+   "S_exact": 0.001953125,
+   "S_nll": 4.365722726628504,
+   "dev_G2_mrr": 0.014974703620124761,
+   "samples": [
+    "define plant_organ -> a person who",
+    "define juvenile -> a one of something",
+    "define doctor -> a way something",
+    "define feed -> be the be or"
+   ],
+   "sec": 218.79927372932434
+  },
+  {
+   "u": 600,
+   "S_top1": 0.0234375,
+   "S_top10": 0.08203125,
+   "S_mrr": 0.04522974668637733,
+   "S_f1": 0.0963163196105325,
+   "S_exact": 0.005859375,
+   "S_nll": 4.200058376044178,
+   "dev_G2_mrr": 0.014546830355221188,
+   "samples": [
+    "define plant_organ -> a person who",
+    "define juvenile -> a one of something",
+    "define doctor -> a way something",
+    "define feed -> be the be or"
+   ],
+   "sec": 253.5413315296173
+  }
+ ]
+}
