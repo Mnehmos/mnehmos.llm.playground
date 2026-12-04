@@ -2062,5 +2062,424 @@
    "G3_ablate_flip_correct": 0.20588235294117646,
    "G3_ablate_flip_correct_minor": 0.8
   }
+ },
+ "b4": {
+  "n_test": 620,
+  "n_mem": 3816,
+  "R1|real": 0.5403225806451613,
+  "R1|lex": 0.47580645161290325,
+  "R1|frame": 0.5258064516129032,
+  "R3f|real": 0.5387096774193548,
+  "R3f|lex": 0.49516129032258066,
+  "R3f|frame": 0.5338709677419354,
+  "ws": {
+   "Wv_fro": 6.9026358649062765,
+   "Wq_fro": 6.948794178068023,
+   "Wk_fro": 6.721816891240237,
+   "probes": [
+    {
+     "prompt": "define bank in : she sat on the bank of the river",
+     "entropy": 1.937077489935032,
+     "log_len": 2.4849066497880004,
+     "r_over_hf": 0.676209300616977,
+     "mass_target": 0.015217552805341327,
+     "mass_content": 0.6375111427487596,
+     "mass_frame": 0.3472713044458989,
+     "top": [
+      "define:0.41",
+      "bank:0.15",
+      "on:0.09"
+     ]
+    },
+    {
+     "prompt": "define bank in : he put money in the bank",
+     "entropy": 2.260535906556819,
+     "log_len": 2.302585092994046,
+     "r_over_hf": 0.739253463761327,
+     "mass_target": 0.08635417411432351,
+     "mass_content": 0.6460480690550205,
+     "mass_frame": 0.2675977568306558,
+     "top": [
+      "bank:0.16",
+      "put:0.14",
+      "the:0.11"
+     ]
+    },
+    {
+     "prompt": "define run in : they run a small company",
+     "entropy": 1.8755637765458288,
+     "log_len": 2.1972245773362196,
+     "r_over_hf": 0.6786076441919944,
+     "mass_target": 0.09105408202165294,
+     "mass_content": 0.7215784003404968,
+     "mass_frame": 0.18736751763785017,
+     "top": [
+      "define:0.36",
+      "run:0.18",
+      "::0.11"
+     ]
+    },
+    {
+     "prompt": "define run in : the dogs run across the field",
+     "entropy": 2.1620171503705654,
+     "log_len": 2.302585092994046,
+     "r_over_hf": 0.7636018851774511,
+     "mass_target": 0.0833483272439064,
+     "mass_content": 0.6155666492918062,
+     "mass_frame": 0.30108502346428756,
+     "top": [
+      "dogs:0.17",
+      "define:0.17",
+      "::0.15"
+     ]
+    },
+    {
+     "prompt": "define dog",
+     "entropy": 0.6579623187634258,
+     "log_len": 0.6931471805599453,
+     "r_over_hf": 0.6461973075576767,
+     "mass_target": 0.36814738142261205,
+     "mass_content": 0.631852618577388,
+     "mass_frame": 0.0,
+     "top": [
+      "define:0.63",
+      "dog:0.37"
+     ]
+    },
+    {
+     "prompt": "is a dog a kind of animal ?",
+     "entropy": 1.9440263585527484,
+     "log_len": 2.0794415416798357,
+     "r_over_hf": 0.6355602761025939,
+     "mass_target": 0.07302533011019584,
+     "mass_content": 0.3658542852846915,
+     "mass_frame": 0.5611203846051127,
+     "top": [
+      "kind:0.27",
+      "?:0.18",
+      "a:0.13"
+     ]
+    }
+   ],
+   "mean_entropy_over_loglen": 0.9063252689763227,
+   "mean_r_over_hf": 0.6899049795680033
+  },
+  "params": {
+   "trunk": {
+    "theta": 238.52534573566342,
+    "drift_from_prev": 4.135366176946215,
+    "adam_m_norm": 0.42204565613139206,
+    "mean_sqrt_v": 0.0019354625939394506,
+    "mean_eff_step": 0.15944985067869966,
+    "optimised_frac": 1.0
+   },
+   "decoder": {
+    "theta": 884.1003605365663,
+    "drift_from_prev": 8.272822048122725,
+    "adam_m_norm": 0.12563194050466034,
+    "mean_sqrt_v": 0.0005524406514130722,
+    "mean_eff_step": 0.2563901849467198,
+    "optimised_frac": 1.0
+   },
+   "ws": {
+    "theta": 11.879181147368914,
+    "drift_from_prev": 4.545101192833319,
+    "adam_m_norm": 0.15050805121443375,
+    "mean_sqrt_v": 0.0018206270340832287,
+    "mean_eff_step": 0.42260201014734394,
+    "optimised_frac": 1.0
+   }
+  },
+  "adam_t": 5150,
+  "run": {
+   "grad_norms": {
+    "gen_total_max": 1.4321133935237966
+   },
+   "decision": []
+  },
+  "probes": [
+   {
+    "prompt": "define research",
+    "split": "train",
+    "task": "define",
+    "output": "a extent that is a certain",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define escape",
+    "split": "train",
+    "task": "define",
+    "output": "draw to be or force or cause to be or cause to be",
+    "wellformed": false,
+    "on_topic": false
+   },
+   {
+    "prompt": "define impel",
+    "split": "train",
+    "task": "define",
+    "output": "move with",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "another word for attack",
+    "split": "train",
+    "task": "synonym",
+    "output": "delay",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what kind of thing is character ?",
+    "split": "train",
+    "task": "kind",
+    "output": "character is a kind of person",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "what kind of thing is distance ?",
+    "split": "train",
+    "task": "kind",
+    "output": "state is a kind of something",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is meaning a kind of hostility ?",
+    "split": "train",
+    "task": "yesno",
+    "output": "no",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "is reason a kind of calculate ?",
+    "split": "train",
+    "task": "yesno",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what is the opposite of accept ?",
+    "split": "train",
+    "task": "opposite",
+    "output": "accept",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what is minute part of ?",
+    "split": "train",
+    "task": "part",
+    "output": "minute is part of hour",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "define take in : where an opportunity to enjoy boating has not been created by bringing bodies of water to the people , means have been found to take the people and their boats to the water .",
+    "split": "train",
+    "task": "define_ctx",
+    "output": "make a certain or a certain position , or in a certain state or",
+    "wellformed": false,
+    "on_topic": false
+   },
+   {
+    "prompt": "use job meaning : a specific piece of work required to be done as a duty or for a specific fee",
+    "split": "train",
+    "task": "use",
+    "output": "he used a first",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define penalize",
+    "split": "dev",
+    "task": "G2",
+    "output": "make a certain , or act to a",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define increase",
+    "split": "dev",
+    "task": "G2",
+    "output": "a",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define ability",
+    "split": "dev",
+    "task": "G2u",
+    "output": "an in amount of the body",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define impact",
+    "split": "dev",
+    "task": "G2u",
+    "output": "a unit that",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define tell in : we have learned much about interstellar drives since a hundred years ago ; that is all i can tell you about them .",
+    "split": "dev",
+    "task": "G3",
+    "output": "make in a certain state or extent",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define own in : so , for all practical purposes , it was an independent nation and by now had its own organized government ( unrecognized outside its own borders ) .",
+    "split": "dev",
+    "task": "G3",
+    "output": "be or a certain state or something",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define a level",
+    "split": "dev",
+    "task": "G4",
+    "output": "a human being",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define abstract art",
+    "split": "dev",
+    "task": "G4",
+    "output": "a human being",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is accompany a kind of travel ?",
+    "split": "dev",
+    "task": "G5",
+    "output": "no",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is travel a kind of accompany ?",
+    "split": "dev",
+    "task": "G5",
+    "output": "no",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "what kind of thing is accompany ?",
+    "split": "dev",
+    "task": "kind",
+    "output": "something is a kind of something",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "another word for about",
+    "split": "dev",
+    "task": "synonym",
+    "output": "from",
+    "wellformed": true,
+    "on_topic": false
+   }
+  ],
+  "samples": {
+   "G2": [
+    {
+     "prompt": "define bank",
+     "output": "a way of a way",
+     "gold": "sloping land ( especially the slope beside a body of water )"
+    },
+    {
+     "prompt": "define figuring",
+     "output": "a act that is being as a particular",
+     "gold": "problem solving that involves numbers or quantities"
+    }
+   ],
+   "G2u": [
+    {
+     "prompt": "define publicize",
+     "output": "make a s for something",
+     "gold": "make public"
+    },
+    {
+     "prompt": "define rush",
+     "output": "draw or be ; move from",
+     "gold": "move fast"
+    }
+   ],
+   "G3": [
+    {
+     "prompt": "define person in : since mr . mckinley had to give a lecture , rachel and scotty drove home alone in the plymouth .",
+     "output": "a human being",
+     "gold": "a human being"
+    },
+    {
+     "prompt": "define begin in : one soft evening - that marvelous sea blessed time when the sun ' s departing warmth lingers and a smell of spume and wrack haunts everything - amy had picked herself off the floor and begun",
+     "output": "make a certain state or a certain state",
+     "gold": "take the first step or steps in carrying out an action"
+    }
+   ],
+   "G4": [
+    {
+     "prompt": "define ship building",
+     "output": "a unit who",
+     "gold": "the act of constructing something"
+    },
+    {
+     "prompt": "define standing committee",
+     "output": "a specific that is a specific judge or the that",
+     "gold": "a special group delegated to consider some matter ; - milton berle"
+    }
+   ],
+   "G5": [
+    {
+     "prompt": "is amount a kind of property ?",
+     "output": "no"
+    },
+    {
+     "prompt": "is electrode a kind of device ?",
+     "output": "yes"
+    }
+   ],
+   "kind": [
+    {
+     "prompt": "what kind of thing is reality ?",
+     "output": "reality is a kind of quantity"
+    },
+    {
+     "prompt": "what kind of thing is shake ?",
+     "output": "fly is a kind of move"
+    }
+   ],
+   "synonym": [
+    {
+     "prompt": "another word for military_force",
+     "output": "period"
+    },
+    {
+     "prompt": "another word for passage",
+     "output": "make"
+    }
+   ]
+  },
+  "causal": {
+   "G3_ablate_flip_correct": 0.26785714285714285,
+   "G3_ablate_flip_correct_minor": 0.8571428571428571,
+   "C_subst_follows": 0.23333333333333334,
+   "C_patch_focus_follows": 0.16,
+   "C_patch_focus_changed": 0.9833333333333333,
+   "C_zero_c_mrr_drop": 0.041645792596749234,
+   "C_focus_ablate_G2_mrr_drop": 0.04305227175761436,
+   "C_focus_ablate_G3_acc_drop": 0.11500000000000002
+  }
  }
 }
