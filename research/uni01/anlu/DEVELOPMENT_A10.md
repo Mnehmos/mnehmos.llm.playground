@@ -229,31 +229,31 @@ A ✓ means the probe passed its own task reading: it is well-formed and on topi
 - · `what kind of thing is accompany ?` → a is a kind of an
 - · `another word for about` → of
 
-### D-attn: b4. G6 0/24; gen satisfaction 0.292; G2 top-10 0.010; G3 0.090; G5 0.517
+### D-attn: b5. G6 3/24; gen satisfaction 0.285; G2 top-10 0.000; G3 0.092; G5 0.500
 
-- · `define research` → the kind of the
-- · `define escape` → the the or
-- · `define impel` → have or the
-- · `another word for attack` → part
-- · `what kind of thing is character ?` → people is a kind of part
-- · `what kind of thing is distance ?` → the is a kind of part
-- · `is meaning a kind of hostility ?` → yes
-- · `is reason a kind of calculate ?` → yes
-- · `what is the opposite of accept ?` → the
-- · `what is minute part of ?` → yes is is part of part
-- · `define take in : where an opportunity to enjoy boating has n` → have
-- · `use job meaning : a specific piece of work required to be do` → the
-- · `define penalize` → the or
-- · `define increase` → the or the or
-- · `define ability` → a kind of the
-- · `define impact` → the part of the
-- · `define tell in : we have learned much about interstellar dri` → the the or the
-- · `define own in : so , for all practical purposes , it was an ` → the the or or or or or or or or or or or or or or or
-- · `define a level` → the the or a
-- · `define abstract art` → the
+- · `define research` → a part of
+- · `define escape` → have a part of
+- · `define impel` → have or
+- · `another word for attack` → of
+- · `what kind of thing is character ?` → ∅
+- · `what kind of thing is distance ?` → describes is a kind of something
+- ✓ `is meaning a kind of hostility ?` → no
+- ✓ `is reason a kind of calculate ?` → no
+- · `what is the opposite of accept ?` → ∅
+- · `what is minute part of ?` → yes is of of
+- · `define take in : where an opportunity to enjoy boating has n` → have or kind or a kind
+- · `use job meaning : a specific piece of work required to be do` → a
+- · `define penalize` → a of
+- · `define increase` → a of
+- · `define ability` → a or a
+- · `define impact` → a part of a part of
+- · `define tell in : we have learned much about interstellar dri` → a
+- · `define own in : so , for all practical purposes , it was an ` → have have or have or be or be or be or be or be or
+- · `define a level` → the the the of the the the
+- · `define abstract art` → the kind of
 - · `is accompany a kind of travel ?` → no
-- · `is travel a kind of accompany ?` → yes
-- · `what kind of thing is accompany ?` → yes is a kind of kind
+- ✓ `is travel a kind of accompany ?` → no
+- · `what kind of thing is accompany ?` → kind is a kind of
 - · `another word for about` → ∅
 
 ### G-conv: b9. G6 1/24; gen satisfaction 0.342; G2 top-10 0.037; G3 0.203; G5 0.506
@@ -283,31 +283,31 @@ A ✓ means the probe passed its own task reading: it is well-formed and on topi
 - · `what kind of thing is accompany ?` → the is a kind of something
 - · `another word for about` → of
 
-### G-frozen: b9. G6 2/24; gen satisfaction 0.348; G2 top-10 0.030; G3 0.217; G5 0.514
+### G-frozen: b10. G6 2/24; gen satisfaction 0.355; G2 top-10 0.030; G3 0.200; G5 0.520
 
-- · `define research` → the act of the act of the act of the act of the act of the act of the act of the act of
-- · `define escape` → move to be or kind
-- · `define impel` → move to be or or kind
+- · `define research` → the act of a
+- · `define escape` → move to be
+- · `define impel` → move in a more or time
 - · `another word for attack` → kind
-- · `what kind of thing is character ?` → of is a kind of kind
+- · `what kind of thing is character ?` → of is a kind of person
 - · `what kind of thing is distance ?` → work is a kind of something
 - ✓ `is meaning a kind of hostility ?` → no
 - · `is reason a kind of calculate ?` → yes
 - · `what is the opposite of accept ?` → keep
 - · `what is minute part of ?` → yes is part of yes
-- · `define take in : where an opportunity to enjoy boating has n` → have the of something ; , , , , , , , , , , , , , , , , , , ,
+- · `define take in : where an opportunity to enjoy boating has n` → have the of of a part of
 - · `use job meaning : a specific piece of work required to be do` → a woman who
-- · `define penalize` → move in or point
-- · `define increase` → the act of the time or time
-- · `define ability` → a human of the human of the human of the
-- · `define impact` → the act of the something of the something of the something of the something of the something of the something
-- · `define tell in : we have learned much about interstellar dri` → have in a kind
-- · `define own in : so , for all practical purposes , it was an ` → have the quality of a adjective or a adjective or a adjective or a adjective or a adjective or a adjective or a adjective
+- · `define penalize` → make or being
+- · `define increase` → the kind of
+- · `define ability` → a human that is or time or time
+- · `define impact` → ( a of a
+- · `define tell in : we have learned much about interstellar dri` → have in a certain
+- · `define own in : so , for all practical purposes , it was an ` → have the quality of a certain or a certain or a certain or a certain or a certain or a certain or a certain
 - · `define a level` → a human being
-- · `define abstract art` → a part of the part of the part of the part
-- ✓ `is accompany a kind of travel ?` → yes
-- · `is travel a kind of accompany ?` → yes
-- · `what kind of thing is accompany ?` → sense is a kind of something
+- · `define abstract art` → a of a part of the part of the part
+- · `is accompany a kind of travel ?` → no
+- ✓ `is travel a kind of accompany ?` → no
+- · `what kind of thing is accompany ?` → the is a kind of something
 - · `another word for about` → of
 
 ### G-orig: b10. G6 4/24; gen satisfaction 0.311; G2 top-10 0.000; G3 0.122; G5 0.505
@@ -364,30 +364,30 @@ A ✓ means the probe passed its own task reading: it is well-formed and on topi
 - ✓ `what kind of thing is accompany ?` → move is a kind of change
 - · `another word for about` → of
 
-### G-noacc: b9. G6 2/24; gen satisfaction 0.345; G2 top-10 0.003; G3 0.263; G5 0.495
+### G-noacc: b10. G6 2/24; gen satisfaction 0.355; G2 top-10 0.003; G3 0.258; G5 0.521
 
-- · `define research` → the act of being ; ( copula , used with an adjective or a predicate noun )
+- · `define research` → a extent of the
 - · `define escape` → have the quality of being ; ( copula , used with an adjective or a predicate noun )
 - · `define impel` → make or
-- · `another word for attack` → kind
-- · `what kind of thing is character ?` → is is a kind of move
-- · `what kind of thing is distance ?` → kind is a kind of kind
-- · `is meaning a kind of hostility ?` → yes
+- · `another word for attack` → be
+- · `what kind of thing is character ?` → ∅
+- · `what kind of thing is distance ?` → sense is a kind of move
+- ✓ `is meaning a kind of hostility ?` → no
 - · `is reason a kind of calculate ?` → yes
-- · `what is the opposite of accept ?` → ∅
-- · `what is minute part of ?` → age is part of people
+- · `what is the opposite of accept ?` → give
+- · `what is minute part of ?` → of is part of room
 - · `define take in : where an opportunity to enjoy boating has n` → have the quality of being ; ( copula , used with an adjective or a predicate noun )
 - · `use job meaning : a specific piece of work required to be do` → a
-- · `define penalize` → have the quality of being ; ( copula , used with an adjective or a predicate noun )
-- · `define increase` → have the quality of being ; ( copula , used with an adjective or a predicate noun )
-- · `define ability` → a human being
-- · `define impact` → the act of being ; ( copula , used with an adjective or a predicate noun )
+- · `define penalize` → ( used with an an ) a sense or sense
+- · `define increase` → a extent of the
+- · `define ability` → a
+- · `define impact` → a extent of the
 - · `define tell in : we have learned much about interstellar dri` → a human being
-- · `define own in : so , for all practical purposes , it was an ` → a human being
+- · `define own in : so , for all practical purposes , it was an ` → make in a or
 - · `define a level` → a
-- · `define abstract art` → a part of a
-- ✓ `is accompany a kind of travel ?` → yes
-- · `is travel a kind of accompany ?` → yes
-- ✓ `what kind of thing is accompany ?` → kind is a kind of move
-- · `another word for about` → or
+- · `define abstract art` → a of being
+- · `is accompany a kind of travel ?` → no
+- ✓ `is travel a kind of accompany ?` → no
+- · `what kind of thing is accompany ?` → be is a kind of be
+- · `another word for about` → of
 
