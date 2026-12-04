@@ -220,3 +220,30 @@ They were **not found as a typing result**. What the committed records do show:
    - Likely mechanism: EMA(0.9) prototypes track recently sampled examples. With ≥ 3 examples per sense, the scored example is often still inside its own label's prototype, which is memorization at the prototype level.
    - **Lesson:** objective satisfaction must always be read against the shuffled control at the same boundary (method note M1 applies).
 3. **Implication for the success rule.** If the dose stays this small, T-edu cannot separate from T-ctl or T-edu-shuf by ≥ 0.03 on R6. The registered run continues to b20 as specified, and the dose question goes to A11.4/5 (curricula) as a registered design input, not as a mid-run change.
+
+## A11.10a: causal dose check of the workspace read at b1 (`results/a11/wsdose/`)
+
+Read-only. The read is scaled by β, or replaced by a norm-matched random vector. G2 MRR is on 400 fixed trained words, R6 on 600 fixed contrast items, and the probe is the focus half of c (amend-5 subsample).
+
+| β | T-ws G2 / R6 / no-content / probe | T-edu+ws G2 / R6 / no-content / probe |
+|---|---|---|
+| 0 | 0.048 / 0.168 / 0.54 / 0.545 | 0.042 / 0.182 / 0.57 / 0.537 |
+| 0.1 | 0.044 / 0.168 / 0.56 / 0.547 | 0.036 / 0.183 / 0.56 / 0.536 |
+| 0.25 | 0.047 / 0.160 / 0.56 / 0.540 | 0.038 / 0.180 / 0.59 / 0.544 |
+| 0.5 | 0.035 / 0.158 / 0.56 / 0.550 | 0.039 / 0.172 / 0.61 / 0.534 |
+| 1.0 | 0.034 / 0.150 / 0.60 / 0.537 | 0.029 / 0.162 / 0.61 / **0.481** |
+| random read, same norm | 0.038 / 0.148 / 0.64 / 0.508 | 0.032 / 0.155 / 0.65 / 0.515 |
+
+**Against the registered predictions.**
+- **P-mag (magnitude is the damage): supported.** G2 falls with β (about monotone; the noise at 400 items is about ±0.005), and an equal-norm random read does almost as much harm.
+- **P-dir (the direction is also harmful): unresolved.**
+  - On G2 the real read is about 0.004 worse than random.
+  - On the probe in T-edu+ws it is 0.034 worse (0.481 vs 0.515), so the trained direction specifically overwrites sense information there.
+  - No CIs were registered for this contrast, so it is not claimed.
+- **P-use (useful signal at small scale): not supported.** No β ∈ (0, 1) beats β = 0 by ≥ 0.01 on R6 or the probe.
+- **Not fully reversible.** At β = 0, T-edu+ws still recalls less than T-ws (0.042 vs 0.048). The incumbent has partly co-adapted to the read in 25 updates, so ablation is not a full undo.
+
+**Status of ANLU-A11-6.**
+- The magnitude half of the explanation now has causal support at one boundary.
+- The optimizer half (fresh Adam moments) remains untested until A11.10 R5.
+- The read carries no usable sense signal at any scale. That is consistent with the module reading only ±3-token trunk states (A11.1).

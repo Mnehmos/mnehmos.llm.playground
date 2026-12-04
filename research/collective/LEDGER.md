@@ -225,3 +225,5 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
   5. cumulative preservation of incumbent capabilities.
 - **The two failures sit at opposite ends.** ρ is too small and frozen (lockout), or too large too early (over-fast opening).
 - **Planned:** a matched comparison of ordinary, gated, contribution-normalized, progressive and competence-verified activation (A11-amend-9) after A11.2.
+
+- **ANLU-A11-6 update (2026-12-04, A11.10a read-only dose check, b1):** scaling the workspace read by β shows G2 recall falling with β, and a same-norm random read doing almost equal harm. Excess magnitude is therefore causally sufficient for most of the damage. At no scale does the read improve sense or recall. The optimizer-moment explanation is still untested. Artifacts: `research/uni01/anlu/results/a11/wsdose/`.
