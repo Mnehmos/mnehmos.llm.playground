@@ -1,0 +1,1562 @@
+{
+  "registry_id": "GLM-URD06-T03",
+  "arms": {
+    "T01_fused (control, auxiliary weight 0.25)": {
+      "boundary_02": {
+        "file": "lineages/T01_fused/checkpoints/dev_state_b02.pt",
+        "module_updates": 25,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 0,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.125,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0617,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 0,
+        "untrained_what_slot_top1_of_16": 0,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.4363,
+          "n_binding": 0,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.4824,
+          "n_binding": 0,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.4278,
+          "concept_slot_acc": 0.0,
+          "non_concept_token_acc": 0.4663
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.4271,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 0.9917,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 83.33,
+          "live_entries_only": 83.33,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.5256,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.0261,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.8415,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.0255,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 12
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.5797,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.0307,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 4
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.8736,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.0414,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 4
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.788,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.0017,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.8138,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.038,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 3,
+              "a": 1
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a a a is a that that."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a a a is a that that."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a a a is a that that that."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a a a is a that that."
+          }
+        ]
+      },
+      "boundary_03": {
+        "file": "lineages/T01_fused/checkpoints/dev_state_b03.pt",
+        "module_updates": 50,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 1,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.125,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0617,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 12,
+        "untrained_what_slot_top1_of_16": 0,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.5243,
+          "n_binding": 14,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.5119,
+          "n_binding": 0,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.5515,
+          "concept_slot_acc": 0.4062,
+          "non_concept_token_acc": 0.5646
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.2708,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 1.0,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 57.22,
+          "live_entries_only": 57.22,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 9,
+            "n": 12,
+            "mean_g_sem": 0.1165,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.1893,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              ".": 2,
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "formed": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.5563,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.2251,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "eagle": 12
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.1627,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.188,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "old": 1,
+              "anchor": 1,
+              "umbrella": 1,
+              "eagle": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.7016,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.2388,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "eagle": 2,
+              "notebook": 2
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.5578,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.2329,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.6948,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.1754,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 4
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a eagle is a is a that lightweight."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a eagle is a is a that lightweight."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a eagle is a is a animal that soars."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a eagle is a is a that lightweight."
+          }
+        ]
+      },
+      "boundary_04": {
+        "file": "lineages/T01_fused/checkpoints/dev_state_b04.pt",
+        "module_updates": 75,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 2,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.125,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0563,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 15,
+        "untrained_what_slot_top1_of_16": 1,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.5854,
+          "n_binding": 16,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.5108,
+          "n_binding": 1,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.6598,
+          "concept_slot_acc": 0.5312,
+          "non_concept_token_acc": 0.6713
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.3438,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 1.0,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 88.12,
+          "live_entries_only": 88.12,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 12,
+            "n": 12,
+            "mean_g_sem": 0.1244,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.2411,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "cloak": 1,
+              "fox": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 12,
+            "mean_g_sem": 0.8453,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.2821,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "notebook": 12
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.1854,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.3328,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "owl": 2,
+              "anchor": 1,
+              "umbrella": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.9201,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.3683,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "umbrella": 4
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.8407,
+            "mean_cos_core_concept": 0.079,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.2155,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.9211,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.2977,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "umbrella": 4
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a notebook is a small portable tool that blocks paths."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a notebook is a small portable tool that blocks paths."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a notebook is a small portable tool that blocks blocks."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a notebook is a small portable tool that blocks paths."
+          }
+        ]
+      }
+    },
+    "T03_noaux (auxiliary weight 0)": {
+      "boundary_02": {
+        "file": "lineages/T03_noaux/checkpoints/dev_state_b02.pt",
+        "module_updates": 25,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 0,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.1875,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0571,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 0,
+        "untrained_what_slot_top1_of_16": 0,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.4727,
+          "n_binding": 0,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.4964,
+          "n_binding": 0,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.4253,
+          "concept_slot_acc": 0.0,
+          "non_concept_token_acc": 0.4635
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.7708,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 0.9917,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 27662.16,
+          "live_entries_only": 145.68,
+          "dead_entries": 328,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.3518,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.0261,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.6441,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.0217,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 12
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.4215,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.025,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 4
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.6995,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.0241,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 4
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.6976,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.0175,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.7409,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.0321,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "a": 3,
+              "is": 1
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a a is a, that that."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a a is a, that that."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a a is a, that that."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a a is a, that that."
+          }
+        ]
+      },
+      "boundary_03": {
+        "file": "lineages/T03_noaux/checkpoints/dev_state_b03.pt",
+        "module_updates": 50,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 1,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.1875,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.066,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 10,
+        "untrained_what_slot_top1_of_16": 0,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.4985,
+          "n_binding": 10,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.4655,
+          "n_binding": 0,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.5567,
+          "concept_slot_acc": 0.3438,
+          "non_concept_token_acc": 0.5758
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.6562,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 0.9917,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 64836.7,
+          "live_entries_only": 45.79,
+          "dead_entries": 328,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 8,
+            "n": 12,
+            "mean_g_sem": 0.0873,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.174,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              ".": 3,
+              "kettle": 1,
+              "compass": 1,
+              "formed": 1,
+              "flute": 1,
+              "mug": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 12,
+            "mean_g_sem": 0.3744,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.188,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "notebook": 11,
+              "is": 1
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 2,
+            "n": 4,
+            "mean_g_sem": 0.148,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.1761,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "owl": 1,
+              "anchor": 1,
+              "is": 1,
+              "between": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.6383,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.1759,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "notebook": 4
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.4525,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.189,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.6753,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.1651,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 4
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a notebook is a sentence tool that soars paths."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a notebook is a sentence tool that soars paths."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a notebook is a sentence tool that soars woods is a notebook."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a notebook is a sentence tool that soars paths."
+          }
+        ]
+      },
+      "boundary_04": {
+        "file": "lineages/T03_noaux/checkpoints/dev_state_b04.pt",
+        "module_updates": 75,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 3,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.125,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.063,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 12,
+        "untrained_what_slot_top1_of_16": 0,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.5472,
+          "n_binding": 15,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.5094,
+          "n_binding": 0,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.6572,
+          "concept_slot_acc": 0.4688,
+          "non_concept_token_acc": 0.6742
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.625,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 0.9917,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 81584.22,
+          "live_entries_only": 42.19,
+          "dead_entries": 328,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 10,
+            "n": 12,
+            "mean_g_sem": 0.0975,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.2264,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "flowers": 1,
+              "fox": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 2,
+            "n": 12,
+            "mean_g_sem": 0.449,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.2436,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "flute": 8,
+              "notebook": 4
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 2,
+            "n": 4,
+            "mean_g_sem": 0.1298,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.3193,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "<eos>": 2,
+              "owl": 1,
+              "umbrella": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.684,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.3154,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "owl": 2,
+              "empty": 2
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.5161,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.2144,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 12
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 4,
+            "mean_g_sem": 0.6561,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.2799,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 3,
+              "empty": 1
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a flute is a small portable tool that soars loads."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a flute is a small portable tool that soars loads."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a flute is a small portable tool that soars woods."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a flute is a small portable tool that lights paths."
+          }
+        ]
+      }
+    },
+    "T03_timecourse (continuation of the control)": {
+      "boundary_05": {
+        "file": "lineages/T03_timecourse/checkpoints/dev_state_b05.pt",
+        "module_updates": 100,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 1,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.125,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0607,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 14,
+        "untrained_what_slot_top1_of_16": 1,
+        "free_running_trained_32": {
+          "exact": 0.0,
+          "token_f1": 0.5467,
+          "n_binding": 14,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.5205,
+          "n_binding": 1,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.7371,
+          "concept_slot_acc": 0.4688,
+          "non_concept_token_acc": 0.7612
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.5312,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 1.0,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 128.95,
+          "live_entries_only": 128.95,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 11,
+            "n": 12,
+            "mean_g_sem": 0.1497,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.2556,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "flowers": 1,
+              "fox": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.8171,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.2738,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "handheld": 12
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.2218,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.3805,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "owl": 2,
+              "anchor": 1,
+              "umbrella": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.914,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.391,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "umbrella": 4
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.7309,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.2652,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "flowers": 6,
+              "is": 5,
+              "flute": 1
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.8709,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.3544,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "umbrella": 4
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a handheld is a weighty portable tool that lights."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a handheld is a weighty portable tool that lights."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a handheld is a weighty portable tool that lights dark paths."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a handheld is a weighty portable tool that lights."
+          }
+        ]
+      },
+      "boundary_06": {
+        "file": "lineages/T03_timecourse/checkpoints/dev_state_b06.pt",
+        "module_updates": 125,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 4,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.125,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0599,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 14,
+        "untrained_what_slot_top1_of_16": 3,
+        "free_running_trained_32": {
+          "exact": 0.0312,
+          "token_f1": 0.5965,
+          "n_binding": 15,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.555,
+          "n_binding": 3,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.8196,
+          "concept_slot_acc": 0.5625,
+          "non_concept_token_acc": 0.8427
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.5208,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 1.0,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 160.8,
+          "live_entries_only": 160.8,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 11,
+            "n": 12,
+            "mean_g_sem": 0.1732,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.28,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "flowers": 1,
+              "fox": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 12,
+            "mean_g_sem": 0.7008,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.2907,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "compass": 12
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.2547,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.3843,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "owl": 2,
+              "anchor": 1,
+              "umbrella": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.8501,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.4041,
+            "sem_only_top1": 3,
+            "top1_at_slot": {
+              "anchor": 2,
+              "owl": 1,
+              "umbrella": 1
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.5941,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.2828,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "flowers": 7,
+              "is": 4,
+              "months": 1
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.7681,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.3657,
+            "sem_only_top1": 2,
+            "top1_at_slot": {
+              "umbrella": 2,
+              "owl": 1,
+              "anchor": 1
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a compass is a small sturdy instrument that woods soars."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a compass is a small sturdy instrument that woods woods."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a compass is a small sturdy instrument that woods shows."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a compass is a small sturdy instrument that woods soars."
+          }
+        ]
+      },
+      "boundary_07": {
+        "file": "lineages/T03_timecourse/checkpoints/dev_state_b07.pt",
+        "module_updates": 150,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 3,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.25,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0617,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 14,
+        "untrained_what_slot_top1_of_16": 2,
+        "free_running_trained_32": {
+          "exact": 0.0938,
+          "token_f1": 0.617,
+          "n_binding": 16,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.5449,
+          "n_binding": 2,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.8325,
+          "concept_slot_acc": 0.5312,
+          "non_concept_token_acc": 0.8596
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.5417,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 1.0,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 204.22,
+          "live_entries_only": 204.22,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 11,
+            "n": 12,
+            "mean_g_sem": 0.1683,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.2516,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "flowers": 1,
+              "fox": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 2,
+            "n": 12,
+            "mean_g_sem": 0.8103,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.3344,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "flute": 9,
+              "compass": 2,
+              "handheld": 1
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.2499,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.3476,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "umbrella": 2,
+              "owl": 1,
+              "eagle": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 1,
+            "n": 4,
+            "mean_g_sem": 0.9038,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.3967,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "umbrella": 4
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.7239,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.2651,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "is": 10,
+              "cloth": 2
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 2,
+            "n": 4,
+            "mean_g_sem": 0.8603,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.3622,
+            "sem_only_top1": 2,
+            "top1_at_slot": {
+              "umbrella": 3,
+              "owl": 1
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a flute is a bright portable tool that lights waves."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a flute is a bright portable tool that lights waves."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a compass is a small portable tool that blocks rain."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a flute is a bright portable tool that lights waves."
+          }
+        ]
+      },
+      "boundary_08": {
+        "file": "lineages/T03_timecourse/checkpoints/dev_state_b08.pt",
+        "module_updates": 175,
+        "stored_parameters": 99760,
+        "PRIMARY_1_explain_slot_top1_of_16": 2,
+        "PRIMARY_2_slot_decodability_define_to_explain": {
+          "acc": 0.1875,
+          "n_test": 16,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "label_permutation_null_mean": 0.0589,
+          "label_permutation_null_p95": 0.125
+        },
+        "define_slot_top1_of_16": 15,
+        "untrained_what_slot_top1_of_16": 3,
+        "free_running_trained_32": {
+          "exact": 0.1875,
+          "token_f1": 0.6561,
+          "n_binding": 17,
+          "n": 32
+        },
+        "free_running_untrained_16": {
+          "exact": 0.0,
+          "token_f1": 0.5393,
+          "n_binding": 3,
+          "n": 16
+        },
+        "teacher_forced_trained_32": {
+          "n_examples": 32,
+          "n_target_tokens": 388,
+          "pooled_token_acc": 0.8969,
+          "concept_slot_acc": 0.5312,
+          "non_concept_token_acc": 0.9298
+        },
+        "prompt_end_leave_one_family_out_h_sem": {
+          "acc": 0.5833,
+          "n": 96,
+          "n_classes": 16,
+          "chance": 0.0625,
+          "n_folds": 5
+        },
+        "retention": {
+          "inc_val_paired_retention": 1.0,
+          "f3_val_paired_retention": 1.0
+        },
+        "adamw_anisotropy": {
+          "all_trainable_entries": 237.76,
+          "live_entries_only": 237.76,
+          "dead_entries": 0,
+          "tracked_entries": 21677
+        },
+        "per_prompt_template": {
+          "user: <W> a <W> . assistant:": {
+            "concept_slot_top1": 12,
+            "n": 12,
+            "mean_g_sem": 0.1649,
+            "mean_cos_core_concept": 0.338,
+            "mean_cos_mread_concept": 0.5883,
+            "mean_cos_sem_concept": 0.2171,
+            "sem_only_top1": 0,
+            "top1_at_slot": {
+              "lantern": 1,
+              "kettle": 1,
+              "compass": 1,
+              "cloak": 1,
+              "fox": 1,
+              "flute": 1
+            }
+          },
+          "user: explain what a <W> is . assistant:": {
+            "concept_slot_top1": 0,
+            "n": 12,
+            "mean_g_sem": 0.7938,
+            "mean_cos_core_concept": -0.0238,
+            "mean_cos_mread_concept": 0.1154,
+            "mean_cos_sem_concept": 0.2491,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "hung": 3,
+              "notebook": 2,
+              "a": 2,
+              "pottery": 2,
+              "compass": 1,
+              "is": 1
+            }
+          },
+          "user: <W> an <W> . assistant:": {
+            "concept_slot_top1": 3,
+            "n": 4,
+            "mean_g_sem": 0.1932,
+            "mean_cos_core_concept": 0.1589,
+            "mean_cos_mread_concept": 0.4852,
+            "mean_cos_sem_concept": 0.3861,
+            "sem_only_top1": 2,
+            "top1_at_slot": {
+              "owl": 2,
+              "anchor": 1,
+              "umbrella": 1
+            }
+          },
+          "user: explain what an <W> is . assistant:": {
+            "concept_slot_top1": 2,
+            "n": 4,
+            "mean_g_sem": 0.8492,
+            "mean_cos_core_concept": -0.0585,
+            "mean_cos_mread_concept": 0.1943,
+            "mean_cos_sem_concept": 0.413,
+            "sem_only_top1": 2,
+            "top1_at_slot": {
+              "owl": 3,
+              "umbrella": 1
+            }
+          },
+          "user: what is a <W> ? assistant:": {
+            "concept_slot_top1": 1,
+            "n": 12,
+            "mean_g_sem": 0.7921,
+            "mean_cos_core_concept": 0.0791,
+            "mean_cos_mread_concept": 0.0327,
+            "mean_cos_sem_concept": 0.3324,
+            "sem_only_top1": 1,
+            "top1_at_slot": {
+              "is": 7,
+              "flute": 2,
+              "yump": 2,
+              "compass": 1
+            }
+          },
+          "user: what is an <W> ? assistant:": {
+            "concept_slot_top1": 2,
+            "n": 4,
+            "mean_g_sem": 0.8528,
+            "mean_cos_core_concept": 0.0493,
+            "mean_cos_mread_concept": 0.1334,
+            "mean_cos_sem_concept": 0.3825,
+            "sem_only_top1": 2,
+            "top1_at_slot": {
+              "owl": 3,
+              "umbrella": 1
+            }
+          }
+        },
+        "explain_generations": [
+          {
+            "prompt": "User: Explain what a lantern is. Assistant:",
+            "gen": "a hung cloth tool used to store notes is a notebook."
+          },
+          {
+            "prompt": "User: Explain what a kettle is. Assistant:",
+            "gen": "a notebook is a small portable tool that stores notes."
+          },
+          {
+            "prompt": "User: Explain what a compass is. Assistant:",
+            "gen": "a a is a warm soft garment that stores notes."
+          },
+          {
+            "prompt": "User: Explain what a cloak is. Assistant:",
+            "gen": "a hung cloth tool used to store notes is a notebook."
+          }
+        ]
+      }
+    }
+  },
+  "decision": {
+    "rules": "registries/GLM-URD06-T03_phrasing_binding.json, applied as registered",
+    "T03_noaux_at_75_module_updates": {
+      "PRIMARY_1_gain_over_control": 1,
+      "PRIMARY_2_gain_over_control": 0.0,
+      "retention_ok": true,
+      "verdict": "H_A_NOT_SUPPORTED"
+    },
+    "T03_timecourse_through_175_module_updates": {
+      "explain_top1_of_16_by_boundary": {
+        "boundary_05": 1,
+        "boundary_06": 4,
+        "boundary_07": 3,
+        "boundary_08": 2
+      },
+      "define_top1_of_16_by_boundary": {
+        "boundary_05": 14,
+        "boundary_06": 14,
+        "boundary_07": 14,
+        "boundary_08": 15
+      },
+      "verdict": "INCONCLUSIVE"
+    }
+  }
+}

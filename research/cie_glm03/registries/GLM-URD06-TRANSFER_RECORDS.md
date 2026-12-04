@@ -50,10 +50,10 @@ Measured on the real model at fresh insertion: every readout parameter and the g
 **What it achieves.** An *untrained* cell already carries concept identity: linearly decodable at 0.79 across held-out prompt families (chance 0.0625), against 0.33 for the core state.
 
 **What it does not achieve (ledger GLM-F05, F08).**
-- Training the inserted modules under curriculum A *lowers* decodability: 0.79 → 0.43 → 0.34 at 25 and 75 module updates. At the concept slot (a few tokens after the concept word) decoding across two trained phrasings falls from 0.875 to 0.125.
-- The semantic readout therefore supplies the definition *template* but not the concept token. Where the concept token is produced, it comes from the core's own identifier retrieval, and only under the one phrasing where that retrieval works.
+- The semantic readout supplies the definition *template* but not the concept token. Where the concept token is produced, it comes from the core's own identifier retrieval, and only under the one phrasing where that retrieval works.
+- Concept identity at the *concept slot* (a few tokens after the concept word) is barely decodable in any arm: 0.125–0.25 against 0.875 for the untrained cell.
 
-**Open cause.** The ANLU type-prediction auxiliary loss (weight 0.25) is a candidate; registered as T03-A. If you adopt a type-prediction auxiliary target together with a content memory, measure content decodability before and after training.
+**The auxiliary type loss costs content decodability (T03-A, ledger GLM-F08).** With the ANLU type-prediction auxiliary loss removed and everything else matched, linear decoding of concept identity from the cell at the *prompt end* stays at 0.771 / 0.656 / 0.625 at 25 / 50 / 75 module updates, against 0.427 / 0.271 / 0.344 with it. The auxiliary loss accounts for most of the erosion. It made no difference to binding. If you combine a type-prediction target with a content memory, expect the content code to shrink at the positions where the type target is applied, and measure it.
 
 ---
 
@@ -64,8 +64,7 @@ Measured on the real model at fresh insertion: every readout parameter and the g
 **Result (ledger GLM-F09).** At matched stored parameters and the same minibatch stream:
 - Concept-slot accuracy on trained phrasings at 75 updates: factorized 9/32, fused 17/32. Worse.
 - Under an untrained phrasing: pooled teacher-forced token accuracy higher by +4, +3 and +11 tokens of 194; concept slot 2/16 against 1/16. Template boilerplate improved; binding did not.
-- The factorized arm had 2,064 parameters with no gradient (an output projection constructed but unused): 19,740 live against 21,677. "Matched parameters" held for stored count only.
-- AdamW preconditioner anisotropy up to 87,728× against 88×.
+- The factorized arm had 2,064 parameters with no gradient (an output projection constructed but unused): 19,740 live against 21,677. "Matched parameters" held for stored count only. (Its logged AdamW anisotropy of up to 87,728× was those dead entries: an entry that never receives gradient has preconditioner 1/eps. Over live entries it is 69–345× against 57–88×.)
 
 **When it might still apply.** If your failure is specifically overfitting to seen (content, context) pairings. GLM's was not: the content code was phrasing-invariant (cosine 0.987) and the context alone determined the output (TR-07).
 
@@ -121,7 +120,7 @@ Do not re-run these without a materially different hypothesis.
 | `Explain what a X is.` (equally trained) | 0.115 | 362 | 1/12 |
 | `What is a X?` (untrained) | 0.033 | 264 | 0/12 |
 
-When the workspace read contains the identifier, a module merely has to lower the gate (0.12) and the concept token wins. When it does not, nothing downstream recovered it: not the semantic cell, not any gate value, not any residual amplification.
+When the workspace read contains the identifier, a module merely has to lower the gate (0.12) and the concept token wins. When it does not, nothing downstream recovered it: not the semantic cell, not any gate value, not any residual amplification, not removing the ANLU auxiliary loss (T03-A), and not 100 further updates (T03-B: 'Explain' 1 / 4 / 3 / 2 of 16 from 100 to 175 module updates while 'Define' held at 14–15).
 
 **How to measure it.** At the target position, record (a) cosine of each candidate internal vector with the target token's embedding, (b) that token's rank under each vector alone, (c) the blend coefficients. `verify_ledger_claims.py`, section G.
 

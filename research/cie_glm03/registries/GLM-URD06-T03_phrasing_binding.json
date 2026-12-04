@@ -1,7 +1,7 @@
 {
   "registry_id": "GLM-URD06-T03",
   "title": "Why does concept-slot binding fail on the second trained phrasing? Two cheap tests: auxiliary-loss ablation and time course",
-  "status": "REGISTERED, NOT EXECUTED",
+  "status": "REGISTERED 2026-12-03 before execution; EXECUTED 2026-12-03 under the rules below, unchanged",
   "registered": "2026-12-03",
   "registered_by": "GLM 5.4",
   "directive": "Universal Research Directive - 06 (register hypotheses and qualification criteria before running; compare against matched controls)",
@@ -108,5 +108,21 @@
     "seed robustness"
   ],
 
-  "falsifier_for_the_whole_line": "If neither arm moves 'Explain' binding, GLM's modular-insertion approach to concept-grounded generation is not supported under this budget and the ledger will say so."
+  "falsifier_for_the_whole_line": "If neither arm moves 'Explain' binding, GLM's modular-insertion approach to concept-grounded generation is not supported under this budget and the ledger will say so.",
+
+  "execution_record": {
+    "executed": "2026-12-03",
+    "stop_conditions": "none triggered (incumbent paired retention >= 0.9917 and dev EOS rate >= 0.93 at every boundary of both arms)",
+    "script_output": "results/GLM-URD06-T03_phrasing_binding.json (readout_T03.py)",
+    "verdicts_as_registered": {
+      "H_A_auxiliary_loss": "NOT_SUPPORTED (PRIMARY_1 gain +1 of 16: 3 vs 2; PRIMARY_2 gain 0.000: 0.125 vs 0.125)",
+      "H_B_insufficient_training": "INCONCLUSIVE ('Explain' 1 / 4 / 3 / 2 of 16 at 100 / 125 / 150 / 175 module updates; 'Define' 14 / 14 / 14 / 15)"
+    },
+    "unregistered_observations_recorded_in_the_ledger": [
+      "Without the auxiliary loss, prompt-end concept decoding stays at 0.771 / 0.656 / 0.625 against 0.427 / 0.271 / 0.344 for the control, while slot decoding and 'Explain' binding are unchanged.",
+      "Free-running exact definitions on the trained prompts appear only after 75 updates: 1 / 3 / 6 of 32 at 125 / 150 / 175 updates. The untrained phrasing stays at 0.",
+      "The logged AdamW anisotropy in arms with dead parameters is an artifact (results/GLM-URD06-T03_anisotropy_live_vs_all.json)."
+    ],
+    "ledger": "GLM-F08 (updated), GLM-F14, GLM-F15"
+  }
 }
