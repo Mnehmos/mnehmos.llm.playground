@@ -1,0 +1,413 @@
+{
+  "UNI01-HYBRID-150": {
+    "control": "UNI01-HYBRID-150",
+    "params": 99429,
+    "steps": 175,
+    "elapsed_sec": 56.7,
+    "final_loss": 1.3611,
+    "eval_acc": {
+      "G0_defs_syll": 0.2,
+      "B_polysemy_held": 0.4167,
+      "G1_math_held": 0.0,
+      "G3_comp_syll": 0.0,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.125
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": 0.3125,
+      "G3_comp_syll": 0.1875,
+      "G6_novel_fn": 0.0625,
+      "G8_multiturn": 0.1667,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": {
+      "CI_ALU_shift": 1.0,
+      "CI_ALU_exact": 0.0,
+      "CI_WS_flip": 1.0,
+      "CI_WS_exact": 0.0,
+      "CI_TR_open": 0.0,
+      "CI_TR_ablated": 0.0
+    },
+    "geometry": {
+      "E_frobenius_norm": 21.0733,
+      "E_effective_rank": 24.046,
+      "H_effective_rank": 16.562,
+      "anlu_type_acc": 0.9638,
+      "route_mean_probs": [
+        0.2073,
+        0.2398,
+        0.1921,
+        0.3608
+      ],
+      "route_entropy": 0.8697,
+      "ws_mean_usage": 0.2805,
+      "g_mem_out_mean": 0.0512,
+      "W_tr_frobenius": 8.1794,
+      "polysemy_cross_sense_cos": 0.3542
+    },
+    "flop_meter": {
+      "forward_flops": 42600923136.0,
+      "backward_flops": 85201846272.0,
+      "generation_flops": 4231754752.0,
+      "observation_flops": 200892416.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 132253012992.0,
+      "rollback_count": 0,
+      "forward_tokens": 232416,
+      "backward_tokens": 232416
+    }
+  },
+  "CTRL-CONV-LM": {
+    "control": "CTRL-CONV-LM",
+    "params": 99813,
+    "steps": 150,
+    "elapsed_sec": 17.42,
+    "final_loss": 0.4756,
+    "eval_acc": {
+      "G0_defs_syll": 0.6,
+      "B_polysemy_held": 0.5833,
+      "G1_math_held": 0.0625,
+      "G3_comp_syll": 0.0,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.0
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": null,
+      "G3_comp_syll": null,
+      "G6_novel_fn": null,
+      "G8_multiturn": null,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": null,
+    "geometry": null,
+    "flop_meter": {
+      "forward_flops": 30649876480.0,
+      "backward_flops": 61299752960.0,
+      "generation_flops": 2621091840.0,
+      "observation_flops": 0.0,
+      "verification_flops": 0.0,
+      "total_flops": 94570721280.0,
+      "rollback_count": 0,
+      "forward_tokens": 161792,
+      "backward_tokens": 161792
+    }
+  },
+  "CTRL-NO-ALU": {
+    "control": "CTRL-NO-ALU",
+    "params": 99429,
+    "steps": 150,
+    "elapsed_sec": 48.39,
+    "final_loss": 0.5263,
+    "eval_acc": {
+      "G0_defs_syll": 0.7,
+      "B_polysemy_held": 0.5833,
+      "G1_math_held": 0.0625,
+      "G3_comp_syll": 0.0833,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.0
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": 0.0312,
+      "G3_comp_syll": 0.0,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": {
+      "CI_ALU_shift": 0.0,
+      "CI_ALU_exact": 0.0,
+      "CI_WS_flip": 1.0,
+      "CI_WS_exact": 0.0,
+      "CI_TR_open": 0.08571428571428572,
+      "CI_TR_ablated": 0.08571428571428572
+    },
+    "geometry": {
+      "E_frobenius_norm": 20.2655,
+      "E_effective_rank": 31.621,
+      "H_effective_rank": 19.519,
+      "anlu_type_acc": 0.9638,
+      "route_mean_probs": [
+        0.4121,
+        0.1886,
+        0.1377,
+        0.2615
+      ],
+      "route_entropy": 0.8769,
+      "ws_mean_usage": 0.5117,
+      "g_mem_out_mean": 0.0191,
+      "W_tr_frobenius": 9.2211,
+      "polysemy_cross_sense_cos": 0.3047
+    },
+    "flop_meter": {
+      "forward_flops": 36694392832.0,
+      "backward_flops": 73388785664.0,
+      "generation_flops": 4563337216.0,
+      "observation_flops": 200892416.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 114865004544.0,
+      "rollback_count": 0,
+      "forward_tokens": 200192,
+      "backward_tokens": 200192
+    }
+  },
+  "CTRL-NO-TRANSPORT": {
+    "control": "CTRL-NO-TRANSPORT",
+    "params": 99429,
+    "steps": 150,
+    "elapsed_sec": 50.31,
+    "final_loss": 0.9172,
+    "eval_acc": {
+      "G0_defs_syll": 0.35,
+      "B_polysemy_held": 0.5,
+      "G1_math_held": 0.0312,
+      "G3_comp_syll": 0.2083,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.0
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": 0.625,
+      "G3_comp_syll": 0.375,
+      "G6_novel_fn": 0.5625,
+      "G8_multiturn": 0.5,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": {
+      "CI_ALU_shift": 0.8,
+      "CI_ALU_exact": 0.4,
+      "CI_WS_flip": 1.0,
+      "CI_WS_exact": 0.0,
+      "CI_TR_open": 0.02857142857142857,
+      "CI_TR_ablated": 0.02857142857142857
+    },
+    "geometry": {
+      "E_frobenius_norm": 20.667,
+      "E_effective_rank": 27.14,
+      "H_effective_rank": 17.255,
+      "anlu_type_acc": 0.9434,
+      "route_mean_probs": [
+        0.3746,
+        0.1977,
+        0.1201,
+        0.3076
+      ],
+      "route_entropy": 1.1346,
+      "ws_mean_usage": 0.449,
+      "g_mem_out_mean": 0.0276,
+      "W_tr_frobenius": 8.2959,
+      "polysemy_cross_sense_cos": 0.5162
+    },
+    "flop_meter": {
+      "forward_flops": 36694392832.0,
+      "backward_flops": 73388785664.0,
+      "generation_flops": 4302323712.0,
+      "observation_flops": 200892416.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 114603991040.0,
+      "rollback_count": 0,
+      "forward_tokens": 200192,
+      "backward_tokens": 200192
+    }
+  },
+  "CTRL-NO-WORKSPACE": {
+    "control": "CTRL-NO-WORKSPACE",
+    "params": 99429,
+    "steps": 150,
+    "elapsed_sec": 44.11,
+    "final_loss": 0.9817,
+    "eval_acc": {
+      "G0_defs_syll": 0.45,
+      "B_polysemy_held": 0.4167,
+      "G1_math_held": 0.0312,
+      "G3_comp_syll": 0.0,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.0
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": 0.25,
+      "G3_comp_syll": 0.125,
+      "G6_novel_fn": 0.25,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": {
+      "CI_ALU_shift": 0.6,
+      "CI_ALU_exact": 0.0,
+      "CI_WS_flip": 0.0,
+      "CI_WS_exact": 0.0,
+      "CI_TR_open": 0.02857142857142857,
+      "CI_TR_ablated": 0.0
+    },
+    "geometry": {
+      "E_frobenius_norm": 21.1862,
+      "E_effective_rank": 23.277,
+      "H_effective_rank": 17.429,
+      "anlu_type_acc": 0.9683,
+      "route_mean_probs": [
+        0.1998,
+        0.1094,
+        0.3105,
+        0.3804
+      ],
+      "route_entropy": 0.926,
+      "ws_mean_usage": 0.0,
+      "g_mem_out_mean": 0.0,
+      "W_tr_frobenius": 8.2657,
+      "polysemy_cross_sense_cos": 0.3372
+    },
+    "flop_meter": {
+      "forward_flops": 36694392832.0,
+      "backward_flops": 73388785664.0,
+      "generation_flops": 4542808064.0,
+      "observation_flops": 200892416.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 114844475392.0,
+      "rollback_count": 0,
+      "forward_tokens": 200192,
+      "backward_tokens": 200192
+    }
+  },
+  "CTRL-SHUFFLE-DEF": {
+    "control": "CTRL-SHUFFLE-DEF",
+    "params": 99429,
+    "steps": 150,
+    "elapsed_sec": 49.51,
+    "final_loss": 1.0414,
+    "eval_acc": {
+      "G0_defs_syll": 0.1,
+      "B_polysemy_held": 0.5833,
+      "G1_math_held": 0.0625,
+      "G3_comp_syll": 0.0,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.0
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": 0.0938,
+      "G3_comp_syll": 0.3125,
+      "G6_novel_fn": 0.1875,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": {
+      "CI_ALU_shift": 0.4,
+      "CI_ALU_exact": 0.0,
+      "CI_WS_flip": 0.0,
+      "CI_WS_exact": 0.0,
+      "CI_TR_open": 0.02857142857142857,
+      "CI_TR_ablated": 0.0
+    },
+    "geometry": {
+      "E_frobenius_norm": 21.0812,
+      "E_effective_rank": 24.209,
+      "H_effective_rank": 17.709,
+      "anlu_type_acc": 0.9638,
+      "route_mean_probs": [
+        0.2436,
+        0.3046,
+        0.2453,
+        0.2065
+      ],
+      "route_entropy": 1.0154,
+      "ws_mean_usage": 0.3113,
+      "g_mem_out_mean": 0.0641,
+      "W_tr_frobenius": 8.2038,
+      "polysemy_cross_sense_cos": 0.3707
+    },
+    "flop_meter": {
+      "forward_flops": 36694392832.0,
+      "backward_flops": 73388785664.0,
+      "generation_flops": 4189779968.0,
+      "observation_flops": 200892416.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 114491447296.0,
+      "rollback_count": 0,
+      "forward_tokens": 200192,
+      "backward_tokens": 200192
+    }
+  },
+  "CTRL-PROG-ONLY": {
+    "control": "CTRL-PROG-ONLY",
+    "params": 99429,
+    "steps": 175,
+    "elapsed_sec": 52.12,
+    "final_loss": 1.2079,
+    "eval_acc": {
+      "G0_defs_syll": 0.25,
+      "B_polysemy_held": 0.25,
+      "G1_math_held": 0.0312,
+      "G3_comp_syll": 0.0417,
+      "G6_novel_fn": 0.0,
+      "G8_multiturn": 0.0,
+      "G7_stage_g": 0.125
+    },
+    "alu_native_acc": {
+      "G0_defs_syll": null,
+      "B_polysemy_held": null,
+      "G1_math_held": 0.3438,
+      "G3_comp_syll": 0.25,
+      "G6_novel_fn": 0.25,
+      "G8_multiturn": 0.3333,
+      "G7_stage_g": null
+    },
+    "ci_genus_acc": 0.3333,
+    "causal_interventions": {
+      "CI_ALU_shift": 1.0,
+      "CI_ALU_exact": 0.4,
+      "CI_WS_flip": 1.0,
+      "CI_WS_exact": 0.5,
+      "CI_TR_open": 0.02857142857142857,
+      "CI_TR_ablated": 0.0
+    },
+    "geometry": {
+      "E_frobenius_norm": 21.1306,
+      "E_effective_rank": 23.766,
+      "H_effective_rank": 16.862,
+      "anlu_type_acc": 0.9457,
+      "route_mean_probs": [
+        0.2445,
+        0.3165,
+        0.2042,
+        0.2348
+      ],
+      "route_entropy": 1.2652,
+      "ws_mean_usage": 0.3086,
+      "g_mem_out_mean": 0.0585,
+      "W_tr_frobenius": 8.1998,
+      "polysemy_cross_sense_cos": 0.4392
+    },
+    "flop_meter": {
+      "forward_flops": 42600923136.0,
+      "backward_flops": 85201846272.0,
+      "generation_flops": 4041126912.0,
+      "observation_flops": 200892416.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 132062385152.0,
+      "rollback_count": 0,
+      "forward_tokens": 232416,
+      "backward_tokens": 232416
+    }
+  }
+}

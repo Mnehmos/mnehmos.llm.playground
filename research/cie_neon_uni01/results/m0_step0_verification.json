@@ -1,0 +1,285 @@
+{
+  "milestone": "M0",
+  "params_uni01": {
+    "total_trainable": 99429,
+    "compiled_protected_alu_ops": 10,
+    "workspace_state_floats": 392,
+    "n_tensors": 54,
+    "per_tensor": {
+      "E": 16384,
+      "P": 4096,
+      "W_Q1": 4096,
+      "W_K1": 4096,
+      "W_V1": 4096,
+      "W_O1": 4096,
+      "gamma_1": 64,
+      "W_q_ws": 1024,
+      "W_k_ws": 1024,
+      "W_v_ws": 2048,
+      "w_gw": 64,
+      "b_gw": 1,
+      "w_gov": 64,
+      "b_gov": 1,
+      "W_tr_ws": 2048,
+      "log_beta_r": 1,
+      "log_beta_m": 1,
+      "W_tr": 4096,
+      "W_reg_read": 256,
+      "b_reg_read": 4,
+      "W_op_gate": 1280,
+      "b_op_gate": 10,
+      "W_alu_out": 960,
+      "b_alu_out": 64,
+      "w_alu_gate": 64,
+      "b_alu_gate": 1,
+      "W_g": 256,
+      "b_g": 4,
+      "W_in": 12288,
+      "b_in": 96,
+      "W_out": 6144,
+      "b_out": 64,
+      "gamma_2": 64,
+      "W_Q2": 4096,
+      "W_K2": 4096,
+      "W_V2": 4096,
+      "W_O2": 4096,
+      "gamma_3": 64,
+      "W_f1": 4096,
+      "b_f1": 64,
+      "W_f2": 4096,
+      "b_f2": 64,
+      "gamma_4": 64,
+      "W_ws_dec": 2048,
+      "w_dec_gate": 64,
+      "b_dec_gate": 1,
+      "log_temp": 1,
+      "b_vocab": 256,
+      "W_type": 768,
+      "b_type": 12,
+      "W_concept": 2048,
+      "b_concept": 32,
+      "U_rel": 256,
+      "V_rel": 256
+    }
+  },
+  "params_conv_lm": {
+    "total_trainable": 99813
+  },
+  "native_alu_verification": {
+    "exact_all_10_ops": true,
+    "max_abs_error": 0.0,
+    "per_op_error": {
+      "ADD": 0.0,
+      "SUB": 0.0,
+      "SCALE2_ADD": 0.0,
+      "MUL": 0.0,
+      "CMP_GT": 0.0,
+      "CMP_EQ": 0.0,
+      "BOOL_AND": 0.0,
+      "BOOL_NAND": 0.0,
+      "SELECT": 0.0,
+      "MOD16": 0.0
+    }
+  },
+  "causality_verification": {
+    "strictly_causal": true,
+    "past_max_diff": 0.0,
+    "future_max_diff": 4.271557
+  },
+  "gradient_verification_uni01": {
+    "n_tensors_checked": 54,
+    "n_scalar_entries_checked": 150,
+    "max_rel_error": 5.444232860080358e-07,
+    "max_abs_error": 1.2520080909517173e-09,
+    "passed_1e_6": true,
+    "worst_5": [
+      [
+        "E",
+        5.444e-07
+      ],
+      [
+        "w_gw",
+        9.1e-09
+      ],
+      [
+        "P",
+        0.0
+      ],
+      [
+        "U_rel",
+        0.0
+      ],
+      [
+        "V_rel",
+        0.0
+      ]
+    ]
+  },
+  "gradient_verification_conv_lm": {
+    "max_rel_error": 0.0,
+    "passed_1e_6": true
+  },
+  "developmental_transforms": {
+    "asymmetric_step0_pert": 0.0,
+    "asymmetric_new_grad_norm": 0.157844,
+    "vocab_expansion_new_id": 256,
+    "vocab_expansion_existing_logit_diff": 0.0
+  },
+  "checkpoint_and_rollback": {
+    "chk00_sha256": "f00b43e2fe0e64e22913f51d1c92057fc9be5d16537a3ee4123e7a86f84ede4a",
+    "disk_reload_max_diff": 0.0,
+    "txn_full_continuation_max_diff": 0.0,
+    "txn_weight_only_pollution_diff": 0.019291,
+    "k_dev_retained_certs": 1,
+    "cursor_restored": 2
+  },
+  "step0_free_running": {
+    "n": 8,
+    "exact_acc": 0.0,
+    "eos_rate": 0.0,
+    "alu_native_acc": 0.0,
+    "alu_n": 4,
+    "samples": [
+      {
+        "family": "def_qa",
+        "prompt": "<BOS> <Q> what is a square ? <A>",
+        "target": "a square is a rectangle with four equal sides .",
+        "generated": "<A> <A> <A> <A> <A> <A> compute compute compute compute compute compute compute compute compute compute compute compute compute x",
+        "exact": false,
+        "eos": false,
+        "alu": null
+      },
+      {
+        "family": "def_qa",
+        "prompt": "<BOS> <Q> what is a rectangle ? <A>",
+        "target": "a rectangle is a polygon with four right angles .",
+        "generated": "round round round round round round which which which",
+        "exact": false,
+        "eos": false,
+        "alu": null
+      },
+      {
+        "family": "def_qa",
+        "prompt": "<BOS> <Q> what is a triangle ? <A>",
+        "target": "a triangle is a polygon with three sides .",
+        "generated": "3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3",
+        "exact": false,
+        "eos": false,
+        "alu": null
+      },
+      {
+        "family": "def_qa",
+        "prompt": "<BOS> <Q> what is a circle ? <A>",
+        "target": "a circle is a round shape with no angles .",
+        "generated": "round round round round round round which which",
+        "exact": false,
+        "eos": false,
+        "alu": null
+      },
+      {
+        "family": "math_add",
+        "prompt": "<BOS> <Q> what is 1 plus 3 ? <A>",
+        "target": "1 plus 3 is 4 .",
+        "generated": "x x x x x x x x x x x x x x x x x x x x",
+        "exact": false,
+        "eos": false,
+        "alu": {
+          "r_out_pred": 14.73,
+          "r_out_true": 4.0,
+          "op_pred": "ADD",
+          "regs": [
+            -2.49,
+            0.05,
+            12.22,
+            -7.35
+          ]
+        }
+      },
+      {
+        "family": "math_add",
+        "prompt": "<BOS> <Q> what is 1 plus 8 ? <A>",
+        "target": "1 plus 8 is 9 .",
+        "generated": "<A> <A> <A> <A> <A> <A> 51 51 51 51 51 51 51 51 51 51 51 51 51 51",
+        "exact": false,
+        "eos": false,
+        "alu": {
+          "r_out_pred": 5.709,
+          "r_out_true": 9.0,
+          "op_pred": "ADD",
+          "regs": [
+            -6.94,
+            2.81,
+            7.7,
+            -6.32
+          ]
+        }
+      },
+      {
+        "family": "math_add",
+        "prompt": "<BOS> <Q> what is 1 plus 13 ? <A>",
+        "target": "1 plus 13 is 14 .",
+        "generated": "kiv kiv kiv kiv round round round round round round round place place place place place place place place place",
+        "exact": false,
+        "eos": false,
+        "alu": {
+          "r_out_pred": 10.083,
+          "r_out_true": 14.0,
+          "op_pred": "ADD",
+          "regs": [
+            0.45,
+            -5.54,
+            14.72,
+            -6.48
+          ]
+        }
+      },
+      {
+        "family": "math_add",
+        "prompt": "<BOS> <Q> what is 2 plus 1 ? <A>",
+        "target": "2 plus 1 is 3 .",
+        "generated": "x x x x x x x x x x x x x x x x x x x x",
+        "exact": false,
+        "eos": false,
+        "alu": {
+          "r_out_pred": 4.513,
+          "r_out_true": 3.0,
+          "op_pred": "ADD",
+          "regs": [
+            -8.29,
+            3.09,
+            22.21,
+            -3.39
+          ]
+        }
+      }
+    ]
+  },
+  "step0_geometry": {
+    "E_frobenius_norm": 15.4398,
+    "E_effective_rank": 56.341,
+    "H_effective_rank": 15.658,
+    "anlu_type_acc": 0.0995,
+    "route_mean_probs": [
+      0.3398,
+      0.2213,
+      0.2323,
+      0.2066
+    ],
+    "route_entropy": 1.288,
+    "ws_mean_usage": 0.2913,
+    "g_mem_out_mean": 0.3592,
+    "W_tr_frobenius": 8.613,
+    "polysemy_cross_sense_cos": 0.8686
+  },
+  "step0_flops": {
+    "forward_flops": 5737897984.0,
+    "backward_flops": 11475795968.0,
+    "generation_flops": 527892480.0,
+    "observation_flops": 147369984.0,
+    "verification_flops": 8798208.0,
+    "total_flops": 17897754624.0,
+    "rollback_count": 0,
+    "forward_tokens": 31304,
+    "backward_tokens": 31304
+  }
+}
