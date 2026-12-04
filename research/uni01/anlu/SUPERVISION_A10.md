@@ -84,3 +84,11 @@ The diagnosis is an exploding gradient. Considered and rejected: more training (
 Intervention: clip plus rollback (REGISTRATION_A10.md §10). D-attn resumes from b4.
 
 **Also noted for the report: G3 does not isolate concept access.** G-noacc reached G3 = 0.278 at b6 (same-POS minor 0.163) with no trunk access, above G-L (0.220). So the G3 contextual-sense reading is attainable from surface statistics of the prompt sentence alone. G3 claims must be made against G-noacc, never in absolute terms, together with the context-ablation and activation-patching tests.
+
+**A10.3 verified by a matched counterfactual (D-attn b5 re-run from the b4 checkpoint).** The re-run uses the same boundary RNG and the same curriculum and replay draws. Only the clip differs.
+- The clip engaged on 2 of 25 updates, with a largest pre-clip generative norm of 31.5. The healthy arms' norms are about 1.
+- A9 G2a is 0.894 with the clip, against 0.746 without.
+- Generative satisfaction is 0.285, against 0.104.
+- The decoder Adam norm is 0.53, against 13.9.
+
+So the collapse was caused by rare gradient spikes in the attention pathway, and clipping removes them. The unclipped b6–b7 readings that appeared in the arm log (G2a 0.658) are the pre-rollback run, preserved in `results/a10/D-attn.collapsed/`.
