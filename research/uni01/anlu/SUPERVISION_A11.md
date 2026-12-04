@@ -274,3 +274,7 @@ Read-only. The read is scaled by β, or replaced by a norm-matched random vector
 **Implication for the North Star work.** Substitutability cannot be studied downstream until some path makes generation sense-dependent.
 - The binding, variable and reference domains of A11.8 should first establish a positive control: a case where an input-level change *is* followed, such as different words entirely. The substitution protocol is meaningful only relative to that control.
 - This is added as A11.8's pre-condition. It is a measurement, not a design change.
+
+## amend-10 determinism check: passed
+
+T-ctl b2 (the running arm, 1,422 s under contention) and P-ctl b2 (the profiled scratch copy from the same b1 state, 515 s) agree on **every** field of the boundary result: losses, all qualification metrics, samples, probes and the causal battery. The only differences are the arm name and the CPU time. Training and evaluation are deterministic at a fixed thread count, so any future difference between arms is due to their conditions, not to unseeded randomness.
