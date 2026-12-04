@@ -268,3 +268,27 @@ This is read-only on the boundary pickles and never changes a run. Script `a11_i
 - **Causal relationships** (every 4th boundary): the run's own A10 causal battery, already in `results/a11/<arm>/bN.json`, is read and quoted.
 
 It does not alter the success rule or stop rules in amend-3.
+
+## §A11-amend-6 (2026-12-04): A11.8, the context-dependent identity battery (registered; runs after A11.2 completes)
+
+The owner's formulation: z = f_θ(e_w, c). The same form in different contexts must get different codes, and different forms meaning the same thing must get approximately equal codes. This is checked through downstream computation and generated output. A11.8 runs it as one battery over five domains, each item a minimal pair or triple, with the same read points (R1 h_f, R3 c), the same floors (F-lex, F-frame) and the same causal test (transplant c and judge the generation).
+
+| Domain | Differ (same form) | Equate (different form) | Generated check |
+|---|---|---|---|
+| D1 word sense | S-1 contrast pairs (same word, same POS, different sense) | gold-sense sentence vs. synonym-substituted sentence | sense pick (R6) |
+| D2 unfamiliar entity binding | "a wug is a bird / a wug is a tool": the same novel token bound by a preceding definition | "a wug is a bird" vs. "a dax is a bird" | `is it a kind of x ?` answer and `define wug` genus |
+| D3 variable binding | "let x = 3 / let x = 5 ; what is x plus 1 ?" | "let x = 3" vs. "let y = 3" | numeric answer |
+| D4 conceptual substitution | "the dog barked" vs. "the cat barked" (anomaly) | "the dog barked" vs. "the hound barked" | genus / acceptability answer |
+| D5 conversational reference | "it" after two different antecedents | "it" vs. a repeated noun | `is it a kind of x ?` across turns |
+
+**Measures per domain.**
+- (a) Identity geometry: cos(z₁, z₂) for differ pairs must be below equate pairs. Report the AUC, and also on the frame floor.
+- (b) Causal: swapping z between the two members of a differ pair must flip the generated check toward the donor (follows_meaningful, judged).
+- (c) Floors: a word-alone input, and an attended-but-scrambled context.
+
+**Pre-stated expectation for the current architecture** (±3-token receptive field, no binding mechanism):
+- D2, D3 and D5 at floor: the definition or binding is usually more than 3 tokens from the probe position.
+- D1 and D4 near the frame floor.
+- A result above floor in D2, D3 or D5 would falsify the receptive-field explanation and must be investigated before any claim.
+
+**Gating.** No architectural expansion (e.g. trunk-level attention or a binding store) is authorized by this registration. A11.8 measures only. Any mechanism proposal goes to the owner with A11.2 and A11.8 results.
