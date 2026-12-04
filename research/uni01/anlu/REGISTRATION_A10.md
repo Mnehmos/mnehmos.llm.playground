@@ -328,3 +328,32 @@ Consequences:
 2. **Transactional rollback of D-attn to b4.** The collapsed b5–b7 are preserved in `results/a10/D-attn.collapsed/` and `.tmp/a10/D-attn.collapsed/`, as evidence. D-attn re-runs from b5 with the clip.
 
 The collapse itself is a finding: it is recorded in the ledger as an architecture-specific failure mode of the directed-transport arm.
+
+## 11. Amendment 10.4 (registered 2026-12-04, before any diagnostic result; diagnosis only, no arm changes)
+
+**Observation.** The registered stall rule has stopped six of the seven arms: G-shuf b10, G-L b14, G-noacc b14, D-attn b15, G-orig b22 and G-conv b22. G-frozen is still running. The stops are not evidence of developmental arrest, for three reasons:
+- **The composite is insensitive.** `gen_satisfaction` is the mean of G2 top-10, G3, G4 hit, G5 bal_direct and G1_eos. G1_eos is saturated (about 0.95) and G5 sits at chance (about 0.5), so they dominate it. The parts that are still moving (G2 top-10 from 0.003 to 0.05) are too small to clear the +0.01 threshold.
+- **Training loss is still falling** in every arm (G-L 4.78 → 3.91; G-conv → 3.81; G-frozen → 3.79). Meanwhile dev perplexity on unseen definitions (G1_ppl_G2u) is flat at about 280–295.
+- **The exposure dose is tiny.** Each update has 16 'define' items drawn from 2,010 words, so by b14 each word has been seen about 2.8 times. Each update also has 12.8 'define_ctx' items drawn from 54,975 contexts.
+
+The stops stand as recorded. No arm resumes until D1 below is read.
+
+**Diagnostic D1 (`a10_diag.py`).** D1 reads an arm state and never writes it back.
+- **Setup.** The trunk is frozen and the decoder's Adam moments are reset. Only the decoder trains, for N = 600 updates of 64 items, on a fixed set S of K 'define' items. S is drawn with seed 4104 and is disjoint from the dev G2 words. The generative clip is 5.0.
+- **Measurements** on S every 100 updates: free-running judge top1, top-10 and MRR; F1; exact match; teacher-forced NLL. Also the dev G2 MRR (interference).
+- **States:** G-L b14 (educated trunk, c), G-frozen b14, G-orig b22 (original trunk, c), G-shuf b10 (shuffled definitions), G-noacc b14 (prefix: the word's tokens only), D-attn b15.
+- **Scales:** K = 128 and K = 1024 for each state.
+
+**Decision rules**, fixed before any result is read:
+1. **Exposure-limited.** G-L reaches S_top1 ≥ 0.5 at K = 1024 within 600 updates (about 37 exposures per item). Then the decoder and its access path can learn definitions given enough exposures, and the main runs were dose-starved.
+   - Next: a registered exposure intervention (A10.5), applied identically to every arm: guaranteed cyclic coverage of definition items, and a supervision signal that does not saturate.
+2. **Capacity-limited at scale.** K = 128 succeeds (S_top1 ≥ 0.5) but K = 1024 does not (< 0.2). Next: re-pilot Hd = 128 on D1 before any further run.
+3. **Access failure.** G-L fails at K = 128 (< 0.5) while G-noacc succeeds. Next: the S-sense readout/routing intervention takes priority.
+4. **Educated trunk vs untaught trunk.** G-L vs G-orig and G-shuf at matched K says whether the educated trunk's c carries concept identity that is easier to decode. Memorizing S needs only word identity, which the hashed n-grams carry in every trunk. So equal memorization is expected, and it would not refute education. Education must show up in generalization (G2u, G3), not in S.
+
+**Stall signal for any resumed phase.** It is registered now and applies only after A10.5. An arm is stalled only if all three of these fail to improve within 8 boundaries:
+- dev G2 MRR, by 0.005;
+- teacher-forced dev NLL on trained-concept G2 definitions, by 0.02 nats;
+- G1_ppl_G2u, by 2%.
+
+The original composite is still reported.
