@@ -1,0 +1,163 @@
+{
+ "label": "G-conv_b40",
+ "state": ".tmp/a10_5/G-conv/b40.pkl",
+ "n_test": 3000,
+ "n_mem": 37382,
+ "n_sets": 444,
+ "chance": 0.412,
+ "ladder": {
+  "R1sent|real": {
+   "centroid": 0.546,
+   "lin": 0.4716666666666667,
+   "knn": 0.48966666666666664
+  },
+  "R1sent|lex": {
+   "centroid": 0.4656666666666667,
+   "lin": 0.424,
+   "knn": 0.434
+  },
+  "R1sent|frame": {
+   "centroid": 0.5283333333333333,
+   "lin": 0.4633333333333333,
+   "knn": 0.49733333333333335
+  },
+  "R1|real": {
+   "centroid": 0.549,
+   "lin": 0.4716666666666667,
+   "knn": 0.49166666666666664
+  },
+  "R2|real": {
+   "centroid": 0.49766666666666665,
+   "lin": 0.44333333333333336,
+   "knn": 0.458
+  },
+  "R3|real": {
+   "centroid": 0.5496666666666666,
+   "lin": 0.472,
+   "knn": 0.49233333333333335
+  },
+  "R4|real": {
+   "centroid": 0.519,
+   "lin": 0.442,
+   "knn": 0.4806666666666667
+  },
+  "R5|real": {
+   "centroid": 0.522,
+   "lin": 0.44266666666666665,
+   "knn": 0.47733333333333333
+  },
+  "R1|lex": {
+   "centroid": 0.4646666666666667,
+   "lin": 0.4256666666666667,
+   "knn": 0.43466666666666665
+  },
+  "R2|lex": {
+   "centroid": 0.45,
+   "lin": 0.4136666666666667,
+   "knn": 0.44166666666666665
+  },
+  "R3|lex": {
+   "centroid": 0.4673333333333333,
+   "lin": 0.425,
+   "knn": 0.44466666666666665
+  },
+  "R4|lex": {
+   "centroid": 0.464,
+   "lin": 0.42033333333333334,
+   "knn": 0.437
+  },
+  "R5|lex": {
+   "centroid": 0.46066666666666667,
+   "lin": 0.42033333333333334,
+   "knn": 0.43933333333333335
+  },
+  "R1|frame": {
+   "centroid": 0.5353333333333333,
+   "lin": 0.4623333333333333,
+   "knn": 0.497
+  },
+  "R2|frame": {
+   "centroid": 0.482,
+   "lin": 0.43133333333333335,
+   "knn": 0.443
+  },
+  "R3|frame": {
+   "centroid": 0.5326666666666666,
+   "lin": 0.462,
+   "knn": 0.49966666666666665
+  },
+  "R4|frame": {
+   "centroid": 0.514,
+   "lin": 0.44066666666666665,
+   "knn": 0.49166666666666664
+  },
+  "R5|frame": {
+   "centroid": 0.5073333333333333,
+   "lin": 0.437,
+   "knn": 0.4836666666666667
+  },
+  "R6|real": {
+   "acc": 0.16866666666666666,
+   "no_content": 0.578
+  },
+  "R6|lex": {
+   "acc": 0.189,
+   "no_content": 0.528
+  },
+  "R6|frame": {
+   "acc": 0.17566666666666667,
+   "no_content": 0.558
+  }
+ },
+ "samples": [
+  "define tell in : ` ` you ' re not living up to your own principles ' ' , she told my discouraged people . -> be in or in people",
+  "define tell in : farm machinery dealer bob houtz tilts back in a battered chair and tells of a sharp pickup in sales : -> a",
+  "define tell in : a reb stationed near petersburg informed his mother : ` ` i need not tell you that i dodge pretty often , for you can see that very plainly by the blots in this letter . -> a s of something",
+  "define tell in : benington recalled that he once told hartweger that he doubted gordon would ever play much for him because he seemed to be lacking in all of the accepted basketball skills . -> the logical than large and large and human",
+  "define tell in : repeating it like a student telling himself that the jewel is in the lotus he sank into nirvana . -> put in words",
+  "define tell in : it had gone big with the hollywood girls when he told them his sister was an editor of art and apparel . -> same or human a human kind of",
+  "define tell in : ` ` okay ' ' , i told him . -> express or hold",
+  "define tell in : ` ` i stopped to say goodbye , mrs . lattimer , and to tell you how sorry i was to hear about your baby . -> make in words",
+  "define tell in : helping foreign countries to build a sound political structure is more important than aiding them economically , e . m . martin , assistant secretary of state for economic affairs told members of the world affairs council monday night . -> a human being",
+  "define tell in : you know it and i ' ll tell everybody exactly how it happened ' ' . -> give or is a man , or a specific kind of",
+  "define tell in : these programs are volumes of waste paper and lost hours if the citizens of a community must stand aside while land developers tell them when , where , and in what manner the community shall grow . -> change in words",
+  "define tell in : we have learned much about interstellar drives since a hundred years ago ; that is all i can tell you about them . -> make in words"
+ ],
+ "oracle": {
+  "O-cent": {
+   "pick_target": 0.21533333333333332,
+   "pick_gold": 0.21533333333333332,
+   "changed": 0.913,
+   "no_content": 0.48433333333333334
+  },
+  "O-ex": {
+   "pick_target": 0.167,
+   "pick_gold": 0.167,
+   "changed": 0.9193333333333333,
+   "no_content": 0.5813333333333334
+  }
+ },
+ "transfer": {
+  "donor": {
+   "pick_gold": 0.189,
+   "changed": 0.9166666666666666,
+   "no_content": 0.49133333333333334,
+   "follows": 0.22066666666666668,
+   "follows_meaningful": 0.145,
+   "donor_chance": 0.412
+  },
+  "O-real": {
+   "pick_target": 0.167,
+   "pick_gold": 0.167,
+   "changed": 0.9193333333333333,
+   "no_content": 0.5813333333333334
+  },
+  "O-rand": {
+   "pick_target": 0.10033333333333333,
+   "pick_gold": 0.10033333333333333,
+   "changed": 0.997,
+   "no_content": 0.7566666666666667
+  }
+ },
+ "sec": 714.437088727951
+}

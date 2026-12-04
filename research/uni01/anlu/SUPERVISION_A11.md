@@ -102,3 +102,17 @@ Contrast set: 444 words, 3,000 balanced same-POS dev items, 37,382 train memory 
 
 - **Arms:** T-ctl, T-edu, T-edu-shuf, T-ws and T-edu+ws, from G-L b40, 20 boundaries each.
 - **b0 of T-edu+ws reproduces G-L b40 exactly:** R6 0.149, G2 0.050, G2a 0.958, and R6 with WS ablated 0.149. WS insertion is function preserving.
+
+## A11.1 controls: G-orig b40 and G-conv b40 (`results/a11/loc/`)
+
+| Best probe (centroid) | G-L b40 | G-conv b40 | G-orig b40 |
+|---|---|---|---|
+| R1 define, real | 0.546 | 0.549 | 0.493 |
+| R1 F-frame floor | 0.537 | 0.535 | 0.506 |
+| R1 F-lex floor | 0.465 | (in file) | (in file) |
+| R6 real / F-lex | 0.149 / 0.175 | 0.169 / 0.189 | 0.100 / 0.077 |
+
+- **Every state is "absent" by the registered rule.** The untaught trunk's real R1 is even *below* its frame floor.
+- The educated states carry more frame-level signal (0.537 vs 0.506) but no content-level sense signal.
+- **Dictionary education did not create contextual sense.** Removing the curriculum (G-conv) does not remove what little there is.
+- On G-orig the decoder hardly follows the oracle (changed 0.39). With the educated trunks, changes are 0.91–0.93.
