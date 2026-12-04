@@ -1,0 +1,89 @@
+{
+  "note": "max/median of the AdamW diagonal preconditioner. An entry that never received gradient has value 1/eps = 1e8 and dominates the all-entries figure. Liveness is judged on the first boundary-2 minibatch under the arm's own auxiliary weight.",
+  "arms": {
+    "T01_fused_B02": {
+      "all_trainable_entries": 83.33,
+      "live_entries_only": 83.33,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T01_fused_B03": {
+      "all_trainable_entries": 57.22,
+      "live_entries_only": 57.22,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T01_fused_B04": {
+      "all_trainable_entries": 88.12,
+      "live_entries_only": 88.12,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T01_factorized_B02": {
+      "all_trainable_entries": 29542.05,
+      "live_entries_only": 109.24,
+      "dead_entries": 2064,
+      "tracked_entries": 21804
+    },
+    "T01_factorized_B03": {
+      "all_trainable_entries": 67442.7,
+      "live_entries_only": 69.19,
+      "dead_entries": 2064,
+      "tracked_entries": 21804
+    },
+    "T01_factorized_B04": {
+      "all_trainable_entries": 87727.65,
+      "live_entries_only": 345.22,
+      "dead_entries": 2064,
+      "tracked_entries": 21804
+    },
+    "T02_sep_B04": {
+      "all_trainable_entries": 73.88,
+      "live_entries_only": 73.88,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T03_noaux_B02": {
+      "all_trainable_entries": 27662.16,
+      "live_entries_only": 145.68,
+      "dead_entries": 328,
+      "tracked_entries": 21677
+    },
+    "T03_noaux_B03": {
+      "all_trainable_entries": 64836.7,
+      "live_entries_only": 45.79,
+      "dead_entries": 328,
+      "tracked_entries": 21677
+    },
+    "T03_noaux_B04": {
+      "all_trainable_entries": 81584.22,
+      "live_entries_only": 42.19,
+      "dead_entries": 328,
+      "tracked_entries": 21677
+    },
+    "T03_timecourse_B05": {
+      "all_trainable_entries": 128.95,
+      "live_entries_only": 128.95,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T03_timecourse_B06": {
+      "all_trainable_entries": 160.8,
+      "live_entries_only": 160.8,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T03_timecourse_B07": {
+      "all_trainable_entries": 204.22,
+      "live_entries_only": 204.22,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    },
+    "T03_timecourse_B08": {
+      "all_trainable_entries": 237.76,
+      "live_entries_only": 237.76,
+      "dead_entries": 0,
+      "tracked_entries": 21677
+    }
+  }
+}

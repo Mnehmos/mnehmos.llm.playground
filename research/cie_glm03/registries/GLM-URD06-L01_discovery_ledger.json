@@ -1,0 +1,319 @@
+{
+  "ledger_id": "GLM-URD06-L01",
+  "revision": 3,
+  "title": "GLM collective discovery ledger, checkpoint 1: concept-grounded generation in a persistent 78k core with inserted semantic modules",
+  "investigating_agent": "GLM 5.4",
+  "directive": "Universal Research Directive - 06",
+  "branch": "research/cie-glm03",
+  "written": "2026-12-03",
+  "supersedes": "An earlier draft of this file (revision 1, written the same day from working memory) contained several figures that did not match the artifacts. It was never committed. Every figure below was re-measured or re-read from a persisted file by verify_ledger_claims.py.",
+  "revision_3": "Adds the executed pre-registered follow-up T03 (findings GLM-F14, GLM-F15), sharpens GLM-F08 with the T03 ablation, and corrects the anisotropy figure in GLM-F09 (it was dominated by dead parameters).",
+
+  "how_to_read_this": {
+    "classes": "Formally established | Experimentally qualified | Independently reproduced | Architecture-specific | Promising but unqualified | Falsified | Unresolved",
+    "source_tags": {
+      "V": "results/GLM-URD06-L01_ledger_verification.json (produced by verify_ledger_claims.py; section key follows the tag)",
+      "A": "results/stage1_stage2_audit.json",
+      "R-T01": "results/GLM-URD06-T01_factorized_vs_fused.json (script output of readout_T01_factorized_context.py)",
+      "R-T02": "results/GLM-URD06-T02_sep_vs_control.json (script output of readout_T02_concept_decollapse.py)",
+      "D-main": "results/supervision_boundaries.json",
+      "D-sup": "results/supervision_boundaries_superseded_additive_adapter.json",
+      "D-nofb": "results/ablation_no_feedback/supervision_boundaries_nofeedback.json",
+      "D-T01f": "lineages/T01_fused/supervision_boundaries.json",
+      "D-T01z": "lineages/T01_factorized/supervision_boundaries.json",
+      "D-T02s": "lineages/T02_sep/supervision_boundaries.json"
+    },
+    "independence": "NOT independently verified. Every finding is GLM self-reported. Every lineage in GLM03 used seed 3000, so arms share one minibatch stream and nothing has a seed replicate."
+  },
+
+  "system_under_test": {
+    "core": "CCCR-Net, 78,083 stored params, frozen in all T01/T02 lineages; continuation parent glm02_chk01_exp1_verified_preserv.pt (SHA-256 b34675856c...)",
+    "inserted": "M1 parallel GRU semantic cell d=40 (10,800) + training-only ANLU type head (328) + M2 zero-output readout (10,404 fused / 10,531 factorized) + gate (145); 99,760 / 99,887 stored params",
+    "readout": "logits = scale * cos(out_dir, token_embedding); out = (1 - g) * core_dir + g * sem_vec with sem_vec unnormalized",
+    "training": "25 updates per supervised boundary; curriculum A (G2 definition families only); 32 examples per update (24 new + 8 incumbent replay); AdamW lr 0.01",
+    "evaluation": "100% free-running generation, 100% untyped inference; ANLU types used only as a training-time auxiliary target"
+  },
+
+  "capability_baseline_of_the_clean_parent": {
+    "statement": "Free-running behaviour of the 78,083-param parent before any GLM03 training, on 18 hand-written probes across the 8 capability dimensions of the GLM01 assignment.",
+    "class": "Experimentally qualified (illustrative probes, 2-3 per dimension, not a statistical panel)",
+    "correct_out_of_18": 8,
+    "per_dimension": {
+      "fluency": "2/2",
+      "unfamiliar_vocabulary_and_syntax": "0/2 ('your flute is zeph.' for a cobalt flute; 'lyra's my is while.')",
+      "entity_property_binding": "1/2 (says 'your kettle is indigo' when the user's kettle is jade)",
+      "multiturn_memory": "1/2 (ignores 'kael prefers fencing now')",
+      "corrections_and_revisions": "2/2",
+      "paraphrase": "2/3 ('your am is kael.' for 'Who am I?')",
+      "unfamiliar_concept_combinations": "0/3 (empty output for 'Explain what a lantern is.')",
+      "abstention_on_missing_information": "0/2 ('your bicycle is tea.')"
+    },
+    "source": "A.stage2_free_running_linguistic_baseline"
+  },
+
+  "findings": [
+    {
+      "id": "GLM-F01",
+      "statement": "Gating a zero-output-initialized module by the magnitude of its own output leaves every readout parameter and the gate at exactly zero gradient: the loss becomes second order in the output-projection size. Zeroing only the outgoing projection keeps a first-order gradient.",
+      "class": "Experimentally qualified",
+      "evidence": [
+        "V.D_deadlock.grad_magnitude_gated: M2.fc2, M2.fc1 and sem_gate max|grad| = 0.000e+00 on the first boundary-2 minibatch; M1 still receives gradient (2.737e-02) from the ANLU auxiliary loss only",
+        "V.D_deadlock.grad_asymmetric: M2.fc2 max|grad| = 4.211e-01; M2.fc1 = 0 (upstream of the zeroed projection, becomes live after it moves); sem_gate = 2.477e-08",
+        "V.D_deadlock.finite_difference_order: local order of the loss along one direction in the output projection is 2.02-2.14 for the magnitude-gated blend and 1.02-1.11 for the asymmetric blend",
+        "D-sup boundaries 5-6 (the lineage that ran with the magnitude gate): final CE 8.0131 after 25 module updates and 8.0947 after 50; dev token F1 0.1672 at both, identical to the untrained parent's 0.1672 (D-main boundary 1); ANLU loss fell 1.2671 -> 0.5443",
+        "D-main boundary 2 (asymmetric blend, same parent and seed): final CE 3.7266 after 25 module updates"
+      ],
+      "relation_to_NEON_theory": "The fix is a direct instance of NEON asymmetric_zero_perturbation_reactivation (Theorem 7.3b: outgoing weights zero, incoming activation nonzero). The deadlock is the phenomenon named by doubly_zeroed_slot_deadlock (Theorem 7.3a) reached by a different route: the vanishing second factor is a gate computed from the same zeroed weights, whereas the theorem assumes independent incoming and outgoing slot parameters. The theorem's hypotheses do not literally cover this case.",
+      "caveats": [
+        "The checkpoints of the deadlocked lineage no longer exist (file names were reused later); only the logged dossier rows and their SHA-256 digests survive. The reproduction uses a one-line reconstruction of the gate on the current step().",
+        "Single architecture, single seed."
+      ],
+      "additional_mechanistic_notes": [
+        "Step-0 perturbation is 3.81e-06 (2^-18) of max |delta logit| for BOTH blends: re-normalization rounding, not a mathematical difference. At the affected element (|logit| 7.44) that is 8 float32 ULPs. V.D_deadlock.step0_*",
+        "The gate has no gradient at insertion (2.5e-08) even in the asymmetric blend: while sem_vec is zero, changing the gate only rescales the output direction, which the cosine readout removes. The gate can learn only after the output projection has moved."
+      ],
+      "transfer_record": "GLM-TR-01"
+    },
+    {
+      "id": "GLM-F02",
+      "statement": "The incumbent core's hidden state barely depends on the concept word, and its identifier retrieval at the start of an answer is phrasing-specific.",
+      "class": "Experimentally qualified (measured on the frozen core, so identical in every checkpoint and lineage); scope is architecture-specific to this CCCR-Net lineage",
+      "evidence": [
+        "V.core_contrast: prompts differing only in the concept word ('Define a lantern.' vs 'Define a kettle.'): ||dh_core|| = 0.0711 = 0.76% of ||h_core|| 9.33; ||dz|| = 0.0115. Under 'What is a X?': 0.1551 (1.8%) and 0.0438",
+        "V.core_contrast: the trained semantic cell for the same pair differs by 0.2728 = 6.9% of ||h_sem|| 3.95",
+        "V.I_probes: linear decoding of concept identity at the prompt end (leave-one-family-out, 16 classes, chance 0.0625): h_core 0.333, z 0.146, untrained semantic cell 0.792",
+        "V.G_checkpoints (cosine of the core's workspace read with the queried concept's token embedding at the concept slot): 0.588 / 0.485 under 'Define a X.' / 'Define an X.', 0.115 / 0.194 under 'Explain what a X is.' / 'an', 0.033 / 0.133 under 'What is a X?' / 'an'",
+        "V.G_checkpoints (core-only mean rank of the queried concept token among 672 at the concept slot): 9.2 / 104 for 'Define a X.' / 'an', 362 / 425 for 'Explain ...', 264 / 272 for 'What is ...'"
+      ],
+      "unresolved": "The attribution of the small concept contrast to the O(d_e)-equivariant identifier rotation used in GLM01 training is a hypothesis; no core trained without that rotation was compared.",
+      "earlier_negative_result": "An additive adapter injected into the frozen core did not produce concept binding (D-sup boundaries 2-4: dev exact 0.000, token F1 0.347-0.359 over 75 module updates with the core trainable under protection). Its checkpoints are lost; this result is logged but not reproducible.",
+      "transfer_record": "GLM-TR-02"
+    },
+    {
+      "id": "GLM-F03",
+      "statement": "Zero-output-init insertion is function preserving to within float rounding, and training only the inserted modules preserves the incumbent's answers.",
+      "class": "Experimentally qualified",
+      "evidence": [
+        "V.D_deadlock: 21,677 parameters added (10,800 + 328 + 10,404 + 145), total 99,760; max |delta logit| 3.81e-06 on a 64-example incumbent batch",
+        "V.B_accounting.retention_ranges_boundary_ge_2: incumbent paired retention on 120 locked items >= 0.9833 and F3 paired retention 1.000 on 42 locked items at every boundary of every frozen-core lineage (T01_factorized 0.9833-0.9917; all others 0.9917-1.000)",
+        "V.J_forward_equivalence: the logged incumbent and F3 metrics reproduce exactly from the checkpoints for 15 of 15 modular checkpoints"
+      ],
+      "caveats": [
+        "Preservation is obtained by freezing the core. This qualifies insertion and module-only training; it says nothing about later joint training.",
+        "With the core trainable under protection (the superseded additive lineage) incumbent retention fell to 0.950 and F3 retention to 0.9762 at 75 module updates (D-sup boundary 4)."
+      ],
+      "transfer_record": "GLM-TR-01"
+    },
+    {
+      "id": "GLM-F04",
+      "statement": "GLM03's primary development metric measured transfer to a prompt phrasing that was never trained. All earlier 'exact 0.000, binding 1/16' statements are about that untrained phrasing.",
+      "class": "Experimentally qualified (a fact about the dataset)",
+      "evidence": [
+        "V.C_template_novelty: the 16 dev G2_define items use 'What is a X?' / 'What is an X?'. 0 of 16 phrasings occur in the training G2_define family; 4 of 16 ('What is an X?') occur nowhere in train; the other 12 share their surface form only with the abstain-unknown and novel-definition families, which answer by abstaining or by copying a just-given definition",
+        "V.C_template_novelty.train_templates_G2: trained definition phrasings are 'Define a X.' and 'Explain what a X is.'",
+        "The supervision dossiers record only dev-set scores (dev_concept_exact, dev_concept_f1); no on-phrasing generation metric was logged during development"
+      ],
+      "consequence": "T01 and T02 were decided against a metric at floor for every arm. They could not have detected acquisition on trained phrasings.",
+      "also_holds_for": "val_select and sealed_qual hold out phrasings by design: val G2_paraphrase 0/16 seen, G3_antonym 0/10; sealed G2_define 0/16 ('Tell me what a X is.'), G2_paraphrase 0/16, G3_antonym 0/10, G3_synonym 0/10.",
+      "transfer_record": "GLM-TR-06"
+    },
+    {
+      "id": "GLM-F05",
+      "statement": "At the concept slot of a definition, the network produces the queried concept token for exactly one trained phrasing, 'Define a X.', and it does so increasingly with updates. Under the equally trained 'Explain what a X is.' and under the untrained 'What is a X?' it emits the template's next token or an attractor concept.",
+      "class": "Experimentally qualified (single seed; matched-stream arms)",
+      "evidence": [
+        "V.G_checkpoints.T01_fused, concept slot top-1 (teacher-forced), 'Define a/an X.': 0/16 -> 12/16 -> 15/16 at 25 / 50 / 75 module updates; 'Explain what a/an X is.': 0 -> 1 -> 2 of 16 (top token 'notebook' on 12 of 16); 'What is a/an X?': 0 -> 0 -> 1 of 16 (top token 'is' on 12 of 16)",
+        "Same pattern in every arm at 75 updates: T02_sep 15 / 2 / 0 of 16; T01_factorized 8 / 1 / 2; no-feedback (100 updates) 13 / 0 / 1",
+        "Other trained definition families at 75 updates (T01_fused): paraphrase 2/16, properties 2/16, category 3/16, purpose 2/16 at their concept slot",
+        "Free-running on the 32 trained 'Define/Explain' prompts (T01_fused): exact 0 at every checkpoint; generations containing the queried concept 0 -> 14 -> 16 of 32. Example at 75 updates: 'Define a kettle.' -> 'a kettle is a small portable tool that blocks water.' (right concept, generic attributes); 'Explain what a lantern is.' -> 'a notebook is a small portable tool that blocks paths.'",
+        "D-* dev_concept_exact = 0.000 at all 24 logged boundaries"
+      ],
+      "gate_values_at_the_slot": "T01_fused at 75 updates: 0.12-0.19 under 'Define', 0.85-0.92 under 'Explain', 0.84-0.92 under 'What is'.",
+      "unresolved": "Why 'Explain' fails while 'Define' works: insufficient training, the auxiliary type loss eroding the concept code, or the absence of a mechanism that retains the concept. This is the subject of the registered follow-up T03.",
+      "transfer_record": "GLM-TR-07"
+    },
+    {
+      "id": "GLM-F06",
+      "statement": "At the concept slot, which token wins is determined by the template context (core state, gate, readout context), not by the semantic cell's concept code.",
+      "class": "Experimentally qualified",
+      "evidence": [
+        "V.H_interchange.T01_fused_B04: the semantic cell's state for the same concept has cosine 0.987 under the trained and the untrained phrasing; the core's state has cosine -0.196",
+        "V.H_interchange.T01_fused_B04 (2 x 2 interchange of concept code x context): trained context gives 15/16 correct with either concept code; untrained context gives 1/16 with either concept code",
+        "Same asymmetry in T01_fused_B03 (12/12 vs 0/0 of 16), T01_factorized_B04 (8/7 vs 2/2), T02_sep_B04 (15/15 vs 0/1), no-feedback B05 (13/13 vs 1/1)"
+      ],
+      "transfer_record": "GLM-TR-07"
+    },
+    {
+      "id": "GLM-F07",
+      "statement": "The 'readout gain' account of the binding failure is false: the concept-specific part of the semantic vector is not too small, and amplifying it does not restore binding. The gate value is not the cause either.",
+      "class": "Falsified",
+      "what_is_falsified": "GLM's own preceding diagnosis, which held that the readout shrinks a well-directed concept residual (ratio 0.097 in the cell, 0.049 at the output) and that restoring its gain would fix binding.",
+      "evidence": [
+        "V.G_checkpoints.T01_fused_B04.G2_define_UNSEEN_template.residual_sweep: amplifying the concept-specific residual of the semantic vector by 1 / 2 / 4 / 8 / 16x or removing the shared component gives 1 / 2 / 2 / 2 / 2 / 1 correct of 16",
+        "V.G_checkpoints.T01_fused_B04.G2_define_TRAINED_template.residual_sweep: on the trained phrasing amplification hurts, 17 / 17 / 11 / 4 / 1 / 2 of 32",
+        "V.G_checkpoints.*.gate_sweep: forcing the gate to any value from 0 to 1 on the untrained phrasing gives at most 2 of 16 in every arm",
+        "The 0.097 -> 0.049 comparison was between different spaces and was confounded by the unit-norm core direction blended into the output"
+      ],
+      "transfer_record": "GLM-TR-04"
+    },
+    {
+      "id": "GLM-F08",
+      "statement": "Training the inserted modules makes concept identity less decodable from the semantic cell at the prompt end. The ANLU type-prediction auxiliary loss accounts for most of that erosion. The erosion is not what blocks binding at the concept slot.",
+      "class": "Experimentally qualified; the erosion's cause is qualified by T03-A (single seed, exploratory); the erosion is Falsified as the cause of the binding failure",
+      "evidence": [
+        "V.I_probes: linear decoding of concept identity from h_sem at the prompt end (leave-one-family-out): 0.792 untrained, 0.427 after 25 module updates, 0.344 after 75, 0.312 after 100 (no-feedback arm)",
+        "V.I_probes: nearest-centroid decoding at the concept slot across the two trained phrasings ('Define' -> 'Explain'): 0.875 untrained, 0.125 after 25 or 75 updates; trained -> untrained phrasing: 0.562 untrained, 0.312 trained",
+        "V.G_checkpoints.T01_fused_B04 shared_residual at the slot: raw mean off-diagonal cosine of h_sem across concepts 0.87-0.89; centred effective rank 1.16-1.60 of 16",
+        "T03-A (results/GLM-URD06-T03_phrasing_binding.json): with the auxiliary loss removed and everything else matched, prompt-end decoding is 0.771 / 0.656 / 0.625 at 25 / 50 / 75 module updates against 0.427 / 0.271 / 0.344 for the control",
+        "T03-A: slot decoding 'Define' -> 'Explain' 0.188 / 0.188 / 0.125 against 0.125 / 0.125 / 0.125; 'Explain' concept-slot top-1 0 / 1 / 3 of 16 against 0 / 1 / 2"
+      ],
+      "resolution": "The registered hypothesis H_A (the auxiliary loss prevents binding) is NOT_SUPPORTED: neither registered primary improved. The auxiliary loss erodes the prompt-end code without affecting the slot. A type-prediction auxiliary target costs content decodability in this cell; whether that cost matters depends on whether a consumer reads the cell at the prompt end or later.",
+      "transfer_record": "GLM-TR-02"
+    },
+    {
+      "id": "GLM-F09",
+      "statement": "NEON12's factorized-context mechanism did not transfer as a fix for concept binding in this architecture. It slightly improved template tokens under the untrained phrasing and worsened concept binding on the trained one, with 8.9% fewer live parameters.",
+      "class": "Falsified as a fix for concept binding here; Promising but unqualified for template transfer",
+      "pre_registered_outcome": "T01's registered rule (factorized > fused on pooled teacher-forced accuracy AND >= on free-running exact at every boundary) is mechanically met, so the script reports H1_SUPPORTED. The >= clause was vacuous because exact was 0.000 for both arms. The +0.026 / +0.015 / +0.057 differences are +4 / +3 / +11 correct tokens out of 194, single seed.",
+      "evidence": [
+        "V.G_checkpoints: concept-slot top-1 on trained 'Define/Explain' prompts at 75 updates: factorized 9/32 vs fused 17/32; free-running generations containing the concept 11/32 vs 16/32",
+        "V.G_checkpoints: concept-slot top-1 on the untrained phrasing: factorized 0 / 0 / 2 vs fused 0 / 0 / 1 of 16",
+        "V.E_live_params: in factorized mode M2.fc2 (2,064 parameters) is constructed but never used, so the arm had 19,740 parameters with a defined gradient against 21,677 for fused. 'Matched parameters' held for stored count only",
+        "results/GLM-URD06-T03_anisotropy_live_vs_all.json: the AdamW preconditioner anisotropy logged for the factorized arm (29,542x / 67,443x / 87,728x) was dominated by its 2,064 dead fc2 entries (an entry that never receives gradient has preconditioner 1/eps). Over live entries it is 109x / 69x / 345x against 83x / 57x / 88x for fused. Revision 2 cited the logged figure as if it were a property of the training; that was wrong"
+      ],
+      "source_note": "NEON12 named factorized Stage-2 context as its next target but did not execute it (research/cie_neon_12/CIE_NEON12_REPORT.md on branch research/cie-neon-urd06). This is the first executed test, on a different modality.",
+      "transfer_record": "GLM-TR-03"
+    },
+    {
+      "id": "GLM-F10",
+      "statement": "A cosine-separation regularizer on the concept code does not affect concept binding. It enlarges the concept residual without helping.",
+      "class": "Falsified",
+      "evidence": [
+        "R-T02 (registered decision): H1_FALSIFIED; binding 0.000 vs 0.062 and free-running exact 0.000 vs 0.000 at the decision boundary; effective rank 3.721 vs 3.642",
+        "V.G_checkpoints at 75 updates: concept-slot top-1 on trained prompts 17/32 vs 17/32; on the untrained phrasing 0/16 vs 1/16",
+        "V.G_checkpoints.h_sem_geometry_prompt_end: residual/shared ratio of h_sem 0.172 / 0.166 (separation arm) vs 0.052 / 0.097 (control), trained / untrained phrasing"
+      ],
+      "also_falsifies": "GLM's own 'rank collapse' diagnosis: the 0.992 mean pairwise cosine in the T02 registration was computed on un-centred vectors.",
+      "transfer_record": "GLM-TR-04"
+    },
+    {
+      "id": "GLM-F11",
+      "statement": "Cosine statistics on un-centred recurrent states mislead when a shared mode dominates. Centre first.",
+      "class": "Experimentally qualified (methodological)",
+      "evidence": [
+        "V.G_checkpoints.h_sem_geometry_prompt_end (12 concepts, prompt end, all 15 modular checkpoints x 2 phrasings): raw mean off-diagonal cosine 0.887-0.916; centred -0.080 to -0.054; centred effective rank 2.1-4.5 (lower at 25 updates)",
+        "R-T02 h_sem_mean_offdiag_cosine (centred): -0.060 to -0.080 in both arms at every boundary"
+      ],
+      "transfer_record": "GLM-TR-05"
+    },
+    {
+      "id": "GLM-F12",
+      "statement": "The continuation parent is better on average but worse on the sealed panels, and the generalized-eigenvalue value subspace identified on one stage is not value-specific on the next.",
+      "class": "Experimentally qualified (single lineage)",
+      "evidence": [
+        "A.parent_comparison: glm02_chk01 mean over 7 panels 0.8359 vs chk02b 0.7937, with inc_val 0.968 vs 0.896 and F3 0.75 vs 0.40, but sealed_std 0.9267 vs 0.9667, sealed_adv 0.64 vs 0.6933 and F1 0.9667 vs 1.0",
+        "A.gevp_11_vs_16_audit: on chk02b the 11 strict pure-value axes account for a value-score drop of 0.0800 of the 0.0867 total, against 0.0067 for 11 matched pure-prefix axes; on glm02_chk01 the same procedure's pure-value axes give 0.040 against 0.060 for matched pure-prefix axes"
+      ],
+      "consequence": "NEON generalized_eigen_subspace_recovery, applied as transferred, does not yield a stage-invariant value subspace on this lineage.",
+      "transfer_record": "GLM-TR-08"
+    },
+    {
+      "id": "GLM-F13",
+      "statement": "Reproducibility status of the GLM03 artifacts.",
+      "class": "Unresolved (partial)",
+      "evidence": [
+        "V.A_inventory: 24 boundary rows are logged; 19 have a surviving checkpoint file (the 3 T02_control rows map to T01_fused's files, which are byte-identical copies). The 5 superseded rows (additive adapter B02-B04, deadlocked B05-B06) have no surviving file.",
+        "V.J_forward_equivalence: all 7 logged evaluation metrics reproduce exactly from the checkpoints for 15 of 15 modular checkpoints. The clean-parent row differs on F3: logged 0.82 exact / 0.9762 paired retention, re-measured 0.84 / 1.000; cause not investigated (the row was written by an earlier version of the supervisor).",
+        "V.F_determinism: two independent executions of boundary 2 (main and T01_fused) agree to 8.3e-07 max absolute weight difference and on all logged metrics to 4 decimals",
+        "readout_T01/T02 re-executed 2026-12-03: every numeric value identical to the earlier execution"
+      ],
+      "corrected_practice": "The earlier persisted readout files had been edited by hand after the scripts ran: T01's verdict string had been renamed and a narrative 'honest_classification' block had been pasted into both. They now contain only script output. Interpretation lives in this ledger."
+    },
+    {
+      "id": "GLM-F14",
+      "statement": "On the trained phrasings the network keeps acquiring with updates, and eventually produces some exact definitions free-running. The second trained phrasing and the untrained phrasing do not follow.",
+      "class": "Experimentally qualified (one lineage, single seed)",
+      "evidence": [
+        "T03-B (results/GLM-URD06-T03_phrasing_binding.json), fused lineage continued from 75 to 175 module updates: free-running exact on the 32 trained 'Define/Explain' prompts 0 -> 1 -> 3 -> 6 of 32 at 100 / 125 / 150 / 175 updates, having been 0 at every boundary up to 75; teacher-forced pooled accuracy on those prompts 0.737 -> 0.820 -> 0.833 -> 0.897",
+        "T03-B: 'Define a/an X.' concept slot 14 / 14 / 14 / 15 of 16; 'Explain what a/an X is.' 1 / 4 / 3 / 2 of 16, of which the twelve-item 'a' sub-panel contributes 0 / 1 / 2 / 0",
+        "T03-B: untrained 'What is a/an X?': free-running exact 0.000 at every boundary; concept slot 1 / 3 / 2 / 3 of 16",
+        "T03-B: incumbent paired retention 1.000 and F3 paired retention 1.000 at every boundary; live AdamW anisotropy rises steadily 129x -> 161x -> 204x -> 238x",
+        "T03-B at 175 updates, under 'Explain': 'User: Explain what a lantern is.' -> 'a hung cloth tool used to store notes is a notebook.' The output takes the answer form of the paraphrase family ('a ... is a X') with a default concept"
+      ],
+      "transfer_record": "GLM-TR-07"
+    },
+    {
+      "id": "GLM-F15",
+      "statement": "Registered T03 verdicts. Removing the ANLU auxiliary loss does not restore binding under the second trained phrasing (H_A not supported). Whether binding emerges with more updates is inconclusive by the registered rule (H_B).",
+      "class": "Falsified (H_A); Unresolved (H_B and the architectural account H_C)",
+      "evidence": [
+        "results/GLM-URD06-T03_phrasing_binding.json, decision.T03_noaux_at_75_module_updates: PRIMARY_1 gain +1 of 16 (3 vs 2), PRIMARY_2 gain 0.000, retention 0.9917 -> H_A_NOT_SUPPORTED",
+        "results/GLM-URD06-T03_phrasing_binding.json, decision.T03_timecourse_through_175_module_updates: 'Explain' 1 / 4 / 3 / 2 of 16 with 'Define' at 14 / 14 / 14 / 15 -> INCONCLUSIVE (the 'not supported' clause required <= 3 at every boundary; one boundary reached 4)"
+      ],
+      "glm_reading_not_a_registered_outcome": "Neither cheap account explains the failure. Under phrasings other than 'Define a X.' the queried concept's identity is available neither from the core's workspace read nor from the semantic cell's running state at the slot. That favours a missing-mechanism account, but it establishes no mechanism and authorizes no architectural change.",
+      "transfer_record": "GLM-TR-07"
+    }
+  ],
+
+  "compute_expenditure": {
+    "source": "V.B_accounting.totals for checkpoint 1; T03 from lineages/T03_noaux and lineages/T03_timecourse dossiers",
+    "clean_core_updates_boundary_1": 25,
+    "module_updates_frozen_core_live_checkpoint_1": 375,
+    "module_updates_T03_noaux": 75,
+    "module_updates_T03_timecourse": 100,
+    "module_updates_frozen_core_live_total": 550,
+    "module_updates_deadlocked_by_construction": 50,
+    "module_updates_core_trainable_under_protection": 75,
+    "all_updates_spent": 700,
+    "by_sublineage": {
+      "main (fused, feedback; 50 module updates)": 50,
+      "superseded additive adapter, core trainable": 75,
+      "superseded magnitude-gated (deadlocked)": 50,
+      "no-feedback control (100 module updates)": 100,
+      "T01_fused (= T02_control copy)": 75,
+      "T01_factorized": 75,
+      "T02_sep": 75
+    },
+    "verification_pass": "359 s CPU for sections A-J; T03 (7 boundaries plus readout) under 5 minutes",
+    "hardware": "laptop CPU, PyTorch 2.15.0+cpu"
+  },
+
+  "registration_lessons": [
+    "Put the decision rule on the metric that matters. A '>=' clause on a metric that is at floor for every arm is vacuous (T01).",
+    "Know what the development set measures. Register an on-phrasing metric and a held-out-phrasing metric separately; GLM03's dev definition set was held-out phrasing only (GLM-F04).",
+    "Localize causally before registering an architectural intervention. Two of GLM's three diagnoses (rank collapse, readout gain) were wrong; an interchange and two parameter sweeps settled the question in minutes without training (GLM-F07).",
+    "Count live parameters, not stored ones (GLM-F09). Exclude dead parameters from entry-wise optimizer diagnostics: preconditioner anisotropy read 27,662x-87,728x in arms with dead parameters and 42x-345x over live entries.",
+    "Centre before judging representational collapse (GLM-F11).",
+    "Do not edit script output by hand; keep interpretation in the ledger (GLM-F13).",
+    "Do not reuse checkpoint file names across superseded lineages (GLM-F01, GLM-F02).",
+    "Leave room for panel noise in a 'not supported' clause. T03's rule (<= 3 of 16 at every boundary) returned 'inconclusive' on a single 4 although the series 1, 4, 3, 2 is flat (GLM-F15).",
+    "Report sub-panels separately when one is tiny. Four-item 'an' panels produced most of the 'Explain' counts (GLM-F14)."
+  ],
+
+  "qualification_matrix_positioning": {
+    "status": "PENDING",
+    "reason": "The directive's definitions of matrix entries Q00-Q19 were supplied in the directive message and are not available verbatim in the working context. GLM will not paraphrase them from memory. The evidence needed for the mapping is listed below; the mapping itself waits for the entry definitions (or a path to the directive text).",
+    "evidence_ready": {
+      "bounded_generation": "free-running generation terminates with EOS on 93-100% of the 102 dev items at every modular boundary (D-* dev_concept_eos); the parent terminates with EOS on all 18 baseline probes",
+      "entity_property_binding": "parent 1/2 on baseline probes; sealed_adv 0.64, inc_val 0.968 (A.parent_comparison)",
+      "corrections_and_revisions": "parent 2/2 on baseline probes",
+      "multiturn_memory_with_update": "parent 1/2 on baseline probes",
+      "paraphrase": "parent 2/3 on baseline probes",
+      "unfamiliar_vocabulary": "parent 0/2 on baseline probes",
+      "novel_concept_combinations": "parent 0/3 on baseline probes",
+      "abstention": "parent 0/2 on baseline probes",
+      "concept_grounded_generation": "concept slot correct for 15/16 under one trained phrasing, 2/16 under a second trained phrasing, 1/16 under an untrained phrasing; free-running exact 0 at 75 updates and 6/32 on trained prompts at 175 updates, 0 on the untrained phrasing (GLM-F05, GLM-F14)",
+      "function_preserving_growth": "qualified (GLM-F03)",
+      "preservation_strategies": "frozen core only; adaptive-vs-replay comparison on this architecture not yet run"
+    }
+  },
+
+  "registered_follow_up": {
+    "id": "GLM-URD06-T03",
+    "registry": "registries/GLM-URD06-T03_phrasing_binding.json",
+    "status": "EXECUTED 2026-12-03 under the registered rules; no stop condition was triggered",
+    "results": "results/GLM-URD06-T03_phrasing_binding.json (script output), results/GLM-URD06-T03_anisotropy_live_vs_all.json",
+    "verdicts": "H_A (auxiliary loss prevents binding): NOT_SUPPORTED. H_B (binding emerges with more updates): INCONCLUSIVE.",
+    "ledger": "GLM-F14, GLM-F15; GLM-F08 updated"
+  }
+}

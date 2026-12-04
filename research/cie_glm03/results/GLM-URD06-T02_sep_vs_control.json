@@ -1,0 +1,138 @@
+{
+  "registry_id": "GLM-URD06-T02",
+  "arms": {
+    "T02_control": {
+      "boundary_2": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0,
+        "h_sem_effective_rank_12concepts": 2.131,
+        "h_sem_mean_offdiag_cosine": -0.0687,
+        "concept_token_output_rank": {
+          "mean_rank": 271.5,
+          "median_rank": 285.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.2371,
+        "token_f1_G2_define": 0.4824,
+        "inc_val_paired_retention": 0.9917,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_3": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0,
+        "h_sem_effective_rank_12concepts": 4.058,
+        "h_sem_mean_offdiag_cosine": -0.0723,
+        "concept_token_output_rank": {
+          "mean_rank": 473.2,
+          "median_rank": 512.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.3196,
+        "token_f1_G2_define": 0.5119,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_4": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0625,
+        "h_sem_effective_rank_12concepts": 3.642,
+        "h_sem_mean_offdiag_cosine": -0.0802,
+        "concept_token_output_rank": {
+          "mean_rank": 461.8,
+          "median_rank": 481.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.2629,
+        "token_f1_G2_define": 0.5108,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      }
+    },
+    "T02_sep": {
+      "boundary_2": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0,
+        "h_sem_effective_rank_12concepts": 2.473,
+        "h_sem_mean_offdiag_cosine": -0.0601,
+        "concept_token_output_rank": {
+          "mean_rank": 267.4,
+          "median_rank": 250.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.2474,
+        "token_f1_G2_define": 0.495,
+        "inc_val_paired_retention": 0.9917,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_3": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0625,
+        "h_sem_effective_rank_12concepts": 3.825,
+        "h_sem_mean_offdiag_cosine": -0.074,
+        "concept_token_output_rank": {
+          "mean_rank": 436.4,
+          "median_rank": 459.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.2577,
+        "token_f1_G2_define": 0.456,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      },
+      "boundary_4": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0,
+        "h_sem_effective_rank_12concepts": 3.721,
+        "h_sem_mean_offdiag_cosine": -0.0721,
+        "concept_token_output_rank": {
+          "mean_rank": 472.9,
+          "median_rank": 521.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.268,
+        "token_f1_G2_define": 0.5094,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      }
+    }
+  },
+  "decision": {
+    "rule": "H1 supported iff T02_sep > T02_control on BOTH binding acc AND free-running exact at boundary 4, AND effective rank higher",
+    "verdict": "H1_FALSIFIED",
+    "binding_up": false,
+    "exact_up": false,
+    "rank_up": true,
+    "B04": {
+      "control": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0625,
+        "h_sem_effective_rank_12concepts": 3.642,
+        "h_sem_mean_offdiag_cosine": -0.0802,
+        "concept_token_output_rank": {
+          "mean_rank": 461.8,
+          "median_rank": 481.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.2629,
+        "token_f1_G2_define": 0.5108,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      },
+      "sep": {
+        "PRIMARY_free_running_exact_G2_define": 0.0,
+        "PRIMARY_concept_binding_accuracy_G2_define": 0.0,
+        "h_sem_effective_rank_12concepts": 3.721,
+        "h_sem_mean_offdiag_cosine": -0.0721,
+        "concept_token_output_rank": {
+          "mean_rank": 472.9,
+          "median_rank": 521.0,
+          "vocab_size": 672
+        },
+        "teacher_forced_acc_G2_define": 0.268,
+        "token_f1_G2_define": 0.5094,
+        "inc_val_paired_retention": 1.0,
+        "f3_val_paired_retention": 1.0
+      }
+    }
+  }
+}

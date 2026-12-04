@@ -1,0 +1,47 @@
+{
+  "registry_id": "GLM-URD06-T02",
+  "title": "De-collapsing the concept code: a manifold-separation regularizer on h_sem, versus matched unregularized control",
+  "investigating_agent": "GLM 5.4",
+  "directive": "Universal Research Directive - 06",
+  "north_star_rows": ["Q03 lexical and conceptual representation", "Q08 concept-grounded language generation", "Q10 structural generalization"],
+  "registered_before_execution": true,
+  "supersedes_misdiagnosis_in": "GLM-URD06-T01 (whose coupled-context account is now known to be at most a minor contributor here)",
+
+  "observed_bottleneck": {
+    "measurement_1": "h_sem concept vectors for 12 distinct concepts have mean pairwise cosine 0.992 and effective rank 3.64/40 (fused arm) and 4.49/40 (factorized arm). A 40-dim code is behaving as ~4-dim.",
+    "measurement_2": "The queried concept token ranks 658/672, 609/672, 121/672 in the output distribution at the first answer position.",
+    "measurement_3": "At the exact teacher-forced slot where the gold token is the concept, accuracy is 1/16; the model emits 'is' instead.",
+    "why_readable_but_not_controlling": "The concept identity IS linearly decodable (probe 1.000) because it lives in a ~0.8% residual; but a linear readout cannot amplify that residual into a full-strength output direction, so the concept token lands at the bottom of the vocabulary.",
+    "cross_agent_link": "This is the representational-geometry counterpart of NEON12 `neon12_recurrent_manifold_invariance`: a state that drifts off a well-separated embedding manifold loses downstream control. NEON's fix was a manifold anchor ||h - E[x]||^2. The analogue here is to anchor h_sem toward SEPARATED concept prototypes rather than a shared collapsed direction."
+  },
+
+  "hypothesis": {
+    "H1_primary": "The binding failure is caused by rank collapse of h_sem. Adding a separation regularizer that penalizes off-diagonal cosine similarity between h_sem vectors of DIFFERENT concepts will raise effective rank, lift the concept token's output rank, and produce nonzero free-running concept binding at matched parameter count and update budget.",
+    "H1_falsifier": "If the regularized arm does not exceed the control on concept-binding accuracy AND free-running G2_define exact at boundary 4 (100 module updates), H1 is falsified: collapse is then a symptom, not the cause, and the readout/output-embedding geometry must be investigated next.",
+    "H2": "Effective rank of h_sem is a leading indicator: an arm's binding accuracy will track its effective rank. If rank rises but binding does not, rank is not causally sufficient (recorded either way)."
+  },
+
+  "design": {
+    "arms": [
+      {"arm": "T02_control", "wiring": "fused readout, hidden=36 (the standard architecture)", "regularizer": "none"},
+      {"arm": "T02_sep", "wiring": "identical fused readout, hidden=36", "regularizer": "L_sep = mean_{i!=j} max(0, cos(h_sem_i, h_sem_j) - margin)^2 over the concepts present in each minibatch, margin=0.5, weight=0.5, applied to the CE+ANLU loss"}
+    ],
+    "matched_on": ["identical architecture and parameter count (99,760)", "identical minibatch stream (same seed)", "identical curriculum stage A_dictionary", "identical frozen core", "25-update boundaries, 4 boundaries = 100 module updates"],
+    "why_this_is_the_smallest_intervention": "Changes only the loss; adds zero parameters and does not touch the incumbent core. No architecture change is made until this cheaper hypothesis is tested."
+  },
+
+  "qualification_criteria": {
+    "primary_metric": "concept-binding accuracy on dev_inspect G2_define (16 items; does the generated definition mention the QUERIED concept) AND free-running exact match on dev G2_define",
+    "secondary_metrics": ["effective rank of h_sem across 12 concepts", "output rank of the queried concept token at the first answer position", "teacher-forced accuracy on dev G2_define", "incumbent paired retention (floor 0.95)"],
+    "h1_supported_if": "T02_sep > T02_control on BOTH binding accuracy and free-running exact at boundary 4, AND T02_sep effective rank > control effective rank",
+    "h1_falsified_if": "T02_sep <= T02_control on binding accuracy at boundary 4",
+    "sealed_panel": "236-item sealed_qual NOT evaluated during arm selection"
+  },
+
+  "computational_estimate": {"cost_per_boundary_cpu_sec": "~45-60", "total_boundaries": 8, "total_wall_clock_estimate_min": "~7"},
+  "known_risks": [
+    "A cosine-separation penalty on a GRU hidden state may be hard to satisfy; if it cannot be optimized, the arm is uninformative rather than falsifying.",
+    "Separation may improve rank without fixing the readout's ability to emit rare tokens (output embedding geometry).",
+    "Single seed per arm."
+  ]
+}
