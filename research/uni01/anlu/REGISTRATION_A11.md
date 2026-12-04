@@ -302,3 +302,40 @@ The owner's formulation: z = f_θ(e_w, c). The same form in different contexts m
 - `SenseEdu.label` is now the identity for both arms. The T-edu code path is unchanged.
 
 **Execution.** The old arm was stopped after b1, and its outputs moved to `results/a11/T-edu-shuf_amend3_noop/` as evidence. The corrected arm restarts from G-L b40 at b0 with the same 20-boundary length, preservation stop and success rule. It runs about one boundary behind the other arms. The comparison is per boundary, so this does not affect it.
+
+## §A11-amend-8 (2026-12-04): A11.9, computational substitutability (owner request; registered before measurement)
+
+**Question.** Can a representation's sense component be changed while its other computational relationships are preserved, so that generation follows the new sense instead of breaking? Amend-4 found that a whole focus-half transplant *disrupts* generation: the donor is picked less often than with no edit, and no-content outputs rise. "Readable by a probe" is therefore not "substitutable". A11.9 measures where, and by how much, substitution is possible.
+
+**Population.** The amend-4 P-wide items (157 items over 73 words, donor sense d ≠ g of the same word, seeds as amend-4), plus the S-1 contrast items for the in-context read.
+
+**Edit families**, applied at two read points: the focus half of c (R3f) and the decoder initial state s0 (R4).
+
+| Code | Edit |
+|---|---|
+| E1 | Full replacement with the donor's code (the amend-4 transplant) |
+| E2 | Interpolation x + α(x_d − x), α ∈ {0.25, 0.5, 0.75, 1.0}: a dose-response curve |
+| E3 | Mean-difference direction x + α(μ_d − μ_g), α ∈ {0.5, 1, 2}; μ = sense centroids of R1/R3 over the S-1 memory sentences |
+| E4 | Subspace swap: project x onto the top-k (k ∈ {1, 4, 16}) discriminant directions among that word's senses (from memory sentences) and replace only that projection with the donor's |
+| E0 | Input-level substitution: replace the target word in the prompt with d's synonym. The network computes the substitution itself; this is the reference for what a "natural" sense change does to output |
+
+**Measures** (per edit and level, per-word macro, echo-stripped, as amend-4):
+- **Follow:** follows_meaningful (picks d, and Δsim(d) ≥ 0.05 over the unedited output).
+- **Break:** the change in no-content rate, and the change in well-formedness (EOS within 24 tokens, no token repeated more than 3 times).
+- **Preserve:** the generated genus stays in g's POS (the first content token's most frequent sense POS), and judge similarity to unrelated concepts (RAND) does not rise.
+- **Selectivity:** follow ÷ (break + 0.01).
+- **Controls:** a random-direction edit of the same norm as each E2/E3/E4 edit (seed 1113).
+
+**Decision.**
+- A level/edit is **substitutable** if follow beats both the unedited state and the norm-matched random edit by ≥ 0.05 (95% bootstrap CI over words > 0), while the no-content rate rises ≤ 0.05.
+- If none qualifies but E0 does, sense change is only computable through the model's own input path: **non-substitutable internal codes**.
+- If E0 also fails, the generative path does not follow sense at all.
+- **Subspace reading:** if E4 at small k qualifies where E1 fails, sense lives in a low-dimensional, swappable subspace entangled with other information in the full code.
+
+**Links to the identity battery (amend-6).** The same E0–E4 protocol is the causal arm of A11.8's domains: binding (swap the bound value's component), variable binding and arithmetic (swap an operand's component), associative memory (swap the key's or the value's component), and conversational reference. A domain counts as computationally integrated only if substitution follows there.
+
+**States and timing.**
+- G-L b40 first: read-only, cheap, and it does not compete with A11.2 for long.
+- Then each A11.2 arm's final state.
+- No training and no architectural change.
+- Script `a11_subst.py`; output `results/a11/subst/<label>.json`.
