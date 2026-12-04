@@ -1,0 +1,155 @@
+{
+  "1_computational_knowledge": {
+    "parent_checkpoint": "chk02b_canonical_ccsr.pt",
+    "stored_parameters": 78083,
+    "acquired_domains": [
+      "identity",
+      "ownership",
+      "preference",
+      "correction",
+      "coref",
+      "math_affine_hyps",
+      "compositional_reuse"
+    ]
+  },
+  "2_structural_knowledge": {
+    "architecture": "CCCR-Net (h+F(h,x,z), z=G(h,z), 4 low-rank modes, 8-slot associative workspace)",
+    "key_structural_principle": "Norm-aligned memory/syntax readout + O(d_e) equivariant content transport decouples unseen identifiers from syntax weights"
+  },
+  "3_developmental_knowledge": [
+    {
+      "task": "F1_double_correction",
+      "diagnostic_signature": {
+        "grad_cos": -0.1155,
+        "prefix_val_gap": 0.0,
+        "val_zero_shot": 1.0,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S0_conventional_adamw",
+      "val_gain": 0.5,
+      "updates_to_70": 201,
+      "retention": 1.0
+    },
+    {
+      "task": "F1_double_correction",
+      "diagnostic_signature": {
+        "grad_cos": -0.1155,
+        "prefix_val_gap": 0.0,
+        "val_zero_shot": 1.0,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S1_pcgrad_ortho",
+      "val_gain": 0.26,
+      "updates_to_70": 201,
+      "retention": 1.0
+    },
+    {
+      "task": "F1_double_correction",
+      "diagnostic_signature": {
+        "grad_cos": -0.1155,
+        "prefix_val_gap": 0.0,
+        "val_zero_shot": 1.0,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S2_equivariant_transport",
+      "val_gain": 1.0,
+      "updates_to_70": 200,
+      "retention": 1.0
+    },
+    {
+      "task": "F1_double_correction",
+      "diagnostic_signature": {
+        "grad_cos": -0.1155,
+        "prefix_val_gap": 0.0,
+        "val_zero_shot": 1.0,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S3_equivariant_replay_pcgrad",
+      "val_gain": 0.0,
+      "updates_to_70": 0,
+      "retention": 0.8939
+    },
+    {
+      "task": "F2_gift_transfer",
+      "diagnostic_signature": {
+        "grad_cos": -0.188,
+        "prefix_val_gap": 0.48,
+        "val_zero_shot": 0.52,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S0_conventional_adamw",
+      "val_gain": 0.44,
+      "updates_to_70": 201,
+      "retention": 1.0
+    },
+    {
+      "task": "F2_gift_transfer",
+      "diagnostic_signature": {
+        "grad_cos": -0.188,
+        "prefix_val_gap": 0.48,
+        "val_zero_shot": 0.52,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S1_pcgrad_ortho",
+      "val_gain": 0.34,
+      "updates_to_70": 201,
+      "retention": 1.0
+    },
+    {
+      "task": "F2_gift_transfer",
+      "diagnostic_signature": {
+        "grad_cos": -0.188,
+        "prefix_val_gap": 0.48,
+        "val_zero_shot": 0.52,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S2_equivariant_transport",
+      "val_gain": 0.34,
+      "updates_to_70": 201,
+      "retention": 1.0
+    },
+    {
+      "task": "F2_gift_transfer",
+      "diagnostic_signature": {
+        "grad_cos": -0.188,
+        "prefix_val_gap": 0.48,
+        "val_zero_shot": 0.52,
+        "routing_entropy": 0.0
+      },
+      "strategy": "S3_equivariant_replay_pcgrad",
+      "val_gain": -0.24,
+      "updates_to_70": 201,
+      "retention": 0.4394
+    }
+  ],
+  "4_meta_developmental_knowledge": {
+    "S0_conventional_adamw": [
+      0.28719,
+      -0.04383,
+      0.07058,
+      0.21661,
+      0.0
+    ],
+    "S1_pcgrad_ortho": [
+      0.21392,
+      -0.03631,
+      0.07685,
+      0.13707,
+      0.0
+    ],
+    "S2_equivariant_transport": [
+      0.35386,
+      -0.03675,
+      -0.0273,
+      0.38116,
+      0.0
+    ],
+    "S3_equivariant_replay_pcgrad": [
+      -0.02118,
+      0.02101,
+      -0.12287,
+      0.10168,
+      0.0
+    ]
+  }
+}

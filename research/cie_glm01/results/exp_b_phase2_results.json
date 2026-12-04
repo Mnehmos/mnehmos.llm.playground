@@ -1,0 +1,1418 @@
+{
+  "arms": {
+    "P2_B1_conventional": {
+      "arm": "P2_B1_conventional",
+      "params": {
+        "stored_parameters": 49841,
+        "trainable_parameters": 44705,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 49841,
+        "nonzero_parameters": 49793,
+        "parameter_bytes": 199364,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9154,
+        "buffer_bytes": 47632,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 80,
+        "recurrent_workspace_bytes": 320
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": 0.1155738886080198,
+        "prefix_grad_norm": 2.014669895172119,
+        "value_grad_norm": 1.8445261716842651,
+        "prefix_loss": 1.4119594097137451,
+        "value_loss": 6.563316345214844
+      },
+      "history": [
+        {
+          "step": 100,
+          "loss": 3.2947,
+          "gcos": -0.5665,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.0,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 200,
+          "loss": 2.5704,
+          "gcos": -0.1634,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.152,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 300,
+          "loss": 2.1601,
+          "gcos": -0.3137,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.296,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 400,
+          "loss": 2.2991,
+          "gcos": -0.1879,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.36,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 500,
+          "loss": 2.3903,
+          "gcos": 0.1156,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.296,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.0,
+        "prefix_accuracy": 0.296,
+        "value_accuracy": 0.0,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 1.0,
+            "value": 0.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.48,
+            "value": 0.0
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          }
+        },
+        "mean_routing_entropy": 0.0,
+        "inference_token_steps": 3909,
+        "info_presence_probe": 0.31578946113586426,
+        "comp_accessibility_probe": 0.3684210479259491,
+        "availability_vs_use_gap": 0.31578946113586426,
+        "prefix_erasure_gap": -0.05263158679008484,
+        "contextual_binding_accuracy": 0.0,
+        "counterfactual_flip_rate": 0.0,
+        "native_causal_utilization": 0.0,
+        "causal_patch_pairs": 0,
+        "z_ablated_free_running_exact": null,
+        "mode_subspace_overlap": 0.0
+      },
+      "sealed_qual_conv5": {
+        "n": 150,
+        "free_running_exact": 0.0,
+        "prefix_accuracy": 0.17333333333333334,
+        "value_accuracy": 0.12,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.36666666666666664,
+            "value": 0.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.26666666666666666
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.5,
+            "value": 0.0
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.16666666666666666
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.16666666666666666
+          }
+        },
+        "mean_routing_entropy": 0.0,
+        "inference_token_steps": 4677,
+        "info_presence_probe": 0.13333334028720856,
+        "comp_accessibility_probe": 0.08888889104127884,
+        "availability_vs_use_gap": 0.013333340287208562,
+        "prefix_erasure_gap": 0.04444444924592972,
+        "contextual_binding_accuracy": 0.0,
+        "counterfactual_flip_rate": 0.0,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 5,
+        "z_ablated_free_running_exact": null,
+        "mode_subspace_overlap": 0.0
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2_P2_B1_conventional",
+        "training_examples": 16000,
+        "gradient_updates": 500,
+        "diagnostic_passes": 10,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 2,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 49.98879250000027,
+        "peak_memory_mb": 0.21086597442626953,
+        "model_stats": {
+          "stored_parameters": 49841,
+          "trainable_parameters": 44705,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 49841,
+          "nonzero_parameters": 49569,
+          "parameter_bytes": 199364,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9154,
+          "buffer_bytes": 47632,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 80,
+          "recurrent_workspace_bytes": 320
+        },
+        "optimizer_bytes": 357700,
+        "notes": {},
+        "total_all_updates": 500
+      }
+    },
+    "P2_B6_wide_monolith": {
+      "arm": "P2_B6_wide_monolith",
+      "params": {
+        "stored_parameters": 92345,
+        "trainable_parameters": 87209,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 92345,
+        "nonzero_parameters": 92297,
+        "parameter_bytes": 369380,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 18130,
+        "buffer_bytes": 83536,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 124,
+        "recurrent_workspace_bytes": 496
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": -0.03395854462257827,
+        "prefix_grad_norm": 0.9955775737762451,
+        "value_grad_norm": 2.728724479675293,
+        "prefix_loss": 1.394551396369934,
+        "value_loss": 6.525045871734619
+      },
+      "history": [
+        {
+          "step": 100,
+          "loss": 3.6849,
+          "gcos": -0.1387,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.0,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 200,
+          "loss": 3.0938,
+          "gcos": 0.0474,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.064,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 300,
+          "loss": 2.2,
+          "gcos": 0.055,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.296,
+          "val_value": 0.032,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 400,
+          "loss": 2.402,
+          "gcos": -0.0158,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.296,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 500,
+          "loss": 2.3004,
+          "gcos": -0.034,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.296,
+          "val_value": 0.0,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.0,
+        "prefix_accuracy": 0.296,
+        "value_accuracy": 0.0,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 1.0,
+            "value": 0.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.48,
+            "value": 0.0
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.0,
+            "value": 0.0
+          }
+        },
+        "mean_routing_entropy": 0.0,
+        "inference_token_steps": 3909,
+        "info_presence_probe": 0.34210526943206787,
+        "comp_accessibility_probe": 0.3684210479259491,
+        "availability_vs_use_gap": 0.34210526943206787,
+        "prefix_erasure_gap": -0.026315778493881226,
+        "contextual_binding_accuracy": 0.0,
+        "counterfactual_flip_rate": 0.0,
+        "native_causal_utilization": 0.0,
+        "causal_patch_pairs": 0,
+        "z_ablated_free_running_exact": null,
+        "mode_subspace_overlap": 0.0
+      },
+      "sealed_qual_conv5": {
+        "n": 150,
+        "free_running_exact": 0.0,
+        "prefix_accuracy": 0.3333333333333333,
+        "value_accuracy": 0.03333333333333333,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.9666666666666667,
+            "value": 0.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.06666666666666667,
+            "value": 0.06666666666666667
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.5,
+            "value": 0.0
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.06666666666666667,
+            "value": 0.1
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.06666666666666667,
+            "value": 0.0
+          }
+        },
+        "mean_routing_entropy": 0.0,
+        "inference_token_steps": 4676,
+        "info_presence_probe": 0.15555556118488312,
+        "comp_accessibility_probe": 0.13333334028720856,
+        "availability_vs_use_gap": 0.12222222785154979,
+        "prefix_erasure_gap": 0.02222222089767456,
+        "contextual_binding_accuracy": 0.0,
+        "counterfactual_flip_rate": 0.0,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 4,
+        "z_ablated_free_running_exact": null,
+        "mode_subspace_overlap": 0.0
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2_P2_B6_wide_monolith",
+        "training_examples": 16000,
+        "gradient_updates": 500,
+        "diagnostic_passes": 10,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 2,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 58.264865799999825,
+        "peak_memory_mb": 0.6010255813598633,
+        "model_stats": {
+          "stored_parameters": 92345,
+          "trainable_parameters": 87209,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 92345,
+          "nonzero_parameters": 92029,
+          "parameter_bytes": 369380,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 18130,
+          "buffer_bytes": 83536,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 124,
+          "recurrent_workspace_bytes": 496
+        },
+        "optimizer_bytes": 697732,
+        "notes": {},
+        "total_all_updates": 500
+      }
+    },
+    "P2_B2_random_spec": {
+      "arm": "P2_B2_random_spec",
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": 0.09599776553113953,
+        "prefix_grad_norm": 2.062530755996704,
+        "value_grad_norm": 13.274168968200684,
+        "prefix_loss": 0.11668124794960022,
+        "value_loss": 0.5098037123680115
+      },
+      "history": [
+        {
+          "step": 100,
+          "loss": 2.8838,
+          "gcos": 0.4183,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.0,
+          "val_value": 0.04,
+          "val_retention": 1.0,
+          "routing_entropy": 0.3035
+        },
+        {
+          "step": 200,
+          "loss": 2.1161,
+          "gcos": -0.16,
+          "dev_exact": 0.0,
+          "val_exact": 0.016,
+          "val_prefix": 0.264,
+          "val_value": 0.04,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0011
+        },
+        {
+          "step": 300,
+          "loss": 1.1176,
+          "gcos": 0.2456,
+          "dev_exact": 0.3667,
+          "val_exact": 0.136,
+          "val_prefix": 0.456,
+          "val_value": 0.216,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0417
+        },
+        {
+          "step": 400,
+          "loss": 0.9331,
+          "gcos": 0.1792,
+          "dev_exact": 0.5833,
+          "val_exact": 0.416,
+          "val_prefix": 0.808,
+          "val_value": 0.448,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0105
+        },
+        {
+          "step": 500,
+          "loss": 0.8209,
+          "gcos": -0.003,
+          "dev_exact": 0.5833,
+          "val_exact": 0.448,
+          "val_prefix": 0.976,
+          "val_value": 0.48,
+          "val_retention": 0.6731,
+          "routing_entropy": 0.0246
+        },
+        {
+          "step": 600,
+          "loss": 0.6642,
+          "gcos": 0.096,
+          "dev_exact": 0.75,
+          "val_exact": 0.784,
+          "val_prefix": 1.0,
+          "val_value": 0.784,
+          "val_retention": 1.0,
+          "routing_entropy": 0.24
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.784,
+        "prefix_accuracy": 1.0,
+        "value_accuracy": 0.784,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.76,
+            "prefix": 1.0,
+            "value": 0.76
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.8,
+            "prefix": 1.0,
+            "value": 0.8
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.52,
+            "prefix": 1.0,
+            "value": 0.52
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.84,
+            "prefix": 1.0,
+            "value": 0.84
+          }
+        },
+        "mean_routing_entropy": 0.2795995086580515,
+        "inference_token_steps": 3909,
+        "info_presence_probe": 0.3947368562221527,
+        "comp_accessibility_probe": 0.3684210479259491,
+        "availability_vs_use_gap": -0.3892631437778473,
+        "prefix_erasure_gap": 0.026315808296203613,
+        "contextual_binding_accuracy": 0.5142857142857142,
+        "counterfactual_flip_rate": 0.5428571428571428,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.038446858525276184
+      },
+      "sealed_qual_conv5": {
+        "n": 150,
+        "free_running_exact": 0.5333333333333333,
+        "prefix_accuracy": 0.82,
+        "value_accuracy": 0.5866666666666667,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.6,
+            "value": 0.16666666666666666
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.6666666666666666,
+            "prefix": 0.9,
+            "value": 0.7333333333333333
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.4666666666666667,
+            "prefix": 0.6666666666666666,
+            "value": 0.5
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.6333333333333333,
+            "prefix": 1.0,
+            "value": 0.6333333333333333
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.9,
+            "prefix": 0.9333333333333333,
+            "value": 0.9
+          }
+        },
+        "mean_routing_entropy": 0.292452682981578,
+        "inference_token_steps": 4796,
+        "info_presence_probe": 0.13333334028720856,
+        "comp_accessibility_probe": 0.15555556118488312,
+        "availability_vs_use_gap": -0.4533333263794581,
+        "prefix_erasure_gap": -0.02222222089767456,
+        "contextual_binding_accuracy": 0.6,
+        "counterfactual_flip_rate": 0.675,
+        "native_causal_utilization": 0.8918918918918919,
+        "causal_patch_pairs": 37,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.038446858525276184
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2_P2_B2_random_spec",
+        "training_examples": 19200,
+        "gradient_updates": 600,
+        "diagnostic_passes": 12,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 2,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 291.46433140000045,
+        "peak_memory_mb": 0.8425607681274414,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 582876,
+        "notes": {},
+        "total_all_updates": 600
+      }
+    },
+    "P2_B3_fixed_prog": {
+      "arm": "P2_B3_fixed_prog",
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": 0.10015790454860388,
+        "prefix_grad_norm": 0.1591564565896988,
+        "value_grad_norm": 0.6593695282936096,
+        "prefix_loss": 0.018375031650066376,
+        "value_loss": 0.6997649073600769
+      },
+      "history": [
+        {
+          "step": 100,
+          "loss": 1.6263,
+          "gcos": 0.0281,
+          "dev_exact": 0.0333,
+          "val_exact": 0.08,
+          "val_prefix": 0.592,
+          "val_value": 0.112,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 200,
+          "loss": 0.7651,
+          "gcos": 0.0237,
+          "dev_exact": 0.6167,
+          "val_exact": 0.488,
+          "val_prefix": 0.832,
+          "val_value": 0.52,
+          "val_retention": 0.7,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 300,
+          "loss": 0.559,
+          "gcos": -0.3356,
+          "dev_exact": 0.6167,
+          "val_exact": 0.64,
+          "val_prefix": 0.976,
+          "val_value": 0.64,
+          "val_retention": 0.9508,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 400,
+          "loss": 0.1295,
+          "gcos": 0.1175,
+          "dev_exact": 0.9167,
+          "val_exact": 0.936,
+          "val_prefix": 1.0,
+          "val_value": 0.936,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 500,
+          "loss": 0.0239,
+          "gcos": 0.1103,
+          "dev_exact": 0.9167,
+          "val_exact": 0.928,
+          "val_prefix": 1.0,
+          "val_value": 0.928,
+          "val_retention": 0.9915,
+          "routing_entropy": 0.0
+        },
+        {
+          "step": 600,
+          "loss": 0.0783,
+          "gcos": 0.1002,
+          "dev_exact": 0.9167,
+          "val_exact": 0.936,
+          "val_prefix": 1.0,
+          "val_value": 0.936,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.936,
+        "prefix_accuracy": 1.0,
+        "value_accuracy": 0.936,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.68,
+            "prefix": 1.0,
+            "value": 0.68
+          },
+          "preference": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "correction": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "coref": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 5.526204467969364e-07,
+        "inference_token_steps": 3909,
+        "info_presence_probe": 0.34210526943206787,
+        "comp_accessibility_probe": 0.6842105388641357,
+        "availability_vs_use_gap": -0.5938947305679322,
+        "prefix_erasure_gap": -0.34210526943206787,
+        "contextual_binding_accuracy": 0.7714285714285715,
+        "counterfactual_flip_rate": 0.7714285714285715,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.015335229535897573
+      },
+      "sealed_qual_conv5": {
+        "n": 150,
+        "free_running_exact": 0.7533333333333333,
+        "prefix_accuracy": 0.92,
+        "value_accuracy": 0.8333333333333334,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.6,
+            "prefix": 0.6,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.6,
+            "prefix": 1.0,
+            "value": 0.6
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.9333333333333333,
+            "prefix": 1.0,
+            "value": 0.9333333333333333
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.6333333333333333,
+            "prefix": 1.0,
+            "value": 0.6333333333333333
+          },
+          "coref": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 5.526204461148154e-07,
+        "inference_token_steps": 4676,
+        "info_presence_probe": 0.15555556118488312,
+        "comp_accessibility_probe": 0.2222222238779068,
+        "availability_vs_use_gap": -0.6777777721484503,
+        "prefix_erasure_gap": -0.06666666269302368,
+        "contextual_binding_accuracy": 0.7,
+        "counterfactual_flip_rate": 0.725,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.015335229535897573
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2_P2_B3_fixed_prog",
+        "training_examples": 19200,
+        "gradient_updates": 600,
+        "diagnostic_passes": 12,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 2,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 282.5336728000002,
+        "peak_memory_mb": 0.9297943115234375,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 582876,
+        "notes": {},
+        "total_all_updates": 600
+      }
+    },
+    "P2_B4_learned_ccsr": {
+      "arm": "P2_B4_learned_ccsr",
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": 0.538994712180488,
+        "prefix_grad_norm": 4.143347263336182,
+        "value_grad_norm": 16.841371536254883,
+        "prefix_loss": 0.25981155037879944,
+        "value_loss": 0.7953581809997559
+      },
+      "history": [
+        {
+          "step": 100,
+          "loss": 2.8201,
+          "gcos": -0.5431,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.008,
+          "val_value": 0.024,
+          "val_retention": 1.0,
+          "routing_entropy": 1.0385
+        },
+        {
+          "step": 200,
+          "loss": 1.4316,
+          "gcos": 0.3207,
+          "dev_exact": 0.1833,
+          "val_exact": 0.04,
+          "val_prefix": 0.096,
+          "val_value": 0.192,
+          "val_retention": 1.0,
+          "routing_entropy": 0.3192
+        },
+        {
+          "step": 300,
+          "loss": 0.7401,
+          "gcos": -0.0529,
+          "dev_exact": 0.3333,
+          "val_exact": 0.392,
+          "val_prefix": 0.656,
+          "val_value": 0.48,
+          "val_retention": 0.0,
+          "routing_entropy": 0.1357
+        },
+        {
+          "step": 400,
+          "loss": 0.7483,
+          "gcos": 0.0996,
+          "dev_exact": 0.5833,
+          "val_exact": 0.592,
+          "val_prefix": 0.848,
+          "val_value": 0.632,
+          "val_retention": 0.7347,
+          "routing_entropy": 0.1237
+        },
+        {
+          "step": 500,
+          "loss": 0.5477,
+          "gcos": 0.3281,
+          "dev_exact": 0.7667,
+          "val_exact": 0.744,
+          "val_prefix": 0.936,
+          "val_value": 0.744,
+          "val_retention": 0.9189,
+          "routing_entropy": 0.0962
+        },
+        {
+          "step": 600,
+          "loss": 0.5139,
+          "gcos": 0.539,
+          "dev_exact": 0.65,
+          "val_exact": 0.512,
+          "val_prefix": 0.72,
+          "val_value": 0.568,
+          "val_retention": 0.6129,
+          "routing_entropy": 0.0883
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.512,
+        "prefix_accuracy": 0.72,
+        "value_accuracy": 0.568,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.24,
+            "prefix": 0.6,
+            "value": 0.32
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.4,
+            "prefix": 0.76,
+            "value": 0.4
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.24,
+            "prefix": 0.56,
+            "value": 0.32
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.68,
+            "prefix": 0.68,
+            "value": 0.8
+          }
+        },
+        "mean_routing_entropy": 0.07840246224403381,
+        "inference_token_steps": 3887,
+        "info_presence_probe": 0.3684210479259491,
+        "comp_accessibility_probe": 0.31578946113586426,
+        "availability_vs_use_gap": -0.19957895207405085,
+        "prefix_erasure_gap": 0.05263158679008484,
+        "contextual_binding_accuracy": 0.02857142857142857,
+        "counterfactual_flip_rate": 0.2,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 31,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.013573116312424341
+      },
+      "sealed_qual_conv5": {
+        "n": 150,
+        "free_running_exact": 0.32,
+        "prefix_accuracy": 0.5733333333333334,
+        "value_accuracy": 0.44,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.06666666666666667,
+            "prefix": 0.6,
+            "value": 0.16666666666666666
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.5333333333333333,
+            "prefix": 0.6333333333333333,
+            "value": 0.8666666666666667
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.43333333333333335,
+            "prefix": 0.8,
+            "value": 0.5
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.16666666666666666,
+            "prefix": 0.4,
+            "value": 0.16666666666666666
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.4,
+            "prefix": 0.43333333333333335,
+            "value": 0.5
+          }
+        },
+        "mean_routing_entropy": 0.07677719061573346,
+        "inference_token_steps": 4653,
+        "info_presence_probe": 0.15555556118488312,
+        "comp_accessibility_probe": 0.17777778208255768,
+        "availability_vs_use_gap": -0.2844444388151169,
+        "prefix_erasure_gap": -0.02222222089767456,
+        "contextual_binding_accuracy": 0.65,
+        "counterfactual_flip_rate": 0.7,
+        "native_causal_utilization": 0.84,
+        "causal_patch_pairs": 25,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.013573116312424341
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2_P2_B4_learned_ccsr",
+        "training_examples": 19200,
+        "gradient_updates": 600,
+        "diagnostic_passes": 12,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 2,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 254.9365940000007,
+        "peak_memory_mb": 1.0032281875610352,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 583684,
+        "notes": {},
+        "total_all_updates": 600
+      }
+    },
+    "P2_B5_adaptive_dev": {
+      "arm": "P2_B5_adaptive_dev",
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": 0.23641656447083342,
+        "prefix_grad_norm": 5.557899475097656,
+        "value_grad_norm": 3.237423896789551,
+        "prefix_loss": 0.585170328617096,
+        "value_loss": 0.5260157585144043
+      },
+      "history": [
+        {
+          "step": 100,
+          "loss": 2.8202,
+          "gcos": -0.5432,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.008,
+          "val_value": 0.024,
+          "val_retention": 1.0,
+          "routing_entropy": 1.0385
+        },
+        {
+          "step": 200,
+          "loss": 3.4899,
+          "gcos": -0.1176,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.096,
+          "val_value": 0.096,
+          "val_retention": 1.0,
+          "routing_entropy": 0.4631
+        },
+        {
+          "step": 300,
+          "loss": 2.8948,
+          "gcos": -0.1964,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.208,
+          "val_value": 0.08,
+          "val_retention": 1.0,
+          "routing_entropy": 0.1393
+        },
+        {
+          "step": 400,
+          "loss": 3.028,
+          "gcos": 0.4739,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.48,
+          "val_value": 0.064,
+          "val_retention": 1.0,
+          "routing_entropy": 0.1149
+        },
+        {
+          "step": 500,
+          "loss": 2.8282,
+          "gcos": -0.1814,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.592,
+          "val_value": 0.024,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0716
+        },
+        {
+          "step": 600,
+          "loss": 2.4662,
+          "gcos": 0.2364,
+          "dev_exact": 0.0,
+          "val_exact": 0.0,
+          "val_prefix": 0.552,
+          "val_value": 0.064,
+          "val_retention": 1.0,
+          "routing_entropy": 0.0692
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.0,
+        "prefix_accuracy": 0.552,
+        "value_accuracy": 0.064,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.32,
+            "value": 0.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.64,
+            "value": 0.04
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.4,
+            "value": 0.04
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.72,
+            "value": 0.12
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.0,
+            "prefix": 0.68,
+            "value": 0.12
+          }
+        },
+        "mean_routing_entropy": 0.06629017555713654,
+        "inference_token_steps": 5648,
+        "info_presence_probe": 0.28947368264198303,
+        "comp_accessibility_probe": 0.34210526943206787,
+        "availability_vs_use_gap": 0.22547368264198303,
+        "prefix_erasure_gap": -0.05263158679008484,
+        "contextual_binding_accuracy": 0.0,
+        "counterfactual_flip_rate": 0.0,
+        "native_causal_utilization": 0.0,
+        "causal_patch_pairs": 1,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.019144097963968914
+      },
+      "sealed_qual_conv5": {
+        "n": 150,
+        "free_running_exact": 0.0,
+        "prefix_accuracy": 0.5933333333333334,
+        "value_accuracy": 0.04,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.4,
+            "value": 0.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.6666666666666666,
+            "value": 0.03333333333333333
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.5,
+            "value": 0.03333333333333333
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.6666666666666666,
+            "value": 0.0
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.7333333333333333,
+            "value": 0.13333333333333333
+          }
+        },
+        "mean_routing_entropy": 0.06440382701655228,
+        "inference_token_steps": 6761,
+        "info_presence_probe": 0.1111111119389534,
+        "comp_accessibility_probe": 0.1111111119389534,
+        "availability_vs_use_gap": 0.07111111193895339,
+        "prefix_erasure_gap": 0.0,
+        "contextual_binding_accuracy": 0.025,
+        "counterfactual_flip_rate": 0.075,
+        "native_causal_utilization": 0.0,
+        "causal_patch_pairs": 0,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.019144097963968914
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_phase2_P2_B5_adaptive_dev",
+        "training_examples": 19200,
+        "gradient_updates": 600,
+        "diagnostic_passes": 12,
+        "diagnostic_updates": 150,
+        "intervention_updates": 150,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 2,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 515.3707854000004,
+        "peak_memory_mb": 1.1833295822143555,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 583684,
+        "notes": {},
+        "total_all_updates": 900
+      }
+    }
+  },
+  "interventions": [
+    {
+      "step": 100,
+      "observation": "step=100: val_ex=0.000, pref=0.008, val=0.024, gcos=-0.543",
+      "hypothesis": "Negative/weak prefix-value gradient alignment; PCGrad + soft orthogonality should eliminate interference.",
+      "proposed_intervention": "pcgrad_plus_ortho_decoupling",
+      "actual_result": {
+        "pre_val": 0.0,
+        "ctrl_val": 0.0,
+        "ctrl_ret": 1.0,
+        "cand_val": 0.0,
+        "cand_ret": 1.0
+      },
+      "decision": "PRESERVE"
+    },
+    {
+      "step": 200,
+      "observation": "step=200: val_ex=0.000, pref=0.096, val=0.096, gcos=-0.118",
+      "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+      "proposed_intervention": "value_focus_routing_sharpen",
+      "actual_result": {
+        "pre_val": 0.0,
+        "ctrl_val": 0.0,
+        "ctrl_ret": 1.0,
+        "cand_val": 0.0,
+        "cand_ret": 1.0
+      },
+      "decision": "PRESERVE"
+    },
+    {
+      "step": 300,
+      "observation": "step=300: val_ex=0.000, pref=0.208, val=0.080, gcos=-0.196",
+      "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+      "proposed_intervention": "value_focus_routing_sharpen",
+      "actual_result": {
+        "pre_val": 0.0,
+        "ctrl_val": 0.0,
+        "ctrl_ret": 1.0,
+        "cand_val": 0.0,
+        "cand_ret": 1.0
+      },
+      "decision": "PRESERVE"
+    },
+    {
+      "step": 400,
+      "observation": "step=400: val_ex=0.000, pref=0.480, val=0.064, gcos=+0.474",
+      "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+      "proposed_intervention": "value_focus_routing_sharpen",
+      "actual_result": {
+        "pre_val": 0.0,
+        "ctrl_val": 0.0,
+        "ctrl_ret": 1.0,
+        "cand_val": 0.0,
+        "cand_ret": 1.0
+      },
+      "decision": "PRESERVE"
+    },
+    {
+      "step": 500,
+      "observation": "step=500: val_ex=0.000, pref=0.592, val=0.024, gcos=-0.181",
+      "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+      "proposed_intervention": "value_focus_routing_sharpen",
+      "actual_result": {
+        "pre_val": 0.0,
+        "ctrl_val": 0.0,
+        "ctrl_ret": 1.0,
+        "cand_val": 0.0,
+        "cand_ret": 1.0
+      },
+      "decision": "PRESERVE"
+    }
+  ],
+  "canonical_selected_arm": "P2_B4_learned_ccsr",
+  "chk02b_sha256": "420e0a1003f115030d041db8686c693f4c36605edbbcf8b2dfb7bb40d674b1a8"
+}

@@ -1,0 +1,97 @@
+{
+  "hash_checks": {
+    "chk01_baseline_conventional.pt": {
+      "ok": true,
+      "sha256": "a099f1df577b1bce53c43d8eaf11d225bfb71f320d7e59915dac281bc8a6db8a",
+      "bytes": 641230
+    },
+    "chk02_canonical_ccsr.pt": {
+      "ok": true,
+      "sha256": "f6d4c6e7ba7c4dc8e948b913467689429f2811d64e54ec38585c8c781a0bdde5",
+      "bytes": 995412
+    },
+    "chk02b_canonical_ccsr.pt": {
+      "ok": true,
+      "sha256": "97feca9bc813e1f5a55adcb3a1e41204a215399e4c81e0a997957b8d24f07723",
+      "bytes": 992455
+    },
+    "chk03_canonical_math.pt": {
+      "ok": true,
+      "sha256": "5f1c565058ddb1d2cc4ba7de69fcee0134b12243d421adf921bd677d56712afd",
+      "bytes": 470049
+    },
+    "chk04_canonical_compositional.pt": {
+      "ok": true,
+      "sha256": "57a57f4cc71450f13023a84af158f519803214e43399bf10aa3ca6367485a67c",
+      "bytes": 470863
+    },
+    "chk05_best_geometry.pt": {
+      "ok": true,
+      "sha256": "57e5033aafdb867274dc53aed58b6e70b352219ea5f2057555eb93c3a390ae41",
+      "bytes": 994713
+    },
+    "chk06_canonical_dev_transfer.pt": {
+      "ok": true,
+      "sha256": "014929238e65eb1a091776bee15a8dafa0dcf6e8270cbb1be8070f1f47f28f66",
+      "bytes": 388713
+    }
+  },
+  "budget_checks": {
+    "chk01_baseline_conventional.pt": {
+      "stored_parameters": 49841,
+      "under_100k": true
+    },
+    "chk02_canonical_ccsr.pt": {
+      "stored_parameters": 78083,
+      "under_100k": true
+    },
+    "chk02b_canonical_ccsr.pt": {
+      "stored_parameters": 78083,
+      "under_100k": true
+    },
+    "chk05_best_geometry.pt": {
+      "stored_parameters": 78083,
+      "under_100k": true
+    },
+    "chk04_canonical_compositional.pt": {
+      "stored_parameters": 95751,
+      "under_100k": true
+    },
+    "chk06_canonical_dev_transfer.pt": {
+      "stored_parameters": 78083,
+      "under_100k": true
+    }
+  },
+  "replayed_metrics": {
+    "chk01_baseline_conventional.pt": {
+      "sealed_conv5_adv_exact": 0.0,
+      "sealed_conv5_adv_prefix": 0.1933,
+      "sealed_conv5_adv_value": 0.0
+    },
+    "chk02_canonical_ccsr.pt": {
+      "sealed_conv5_adv_exact": 0.0467,
+      "sealed_conv5_adv_prefix": 0.6133,
+      "sealed_conv5_adv_value": 0.0733
+    },
+    "chk02b_canonical_ccsr.pt": {
+      "sealed_conv5_adv_exact": 0.6933,
+      "sealed_conv5_adv_prefix": 0.92,
+      "sealed_conv5_adv_value": 0.7533
+    },
+    "chk05_best_geometry.pt": {
+      "sealed_conv5_adv_exact": 0.2667,
+      "sealed_conv5_adv_prefix": 0.5933,
+      "sealed_conv5_adv_value": 0.3933
+    },
+    "chk04_canonical_compositional.pt": {
+      "unified_conv5_adv_exact": 0.6933,
+      "exp_c_sealed_std_exact": 0.9083,
+      "exp_c_sealed_para_exact": 0.8583,
+      "exp_d_sealed_exact": 0.9257
+    },
+    "chk06_canonical_dev_transfer.pt": {
+      "F4_unfamiliar_sealed_exact": 1.0
+    }
+  },
+  "all_passed": true
+}

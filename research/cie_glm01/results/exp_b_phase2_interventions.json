@@ -1,0 +1,72 @@
+[
+  {
+    "step": 100,
+    "observation": "step=100: val_ex=0.000, pref=0.008, val=0.024, gcos=-0.543",
+    "hypothesis": "Negative/weak prefix-value gradient alignment; PCGrad + soft orthogonality should eliminate interference.",
+    "proposed_intervention": "pcgrad_plus_ortho_decoupling",
+    "actual_result": {
+      "pre_val": 0.0,
+      "ctrl_val": 0.0,
+      "ctrl_ret": 1.0,
+      "cand_val": 0.0,
+      "cand_ret": 1.0
+    },
+    "decision": "PRESERVE"
+  },
+  {
+    "step": 200,
+    "observation": "step=200: val_ex=0.000, pref=0.096, val=0.096, gcos=-0.118",
+    "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+    "proposed_intervention": "value_focus_routing_sharpen",
+    "actual_result": {
+      "pre_val": 0.0,
+      "ctrl_val": 0.0,
+      "ctrl_ret": 1.0,
+      "cand_val": 0.0,
+      "cand_ret": 1.0
+    },
+    "decision": "PRESERVE"
+  },
+  {
+    "step": 300,
+    "observation": "step=300: val_ex=0.000, pref=0.208, val=0.080, gcos=-0.196",
+    "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+    "proposed_intervention": "value_focus_routing_sharpen",
+    "actual_result": {
+      "pre_val": 0.0,
+      "ctrl_val": 0.0,
+      "ctrl_ret": 1.0,
+      "cand_val": 0.0,
+      "cand_ret": 1.0
+    },
+    "decision": "PRESERVE"
+  },
+  {
+    "step": 400,
+    "observation": "step=400: val_ex=0.000, pref=0.480, val=0.064, gcos=+0.474",
+    "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+    "proposed_intervention": "value_focus_routing_sharpen",
+    "actual_result": {
+      "pre_val": 0.0,
+      "ctrl_val": 0.0,
+      "ctrl_ret": 1.0,
+      "cand_val": 0.0,
+      "cand_ret": 1.0
+    },
+    "decision": "PRESERVE"
+  },
+  {
+    "step": 500,
+    "observation": "step=500: val_ex=0.000, pref=0.592, val=0.024, gcos=-0.181",
+    "hypothesis": "Moderate competence still climbing; sharpening routing temperature (0.65) and value weight (2.5) should accelerate binding.",
+    "proposed_intervention": "value_focus_routing_sharpen",
+    "actual_result": {
+      "pre_val": 0.0,
+      "ctrl_val": 0.0,
+      "ctrl_ret": 1.0,
+      "cand_val": 0.0,
+      "cand_ret": 1.0
+    },
+    "decision": "PRESERVE"
+  }
+]

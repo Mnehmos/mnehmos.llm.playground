@@ -1,0 +1,556 @@
+{
+  "arms": {
+    "P2c_fixed_prog_polish": {
+      "arm": "P2c_fixed_prog_polish",
+      "best_val_step": 650,
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": 0.06143652264405327,
+        "prefix_grad_norm": 0.12126537412405014,
+        "value_grad_norm": 9.112859725952148,
+        "prefix_loss": 0.02127859555184841,
+        "value_loss": 0.5066114664077759
+      },
+      "history": [
+        {
+          "step": 100,
+          "lr": 0.004,
+          "loss": 1.3814,
+          "val_exact": 0.256,
+          "val_prefix": 0.568,
+          "val_value": 0.304,
+          "val_retention": 1.0
+        },
+        {
+          "step": 200,
+          "lr": 0.004,
+          "loss": 0.4294,
+          "val_exact": 0.592,
+          "val_prefix": 0.952,
+          "val_value": 0.624,
+          "val_retention": 0.9062
+        },
+        {
+          "step": 300,
+          "lr": 0.004,
+          "loss": 0.6542,
+          "val_exact": 0.544,
+          "val_prefix": 1.0,
+          "val_value": 0.544,
+          "val_retention": 0.8378
+        },
+        {
+          "step": 400,
+          "lr": 0.004,
+          "loss": 0.3865,
+          "val_exact": 0.568,
+          "val_prefix": 1.0,
+          "val_value": 0.568,
+          "val_retention": 0.8235
+        },
+        {
+          "step": 500,
+          "lr": 0.004,
+          "loss": 0.2566,
+          "val_exact": 0.592,
+          "val_prefix": 0.928,
+          "val_value": 0.616,
+          "val_retention": 0.7465
+        },
+        {
+          "step": 600,
+          "lr": 0.001,
+          "loss": 0.1422,
+          "val_exact": 0.848,
+          "val_prefix": 0.984,
+          "val_value": 0.856,
+          "val_retention": 0.973
+        },
+        {
+          "step": 650,
+          "lr": 0.001,
+          "loss": 0.0364,
+          "val_exact": 0.896,
+          "val_prefix": 1.0,
+          "val_value": 0.896,
+          "val_retention": 0.9811
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.896,
+        "prefix_accuracy": 1.0,
+        "value_accuracy": 0.896,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.84,
+            "prefix": 1.0,
+            "value": 0.84
+          },
+          "preference": {
+            "n": 25,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.88,
+            "prefix": 1.0,
+            "value": 0.88
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.76,
+            "prefix": 1.0,
+            "value": 0.76
+          }
+        },
+        "mean_routing_entropy": 5.526204467969364e-07,
+        "inference_token_steps": 3909,
+        "info_presence_probe": 0.3684210479259491,
+        "comp_accessibility_probe": 0.44736841320991516,
+        "availability_vs_use_gap": -0.5275789520740509,
+        "prefix_erasure_gap": -0.07894736528396606,
+        "contextual_binding_accuracy": 0.7142857142857143,
+        "counterfactual_flip_rate": 0.7142857142857143,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.031864682833353676
+      },
+      "sealed_qual_std": {
+        "n": 150,
+        "free_running_exact": 0.9666666666666667,
+        "prefix_accuracy": 1.0,
+        "value_accuracy": 0.9666666666666667,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.8333333333333334,
+            "prefix": 1.0,
+            "value": 0.8333333333333334
+          },
+          "preference": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "correction": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "coref": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 5.526204461148154e-07,
+        "inference_token_steps": 4706,
+        "info_presence_probe": 0.1111111119389534,
+        "comp_accessibility_probe": 0.17777778208255768,
+        "availability_vs_use_gap": -0.8555555547277133,
+        "prefix_erasure_gap": -0.06666667014360428,
+        "contextual_binding_accuracy": 0.725,
+        "counterfactual_flip_rate": 0.725,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.031864682833353676
+      },
+      "sealed_qual_adv": {
+        "n": 150,
+        "free_running_exact": 0.6933333333333334,
+        "prefix_accuracy": 0.92,
+        "value_accuracy": 0.7533333333333333,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.0,
+            "prefix": 0.6,
+            "value": 0.3
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.8333333333333334,
+            "prefix": 1.0,
+            "value": 0.8333333333333334
+          },
+          "preference": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.6333333333333333,
+            "prefix": 1.0,
+            "value": 0.6333333333333333
+          },
+          "coref": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 5.526204461148154e-07,
+        "inference_token_steps": 4676,
+        "info_presence_probe": 0.13333334028720856,
+        "comp_accessibility_probe": 0.17777778208255768,
+        "availability_vs_use_gap": -0.6199999930461247,
+        "prefix_erasure_gap": -0.04444444179534912,
+        "contextual_binding_accuracy": 0.725,
+        "counterfactual_flip_rate": 0.725,
+        "native_causal_utilization": 1.0,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.031864682833353676
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_2c_P2c_fixed_prog_polish",
+        "training_examples": 20800,
+        "gradient_updates": 650,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 220.93764190000002,
+        "peak_memory_mb": 0.49584388732910156,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 582876,
+        "notes": {},
+        "total_all_updates": 650
+      }
+    },
+    "P2c_learned_ccsr_polish": {
+      "arm": "P2c_learned_ccsr_polish",
+      "best_val_step": 650,
+      "params": {
+        "stored_parameters": 78083,
+        "trainable_parameters": 72947,
+        "frozen_parameters": 5136,
+        "active_parameters_per_step": 78083,
+        "nonzero_parameters": 78035,
+        "parameter_bytes": 312332,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "buffer_elements": 9570,
+        "buffer_bytes": 49296,
+        "persistent_memory_elements": 0,
+        "recurrent_workspace_floats": 752,
+        "recurrent_workspace_bytes": 3008
+      },
+      "final_grad_conflict": {
+        "prefix_value_grad_cos": -0.5301099351105264,
+        "prefix_grad_norm": 5.330081939697266,
+        "value_grad_norm": 85.57485961914062,
+        "prefix_loss": 0.3672701120376587,
+        "value_loss": 1.3139386177062988
+      },
+      "history": [
+        {
+          "step": 100,
+          "lr": 0.004,
+          "loss": 2.8201,
+          "val_exact": 0.0,
+          "val_prefix": 0.008,
+          "val_value": 0.024,
+          "val_retention": 1.0
+        },
+        {
+          "step": 200,
+          "lr": 0.004,
+          "loss": 1.6163,
+          "val_exact": 0.064,
+          "val_prefix": 0.096,
+          "val_value": 0.224,
+          "val_retention": 1.0
+        },
+        {
+          "step": 300,
+          "lr": 0.004,
+          "loss": 1.2242,
+          "val_exact": 0.184,
+          "val_prefix": 0.328,
+          "val_value": 0.336,
+          "val_retention": 0.375
+        },
+        {
+          "step": 400,
+          "lr": 0.004,
+          "loss": 1.141,
+          "val_exact": 0.304,
+          "val_prefix": 0.752,
+          "val_value": 0.352,
+          "val_retention": 0.5652
+        },
+        {
+          "step": 500,
+          "lr": 0.004,
+          "loss": 1.2497,
+          "val_exact": 0.368,
+          "val_prefix": 0.536,
+          "val_value": 0.44,
+          "val_retention": 0.2368
+        },
+        {
+          "step": 600,
+          "lr": 0.001,
+          "loss": 0.8118,
+          "val_exact": 0.56,
+          "val_prefix": 0.728,
+          "val_value": 0.656,
+          "val_retention": 0.7609
+        },
+        {
+          "step": 650,
+          "lr": 0.001,
+          "loss": 0.5848,
+          "val_exact": 0.584,
+          "val_prefix": 0.792,
+          "val_value": 0.664,
+          "val_retention": 0.8286
+        }
+      ],
+      "val_select": {
+        "n": 125,
+        "free_running_exact": 0.584,
+        "prefix_accuracy": 0.792,
+        "value_accuracy": 0.664,
+        "per_family": {
+          "identity": {
+            "n": 25,
+            "exact": 0.96,
+            "prefix": 1.0,
+            "value": 0.96
+          },
+          "ownership": {
+            "n": 25,
+            "exact": 0.24,
+            "prefix": 0.68,
+            "value": 0.52
+          },
+          "preference": {
+            "n": 25,
+            "exact": 0.48,
+            "prefix": 0.6,
+            "value": 0.56
+          },
+          "correction": {
+            "n": 25,
+            "exact": 0.44,
+            "prefix": 0.84,
+            "value": 0.44
+          },
+          "coref": {
+            "n": 25,
+            "exact": 0.8,
+            "prefix": 0.84,
+            "value": 0.84
+          }
+        },
+        "mean_routing_entropy": 0.13662122094631196,
+        "inference_token_steps": 3908,
+        "info_presence_probe": 0.3947368562221527,
+        "comp_accessibility_probe": 0.3947368562221527,
+        "availability_vs_use_gap": -0.2692631437778473,
+        "prefix_erasure_gap": 0.0,
+        "contextual_binding_accuracy": 0.4857142857142857,
+        "counterfactual_flip_rate": 0.4857142857142857,
+        "native_causal_utilization": 0.9722222222222222,
+        "causal_patch_pairs": 36,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.017233928044637043
+      },
+      "sealed_qual_std": {
+        "n": 150,
+        "free_running_exact": 0.6066666666666667,
+        "prefix_accuracy": 0.8466666666666667,
+        "value_accuracy": 0.6666666666666666,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 1.0,
+            "prefix": 1.0,
+            "value": 1.0
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.2,
+            "prefix": 0.6333333333333333,
+            "value": 0.43333333333333335
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.3333333333333333,
+            "prefix": 0.7,
+            "value": 0.3333333333333333
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.5333333333333333,
+            "prefix": 0.9333333333333333,
+            "value": 0.5666666666666667
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.9666666666666667,
+            "prefix": 0.9666666666666667,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 0.14060167705019316,
+        "inference_token_steps": 4710,
+        "info_presence_probe": 0.13333334028720856,
+        "comp_accessibility_probe": 0.20000000298023224,
+        "availability_vs_use_gap": -0.5333333263794581,
+        "prefix_erasure_gap": -0.06666666269302368,
+        "contextual_binding_accuracy": 0.325,
+        "counterfactual_flip_rate": 0.425,
+        "native_causal_utilization": 0.975,
+        "causal_patch_pairs": 40,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.017233928044637043
+      },
+      "sealed_qual_adv": {
+        "n": 150,
+        "free_running_exact": 0.4266666666666667,
+        "prefix_accuracy": 0.6933333333333334,
+        "value_accuracy": 0.5133333333333333,
+        "per_family": {
+          "identity": {
+            "n": 30,
+            "exact": 0.3,
+            "prefix": 0.7333333333333333,
+            "value": 0.3
+          },
+          "ownership": {
+            "n": 30,
+            "exact": 0.36666666666666664,
+            "prefix": 0.6333333333333333,
+            "value": 0.7
+          },
+          "preference": {
+            "n": 30,
+            "exact": 0.3333333333333333,
+            "prefix": 0.7,
+            "value": 0.3333333333333333
+          },
+          "correction": {
+            "n": 30,
+            "exact": 0.16666666666666666,
+            "prefix": 0.43333333333333335,
+            "value": 0.23333333333333334
+          },
+          "coref": {
+            "n": 30,
+            "exact": 0.9666666666666667,
+            "prefix": 0.9666666666666667,
+            "value": 1.0
+          }
+        },
+        "mean_routing_entropy": 0.1425233626862367,
+        "inference_token_steps": 4685,
+        "info_presence_probe": 0.13333334028720856,
+        "comp_accessibility_probe": 0.15555556118488312,
+        "availability_vs_use_gap": -0.37999999304612475,
+        "prefix_erasure_gap": -0.02222222089767456,
+        "contextual_binding_accuracy": 0.5,
+        "counterfactual_flip_rate": 0.575,
+        "native_causal_utilization": 0.8,
+        "causal_patch_pairs": 30,
+        "z_ablated_free_running_exact": 0.0,
+        "mode_subspace_overlap": 0.017233928044637043
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_b_2c_P2c_learned_ccsr_polish",
+        "training_examples": 20800,
+        "gradient_updates": 650,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 234.3937719000005,
+        "peak_memory_mb": 1.0121526718139648,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 583684,
+        "notes": {},
+        "total_all_updates": 650
+      }
+    }
+  },
+  "canonical_selected_arm": "P2c_fixed_prog_polish",
+  "chk02b_sha256": "97feca9bc813e1f5a55adcb3a1e41204a215399e4c81e0a997957b8d24f07723"
+}

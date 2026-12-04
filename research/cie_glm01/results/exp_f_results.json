@@ -1,0 +1,539 @@
+{
+  "manifest_sha256": "85423fc9980b72e461a654ccfdd5f3d6444ff498b3f8050d89d0804c69c11d73",
+  "matched_update_budget": 250,
+  "chk06_sha256": "014929238e65eb1a091776bee15a8dafa0dcf6e8270cbb1be8070f1f47f28f66",
+  "developmental_memory": {
+    "1_computational_knowledge": {
+      "parent_checkpoint": "chk02b_canonical_ccsr.pt",
+      "stored_parameters": 78083,
+      "acquired_domains": [
+        "identity",
+        "ownership",
+        "preference",
+        "correction",
+        "coref",
+        "math_affine_hyps",
+        "compositional_reuse"
+      ]
+    },
+    "2_structural_knowledge": {
+      "architecture": "CCCR-Net (h+F(h,x,z), z=G(h,z), 4 low-rank modes, 8-slot associative workspace)",
+      "key_structural_principle": "Norm-aligned memory/syntax readout + O(d_e) equivariant content transport decouples unseen identifiers from syntax weights"
+    },
+    "3_developmental_knowledge": [
+      {
+        "task": "F1_double_correction",
+        "diagnostic_signature": {
+          "grad_cos": -0.1155,
+          "prefix_val_gap": 0.0,
+          "val_zero_shot": 1.0,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S0_conventional_adamw",
+        "val_gain": 0.5,
+        "updates_to_70": 201,
+        "retention": 1.0
+      },
+      {
+        "task": "F1_double_correction",
+        "diagnostic_signature": {
+          "grad_cos": -0.1155,
+          "prefix_val_gap": 0.0,
+          "val_zero_shot": 1.0,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S1_pcgrad_ortho",
+        "val_gain": 0.26,
+        "updates_to_70": 201,
+        "retention": 1.0
+      },
+      {
+        "task": "F1_double_correction",
+        "diagnostic_signature": {
+          "grad_cos": -0.1155,
+          "prefix_val_gap": 0.0,
+          "val_zero_shot": 1.0,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S2_equivariant_transport",
+        "val_gain": 1.0,
+        "updates_to_70": 200,
+        "retention": 1.0
+      },
+      {
+        "task": "F1_double_correction",
+        "diagnostic_signature": {
+          "grad_cos": -0.1155,
+          "prefix_val_gap": 0.0,
+          "val_zero_shot": 1.0,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S3_equivariant_replay_pcgrad",
+        "val_gain": 0.0,
+        "updates_to_70": 0,
+        "retention": 0.8939
+      },
+      {
+        "task": "F2_gift_transfer",
+        "diagnostic_signature": {
+          "grad_cos": -0.188,
+          "prefix_val_gap": 0.48,
+          "val_zero_shot": 0.52,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S0_conventional_adamw",
+        "val_gain": 0.44,
+        "updates_to_70": 201,
+        "retention": 1.0
+      },
+      {
+        "task": "F2_gift_transfer",
+        "diagnostic_signature": {
+          "grad_cos": -0.188,
+          "prefix_val_gap": 0.48,
+          "val_zero_shot": 0.52,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S1_pcgrad_ortho",
+        "val_gain": 0.34,
+        "updates_to_70": 201,
+        "retention": 1.0
+      },
+      {
+        "task": "F2_gift_transfer",
+        "diagnostic_signature": {
+          "grad_cos": -0.188,
+          "prefix_val_gap": 0.48,
+          "val_zero_shot": 0.52,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S2_equivariant_transport",
+        "val_gain": 0.34,
+        "updates_to_70": 201,
+        "retention": 1.0
+      },
+      {
+        "task": "F2_gift_transfer",
+        "diagnostic_signature": {
+          "grad_cos": -0.188,
+          "prefix_val_gap": 0.48,
+          "val_zero_shot": 0.52,
+          "routing_entropy": 0.0
+        },
+        "strategy": "S3_equivariant_replay_pcgrad",
+        "val_gain": -0.24,
+        "updates_to_70": 201,
+        "retention": 0.4394
+      }
+    ],
+    "4_meta_developmental_knowledge": {
+      "S0_conventional_adamw": [
+        0.28719,
+        -0.04383,
+        0.07058,
+        0.21661,
+        0.0
+      ],
+      "S1_pcgrad_ortho": [
+        0.21392,
+        -0.03631,
+        0.07685,
+        0.13707,
+        0.0
+      ],
+      "S2_equivariant_transport": [
+        0.35386,
+        -0.03675,
+        -0.0273,
+        0.38116,
+        0.0
+      ],
+      "S3_equivariant_replay_pcgrad": [
+        -0.02118,
+        0.02101,
+        -0.12287,
+        0.10168,
+        0.0
+      ]
+    }
+  },
+  "heldout_comparison": {
+    "F3_three_entity_pref": {
+      "diagnostic_signature": {
+        "grad_cos": -0.2317,
+        "prefix_val_gap": 0.68,
+        "val_zero_shot": 0.32,
+        "routing_entropy": 0.0
+      },
+      "meta_selected_strategy": "S2_equivariant_transport",
+      "meta_strategy_scores": {
+        "S0_conventional_adamw": 0.4147,
+        "S1_pcgrad_ortho": 0.3185,
+        "S2_equivariant_transport": 0.4658,
+        "S3_equivariant_replay_pcgrad": -0.0771
+      },
+      "Fresh_Conventional": {
+        "strategy": "S0_conventional_adamw",
+        "total_updates": 250,
+        "zero_shot_val": 0.0,
+        "final_val_exact": 0.78,
+        "sealed_exact": 0.6167,
+        "sealed_prefix": 1.0,
+        "sealed_value": 0.6167,
+        "updates_to_70": 200,
+        "updates_to_80": 200,
+        "prior_retention": 1.0,
+        "prior_post_exact": 0.04,
+        "curve": [
+          {
+            "step": 0,
+            "val_exact": 0.0
+          },
+          {
+            "step": 50,
+            "val_exact": 0.26
+          },
+          {
+            "step": 100,
+            "val_exact": 0.36
+          },
+          {
+            "step": 150,
+            "val_exact": 0.22
+          },
+          {
+            "step": 200,
+            "val_exact": 0.8
+          },
+          {
+            "step": 250,
+            "val_exact": 0.78
+          }
+        ]
+      },
+      "Fresh_Best_Fixed": {
+        "strategy": "S2_equivariant_transport",
+        "total_updates": 250,
+        "zero_shot_val": 0.0,
+        "final_val_exact": 0.8,
+        "sealed_exact": 0.6833,
+        "sealed_prefix": 1.0,
+        "sealed_value": 0.6833,
+        "updates_to_70": 100,
+        "updates_to_80": 100,
+        "prior_retention": 1.0,
+        "prior_post_exact": 0.05,
+        "curve": [
+          {
+            "step": 0,
+            "val_exact": 0.0
+          },
+          {
+            "step": 50,
+            "val_exact": 0.14
+          },
+          {
+            "step": 100,
+            "val_exact": 0.8
+          },
+          {
+            "step": 150,
+            "val_exact": 0.88
+          },
+          {
+            "step": 200,
+            "val_exact": 0.82
+          },
+          {
+            "step": 250,
+            "val_exact": 0.8
+          }
+        ]
+      },
+      "Canonical_DevKnowledge": {
+        "strategy": "S2_equivariant_transport",
+        "total_updates": 250,
+        "zero_shot_val": 0.32,
+        "final_val_exact": 0.88,
+        "sealed_exact": 0.7333,
+        "sealed_prefix": 1.0,
+        "sealed_value": 0.7333,
+        "updates_to_70": 50,
+        "updates_to_80": 50,
+        "prior_retention": 0.0909,
+        "prior_post_exact": 0.06,
+        "curve": [
+          {
+            "step": 0,
+            "val_exact": 0.32
+          },
+          {
+            "step": 50,
+            "val_exact": 0.84
+          },
+          {
+            "step": 100,
+            "val_exact": 0.8
+          },
+          {
+            "step": 150,
+            "val_exact": 0.88
+          },
+          {
+            "step": 200,
+            "val_exact": 0.88
+          },
+          {
+            "step": 250,
+            "val_exact": 0.88
+          }
+        ]
+      }
+    },
+    "F4_distractor_invariance": {
+      "diagnostic_signature": {
+        "grad_cos": 0.3243,
+        "prefix_val_gap": 0.1,
+        "val_zero_shot": 0.9,
+        "routing_entropy": 0.0
+      },
+      "meta_selected_strategy": "S2_equivariant_transport",
+      "meta_strategy_scores": {
+        "S0_conventional_adamw": 0.475,
+        "S1_pcgrad_ortho": 0.3332,
+        "S2_equivariant_transport": 0.6823,
+        "S3_equivariant_replay_pcgrad": 0.0649
+      },
+      "Fresh_Conventional": {
+        "strategy": "S0_conventional_adamw",
+        "total_updates": 250,
+        "zero_shot_val": 0.0,
+        "final_val_exact": 1.0,
+        "sealed_exact": 1.0,
+        "sealed_prefix": 1.0,
+        "sealed_value": 1.0,
+        "updates_to_70": 150,
+        "updates_to_80": 150,
+        "prior_retention": 1.0,
+        "prior_post_exact": 0.04,
+        "curve": [
+          {
+            "step": 0,
+            "val_exact": 0.0
+          },
+          {
+            "step": 50,
+            "val_exact": 0.0
+          },
+          {
+            "step": 100,
+            "val_exact": 0.34
+          },
+          {
+            "step": 150,
+            "val_exact": 1.0
+          },
+          {
+            "step": 200,
+            "val_exact": 1.0
+          },
+          {
+            "step": 250,
+            "val_exact": 1.0
+          }
+        ]
+      },
+      "Fresh_Best_Fixed": {
+        "strategy": "S2_equivariant_transport",
+        "total_updates": 250,
+        "zero_shot_val": 0.0,
+        "final_val_exact": 0.22,
+        "sealed_exact": 0.1833,
+        "sealed_prefix": 0.9333,
+        "sealed_value": 0.1833,
+        "updates_to_70": 251,
+        "updates_to_80": 251,
+        "prior_retention": 1.0,
+        "prior_post_exact": 0.0,
+        "curve": [
+          {
+            "step": 0,
+            "val_exact": 0.0
+          },
+          {
+            "step": 50,
+            "val_exact": 0.0
+          },
+          {
+            "step": 100,
+            "val_exact": 0.0
+          },
+          {
+            "step": 150,
+            "val_exact": 0.2
+          },
+          {
+            "step": 200,
+            "val_exact": 0.08
+          },
+          {
+            "step": 250,
+            "val_exact": 0.22
+          }
+        ]
+      },
+      "Canonical_DevKnowledge": {
+        "strategy": "S2_equivariant_transport",
+        "total_updates": 250,
+        "zero_shot_val": 0.9,
+        "final_val_exact": 1.0,
+        "sealed_exact": 1.0,
+        "sealed_prefix": 1.0,
+        "sealed_value": 1.0,
+        "updates_to_70": 0,
+        "updates_to_80": 0,
+        "prior_retention": 0.1515,
+        "prior_post_exact": 0.1,
+        "curve": [
+          {
+            "step": 0,
+            "val_exact": 0.9
+          },
+          {
+            "step": 50,
+            "val_exact": 1.0
+          },
+          {
+            "step": 100,
+            "val_exact": 1.0
+          },
+          {
+            "step": 150,
+            "val_exact": 1.0
+          },
+          {
+            "step": 200,
+            "val_exact": 0.84
+          },
+          {
+            "step": 250,
+            "val_exact": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "resource_ledger": {
+    "experiment_id": "exp_f_meta_transfer",
+    "training_examples": 0,
+    "gradient_updates": 500,
+    "diagnostic_passes": 4,
+    "diagnostic_updates": 0,
+    "intervention_updates": 0,
+    "failed_acquisition_updates": 0,
+    "verification_passes": 0,
+    "inference_token_steps": 0,
+    "recurrent_deliberation_passes": 0,
+    "wall_clock_sec": 2111.480017599999,
+    "peak_memory_mb": 0.8164653778076172,
+    "model_stats": {
+      "stored_parameters": 78083,
+      "trainable_parameters": 72947,
+      "frozen_parameters": 5136,
+      "active_parameters_per_step": 78083,
+      "nonzero_parameters": 78035,
+      "parameter_bytes": 312332,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "buffer_elements": 9570,
+      "buffer_bytes": 49296,
+      "persistent_memory_elements": 0,
+      "recurrent_workspace_floats": 752,
+      "recurrent_workspace_bytes": 3008
+    },
+    "optimizer_bytes": 0,
+    "notes": {},
+    "total_all_updates": 500
+  },
+  "replay_protected_followup": {
+    "F3_three_entity_pref": {
+      "strategy": "S4_equivariant_replay",
+      "total_updates": 250,
+      "zero_shot_val": 0.32,
+      "final_val_exact": 0.84,
+      "sealed_exact": 0.7833,
+      "sealed_prefix": 1.0,
+      "sealed_value": 0.7833,
+      "updates_to_70": 50,
+      "updates_to_80": 50,
+      "prior_retention": 0.7424,
+      "prior_post_exact": 0.49,
+      "curve": [
+        {
+          "step": 0,
+          "val_exact": 0.32
+        },
+        {
+          "step": 50,
+          "val_exact": 0.84
+        },
+        {
+          "step": 100,
+          "val_exact": 0.84
+        },
+        {
+          "step": 150,
+          "val_exact": 0.9
+        },
+        {
+          "step": 200,
+          "val_exact": 0.8
+        },
+        {
+          "step": 250,
+          "val_exact": 0.84
+        }
+      ]
+    },
+    "F4_distractor_invariance": {
+      "strategy": "S4_equivariant_replay",
+      "total_updates": 250,
+      "zero_shot_val": 0.9,
+      "final_val_exact": 1.0,
+      "sealed_exact": 1.0,
+      "sealed_prefix": 1.0,
+      "sealed_value": 1.0,
+      "updates_to_70": 0,
+      "updates_to_80": 0,
+      "prior_retention": 0.9394,
+      "prior_post_exact": 0.63,
+      "curve": [
+        {
+          "step": 0,
+          "val_exact": 0.9
+        },
+        {
+          "step": 50,
+          "val_exact": 1.0
+        },
+        {
+          "step": 100,
+          "val_exact": 0.68
+        },
+        {
+          "step": 150,
+          "val_exact": 1.0
+        },
+        {
+          "step": 200,
+          "val_exact": 1.0
+        },
+        {
+          "step": 250,
+          "val_exact": 1.0
+        }
+      ]
+    }
+  }
+}

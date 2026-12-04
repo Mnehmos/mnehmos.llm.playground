@@ -1,0 +1,62 @@
+[
+  {
+    "step": 100,
+    "observation": "step=100: grad_cos=+0.092, val_prefix=0.000, val_value=0.007, routing_entropy=1.320",
+    "hypothesis": "High routing entropy indicates under-specialized context modes; annealing routing temperature to 0.55 + orthogonality should sharpen phase specialization.",
+    "proposed_intervention": "sharpen_context_routing",
+    "predicted_result": "Lower routing entropy and improve val_exact with >=95% retention.",
+    "actual_result": {
+      "pre_val_exact": 0.0,
+      "control_val_exact": 0.0,
+      "control_retention": 1.0,
+      "candidate_val_exact": 0.0067,
+      "candidate_retention": 1.0
+    },
+    "decision": "PRESERVE"
+  },
+  {
+    "step": 200,
+    "observation": "step=200: grad_cos=+0.874, val_prefix=0.153, val_value=0.007, routing_entropy=1.060",
+    "hypothesis": "Large prefix-minus-value gap indicates retrieval/binding lags syntax; activating orthogonal mode subspace masks + value weighting (3.0) with PCGrad should protect syntax while boosting binding.",
+    "proposed_intervention": "value_binding_focus_with_orthogonal_masks",
+    "predicted_result": "Close prefix-value gap on val_select without harming previously correct responses.",
+    "actual_result": {
+      "pre_val_exact": 0.0,
+      "control_val_exact": 0.0067,
+      "control_retention": 1.0,
+      "candidate_val_exact": 0.0,
+      "candidate_retention": 1.0
+    },
+    "decision": "ROLLBACK"
+  },
+  {
+    "step": 300,
+    "observation": "step=300: grad_cos=+0.142, val_prefix=0.353, val_value=0.013, routing_entropy=0.690",
+    "hypothesis": "Large prefix-minus-value gap indicates retrieval/binding lags syntax; activating orthogonal mode subspace masks + value weighting (3.0) with PCGrad should protect syntax while boosting binding.",
+    "proposed_intervention": "value_binding_focus_with_orthogonal_masks",
+    "predicted_result": "Close prefix-value gap on val_select without harming previously correct responses.",
+    "actual_result": {
+      "pre_val_exact": 0.0,
+      "control_val_exact": 0.02,
+      "control_retention": 1.0,
+      "candidate_val_exact": 0.0,
+      "candidate_retention": 1.0
+    },
+    "decision": "ROLLBACK"
+  },
+  {
+    "step": 400,
+    "observation": "step=400: grad_cos=-0.293, val_prefix=0.420, val_value=0.087, routing_entropy=0.415",
+    "hypothesis": "Negative/near-zero prefix-value gradient cosine indicates shared-parameter conflict; PCGrad + mode orthogonality should decouple prefix and value updates.",
+    "proposed_intervention": "enable_pcgrad_and_ortho",
+    "predicted_result": "Increase val_value and val_exact while maintaining >=95% retention.",
+    "actual_result": {
+      "pre_val_exact": 0.0533,
+      "control_val_exact": 0.0333,
+      "control_retention": 0.5,
+      "candidate_val_exact": 0.0333,
+      "candidate_retention": 0.5
+    },
+    "decision": "ROLLBACK"
+  }
+]

@@ -1,0 +1,565 @@
+{
+  "source_basis_checkpoint": "chk02b_canonical_ccsr.pt",
+  "conditions": {
+    "E1_unrestricted": {
+      "geom_mode": "unrestricted",
+      "triggered_step": null,
+      "curve": [
+        {
+          "step": 100,
+          "loss": 2.9965,
+          "val_exact": 0.0,
+          "grad_cos": -0.601,
+          "overlap": 0.0264
+        },
+        {
+          "step": 200,
+          "loss": 1.8174,
+          "val_exact": 0.024,
+          "grad_cos": -0.3899,
+          "overlap": 0.0333
+        },
+        {
+          "step": 300,
+          "loss": 1.1227,
+          "val_exact": 0.232,
+          "grad_cos": -0.2949,
+          "overlap": 0.0347
+        },
+        {
+          "step": 400,
+          "loss": 1.0065,
+          "val_exact": 0.408,
+          "grad_cos": -0.062,
+          "overlap": 0.0372
+        }
+      ],
+      "val_select": {
+        "free_running_exact": 0.408,
+        "prefix_accuracy": 0.584,
+        "value_accuracy": 0.488,
+        "effective_rank": 1.91,
+        "mode_subspace_overlap": 0.0372,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.2833,
+        "causal_drop_target": 0.408,
+        "causal_drop_control": 0.1247,
+        "causal_subspace_specificity": 0.2833,
+        "z_ablated_exact": 0.2833
+      },
+      "sealed_qual": {
+        "free_running_exact": 0.1733,
+        "prefix_accuracy": 0.4267,
+        "value_accuracy": 0.36,
+        "effective_rank": 1.59,
+        "mode_subspace_overlap": 0.0372,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.1,
+        "causal_drop_target": 0.1733,
+        "causal_drop_control": 0.0733,
+        "causal_subspace_specificity": 0.1,
+        "z_ablated_exact": 0.05
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_e_E1_unrestricted",
+        "training_examples": 12800,
+        "gradient_updates": 400,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 178.13748730000043,
+        "peak_memory_mb": 0.33986949920654297,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 400
+      }
+    },
+    "E2_random_geom": {
+      "geom_mode": "random_geom",
+      "triggered_step": null,
+      "curve": [
+        {
+          "step": 100,
+          "loss": 2.443,
+          "val_exact": 0.0,
+          "grad_cos": 0.1227,
+          "overlap": 0.0298
+        },
+        {
+          "step": 200,
+          "loss": 1.8613,
+          "val_exact": 0.016,
+          "grad_cos": 0.1754,
+          "overlap": 0.0338
+        },
+        {
+          "step": 300,
+          "loss": 1.5801,
+          "val_exact": 0.088,
+          "grad_cos": 0.7233,
+          "overlap": 0.0353
+        },
+        {
+          "step": 400,
+          "loss": 1.0216,
+          "val_exact": 0.248,
+          "grad_cos": 0.0083,
+          "overlap": 0.0418
+        }
+      ],
+      "val_select": {
+        "free_running_exact": 0.248,
+        "prefix_accuracy": 0.488,
+        "value_accuracy": 0.408,
+        "effective_rank": 2.42,
+        "mode_subspace_overlap": 0.0418,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.05,
+        "causal_drop_target": 0.248,
+        "causal_drop_control": 0.198,
+        "causal_subspace_specificity": 0.05,
+        "z_ablated_exact": 0.1833
+      },
+      "sealed_qual": {
+        "free_running_exact": 0.1933,
+        "prefix_accuracy": 0.5133,
+        "value_accuracy": 0.3067,
+        "effective_rank": 2.4,
+        "mode_subspace_overlap": 0.0418,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.05,
+        "causal_drop_target": 0.1933,
+        "causal_drop_control": 0.1433,
+        "causal_subspace_specificity": 0.05,
+        "z_ablated_exact": 0.0667
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_e_E2_random_geom",
+        "training_examples": 12800,
+        "gradient_updates": 400,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 183.63974280000002,
+        "peak_memory_mb": 0.6597776412963867,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 400
+      }
+    },
+    "E3_designed_math": {
+      "geom_mode": "designed_math",
+      "triggered_step": null,
+      "curve": [
+        {
+          "step": 100,
+          "loss": 2.4631,
+          "val_exact": 0.0,
+          "grad_cos": 0.592,
+          "overlap": 0.0006
+        },
+        {
+          "step": 200,
+          "loss": 1.8476,
+          "val_exact": 0.0,
+          "grad_cos": 0.5653,
+          "overlap": 0.002
+        },
+        {
+          "step": 300,
+          "loss": 1.352,
+          "val_exact": 0.104,
+          "grad_cos": -0.7214,
+          "overlap": 0.0001
+        },
+        {
+          "step": 400,
+          "loss": 1.185,
+          "val_exact": 0.128,
+          "grad_cos": -0.4584,
+          "overlap": 0.0003
+        }
+      ],
+      "val_select": {
+        "free_running_exact": 0.128,
+        "prefix_accuracy": 0.472,
+        "value_accuracy": 0.304,
+        "effective_rank": 1.83,
+        "mode_subspace_overlap": 0.0003,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.1667,
+        "causal_drop_target": 0.128,
+        "causal_drop_control": -0.0387,
+        "causal_subspace_specificity": 0.1667,
+        "z_ablated_exact": 0.2
+      },
+      "sealed_qual": {
+        "free_running_exact": 0.0733,
+        "prefix_accuracy": 0.2667,
+        "value_accuracy": 0.1467,
+        "effective_rank": 1.93,
+        "mode_subspace_overlap": 0.0003,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.0,
+        "causal_drop_target": 0.0733,
+        "causal_drop_control": 0.0733,
+        "causal_subspace_specificity": 0.0,
+        "z_ablated_exact": 0.0
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_e_E3_designed_math",
+        "training_examples": 12800,
+        "gradient_updates": 400,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 228.99205860000075,
+        "peak_memory_mb": 0.6717634201049805,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 400
+      }
+    },
+    "E4_extracted_geom": {
+      "geom_mode": "extracted_geom",
+      "triggered_step": null,
+      "curve": [
+        {
+          "step": 100,
+          "loss": 2.2932,
+          "val_exact": 0.024,
+          "grad_cos": -0.5665,
+          "overlap": 0.0189
+        },
+        {
+          "step": 200,
+          "loss": 1.3976,
+          "val_exact": 0.224,
+          "grad_cos": 0.2915,
+          "overlap": 0.0258
+        },
+        {
+          "step": 300,
+          "loss": 1.5149,
+          "val_exact": 0.176,
+          "grad_cos": -0.6762,
+          "overlap": 0.0357
+        },
+        {
+          "step": 400,
+          "loss": 1.0873,
+          "val_exact": 0.496,
+          "grad_cos": 0.0696,
+          "overlap": 0.0402
+        }
+      ],
+      "val_select": {
+        "free_running_exact": 0.496,
+        "prefix_accuracy": 0.688,
+        "value_accuracy": 0.6,
+        "effective_rank": 2.71,
+        "mode_subspace_overlap": 0.0402,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.4333,
+        "causal_drop_target": 0.496,
+        "causal_drop_control": 0.0627,
+        "causal_subspace_specificity": 0.4333,
+        "z_ablated_exact": 0.45
+      },
+      "sealed_qual": {
+        "free_running_exact": 0.2667,
+        "prefix_accuracy": 0.5933,
+        "value_accuracy": 0.3933,
+        "effective_rank": 1.83,
+        "mode_subspace_overlap": 0.0402,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.0667,
+        "causal_drop_target": 0.2667,
+        "causal_drop_control": 0.2,
+        "causal_subspace_specificity": 0.0667,
+        "z_ablated_exact": 0.0167
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_e_E4_extracted_geom",
+        "training_examples": 12800,
+        "gradient_updates": 400,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 186.94868979999956,
+        "peak_memory_mb": 0.679718017578125,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 400
+      }
+    },
+    "E5_obs_triggered": {
+      "geom_mode": "obs_triggered",
+      "triggered_step": 200,
+      "curve": [
+        {
+          "step": 100,
+          "loss": 2.5737,
+          "val_exact": 0.0,
+          "grad_cos": 0.1563,
+          "overlap": 0.0252
+        },
+        {
+          "step": 200,
+          "loss": 1.6905,
+          "val_exact": 0.152,
+          "grad_cos": -0.0837,
+          "overlap": 0.024
+        },
+        {
+          "step": 300,
+          "loss": 1.4763,
+          "val_exact": 0.112,
+          "grad_cos": 0.8926,
+          "overlap": 0.0192
+        },
+        {
+          "step": 400,
+          "loss": 1.2963,
+          "val_exact": 0.232,
+          "grad_cos": 0.777,
+          "overlap": 0.0141
+        }
+      ],
+      "val_select": {
+        "free_running_exact": 0.232,
+        "prefix_accuracy": 0.464,
+        "value_accuracy": 0.32,
+        "effective_rank": 1.9,
+        "mode_subspace_overlap": 0.0141,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.0833,
+        "causal_drop_target": 0.232,
+        "causal_drop_control": 0.1487,
+        "causal_subspace_specificity": 0.0833,
+        "z_ablated_exact": 0.1
+      },
+      "sealed_qual": {
+        "free_running_exact": 0.0267,
+        "prefix_accuracy": 0.36,
+        "value_accuracy": 0.0733,
+        "effective_rank": 1.52,
+        "mode_subspace_overlap": 0.0141,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.0,
+        "causal_drop_target": 0.0267,
+        "causal_drop_control": 0.0267,
+        "causal_subspace_specificity": 0.0,
+        "z_ablated_exact": 0.0
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_e_E5_obs_triggered",
+        "training_examples": 12800,
+        "gradient_updates": 400,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 178.2595382999989,
+        "peak_memory_mb": 0.7299156188964844,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 400
+      }
+    },
+    "E6_network_discovered": {
+      "geom_mode": "network_discovered",
+      "triggered_step": null,
+      "curve": [
+        {
+          "step": 100,
+          "loss": 2.6012,
+          "val_exact": 0.0,
+          "grad_cos": 0.0164,
+          "overlap": 0.0202
+        },
+        {
+          "step": 200,
+          "loss": 1.4673,
+          "val_exact": 0.136,
+          "grad_cos": 0.5667,
+          "overlap": 0.0148
+        },
+        {
+          "step": 300,
+          "loss": 1.1809,
+          "val_exact": 0.304,
+          "grad_cos": 0.669,
+          "overlap": 0.0098
+        },
+        {
+          "step": 400,
+          "loss": 0.9479,
+          "val_exact": 0.272,
+          "grad_cos": 0.4543,
+          "overlap": 0.0083
+        }
+      ],
+      "val_select": {
+        "free_running_exact": 0.272,
+        "prefix_accuracy": 0.512,
+        "value_accuracy": 0.312,
+        "effective_rank": 2.58,
+        "mode_subspace_overlap": 0.0083,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.3333,
+        "causal_drop_target": 0.272,
+        "causal_drop_control": -0.0613,
+        "causal_subspace_specificity": 0.3333,
+        "z_ablated_exact": 0.4
+      },
+      "sealed_qual": {
+        "free_running_exact": 0.2,
+        "prefix_accuracy": 0.3867,
+        "value_accuracy": 0.3333,
+        "effective_rank": 2.45,
+        "mode_subspace_overlap": 0.0083,
+        "top25_subspace_ablated_exact": 0.0,
+        "bot25_control_ablated_exact": 0.05,
+        "causal_drop_target": 0.2,
+        "causal_drop_control": 0.15,
+        "causal_subspace_specificity": 0.05,
+        "z_ablated_exact": 0.1
+      },
+      "resource_ledger": {
+        "experiment_id": "exp_e_E6_network_discovered",
+        "training_examples": 12800,
+        "gradient_updates": 400,
+        "diagnostic_passes": 0,
+        "diagnostic_updates": 0,
+        "intervention_updates": 0,
+        "failed_acquisition_updates": 0,
+        "verification_passes": 0,
+        "inference_token_steps": 0,
+        "recurrent_deliberation_passes": 0,
+        "wall_clock_sec": 178.10630520000086,
+        "peak_memory_mb": 0.7358922958374023,
+        "model_stats": {
+          "stored_parameters": 78083,
+          "trainable_parameters": 72947,
+          "frozen_parameters": 5136,
+          "active_parameters_per_step": 78083,
+          "nonzero_parameters": 77416,
+          "parameter_bytes": 312332,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "buffer_elements": 9570,
+          "buffer_bytes": 49296,
+          "persistent_memory_elements": 0,
+          "recurrent_workspace_floats": 752,
+          "recurrent_workspace_bytes": 3008
+        },
+        "optimizer_bytes": 0,
+        "notes": {},
+        "total_all_updates": 400
+      }
+    }
+  },
+  "best_by_val_select": "E4_extracted_geom",
+  "chk05_sha256": "57e5033aafdb867274dc53aed58b6e70b352219ea5f2057555eb93c3a390ae41"
+}
