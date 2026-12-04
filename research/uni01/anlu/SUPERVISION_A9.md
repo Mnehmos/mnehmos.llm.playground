@@ -67,3 +67,38 @@ This is a failure to learn, not to generalize. Three candidate causes:
 **Unexpected gains in I1:** identity (0.99) and unseen definitions (MRR 0.054 against 0.032).
 Gold SemCor contexts give words richer use-based representations, even though they are not
 sense-specific.
+
+### Diagnosis continued, and amendments A9.1 and A9.2
+
+**Is the sense distinction learnable from these data at all?** References on SemCor dev:
+- **kNN on context-word overlap:** accuracy 0.728, minor senses 0.297.
+- **Linear probes on the trunk's token state:** they fit train (0.53–0.56 minor) but reach only
+  0.27–0.30 on dev.
+- **Fine vs coarse:** 308 of the 434 dev minor items are *fine* distinctions: same part of speech
+  as the MFS, path similarity ≥ 0.1.
+- **Registered as A9.1:** a coarse/fine split, with phase-2 sense gates on coarse distinctions.
+  Fine distinctions are reported, not gated.
+
+**Secondary rescoring, b16 seed 0** (not a qualification reading):
+
+| | B | I1 | I2 | I6 | I1+I3 | I1+I4 | I1+I5 | B b0 |
+|---|---|---|---|---|---|---|---|---|
+| Q2 coarse minor (n≈79) | **0.46** | 0.37 | 0.38 | 0.44 | 0.33 | 0.38 | 0.29 | 0.33 |
+| Q2 fine minor (n≈323) | 0.29 | 0.23 | 0.35 | 0.31 | 0.23 | 0.22 | 0.24 | 0.33 |
+| Q6a coarse minor | 0.29 | 0.31 | 0.21 | 0.24 | 0.20 | 0.31 | 0.21 | 0.40 |
+| Q8 token, coarse minor | 0.58 | 0.50 | 0.65 | 0.65 | 0.48 | 0.52 | 0.58 | 0.56 |
+
+**Mechanism found in the objective.** The sense InfoNCE contrasts each token with the union of the
+batch's senses. That is about 250 candidates, of which about 3 are the item's own word's other
+senses. What the model learns from it is *which word*, not *which sense*, and the evaluation asks
+for the second. This matches the token drift toward word identity under I1.
+
+**Second cause, specific to SemCor:** frequency imbalance pulls the choice toward the MFS. I1's
+coarse accuracy (0.37) is below B's (0.46).
+
+**Intervention.** Registered as A9.2 (§9): I7, a within-word contrast, plus sense-balanced
+sampling as a separate arm.
+- At b068, the within-word loss is 1.39 on top of the global 4.02, so it is a substantial signal
+  that was missing.
+- Gradient-checked: worst relative error 1e-5.
+- Arms: I7, I1+I7, I1+I7+bal, 2 seeds, started while the screen's seed 1 finishes.
