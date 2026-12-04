@@ -79,8 +79,11 @@ def main():
         R.adam(r, g)
         if u % 100 == 0:
             hist.append(measure(u)); hist[-1]["sec"] = time.time() - t0
+            # in-progress results stay in .tmp; the committed file is written once, at the end
+            dst = fn if u == N else os.path.join(HERE, ".tmp", "a10", "diag", os.path.basename(fn))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
             json.dump({"label": label, "state": os.path.relpath(path, HERE), "arm": cs["arm"], "t": cs["t"],
-                       "cond": spec["cond"], "K": K, "N": N, "hist": hist}, open(fn, "w"), indent=1)
+                       "cond": spec["cond"], "K": K, "N": N, "hist": hist}, open(dst, "w"), indent=1)
 
 
 if __name__ == "__main__":
