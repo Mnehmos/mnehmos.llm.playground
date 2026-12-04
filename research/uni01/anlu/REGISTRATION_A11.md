@@ -386,3 +386,25 @@ The optimizer explanation is confirmed only by (b), regime R5, not by (a).
 - If none does, the module carries no usable signal, and the problem is upstream (the read sees only a ±3-token trunk).
 
 **Cost.** 7 regimes × 8 boundaries. This is not launched before the A11.2 arms finish and the profile (amend-10) is in hand.
+
+## §A11-amend-10 (2026-12-04): compute profile and efficiency rules (owner request)
+
+**Profile.**
+- **What was measured:** one T-ctl boundary (b1 → b2) under cProfile, as a scratch copy `P-ctl` that touches no running arm. It took 515 s, against 800–950 s per boundary for the arms (5 concurrent processes, load average ≈ 21 on 4 cores).
+- **Breakdown:** the profile table is in `results/a11/profile/T-ctl_b2_cprofile.txt` and summarized in `SUPERVISION_A11.md`.
+- **Threading:** each process's OpenBLAS defaults to 4 threads. Under this load a representative GEMM workload ran 2.1 s with 1 thread against 4.1 s with 4. The **results are not bit-identical across thread counts.**
+
+**Rules.**
+1. **The running A11.2 arms are not changed.** Thread count, code paths and evaluation schedule stay as they are, since the fixes below change floating-point results or measurement conditions.
+2. **New runs (A11.10, A11.4/5)** use `OPENBLAS_NUM_THREADS=1` with at most one process per core. Each arm records its thread count.
+3. **Exact efficiencies**, which do not change results, are applied to new runs:
+   - one persistent process per arm, so the lexicon, curriculum and parent state are built once (about 60 s per boundary);
+   - reuse of trunk and conditioning activations between the evaluation blocks that share prompts.
+4. **Non-exact efficiencies**, which change summation order and so the rounding, are applied only with a registered note, never mid-run:
+   - segment sums in place of `np.add.at` for embedding gradients (about 52 s);
+   - a vectorized decoder backward.
+5. **Evaluation schedule for new runs:**
+   - the full A10/A9/R6 battery every 2nd boundary;
+   - fixed subsamples (600 R6 items, 400 G2 items) on the others.
+   - Preservation stops are always checked on the subsample, and confirmed on the full set before stopping.
+6. **Determinism check:** P-ctl b2 and T-ctl b2 come from the same state and the same thread count, so they must agree. Disagreement means unseeded nondeterminism, which must be fixed before A11.10.
