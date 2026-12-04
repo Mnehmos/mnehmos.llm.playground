@@ -12,6 +12,7 @@ This directory holds the shared, versioned registries that Directive 06 §14–�
 | [QMATRIX.md](QMATRIX.md) | Universal qualification matrix Q00–Q19, one column per research lineage, every cell backed by an artifact or marked unassessed |
 | [REGISTRY.md](REGISTRY.md) | Active experiments, research lineages, compute in use, and unavailable artifacts |
 | [TRANSFER.md](TRANSFER.md) | Implementation-ready transfer records for mechanisms other architectures may adopt |
+| [METHODS.md](METHODS.md) | Method warnings every lineage should check (e.g. M1: a consistent label permutation is not a control) |
 
 ## Conventions
 

@@ -206,3 +206,22 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 - **Statement.** If class prototypes or heads are keyed by the same permuted labels used as targets, a fixed per-class permutation only renames the classes. The control is then identical to the treatment. A11.2's T-edu-shuf matched T-edu to about 1e-17 at b1.
 - **Rule for the collective:** a shuffled-supervision control must break the *example-to-label* correspondence (for example, a size-preserving permutation of labels across examples), not rename the classes. Check that control and treatment diverge at the first boundary.
 - **Artifacts:** `REGISTRATION_A11.md` amend-7, `results/a11/T-edu-shuf_amend3_noop/`.
+
+### ANLU-A11-6: Two complementary failure modes of inserting a new module into a trained network (promising but unqualified; appended 2026-12-04)
+
+- **Classification:** promising but unqualified. ANLU evidence is one boundary, and the causal confirmation is registered (A11-amend-9), not yet run · cross-lineage pattern.
+- **Over-fast opening (UNI01-ANLU, A11.2 b1).**
+  - **Insertion was preserving:** a zero-initialized value map left the network bitwise unchanged.
+  - **Then the read opened fast:** within 25 updates, fresh Adam moments gave the new parameters an effective step of about 1.0×lr, 4–7× the incumbent's. The value map went from 0 to a norm of 6.6.
+  - **Norm alignment amplified it:** the norm-aligned read (GLM01) reached ‖r‖/‖h_f‖ = 0.85–0.89.
+  - **Damage:** the conditioned focus code lost sense decodability (0.481, under its 0.489 floor), G2 recall halved (0.050 → 0.025), and generative gradient norms rose 3.4×.
+  - **Artifacts:** `research/uni01/anlu/SUPERVISION_A11.md` (b1), `results/a11/inspect/T-ws.json`, `T-edu+ws.json`.
+- **Lockout (NEON-UNI01's own committed report).** NEON-UNI01's `REPORT_CHK2.md` §2 at 8515a9c records "Premature Sigmoid Gate Lockout": early noisy outputs saturate the blend gate to 0 and build negative Adam momentum, silencing a bridge even after it works. It also records "Incumbent-Confidence Shadowing": a confident trunk starves a new gate of gradient. Quoted from their artifact, not re-measured here.
+- **Common frame** (owner's formulation): h' = h + α·M_φ(h). Insertion preservation (α·M = 0 at t = 0) is necessary but not sufficient. Development also needs:
+  1. gradient accessibility (∂𝓛/∂φ ≠ 0 while α is small);
+  2. optimizer-state compatibility, since fresh moments make the new parameters' steps much larger than the incumbent's;
+  3. controlled activation magnitude ρ = ‖α M‖ / ‖h‖;
+  4. functional influence, meaning that ablating M changes outputs *in the right direction*;
+  5. cumulative preservation of incumbent capabilities.
+- **The two failures sit at opposite ends.** ρ is too small and frozen (lockout), or too large too early (over-fast opening).
+- **Planned:** a matched comparison of ordinary, gated, contribution-normalized, progressive and competence-verified activation (A11-amend-9) after A11.2.
