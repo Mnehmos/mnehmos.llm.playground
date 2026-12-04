@@ -79,10 +79,13 @@ def main() -> None:
     ap.add_argument("--w-concept", type=float, default=0.12)
     ap.add_argument("--w-alu", type=float, default=0.35)
     ap.add_argument("--stage-weights", type=str, default="A:2,B:2,C:3,D:2,E:2,F:2")
-    ap.add_argument("--mode", choices=("standard", "stage_g_preserve", "stage_g_unconstrained"), default="standard")
+    ap.add_argument("--mode", choices=("standard", "stage_g_preserve", "stage_g_unconstrained", "v01_preserve"), default="standard")
+    ap.add_argument("--eps-max", type=float, default=0.10)
     ap.add_argument("--reclaim-pathway", type=int, default=-1)
     ap.add_argument("--boost-alu-access", action="store_true")
     ap.add_argument("--align-num-torus", action="store_true")
+    ap.add_argument("--train-v01-only", action="store_true")
+    ap.add_argument("--reopen-v01-gates", action="store_true")
     ap.add_argument("--note", type=str, default="")
     args = ap.parse_args()
 
@@ -161,6 +164,27 @@ def main() -> None:
             "torus_dims": [59, 60, 61, 62, 63],
             "alu_torus_bridge_gain": 1.8,
         }
+    if args.reopen_v01_gates:
+        # CIE Direct Gate-Reopening Intervention: clear locked negative W_blend / w_copy_g AND their Adam moments
+        # (prevents CIE-FV02 momentum leakage from immediately re-locking the gate on step 1!)
+        model.params["W_blend"][:] = 0.0
+        model.params["b_blend"][:2] = 2.0
+        model.params["b_blend"][2:] = -3.0
+        model.params["bridge_scale"][:2] = 1.2
+        model.params["bridge_scale"][2:] = 0.0
+        model.params["w_copy_g"][:] = 0.0
+        model.params["b_copy_g"][0] = 0.8
+        model.params["copy_scale"][0] = 0.65
+        for gk in ("W_blend", "b_blend", "bridge_scale", "w_copy_g", "b_copy_g", "copy_scale"):
+            if gk in opt.m:
+                opt.m[gk][:] = 0.0
+                opt.v[gk][:] = 0.0
+        intervention_info = {
+            "type": "direct_v01_gate_reopen_clean",
+            "reason": "Cleared locked negative W_blend & Adam momentum (CIE-FV02 momentum leakage) after s_r aligned to exact [24.0, 11.0], [7.0, 5.0], [4.0, 3.0]",
+            "bridge_scale": [1.2, 1.2, 0.0, 0.0],
+            "copy_scale": 0.65,
+        }
 
     curr = build_curriculum()
     by_stage: Dict[str, List[Example]] = {}
@@ -169,26 +193,39 @@ def main() -> None:
     by_stage["G"] = curr["stage_g_train"]
     stage_weights = parse_stage_weights(args.stage_weights)
 
-    # Multi-constraint incumbent anchor panels for preservation mode (Language A/B/E + Math/Compute C/D/F)
-    inc_lang_panel: List[Example] = by_stage["A"][:8] + by_stage["B"][:8] + by_stage["E"][:6]
+    # Multi-constraint incumbent anchor panels for preservation modes
+    inc_lang_panel: List[Example] = by_stage["A"][:8] + by_stage["E"][:6]
+    inc_poly_panel: List[Example] = by_stage["B"][:12]
     inc_math_panel: List[Example] = by_stage["C"][:10] + by_stage["D"][:8] + by_stage["F"][:8]
     inc_lang_batch = make_batch(inc_lang_panel, vocab)
+    inc_poly_batch = make_batch(inc_poly_panel, vocab)
     inc_math_batch = make_batch(inc_math_panel, vocab)
 
-    if args.mode == "stage_g_preserve":
+    if args.mode in ("stage_g_preserve", "v01_preserve"):
         opt.set_anchor(model.params)
         inc_l0, _ = compute_unified_loss_and_grads(
             model, inc_lang_batch, w_type=args.w_type, w_concept=args.w_concept, w_alu=0.0
+        )
+        inc_p0, _ = compute_unified_loss_and_grads(
+            model, inc_poly_batch, w_type=args.w_type, w_concept=args.w_concept, w_alu=0.0
         )
         inc_m0, _ = compute_unified_loss_and_grads(
             model, inc_math_batch, w_type=args.w_type, w_concept=0.0, w_alu=1.0
         )
         inc_lang_base = inc_l0["total_loss"]
+        inc_poly_base = inc_p0["total_loss"]
         inc_math_base = inc_m0["total_loss"]
     else:
         opt.clear_anchor()
         inc_lang_base = None
+        inc_poly_base = None
         inc_math_base = None
+
+    v01_keys = {
+        "W_rq", "W_rk", "W_reg_bridge", "W_blend", "b_blend", "bridge_scale",
+        "W_qc", "W_kc", "w_copy_g", "b_copy_g", "copy_scale",
+    }
+    frozen_keys = (set(model.params.keys()) - v01_keys) if args.train_v01_only else None
 
     step_logs = []
     proj_hits = 0
@@ -199,21 +236,34 @@ def main() -> None:
             model, batch, w_type=args.w_type, w_concept=args.w_concept, w_alu=args.w_alu
         )
 
-        if args.mode == "stage_g_preserve":
+        if args.train_v01_only:
+            opt_stat = opt.step(model.params, grads, frozen_keys=frozen_keys)
+        elif args.mode in ("stage_g_preserve", "v01_preserve"):
             il, ig_lang = compute_unified_loss_and_grads(
                 model, inc_lang_batch, w_type=args.w_type, w_concept=args.w_concept, w_alu=0.0
             )
             im, ig_math = compute_unified_loss_and_grads(
                 model, inc_math_batch, w_type=args.w_type, w_concept=0.0, w_alu=1.0
             )
-            # Deadband curvature barrier slacks (CIE-FV02 MultiConstraint + NonlinearPreservation)
             budget = 0.04
             s_lang = 0.008 if (il["total_loss"] > inc_lang_base + 0.5 * budget) else 0.0
             s_math = 0.008 if (im["total_loss"] > inc_math_base + 0.5 * budget) else 0.0
-            opt_stat = opt.step(
-                model.params, grads,
-                incumbent_grads=[ig_lang, ig_math], slacks=[s_lang, s_math], eps_max=0.08,
-            )
+            if args.mode == "v01_preserve":
+                ip, ig_poly = compute_unified_loss_and_grads(
+                    model, inc_poly_batch, w_type=args.w_type, w_concept=args.w_concept, w_alu=0.0
+                )
+                s_poly = 0.008 if (ip["total_loss"] > inc_poly_base + 0.5 * budget) else 0.0
+                opt_stat = opt.step(
+                    model.params, grads,
+                    incumbent_grads=[ig_lang, ig_poly, ig_math],
+                    slacks=[s_lang, s_poly, s_math],
+                    eps_max=args.eps_max,
+                )
+            else:
+                opt_stat = opt.step(
+                    model.params, grads,
+                    incumbent_grads=[ig_lang, ig_math], slacks=[s_lang, s_math], eps_max=0.08,
+                )
             proj_hits += int(opt_stat["proj_active"])
             opt_stat["inc_lang_loss"] = round(il["total_loss"], 5)
             opt_stat["inc_math_loss"] = round(im["total_loss"], 5)
@@ -297,6 +347,7 @@ def main() -> None:
                 "n": v["n"],
                 "exact_acc": round(v["exact_acc"], 4),
                 "eos_rate": round(v["eos_rate"], 4),
+                "distinct_preds": int(v["distinct_preds"]),
                 "alu_native_acc": None if v["alu_native_acc"] is None else round(v["alu_native_acc"], 4),
             }
             for k, v in eval_results.items()
@@ -333,8 +384,14 @@ def main() -> None:
     print(f"Native ALU Acc: G1={summary['eval_summary']['G1_math_held']['alu_native_acc']} | "
           f"G3={summary['eval_summary']['G3_comp_syll']['alu_native_acc']} | "
           f"G4={summary['eval_summary']['G4_range_extrap']['alu_native_acc']} | "
+          f"G5={summary['eval_summary']['G5_word_math']['alu_native_acc']} | "
           f"G6={summary['eval_summary']['G6_novel_fn']['alu_native_acc']} | "
-          f"G8={summary['eval_summary']['G8_multiturn']['alu_native_acc']}")
+          f"G8={summary['eval_summary']['G8_multiturn']['alu_native_acc']} | "
+          f"G7_distinct={summary['eval_summary']['G7_stage_g']['distinct_preds']}/{summary['eval_summary']['G7_stage_g']['n']}")
+    if model.cfg.use_scalar_bridge or model.cfg.use_pointer_copy:
+        bs = [round(float(x), 3) for x in model.params.get("bridge_scale", np.zeros(4))]
+        cs = round(float(model.params.get("copy_scale", np.zeros(1))[0]), 3)
+        print(f"v0.1 Modular Scales: bridge_scale(x4)={bs} | copy_scale(x16)={cs}")
     print(f"Geometry: ||E||={geom['E_frobenius_norm']}, rankE={geom['E_effective_rank']}, "
           f"rankH={geom['H_effective_rank']}, type_acc={geom['anlu_type_acc']}, "
           f"ws_u={geom['ws_mean_usage']}, g_mem={geom['g_mem_out_mean']}, "

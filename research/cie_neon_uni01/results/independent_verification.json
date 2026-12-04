@@ -19,10 +19,15 @@
       "total_disp_dot_after_proj": -0.01,
       "split_txn_restore_diff": 0.0,
       "k_dev_monotonic_len": 1
+    },
+    "ModularExtrapolation.lean": {
+      "status": "CORRESPONDENCE_VERIFIED",
+      "rmsnorm_16x_vs_1x_diff": 0.0,
+      "v01_modular_step0_pert": 0.0
     }
   },
   "checkpoint_audit": {
-    "n_checkpoints_verified": 17,
+    "n_checkpoints_verified": 27,
     "checkpoints": {
       "chk00_step0": {
         "sha256": "f00b43e2fe0e64e2",
@@ -102,6 +107,56 @@
       "chk14r_step350": {
         "sha256": "d72ba06a9df61482",
         "step": 350,
+        "integrity": "OK"
+      },
+      "chk15_v01_insert_step350": {
+        "sha256": "1b465d69d371fe2a",
+        "step": 350,
+        "integrity": "OK"
+      },
+      "chk16_v01_step375": {
+        "sha256": "f71f617ee74012e3",
+        "step": 375,
+        "integrity": "OK"
+      },
+      "chk16b_v01_step375": {
+        "sha256": "303e1a21c355e905",
+        "step": 375,
+        "integrity": "OK"
+      },
+      "chk16r_v01_step375": {
+        "sha256": "5695e02534a7ff56",
+        "step": 375,
+        "integrity": "OK"
+      },
+      "chk17_v01_step400": {
+        "sha256": "3cb2aad6b3ce79a3",
+        "step": 400,
+        "integrity": "OK"
+      },
+      "chk17b_v01_step400": {
+        "sha256": "29a3ffbc4cb6c560",
+        "step": 400,
+        "integrity": "OK"
+      },
+      "chk18_v01_step425": {
+        "sha256": "efc1574e3ff6f956",
+        "step": 425,
+        "integrity": "OK"
+      },
+      "chk19_v01_step450": {
+        "sha256": "a32a06a3a3c1a32a",
+        "step": 450,
+        "integrity": "OK"
+      },
+      "chk20_v01_step475": {
+        "sha256": "e6a3088c720ca6d6",
+        "step": 475,
+        "integrity": "OK"
+      },
+      "chk21_v01_step500": {
+        "sha256": "de7b86395df722f5",
+        "step": 500,
         "integrity": "OK"
       },
       "ctrl_unconstr_step325": {

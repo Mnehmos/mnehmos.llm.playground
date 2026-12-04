@@ -130,6 +130,26 @@ def verify_lean_correspondence() -> dict:
         "split_txn_restore_diff": txn_diff,
         "k_dev_monotonic_len": len(txn.k_dev),
     }
+
+    # 4. ModularExtrapolation.lean: RMSNorm scale invariance, pre-norm exact extraction, v0.1 step-0 insertion
+    u_vec = np.array([1.0, 2.0, 3.0, 4.0], dtype=np.float64)
+    from cie_neon_uni01.src.model import rmsnorm_unit_forward
+    rn1, _ = rmsnorm_unit_forward(u_vec, eps=0.0)
+    rn16, _ = rmsnorm_unit_forward(16.0 * u_vec, eps=0.0)
+    assert float(np.max(np.abs(rn1 - rn16))) < 1e-14
+
+    m_ins = NEONUNI01Model(UNI01Config(seed=20261203))
+    l_pre = m_ins.forward(x)["logits"].copy()
+    m_ins.insert_v01_modules(vocab, np.random.default_rng(7))
+    l_post = m_ins.forward(x)["logits"].copy()
+    ins_pert = float(np.max(np.abs(l_post - l_pre)))
+    assert ins_pert == 0.0
+
+    checks["ModularExtrapolation.lean"] = {
+        "status": "CORRESPONDENCE_VERIFIED",
+        "rmsnorm_16x_vs_1x_diff": float(np.max(np.abs(rn1 - rn16))),
+        "v01_modular_step0_pert": ins_pert,
+    }
     return checks
 
 

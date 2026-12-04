@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Tuple
 import math
 import numpy as np
 
-from .vocab import UnifiedVocab
+from .vocab import UnifiedVocab, WORD_TO_INT
 
 
 SQRT_2_OVER_PI = math.sqrt(2.0 / math.pi)
@@ -446,6 +446,11 @@ class UNI01Config:
     transport_open: bool = True
     workspace_open: bool = True
     routed_open: bool = True
+    # Checkpoint 2 (v0.1) function-preserving modular insertions
+    use_scalar_bridge: bool = False
+    use_pointer_copy: bool = False
+    bridge_open: bool = True
+    copy_open: bool = True
 
 
 class NEONUNI01Model:
@@ -456,8 +461,65 @@ class NEONUNI01Model:
         self.params: Dict[str, np.ndarray] = {}
         self.pathway_mask: np.ndarray = np.ones(self.cfg.n_routes, dtype=np.float64)
         self.meter = FlopMeter()
+        self._num_val_table, self._is_num_table = self._build_num_val_table(UnifiedVocab())
         self._init_parameters()
         self._flops_per_token_fwd = self._estimate_flops_per_token_fwd()
+
+    @staticmethod
+    def _build_num_val_table(vocab: UnifiedVocab) -> Tuple[np.ndarray, np.ndarray]:
+        tbl = np.zeros(vocab.size, dtype=np.float64)
+        is_n = np.zeros(vocab.size, dtype=np.float64)
+        for tok, val in WORD_TO_INT.items():
+            if tok in vocab.tok2id:
+                tid = vocab.tok2id[tok]
+                tbl[tid] = float(val)
+                is_n[tid] = 1.0
+        return tbl, is_n
+
+    def insert_v01_modules(
+        self,
+        vocab: UnifiedVocab,
+        rng: np.random.Generator,
+        enable_scalar_bridge: bool = True,
+        enable_pointer_copy: bool = True,
+    ) -> dict:
+        """Exact function-preserving modular insertion (v0 -> v0.1, Q16).
+
+        Inserts PreNormScalarAttentionBridge (+2,072 params) and/or PointerCopyGate (+2,114 params)
+        with zero-initialized output scales (bridge_scale=0, copy_scale=0) and nonzero inner
+        projections, guaranteeing exact 0.000e+00 step-0 logit perturbation and nonzero gradients.
+        """
+        d = self.cfg.d_model
+        self._num_val_table, self._is_num_table = self._build_num_val_table(vocab)
+        added = 0
+        if enable_scalar_bridge and not self.cfg.use_scalar_bridge:
+            self.cfg.use_scalar_bridge = True
+            self.cfg.bridge_open = True
+            self.params["W_rq"] = rng.normal(0.0, 0.10, size=(d, 16)).astype(np.float64)
+            self.params["W_rk"] = rng.normal(0.0, 0.10, size=(d, 16)).astype(np.float64)
+            self.params["W_reg_bridge"] = np.array(
+                [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]], dtype=np.float64
+            )
+            self.params["W_blend"] = rng.normal(0.0, 0.08, size=(d, 4)).astype(np.float64)
+            self.params["b_blend"] = np.zeros(4, dtype=np.float64)
+            self.params["bridge_scale"] = np.zeros(4, dtype=np.float64)
+            added += 2 * d * 16 + 8 + d * 4 + 4 + 4
+        if enable_pointer_copy and not self.cfg.use_pointer_copy:
+            self.cfg.use_pointer_copy = True
+            self.cfg.copy_open = True
+            self.params["W_qc"] = rng.normal(0.0, 0.10, size=(d, 16)).astype(np.float64)
+            self.params["W_kc"] = rng.normal(0.0, 0.10, size=(d, 16)).astype(np.float64)
+            self.params["w_copy_g"] = rng.normal(0.0, 0.08, size=(d,)).astype(np.float64)
+            self.params["b_copy_g"] = np.zeros(1, dtype=np.float64)
+            self.params["copy_scale"] = np.zeros(1, dtype=np.float64)
+            added += 2 * d * 16 + d + 2
+        self._flops_per_token_fwd = self._estimate_flops_per_token_fwd()
+        return {
+            "added_params": added,
+            "total_trainable": self.count_parameters()["total_trainable"],
+            "use_scalar_bridge": self.cfg.use_scalar_bridge,
+            "use_pointer_copy": self.cfg.use_pointer_copy,
+        }
 
     def _init_parameters(self) -> None:
         c = self.cfg
@@ -540,6 +602,23 @@ class NEONUNI01Model:
         self.params["U_rel"] = randn((c.d_concept, c.rel_rank), 0.10)
         self.params["V_rel"] = randn((c.d_concept, c.rel_rank), 0.10)
 
+        # Optional v0.1 modular insertions when initialized directly
+        if c.use_scalar_bridge:
+            self.params["W_rq"] = randn((d, 16), 0.10)
+            self.params["W_rk"] = randn((d, 16), 0.10)
+            self.params["W_reg_bridge"] = np.array(
+                [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]], dtype=np.float64
+            )
+            self.params["W_blend"] = randn((d, 4), 0.08)
+            self.params["b_blend"] = np.zeros(4, dtype=np.float64)
+            self.params["bridge_scale"] = np.zeros(4, dtype=np.float64)
+        if c.use_pointer_copy:
+            self.params["W_qc"] = randn((d, 16), 0.10)
+            self.params["W_kc"] = randn((d, 16), 0.10)
+            self.params["w_copy_g"] = randn((d,), 0.08)
+            self.params["b_copy_g"] = np.zeros(1, dtype=np.float64)
+            self.params["copy_scale"] = np.zeros(1, dtype=np.float64)
+
     def count_parameters(self) -> Dict[str, int]:
         per_tensor = {k: int(v.size) for k, v in self.params.items()}
         total = sum(per_tensor.values())
@@ -564,6 +643,10 @@ class NEONUNI01Model:
             + (2 * d * c.d_ffn)
             + (c.ws_dv * d + d * c.vocab_size)
         )
+        if c.use_scalar_bridge:
+            macs += 2 * d * 16 + 32
+        if c.use_pointer_copy:
+            macs += 2 * d * 16 + d + 32
         return 2.0 * float(macs)
 
     def init_workspace(self, batch_size: int) -> WorkspaceState:
@@ -632,6 +715,34 @@ class NEONUNI01Model:
         concept_raw = h1 @ p["W_concept"] + p["b_concept"]  # (B, T, d_concept)
         concept_vec, c_cnorm = l2norm_forward(concept_raw)
 
+        # Optional Module A (v0.1): Pre-Norm Scale-Exact Scalar Attention Bridge (Contextual Convex Blend!)
+        c_bridge = None
+        if c.use_scalar_bridge and c.bridge_open:
+            tbl = self._num_val_table
+            is_nt = self._is_num_table
+            if token_ids.max() >= len(tbl):
+                pad_ext = np.zeros(int(token_ids.max()) + 1 - len(tbl), dtype=np.float64)
+                tbl = np.concatenate([tbl, pad_ext])
+                is_nt = np.concatenate([is_nt, pad_ext])
+            v_num = tbl[token_ids]    # (B, T) exact un-normed numerical scalar carrier
+            is_num = is_nt[token_ids]  # (B, T) 1.0 on number tokens (0..63, zero..twenty), 0.0 else
+            Q_r = (h1 @ p["W_rq"]).reshape(B, T, 2, 8).transpose(0, 2, 1, 3)  # (B, 2, T, 8)
+            K_r = (h1 @ p["W_rk"]).reshape(B, T, 2, 8).transpose(0, 2, 1, 3)  # (B, 2, T, 8)
+            mask_b = np.triu(np.ones((T, T), dtype=np.float64), k=1) * (-1e9)
+            # Restrict scalar attention keys strictly to number tokens (prevents dilution by non-numbers)
+            num_key_bias = (1.0 - is_num)[:, None, None, :] * (-1e4)  # (B, 1, 1, T)
+            scores_b = np.matmul(Q_r, K_r.transpose(0, 1, 3, 2)) / math.sqrt(8.0) + mask_b[None, None, :, :] + num_key_bias
+            alpha_r = softmax(scores_b, axis=-1)  # (B, 2, T, T)
+            s_r = np.einsum("bhij,bj->bih", alpha_r, v_num)  # (B, T, 2) exact convex scalar extraction!
+            sw_r = s_r @ p["W_reg_bridge"]  # (B, T, 4)
+            th_bs = np.tanh(2.0 * p["bridge_scale"])  # (4,) exact 0 at bridge_scale=0, saturates at 1!
+            g_blend = sigmoid(h1 @ p["W_blend"] + p["b_blend"])  # (B, T, 4) contextual workspace-vs-prompt blend!
+            alpha_blend = th_bs[None, None, :] * g_blend  # (B, T, 4) in (-1, 1), exact 0 at step 0!
+            c_bridge = (v_num, Q_r, K_r, alpha_r, s_r, sw_r, th_bs, g_blend, alpha_blend)
+        else:
+            sw_r = None
+            alpha_blend = None
+
         # Layer 2: Causal Workspace + Directed Transport + Hybrid Native ALU + 4-Pathway Routed Compute
         ws = self.init_workspace(B) if ws_init is None else ws_init.copy()
         K_t, V_t, u_t = ws.K, ws.V, ws.u
@@ -681,7 +792,12 @@ class NEONUNI01Model:
             h_comb_t = z1_tr_t + m_tr_t  # (B, D)
 
             # 2.3 Native Compiled Neural ALU
-            regs_t = 16.0 * (h_comb_t @ p["W_reg_read"] + p["b_reg_read"])  # (B, 4)
+            regs_trunk_t = 16.0 * (h_comb_t @ p["W_reg_read"] + p["b_reg_read"])  # (B, 4)
+            if alpha_blend is not None:
+                ab_t = alpha_blend[:, t, :]
+                regs_t = (1.0 - ab_t) * regs_trunk_t + ab_t * sw_r[:, t, :]
+            else:
+                regs_t = regs_trunk_t
             if "patch_alu_regs" in interventions:
                 patcher = interventions["patch_alu_regs"]
                 if callable(patcher):
@@ -752,7 +868,7 @@ class NEONUNI01Model:
                     "q_t": q_t, "c_qnorm": c_qnorm, "sim_r": sim_r,
                     "attn_r": attn_r, "read_w": read_w, "m_read_t": m_read_t,
                     "z1_tr_t": z1_tr_t, "m_tr_t": m_tr_t, "u_in_t": u_in_t, "h_comb_t": h_comb_t,
-                    "regs_t": regs_t, "alu_raw_t": alu_raw_t, "c_alu": c_alu,
+                    "regs_trunk_t": regs_trunk_t, "regs_t": regs_t, "alu_raw_t": alu_raw_t, "c_alu": c_alu,
                     "g_op_t": g_op_t, "r_out_t": r_out_t, "alu_feat_t": alu_feat_t,
                     "c_alufeat": c_alufeat, "alu_proj_t": alu_proj_t, "g_alu_t": g_alu_t,
                     "g_route_t": g_route_t, "g_eff_t": g_eff_t,
@@ -811,6 +927,22 @@ class NEONUNI01Model:
         temp = float(np.exp(np.clip(p["log_temp"][0], -2.0, 4.0)))
         logits = temp * (o_t @ E_norm.T) + p["b_vocab"][None, None, :]  # (B, T, V)
 
+        # Optional Module B (v0.1): Causal Pointer-Copy Gate (Q05/Q12 unseen-identifier copying!)
+        c_copy = None
+        if c.use_pointer_copy and c.copy_open:
+            Q_c = h_final @ p["W_qc"]  # (B, T, 16)
+            K_c = h1 @ p["W_kc"]       # (B, T, 16)
+            mask_c = np.triu(np.ones((T, T), dtype=np.float64), k=1) * (-1e9)
+            scores_c = np.matmul(Q_c, K_c.transpose(0, 2, 1)) / 4.0 + mask_c[None, :, :]
+            p_copy = softmax(scores_c, axis=-1)  # (B, T, T)
+            copy_dist = np.zeros((B, T, c.vocab_size), dtype=np.float64)
+            for b_i in range(B):
+                for j_i in range(T):
+                    copy_dist[b_i, :, token_ids[b_i, j_i]] += p_copy[b_i, :, j_i]
+            g_copy = sigmoid(h_final @ p["w_copy_g"] + p["b_copy_g"][0])  # (B, T)
+            logits = logits + (16.0 * p["copy_scale"][0]) * g_copy[:, :, None] * copy_dist
+            c_copy = (Q_c, K_c, p_copy, copy_dist, g_copy)
+
         ws_final = WorkspaceState(K=K_t, V=V_t, u=u_t)
 
         result = {
@@ -830,6 +962,8 @@ class NEONUNI01Model:
             "attn1_w": attn1_w,
             "attn2_w": attn2_w,
             "ws_usage_hist": np.stack(u_hist, axis=1),
+            "bridge_s_r": None if c_bridge is None else c_bridge[4],
+            "copy_dist": None if c_copy is None else c_copy[3],
         }
 
         if return_cache:
@@ -847,6 +981,7 @@ class NEONUNI01Model:
                 "ws_dec_norm": ws_dec_norm, "c_wsdn": c_wsdn,
                 "g_mem_out": g_mem_out, "o_t": o_t,
                 "E_norm": E_norm, "c_enorm": c_enorm, "temp": temp,
+                "c_bridge": c_bridge, "c_copy": c_copy,
             }
         return result
 
@@ -859,6 +994,8 @@ class NEONUNI01Model:
         dregs_ext: Optional[np.ndarray] = None,
         dg_op_ext: Optional[np.ndarray] = None,
         dr_out_ext: Optional[np.ndarray] = None,
+        ds_r_ext: Optional[np.ndarray] = None,
+        dcopy_dist_ext: Optional[np.ndarray] = None,
         dws_final: Optional[WorkspaceState] = None,
         return_dws_init: bool = False,
     ):
@@ -873,6 +1010,7 @@ class NEONUNI01Model:
         self.meter.backward_tokens += int(B * T)
 
         grads: Dict[str, np.ndarray] = {k: np.zeros_like(v) for k, v in p.items()}
+        dh1_from_copy = np.zeros((B, T, D), dtype=np.float64)
 
         # --- Output Decoder Backward ---
         if dlogits is not None:
@@ -884,7 +1022,7 @@ class NEONUNI01Model:
             dlogits_2d = dlogits.reshape(B * T, c.vocab_size)
             o_2d = o_t.reshape(B * T, D)
 
-            # logits = temp * (o @ E_norm^T) + b_vocab
+            # logits = temp * (o @ E_norm^T) + b_vocab + (optional copy term)
             sim_mat = o_2d @ E_norm.T
             grads["log_temp"][0] += temp * float(np.sum(dlogits_2d * sim_mat))
             do_t = (temp * (dlogits_2d @ E_norm)).reshape(B, T, D)
@@ -914,6 +1052,30 @@ class NEONUNI01Model:
             else:
                 dm_read_dec = np.zeros((B, T, c.ws_dv), dtype=np.float64)
                 dh_final = l2norm_backward(do_t, cache["c_hfn"])
+
+            # Optional Module B (v0.1): PointerCopyGate Backward
+            if c.use_pointer_copy and c.copy_open and cache["c_copy"] is not None:
+                Q_c, K_c, p_copy, copy_dist, g_copy = cache["c_copy"]
+                c_scale = 16.0 * float(p["copy_scale"][0])
+                grads["copy_scale"][0] += 16.0 * float(np.sum(dlogits * g_copy[:, :, None] * copy_dist))
+                dg_copy = np.sum(dlogits * (c_scale * copy_dist), axis=-1)  # (B, T)
+                dg_copy_pre = dg_copy * g_copy * (1.0 - g_copy)
+                grads["b_copy_g"][0] += float(np.sum(dg_copy_pre))
+                grads["w_copy_g"] += np.einsum("btd,bt->d", h_final, dg_copy_pre)
+                dh_final += dg_copy_pre[:, :, None] * p["w_copy_g"][None, None, :]
+
+                dcopy_dist = dlogits * (c_scale * g_copy[:, :, None])  # (B, T, V)
+                if dcopy_dist_ext is not None:
+                    dcopy_dist = dcopy_dist + dcopy_dist_ext
+                idx_gather = np.broadcast_to(token_ids[:, None, :], (B, T, T))
+                dp_copy = np.take_along_axis(dcopy_dist, idx_gather, axis=-1)  # (B, T, T)
+                dscores_c = softmax_backward(p_copy, dp_copy, axis=-1) / 4.0
+                dQ_c = np.matmul(dscores_c, K_c)  # (B, T, 16)
+                dK_c = np.matmul(dscores_c.transpose(0, 2, 1), Q_c)  # (B, T, 16)
+                grads["W_qc"] += h_final.reshape(B * T, D).T @ dQ_c.reshape(B * T, 16)
+                dh_final += (dQ_c.reshape(B * T, 16) @ p["W_qc"].T).reshape(B, T, D)
+                grads["W_kc"] += cache["h1"].reshape(B * T, D).T @ dK_c.reshape(B * T, 16)
+                dh1_from_copy += (dK_c.reshape(B * T, 16) @ p["W_kc"].T).reshape(B, T, D)
 
             # --- Layer 4: Compact Residual FFN Backward ---
             dh4_pre, dgamma_4 = rmsnorm_backward(dh_final, cache["c_rn4"])
@@ -960,6 +1122,8 @@ class NEONUNI01Model:
             dV_next = np.zeros((B, c.ws_slots, c.ws_dv), dtype=np.float64)
             du_next = np.zeros((B, c.ws_slots), dtype=np.float64)
         dh1 = np.zeros((B, T, D), dtype=np.float64)
+        dsw_bridge = np.zeros((B, T, 4), dtype=np.float64)
+        dalpha_blend = np.zeros((B, T, 4), dtype=np.float64)
 
         for t in range(T - 1, -1, -1):
             sc = step_caches[t]
@@ -1103,8 +1267,17 @@ class NEONUNI01Model:
             du_in_t += dop_logits @ p["W_op_gate"].T
 
             dregs_t += NativeNeuralALU.backward(dalu_raw_t, sc["c_alu"])
-            # regs_t = 16.0 * (h_comb_t @ W_reg_read + b_reg_read)
-            dregs_scaled = 16.0 * dregs_t
+            if c.use_scalar_bridge and c.bridge_open and cache["c_bridge"] is not None:
+                sw_r_all = cache["c_bridge"][5]
+                ab_all = cache["c_bridge"][8]
+                ab_t = ab_all[:, t, :]
+                dsw_bridge[:, t, :] = dregs_t * ab_t
+                dalpha_blend[:, t, :] = dregs_t * (sw_r_all[:, t, :] - sc["regs_trunk_t"])
+                dregs_trunk_t = dregs_t * (1.0 - ab_t)
+            else:
+                dregs_trunk_t = dregs_t
+            # regs_trunk_t = 16.0 * (h_comb_t @ W_reg_read + b_reg_read)
+            dregs_scaled = 16.0 * dregs_trunk_t
             grads["W_reg_read"] += sc["h_comb_t"].T @ dregs_scaled
             grads["b_reg_read"] += np.sum(dregs_scaled, axis=0)
             dh_comb_t += dregs_scaled @ p["W_reg_read"].T
@@ -1146,9 +1319,36 @@ class NEONUNI01Model:
             dK_next, dV_next, du_next = dK_t, dV_t, du_t
 
         grads["W_in"] += dW_in_2d.reshape(2 * D, c.n_routes, c.route_width).transpose(1, 0, 2)
+        dh1 += dh1_from_copy
+
+        # Optional Module A (v0.1): PreNormScalarAttentionBridge Contextual Convex Blend Backward
+        h1_2d = cache["h1"].reshape(B * T, D)
+        if c.use_scalar_bridge and c.bridge_open and cache["c_bridge"] is not None:
+            v_num, Q_r, K_r, alpha_r, s_r, sw_r, th_bs, g_blend, _ = cache["c_bridge"]
+            # alpha_blend = th_bs * g_blend, th_bs = tanh(2 * bridge_scale)
+            dth_bs = np.sum(dalpha_blend * g_blend, axis=(0, 1))  # (4,)
+            grads["bridge_scale"] += dth_bs * 2.0 * (1.0 - th_bs * th_bs)
+            dg_blend = dalpha_blend * th_bs[None, None, :]
+            dg_blend_pre = dg_blend * g_blend * (1.0 - g_blend)  # (B, T, 4)
+            grads["b_blend"] += np.sum(dg_blend_pre, axis=(0, 1))
+            grads["W_blend"] += h1_2d.T @ dg_blend_pre.reshape(B * T, 4)
+            dh1 += (dg_blend_pre.reshape(B * T, 4) @ p["W_blend"].T).reshape(B, T, D)
+
+            grads["W_reg_bridge"] += s_r.reshape(B * T, 2).T @ dsw_bridge.reshape(B * T, 4)
+            ds_r = dsw_bridge @ p["W_reg_bridge"].T  # (B, T, 2)
+            if ds_r_ext is not None:
+                ds_r = ds_r + ds_r_ext
+            dalpha_r = np.einsum("bih,bj->bhij", ds_r, v_num)  # (B, 2, T, T)
+            dscores_b = softmax_backward(alpha_r, dalpha_r, axis=-1) / math.sqrt(8.0)
+            dQ_r = np.matmul(dscores_b, K_r)  # (B, 2, T, 8)
+            dK_r = np.matmul(dscores_b.transpose(0, 1, 3, 2), Q_r)  # (B, 2, T, 8)
+            dQ_r_2d = dQ_r.transpose(0, 2, 1, 3).reshape(B * T, 16)
+            dK_r_2d = dK_r.transpose(0, 2, 1, 3).reshape(B * T, 16)
+            grads["W_rq"] += h1_2d.T @ dQ_r_2d
+            grads["W_rk"] += h1_2d.T @ dK_r_2d
+            dh1 += (dQ_r_2d @ p["W_rq"].T + dK_r_2d @ p["W_rk"].T).reshape(B, T, D)
 
         # --- ANLU Auxiliary Heads Backward ---
-        h1_2d = cache["h1"].reshape(B * T, D)
         if dtype_logits is not None:
             dt_2d = dtype_logits.reshape(B * T, c.n_types)
             grads["W_type"] += h1_2d.T @ dt_2d

@@ -158,13 +158,52 @@ def compute_unified_loss_and_grads(
 
         alu_loss = reg_loss + op_loss + rout_loss
 
-    total_loss = lm_loss + w_type * type_loss + w_concept * concept_loss + w_alu * alu_loss
+    # 4b. Pre-Norm Scalar Attention Bridge direct operand grounding (strictly on in-prompt items!)
+    ds_r_ext = None
+    if use_aux and w_alu > 0.0 and out.get("bridge_s_r") is not None and alu_cnt > 0.0:
+        in_prompt_mask = alu_mask * (~t1_mask).astype(np.float64)[:, None]
+        ip_cnt = float(np.sum(in_prompt_mask))
+        if ip_cnt > 0.0:
+            sr_diff = (out["bridge_s_r"] - batch["alu_regs"][:, :, :2]) / 4.0
+            sr_loss = 0.5 * float(np.sum(in_prompt_mask[:, :, None] * (sr_diff ** 2))) / ip_cnt
+            ds_r_ext = w_alu * in_prompt_mask[:, :, None] * (sr_diff / (4.0 * ip_cnt))
+            alu_loss += sr_loss
+
+    # 4c. Anti-shadowing standalone pointer-copy supervision strictly on in-prompt response tokens
+    dcopy_dist_ext = None
+    if use_aux and out.get("copy_dist") is not None:
+        x_tok = batch["x"]
+        y_tok = batch["y"]
+        B_c, T_c = y_tok.shape
+        copy_mask = np.zeros((B_c, T_c), dtype=np.float64)
+        for bi in range(B_c):
+            pe_b = int(batch["prompt_lens"][bi]) - 1
+            for ti in range(pe_b, T_c):
+                if batch["loss_mask"][bi, ti] > 0.0 and y_tok[bi, ti] > 12:
+                    # Target token appears strictly earlier in prompt prefix x[bi, :pe_b]
+                    if np.any(x_tok[bi, :pe_b] == y_tok[bi, ti]):
+                        copy_mask[bi, ti] = 1.0
+        c_cnt = float(np.sum(copy_mask))
+        if c_cnt > 0.0:
+            cd = out["copy_dist"]
+            b_idx = np.arange(B_c)[:, None]
+            t_idx = np.arange(T_c)[None, :]
+            p_c = np.clip(cd[b_idx, t_idx, y_tok], 1e-12, 1.0)
+            copy_aux_loss = -float(np.sum(copy_mask * np.log(p_c))) / c_cnt
+            dcopy_dist_ext = np.zeros_like(cd)
+            dcopy_dist_ext[b_idx, t_idx, y_tok] = -0.35 * copy_mask / (p_c * c_cnt)
+            total_loss = lm_loss + w_type * type_loss + w_concept * concept_loss + w_alu * alu_loss + 0.35 * copy_aux_loss
+        else:
+            total_loss = lm_loss + w_type * type_loss + w_concept * concept_loss + w_alu * alu_loss
+    else:
+        total_loss = lm_loss + w_type * type_loss + w_concept * concept_loss + w_alu * alu_loss
 
     if has_t1:
         grads, dws_init = model.backward(
             out["cache"], dlogits,
             dtype_logits=dtype_logits, dconcept_vec=dconcept_vec,
             dregs_ext=dregs_ext, dg_op_ext=dg_op_ext, dr_out_ext=dr_out_ext,
+            ds_r_ext=ds_r_ext, dcopy_dist_ext=dcopy_dist_ext,
             return_dws_init=True,
         )
         m_b = t1_mask.astype(np.float64)
@@ -181,6 +220,7 @@ def compute_unified_loss_and_grads(
             out["cache"], dlogits,
             dtype_logits=dtype_logits, dconcept_vec=dconcept_vec,
             dregs_ext=dregs_ext, dg_op_ext=dg_op_ext, dr_out_ext=dr_out_ext,
+            ds_r_ext=ds_r_ext, dcopy_dist_ext=dcopy_dist_ext,
         )
 
     return {
@@ -216,6 +256,7 @@ def evaluate_free_running(
     eos_ok = 0
     alu_exact = 0
     alu_total = 0
+    all_preds: List[str] = []
     samples_out = []
     is_uni = isinstance(model, NEONUNI01Model)
 
@@ -242,6 +283,7 @@ def evaluate_free_running(
             gen = model.generate(p_ids, vocab, max_new_tokens=20)
 
         pred = gen["generated_text"].strip()
+        all_preds.append(pred)
         tgt = ex.target.strip()
         ok = (pred == tgt)
         exact += int(ok)
@@ -276,6 +318,7 @@ def evaluate_free_running(
         "n": len(items),
         "exact_acc": exact / n,
         "eos_rate": eos_ok / n,
+        "distinct_preds": len(set(all_preds)),
         "alu_native_acc": (alu_exact / alu_total) if alu_total > 0 else None,
         "alu_n": alu_total,
         "samples": samples_out,
