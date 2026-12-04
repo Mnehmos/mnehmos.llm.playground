@@ -1,0 +1,129 @@
+{
+ "label": "D-attn",
+ "state": ".tmp/a10/D-attn/b15.pkl",
+ "arm": "D-attn",
+ "t": 15,
+ "cond": "attn",
+ "K": 128,
+ "N": 600,
+ "hist": [
+  {
+   "u": 0,
+   "S_top1": 0.015625,
+   "S_top10": 0.0234375,
+   "S_mrr": 0.02246014860803786,
+   "S_f1": 0.022534173119373203,
+   "S_exact": 0.0,
+   "S_nll": 5.392552744202365,
+   "dev_G2_mrr": 0.007222519275855784,
+   "samples": [
+    "define hit -> have the",
+    "define basic -> a or being or being or being or being or being or being or being or being or being or being or being or",
+    "define remember -> the that of the",
+    "define repudiate -> have the of"
+   ]
+  },
+  {
+   "u": 100,
+   "S_top1": 0.0390625,
+   "S_top10": 0.15625,
+   "S_mrr": 0.08606755997752764,
+   "S_f1": 0.12834541599235388,
+   "S_exact": 0.0078125,
+   "S_nll": 4.011685348434267,
+   "dev_G2_mrr": 0.014042022630816164,
+   "samples": [
+    "define hit -> cause to move by",
+    "define basic -> the having or being or being a being or being",
+    "define remember -> act something of something ; the sense or a specific",
+    "define repudiate -> , or"
+   ],
+   "sec": 27.87693452835083
+  },
+  {
+   "u": 200,
+   "S_top1": 0.109375,
+   "S_top10": 0.34375,
+   "S_mrr": 0.1909021737384079,
+   "S_f1": 0.24545932151578098,
+   "S_exact": 0.015625,
+   "S_nll": 2.8929415852591855,
+   "dev_G2_mrr": 0.02187374589675437,
+   "samples": [
+    "define hit -> cause to move by",
+    "define basic -> an whole having be or is or basis a possible or basis",
+    "define remember -> something a specific of something ; have a sense",
+    "define repudiate -> make certain"
+   ],
+   "sec": 55.312783002853394
+  },
+  {
+   "u": 300,
+   "S_top1": 0.2734375,
+   "S_top10": 0.5625,
+   "S_mrr": 0.37442298464454676,
+   "S_f1": 0.3410125988266227,
+   "S_exact": 0.0546875,
+   "S_nll": 2.1511523281562086,
+   "dev_G2_mrr": 0.014585301591964566,
+   "samples": [
+    "define hit -> cause to move by something",
+    "define basic -> an whole have or an size or basis a having a basis of an",
+    "define remember -> recall something from something ; ; a sense",
+    "define repudiate -> make certain"
+   ],
+   "sec": 93.76671957969666
+  },
+  {
+   "u": 400,
+   "S_top1": 0.4296875,
+   "S_top10": 0.6953125,
+   "S_mrr": 0.5274703178851122,
+   "S_f1": 0.4257407721981573,
+   "S_exact": 0.0703125,
+   "S_nll": 1.6194255214348987,
+   "dev_G2_mrr": 0.011530481726779318,
+   "samples": [
+    "define hit -> cause to move by striking",
+    "define basic -> a can having have or basis or basis a plan of an",
+    "define remember -> recall something from of the a specific",
+    "define repudiate -> have certain of ; way"
+   ],
+   "sec": 129.13588857650757
+  },
+  {
+   "u": 500,
+   "S_top1": 0.609375,
+   "S_top10": 0.828125,
+   "S_mrr": 0.6711634065983063,
+   "S_f1": 0.5762933094548849,
+   "S_exact": 0.203125,
+   "S_nll": 1.1644326250430272,
+   "dev_G2_mrr": 0.008278225793938724,
+   "samples": [
+    "define hit -> cause to move by striking",
+    "define basic -> several to or constituting a basis or basis",
+    "define remember -> recall knowledge from recall ; have a control",
+    "define repudiate -> cast off"
+   ],
+   "sec": 163.82349920272827
+  },
+  {
+   "u": 600,
+   "S_top1": 0.7578125,
+   "S_top10": 0.8828125,
+   "S_mrr": 0.8021422824316153,
+   "S_f1": 0.6869393051723515,
+   "S_exact": 0.3203125,
+   "S_nll": 0.8648128528896167,
+   "dev_G2_mrr": 0.012682005317053512,
+   "samples": [
+    "define hit -> cause to move by striking",
+    "define basic -> meaning to or constituting a basis or basis",
+    "define remember -> recall knowledge from memory ; have a sense",
+    "define repudiate -> cast off"
+   ],
+   "sec": 206.61508774757385
+  }
+ ]
+}
