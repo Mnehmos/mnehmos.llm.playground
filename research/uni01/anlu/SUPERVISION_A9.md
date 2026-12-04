@@ -249,3 +249,33 @@ No intervention qualified, so per §6.1 the lineage is **L = B**.
 - **Diagnosed:** 74 % of Q2 and 89 % of Q6a coarse items are cross-POS, so these readings mostly
   measure part-of-speech typing. Registered as A9.3; no change to the running procedure.
 - **Expansion shock** again in L: G2a falls from 0.51 to 0.39 at b3, then recovers to 0.41.
+
+## Phase 2, b8: block-end analysis
+
+| b8 | L | C-shuffle | C-frozen |
+|---|---|---|---|
+| G2a | **0.531** | 0.014 | 0.424 |
+| Q1 MRR (unseen definitions) / top-10 | **0.032 / 0.063** | 0.009 / 0.012 | 0.020 / 0.043 |
+| Q6c substitution follows | **0.841** | 0.548 | 0.794 |
+| Q7 composition head AUC | **0.611** | 0.498 | 0.582 |
+| G4a / G4b | **0.699 / 0.781** | 0.593 / 0.612 | 0.679 / 0.760 |
+| G3a_dom | 0.275 | 0.235 | 0.262 |
+| C / D / G | 85 / 71 / 194 | 58 / 53 / 199 | 61 / 53 / 196 |
+
+**Claim 2, the ANLU geometric signatures:**
+- Novel compositions are **not** separated from incoherent phrases in any arm. AUCs are 0.45–0.61,
+  and the only one above 0.6 is a norm effect.
+- Known single words are separated from novel two-word phrases mainly by **norm** (AUC 0.86–0.93),
+  and that holds equally in C-shuffle. This is a length artifact, not a semantic signature.
+- **Claim 2 is not supported at b8.**
+
+**Reading:** L beats both controls on every definition-dependent measure: G2a, Q1, Q6c
+substitution, Q7 headedness and hierarchy.
+- **Against C-shuffle:** the margin is large. Correct definitions are what L uses for these
+  measures.
+- **Against C-frozen:** the margin is modest (G2a +0.11, Q6c +0.05, Q1 +0.012). Most of L's
+  competence is in its heads on a trunk that was already trained.
+- **Absolute levels are low:** Q1 top-10 is 0.06 against the 0.15 gate, and G3a_dom is 0.28 against
+  0.60.
+
+C-conv is behind; its first head refit comes at b16.
