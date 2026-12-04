@@ -92,3 +92,22 @@ Intervention: clip plus rollback (REGISTRATION_A10.md §10). D-attn resumes from
 - The decoder Adam norm is 0.53, against 13.9.
 
 So the collapse was caused by rare gradient spikes in the attention pathway, and clipping removes them. The unclipped b6–b7 readings that appeared in the arm log (G2a 0.658) are the pre-rollback run, preserved in `results/a10/D-attn.collapsed/`.
+
+## Stall review (G-L b14 to G-conv b22): the stops reflect the metric, not arrested development
+
+| Arm | Stopped | Gen loss b2 → last | G1_ppl_G2u b2 → last | G2 top-10 last |
+|---|---|---|---|---|
+| G-L | b14 | 4.78 → 3.91 | 333 → 294 | 0.030 |
+| G-conv | b22 | 4.79 → 3.81 | 331 → 281 | 0.050 |
+| G-frozen | running | 4.79 → 3.79 (b25) | 333 → ~285 | 0.02–0.05 |
+| G-noacc | b14 | 4.91 → 3.97 | 309 → 245 | 0.000 |
+| D-attn | b15 | 4.98 → 4.47 | 336 → 315 | 0.020 |
+| G-orig | b22 | 5.06 → 4.46 | 360 → 301 | 0.000 |
+| G-shuf | b10 | 4.88 → 4.45 | 303 → 274 | 0.007 |
+
+- **What the language looks like (G-L b14).** Fluent-shaped: G1_eos 0.95, every G5 answer well formed, a yes rate of 0.48, distinct-2 0.063, repetition 0.105. Barely content-bearing: G2 F1 0.044.
+  - This is grammatical phrase formation, not semantic understanding.
+  - Modifier influence of 0.92 shows that the phrase changes the output, but G4 head hit is below 0.1.
+- **Unseen definitions.** G-noacc has the lowest perplexity on unseen definitions (245): a prefix language model learns definition style from the prompt tokens alone. Its concept retrieval is still zero, so the educated-trunk arms are the only ones that retrieve trained concepts at all.
+- **Why the rule fired.** The composite is dominated by a saturated G1_eos and chance-level G5. Each define word had been seen about 2.8 times by b14.
+- **What happens next.** Before anything resumes, A10.4 (registration §11) runs diagnostic D1 to separate the exposure, capacity and access explanations.

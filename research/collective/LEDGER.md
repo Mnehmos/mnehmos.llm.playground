@@ -90,14 +90,14 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 
 ### ANLU-S-2: Contextual sense information is present in the trunk but inaccessible to its definition readout (appended 2026-12-04)
 
-- **Classification:** experimentally qualified (2 states; C-frozen and C-conv pending) · architecture-specific.
+- **Classification:** experimentally qualified (4 states) · architecture-specific.
 - **Statement:** on the ANLU-S-1 balanced same-POS sets (chance 0.412):
 
-| Readout | L b41 | C-shuffle b11 |
-|---|---|---|
-| Nearest centroid over raw trunk states h at the target | **0.541** | **0.540** |
-| Same probe with every context token zeroed (floor) | 0.462 | 0.464 |
-| A9 readout (sense whose definition encoding is closest) | **0.417** | 0.424 |
+| Readout | L b41 | C-shuffle b11 | C-frozen b16 | C-conv b41 |
+|---|---|---|---|---|
+| Nearest centroid over raw trunk states h at the target | **0.541** | **0.540** | **0.542** | **0.558** |
+| Same probe with every context token zeroed (floor) | 0.462 | 0.464 | 0.460 | 0.462 |
+| A9 readout (sense whose definition encoding is closest) | **0.417** | 0.424 | 0.426 | 0.408 |
 
   - The h-probe equals the learner-free lexical reference at the same ±3 window (0.530).
   - The ablated floor sits above chance, which suggests the target's position within the sentence leaks some sense signal. Comparisons use the floor, not chance.
