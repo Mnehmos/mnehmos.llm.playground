@@ -1,0 +1,55 @@
+{
+  "step": 2420,
+  "lr_sched": {
+    "lr": 0.0007,
+    "base_lr": 0.004,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.02,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "76736782441429068569521224974494795926",
+      "inc": "233236144446554484710125695848302323175"
+    },
+    "has_uint32": 0,
+    "uinteger": 4277806323
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 85579,
+  "metadata": {
+    "stage": "chk08_v2_preserved_FUNC_KL_DIFFICULTY_PRES",
+    "metrics": {
+      "stage7_mystery_sp_exact": 0.991,
+      "retention": {
+        "S1_lang": 1.0,
+        "S2a_elem": 0.9902,
+        "S2a_sub_partial": 0.9804,
+        "S5_anlu_ho": 0.9444,
+        "S5_copy_un8": 0.595,
+        "S6_kac_unseen": 0.9375
+      },
+      "mean_5suite_retention": 0.8934,
+      "unseen8_geo": {
+        "mean_offdiag_cosine": 0.0741,
+        "max_offdiag_cosine": 0.3063,
+        "min_norm": 1.9979,
+        "mean_norm": 1.999
+      },
+      "ledger": {
+        "train_flops": 1261663893504,
+        "diag_flops": 0,
+        "verif_flops": 32262316032,
+        "total_flops": 1293926209536,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 520,
+        "wall_seconds": 139.732
+      }
+    }
+  }
+}

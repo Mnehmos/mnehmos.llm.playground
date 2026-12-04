@@ -1,0 +1,54 @@
+{
+  "step": 0,
+  "lr_sched": {
+    "lr": 0.005,
+    "base_lr": 0.005,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.02,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "76143775485840390230082739575257898805",
+      "inc": "224165160052941692659755860252874121627"
+    },
+    "has_uint32": 0,
+    "uinteger": 0
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 76232,
+  "metadata": {
+    "stage": "init",
+    "dft": {
+      "power_by_k": {
+        "1": 0.119,
+        "2": 0.1268,
+        "3": 0.1365,
+        "4": 0.1376,
+        "5": 0.1174,
+        "6": 0.1244,
+        "7": 0.1153,
+        "8": 0.1232
+      },
+      "top3_k": [
+        4,
+        3,
+        2
+      ],
+      "top3_power": 0.4008
+    },
+    "unseen_geo": {
+      "norms": {
+        "ivo": 2.0,
+        "jude": 2.0,
+        "kora": 2.0,
+        "leo": 2.0
+      },
+      "mean_offdiag_cosine": 0.0623,
+      "max_offdiag_cosine": 0.2311
+    }
+  }
+}

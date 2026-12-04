@@ -1,0 +1,1666 @@
+{
+  "directive": "CIE-URD-06 Checkpoint 2",
+  "parent_checkpoint": "checkpoints/chk04_ar_mystery.npz (NEON-AR v1.1, 76,232 params)",
+  "stages": {
+    "chk05_v2_grown": {
+      "inherited_v1_params": 76232,
+      "v2_total_params": 85579,
+      "added_params": 9347,
+      "insertion_retention": {
+        "S1": 1.0,
+        "S2a": 0.7157,
+        "S3_unseen": 0.6533,
+        "S4_mystery": 0.4967
+      },
+      "glm_tr01_initial_grad_norms": {
+        "W_rec_out": 4.549083,
+        "W_q_cp": 2.413801,
+        "W_k_cp": 2.342926,
+        "w_cp_g": 1.617602,
+        "b_cp_g": 0.120558,
+        "s_id_match": 0.025549
+      },
+      "unseen8_geo": {
+        "mean_offdiag_cosine": 0.0741,
+        "max_offdiag_cosine": 0.3063,
+        "min_norm": 1.998,
+        "mean_norm": 1.9991
+      }
+    },
+    "stage5_anlu_copy": {
+      "ANLU_R_TYPED": {
+        "anlu_struct_heldout_exact": 0.6111,
+        "anlu_struct_by_cat": {
+          "unseen_comp_sem": 1.0,
+          "unseen_def": 0.5,
+          "unseen_dial": 0.0,
+          "unseen_poly_phrasing": 0.5,
+          "unseen_trans": 1.0
+        },
+        "copy_unseen8_exact": 0.645,
+        "copy_unseen8_by_cat": {
+          "multi_ent_copy": 0.4875,
+          "multi_mem": 0.5,
+          "single_copy": 1.0
+        },
+        "s1_ret": 1.0,
+        "s2a_ret": 0.7402,
+        "s2a_by_op": {
+          "add": 0.902,
+          "max": 0.9804,
+          "sub": 0.0784,
+          "xor": 1.0
+        },
+        "s_id_match_learned": -0.1807,
+        "polysemy_lowo_probe": {
+          "lowo_linear_sense_acc": 0.8333,
+          "mean_sense_cosine_distance": 0.2922
+        },
+        "unseen8_geo": {
+          "mean_offdiag_cosine": 0.0741,
+          "max_offdiag_cosine": 0.3063,
+          "min_norm": 1.998,
+          "mean_norm": 1.9991
+        },
+        "ledger": {
+          "train_flops": 1134851885568,
+          "diag_flops": 0,
+          "verif_flops": 19539726912,
+          "total_flops": 1154391612480,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 900,
+          "wall_seconds": 127.2023
+        }
+      },
+      "CTRL_UNTYPED": {
+        "anlu_struct_heldout_exact": 0.4444,
+        "anlu_struct_by_cat": {
+          "unseen_comp_sem": 0.5,
+          "unseen_def": 0.5,
+          "unseen_dial": 0.0,
+          "unseen_poly_phrasing": 0.25,
+          "unseen_trans": 1.0
+        },
+        "copy_unseen8_exact": 0.655,
+        "copy_unseen8_by_cat": {
+          "multi_ent_copy": 0.4625,
+          "multi_mem": 0.5667,
+          "single_copy": 1.0
+        },
+        "s1_ret": 1.0,
+        "s2a_ret": 0.7598,
+        "s2a_by_op": {
+          "add": 0.9608,
+          "max": 0.9608,
+          "sub": 0.1176,
+          "xor": 1.0
+        },
+        "s_id_match_learned": -0.1469,
+        "polysemy_lowo_probe": {
+          "lowo_linear_sense_acc": 0.7917,
+          "mean_sense_cosine_distance": 0.2523
+        },
+        "unseen8_geo": {
+          "mean_offdiag_cosine": 0.0741,
+          "max_offdiag_cosine": 0.3063,
+          "min_norm": 1.9979,
+          "mean_norm": 1.9991
+        },
+        "ledger": {
+          "train_flops": 1134851885568,
+          "diag_flops": 0,
+          "verif_flops": 19614319616,
+          "total_flops": 1154466205184,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 900,
+          "wall_seconds": 132.1676
+        }
+      }
+    },
+    "stage6_kac01": {
+      "CIE_KAC01": {
+        "KAC1_unseen_integrated_exact": 0.9563,
+        "KAC1_by_cat": {
+          "bind_sp_unseen": 0.9125,
+          "integrated_unseen": 1.0
+        },
+        "KAC2_unfamiliar_graphs_exact": 0.475,
+        "KAC3_causal_intermediate_reuse": 0.975,
+        "KAC4_shuffled_control_eval": 0.0,
+        "KAC4_structured_minus_shuffled_gap": 0.9563,
+        "CIE_KAC01_QUALIFIED": true
+      },
+      "retention": {
+        "S1": 1.0,
+        "S2a": 0.9363,
+        "S2a_by_op": {
+          "add": 1.0,
+          "max": 1.0,
+          "sub": 0.7451,
+          "xor": 1.0
+        },
+        "S5_anlu_ho": 0.4444,
+        "S5_copy_un8": 0.59
+      },
+      "z16_dft_top3": 0.8602,
+      "unseen8_geo": {
+        "mean_offdiag_cosine": 0.0741,
+        "max_offdiag_cosine": 0.3063,
+        "min_norm": 1.9979,
+        "mean_norm": 1.999
+      },
+      "ledger": {
+        "train_flops": 2002417228800,
+        "diag_flops": 0,
+        "verif_flops": 68583037888,
+        "total_flops": 2071000266688,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 1000,
+        "wall_seconds": 253.7055
+      },
+      "shuffled_ctrl_ledger": {
+        "train_flops": 1566058793472,
+        "diag_flops": 0,
+        "verif_flops": 9662374912,
+        "total_flops": 1575721168384,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 900,
+        "wall_seconds": 203.6239
+      }
+    },
+    "stage7_preservation": {
+      "CONV_ADAMW": {
+        "stage7_mystery_sp_exact": 1.0,
+        "retention": {
+          "S1_lang": 0.0625,
+          "S2a_elem": 0.0784,
+          "S2a_sub_partial": 0.1569,
+          "S5_anlu_ho": 0.0,
+          "S5_copy_un8": 0.06,
+          "S6_kac_unseen": 0.0
+        },
+        "mean_5suite_retention": 0.0402,
+        "unseen8_geo": {
+          "mean_offdiag_cosine": 0.0741,
+          "max_offdiag_cosine": 0.3063,
+          "min_norm": 1.9979,
+          "mean_norm": 1.999
+        },
+        "ledger": {
+          "train_flops": 162997401600,
+          "diag_flops": 0,
+          "verif_flops": 24334565504,
+          "total_flops": 187331967104,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 550,
+          "wall_seconds": 26.7032
+        }
+      },
+      "STRONG_UNIFORM_REPLAY": {
+        "stage7_mystery_sp_exact": 0.9865,
+        "retention": {
+          "S1_lang": 1.0,
+          "S2a_elem": 0.9804,
+          "S2a_sub_partial": 0.9412,
+          "S5_anlu_ho": 0.7778,
+          "S5_copy_un8": 0.61,
+          "S6_kac_unseen": 0.9
+        },
+        "mean_5suite_retention": 0.8536,
+        "unseen8_geo": {
+          "mean_offdiag_cosine": 0.0741,
+          "max_offdiag_cosine": 0.3063,
+          "min_norm": 1.9979,
+          "mean_norm": 1.999
+        },
+        "ledger": {
+          "train_flops": 1072484582400,
+          "diag_flops": 0,
+          "verif_flops": 37890101376,
+          "total_flops": 1110374683776,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 650,
+          "wall_seconds": 119.2991
+        }
+      },
+      "FUNC_KL_DIFFICULTY_PRES": {
+        "stage7_mystery_sp_exact": 0.991,
+        "retention": {
+          "S1_lang": 1.0,
+          "S2a_elem": 0.9902,
+          "S2a_sub_partial": 0.9804,
+          "S5_anlu_ho": 0.9444,
+          "S5_copy_un8": 0.595,
+          "S6_kac_unseen": 0.9375
+        },
+        "mean_5suite_retention": 0.8934,
+        "unseen8_geo": {
+          "mean_offdiag_cosine": 0.0741,
+          "max_offdiag_cosine": 0.3063,
+          "min_norm": 1.9979,
+          "mean_norm": 1.999
+        },
+        "ledger": {
+          "train_flops": 1261663893504,
+          "diag_flops": 0,
+          "verif_flops": 32262316032,
+          "total_flops": 1293926209536,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 520,
+          "wall_seconds": 139.732
+        }
+      }
+    }
+  },
+  "supervision_logs": {
+    "stage5": [
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 25,
+        "lr": 0.004993,
+        "lm_loss": 0.70157,
+        "disp_norm": 0.29991,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 0.8125,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 50,
+        "lr": 0.004971,
+        "lm_loss": 0.44902,
+        "disp_norm": 0.19282,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.4444,
+        "acc_s5_copy_un8": 0.9688,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 75,
+        "lr": 0.004933,
+        "lm_loss": 0.22375,
+        "disp_norm": 0.18357,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 100,
+        "lr": 0.004882,
+        "lm_loss": 0.31751,
+        "disp_norm": 0.14941,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 125,
+        "lr": 0.004815,
+        "lm_loss": 0.40548,
+        "disp_norm": 0.16617,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 150,
+        "lr": 0.004735,
+        "lm_loss": 0.28112,
+        "disp_norm": 0.14805,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 175,
+        "lr": 0.004642,
+        "lm_loss": 0.26388,
+        "disp_norm": 0.17206,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 200,
+        "lr": 0.004536,
+        "lm_loss": 0.30422,
+        "disp_norm": 0.20146,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6667,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 225,
+        "lr": 0.004418,
+        "lm_loss": 0.19279,
+        "disp_norm": 0.16504,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 250,
+        "lr": 0.004289,
+        "lm_loss": 0.15475,
+        "disp_norm": 0.17798,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 275,
+        "lr": 0.004151,
+        "lm_loss": 0.10878,
+        "disp_norm": 0.16527,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.3889,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 300,
+        "lr": 0.004004,
+        "lm_loss": 0.11555,
+        "disp_norm": 0.12166,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.4444,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 325,
+        "lr": 0.003849,
+        "lm_loss": 0.15698,
+        "disp_norm": 0.13991,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.4444,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 350,
+        "lr": 0.003688,
+        "lm_loss": 0.12986,
+        "disp_norm": 0.156,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 375,
+        "lr": 0.003522,
+        "lm_loss": 0.11471,
+        "disp_norm": 0.14606,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.3889,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 400,
+        "lr": 0.003351,
+        "lm_loss": 0.10411,
+        "disp_norm": 0.125,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.4444,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 425,
+        "lr": 0.003178,
+        "lm_loss": 0.21528,
+        "disp_norm": 0.12415,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 450,
+        "lr": 0.003003,
+        "lm_loss": 0.0993,
+        "disp_norm": 0.08909,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 475,
+        "lr": 0.002829,
+        "lm_loss": 0.12577,
+        "disp_norm": 0.08187,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.4444,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 500,
+        "lr": 0.002656,
+        "lm_loss": 0.1027,
+        "disp_norm": 0.08949,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 525,
+        "lr": 0.002485,
+        "lm_loss": 0.07039,
+        "disp_norm": 0.09181,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 550,
+        "lr": 0.002319,
+        "lm_loss": 0.11438,
+        "disp_norm": 0.08972,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 575,
+        "lr": 0.002157,
+        "lm_loss": 0.0741,
+        "disp_norm": 0.0816,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 600,
+        "lr": 0.002002,
+        "lm_loss": 0.06492,
+        "disp_norm": 0.06329,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 625,
+        "lr": 0.001855,
+        "lm_loss": 0.09523,
+        "disp_norm": 0.06356,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 650,
+        "lr": 0.001716,
+        "lm_loss": 0.06461,
+        "disp_norm": 0.06706,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 675,
+        "lr": 0.001587,
+        "lm_loss": 0.07954,
+        "disp_norm": 0.05643,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 700,
+        "lr": 0.001469,
+        "lm_loss": 0.08874,
+        "disp_norm": 0.06004,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 725,
+        "lr": 0.001362,
+        "lm_loss": 0.03564,
+        "disp_norm": 0.04245,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 750,
+        "lr": 0.001269,
+        "lm_loss": 0.0193,
+        "disp_norm": 0.04623,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 775,
+        "lr": 0.001188,
+        "lm_loss": 0.09657,
+        "disp_norm": 0.04834,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 800,
+        "lr": 0.001121,
+        "lm_loss": 0.08854,
+        "disp_norm": 0.04521,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 825,
+        "lr": 0.001068,
+        "lm_loss": 0.02302,
+        "disp_norm": 0.03872,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 850,
+        "lr": 0.00103,
+        "lm_loss": 0.0306,
+        "disp_norm": 0.03778,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 875,
+        "lr": 0.001008,
+        "lm_loss": 0.02635,
+        "disp_norm": 0.0402,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.5556,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage5_ANLU_R_TYPED",
+        "update": 900,
+        "lr": 0.001,
+        "lm_loss": 0.02227,
+        "disp_norm": 0.03521,
+        "proj_dist": 0.0,
+        "acc_s5_anlu_ho": 0.6111,
+        "acc_s5_copy_un8": 1.0,
+        "acc_s1": 1.0
+      }
+    ],
+    "stage6": [
+      {
+        "stage": "stage6_kac01",
+        "update": 25,
+        "lr": 0.004794,
+        "lm_loss": 1.08749,
+        "disp_norm": 0.56274,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.0,
+        "acc_kac_unfam": 0.0312,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 50,
+        "lr": 0.004776,
+        "lm_loss": 0.92535,
+        "disp_norm": 0.32212,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.0312,
+        "acc_kac_unfam": 0.0312,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 75,
+        "lr": 0.004746,
+        "lm_loss": 0.80496,
+        "disp_norm": 0.29292,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.0938,
+        "acc_kac_unfam": 0.2188,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 100,
+        "lr": 0.004704,
+        "lm_loss": 0.70687,
+        "disp_norm": 0.31286,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.2812,
+        "acc_kac_unfam": 0.25,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 125,
+        "lr": 0.00465,
+        "lm_loss": 0.53973,
+        "disp_norm": 0.29618,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.125,
+        "acc_kac_unfam": 0.125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 150,
+        "lr": 0.004584,
+        "lm_loss": 0.64076,
+        "disp_norm": 0.3235,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.1875,
+        "acc_kac_unfam": 0.0312,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 175,
+        "lr": 0.004508,
+        "lm_loss": 0.40723,
+        "disp_norm": 0.34207,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.3125,
+        "acc_kac_unfam": 0.2188,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 200,
+        "lr": 0.004421,
+        "lm_loss": 0.22752,
+        "disp_norm": 0.29388,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.375,
+        "acc_kac_unfam": 0.1562,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 225,
+        "lr": 0.004324,
+        "lm_loss": 0.179,
+        "disp_norm": 0.32591,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.5625,
+        "acc_kac_unfam": 0.3125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 250,
+        "lr": 0.004218,
+        "lm_loss": 0.12791,
+        "disp_norm": 0.29939,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.5625,
+        "acc_kac_unfam": 0.4062,
+        "acc_cp8": 0.9688
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 275,
+        "lr": 0.004102,
+        "lm_loss": 0.1796,
+        "disp_norm": 0.27716,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.7812,
+        "acc_kac_unfam": 0.4688,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 300,
+        "lr": 0.003979,
+        "lm_loss": 0.07129,
+        "disp_norm": 0.18434,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.8125,
+        "acc_kac_unfam": 0.5938,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 325,
+        "lr": 0.003849,
+        "lm_loss": 0.01631,
+        "disp_norm": 0.12325,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.875,
+        "acc_kac_unfam": 0.6875,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 350,
+        "lr": 0.003712,
+        "lm_loss": 0.01323,
+        "disp_norm": 0.10809,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.875,
+        "acc_kac_unfam": 0.6875,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 375,
+        "lr": 0.003569,
+        "lm_loss": 0.00745,
+        "disp_norm": 0.11477,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.8438,
+        "acc_kac_unfam": 0.5625,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 400,
+        "lr": 0.003422,
+        "lm_loss": 0.00796,
+        "disp_norm": 0.08817,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.875,
+        "acc_kac_unfam": 0.5938,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 425,
+        "lr": 0.00327,
+        "lm_loss": 0.01098,
+        "disp_norm": 0.08435,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.7812,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 450,
+        "lr": 0.003116,
+        "lm_loss": 0.00691,
+        "disp_norm": 0.07448,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.7812,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 475,
+        "lr": 0.00296,
+        "lm_loss": 0.0027,
+        "disp_norm": 0.08725,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.7188,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 500,
+        "lr": 0.002803,
+        "lm_loss": 0.00733,
+        "disp_norm": 0.07726,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9375,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 525,
+        "lr": 0.002646,
+        "lm_loss": 0.00771,
+        "disp_norm": 0.06274,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 550,
+        "lr": 0.00249,
+        "lm_loss": 0.00166,
+        "disp_norm": 0.04678,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.7812,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 575,
+        "lr": 0.002336,
+        "lm_loss": 0.00223,
+        "disp_norm": 0.0339,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9375,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 600,
+        "lr": 0.002184,
+        "lm_loss": 0.00134,
+        "disp_norm": 0.04006,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.8438,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 625,
+        "lr": 0.002037,
+        "lm_loss": 0.00157,
+        "disp_norm": 0.04326,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 650,
+        "lr": 0.001894,
+        "lm_loss": 0.0014,
+        "disp_norm": 0.03176,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9375,
+        "acc_kac_unfam": 0.875,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 675,
+        "lr": 0.001757,
+        "lm_loss": 0.00254,
+        "disp_norm": 0.0282,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.7812,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 700,
+        "lr": 0.001626,
+        "lm_loss": 0.00156,
+        "disp_norm": 0.02742,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9375,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 725,
+        "lr": 0.001502,
+        "lm_loss": 0.00111,
+        "disp_norm": 0.02875,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 750,
+        "lr": 0.001387,
+        "lm_loss": 0.00101,
+        "disp_norm": 0.02233,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.8438,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 775,
+        "lr": 0.00128,
+        "lm_loss": 0.00097,
+        "disp_norm": 0.02614,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 800,
+        "lr": 0.001183,
+        "lm_loss": 0.00094,
+        "disp_norm": 0.02588,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 825,
+        "lr": 0.001095,
+        "lm_loss": 0.00098,
+        "disp_norm": 0.02193,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9062,
+        "acc_kac_unfam": 0.8125,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 850,
+        "lr": 0.001018,
+        "lm_loss": 0.0013,
+        "disp_norm": 0.02087,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 875,
+        "lr": 0.000953,
+        "lm_loss": 0.00148,
+        "disp_norm": 0.01361,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.7812,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 900,
+        "lr": 0.000898,
+        "lm_loss": 0.00113,
+        "disp_norm": 0.01999,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9375,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 925,
+        "lr": 0.000855,
+        "lm_loss": 0.00157,
+        "disp_norm": 0.01769,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 950,
+        "lr": 0.000825,
+        "lm_loss": 0.0009,
+        "disp_norm": 0.02592,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.7812,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 975,
+        "lr": 0.000806,
+        "lm_loss": 0.0011,
+        "disp_norm": 0.01701,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      },
+      {
+        "stage": "stage6_kac01",
+        "update": 1000,
+        "lr": 0.0008,
+        "lm_loss": 0.00067,
+        "disp_norm": 0.01632,
+        "proj_dist": 0.0,
+        "acc_kac_un": 0.9688,
+        "acc_kac_unfam": 0.75,
+        "acc_cp8": 1.0
+      }
+    ],
+    "stage7_promoted": [
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 25,
+        "lr": 0.003784,
+        "lm_loss": 0.67049,
+        "disp_norm": 0.50885,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 0.2188,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.3125
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 50,
+        "lr": 0.003732,
+        "lm_loss": 0.29528,
+        "disp_norm": 0.32065,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 0.375,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.4688
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 75,
+        "lr": 0.003647,
+        "lm_loss": 0.12924,
+        "disp_norm": 0.27843,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 0.7812,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.7812
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 100,
+        "lr": 0.00353,
+        "lm_loss": 0.0396,
+        "disp_norm": 0.22827,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 0.9688,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.625
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 125,
+        "lr": 0.003383,
+        "lm_loss": 0.00737,
+        "disp_norm": 0.10555,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 0.9375,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.8438
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 150,
+        "lr": 0.003211,
+        "lm_loss": 0.00263,
+        "disp_norm": 0.10097,
+        "proj_dist": 0.00096,
+        "acc_s7_mys": 0.9688,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9062
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 175,
+        "lr": 0.003017,
+        "lm_loss": 0.00223,
+        "disp_norm": 0.0834,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.875
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 200,
+        "lr": 0.002805,
+        "lm_loss": 0.00159,
+        "disp_norm": 0.05661,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.875
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 225,
+        "lr": 0.002581,
+        "lm_loss": 0.00213,
+        "disp_norm": 0.04854,
+        "proj_dist": 0.00071,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 250,
+        "lr": 0.002348,
+        "lm_loss": 0.00153,
+        "disp_norm": 0.03681,
+        "proj_dist": 5e-05,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9062
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 275,
+        "lr": 0.002114,
+        "lm_loss": 0.00112,
+        "disp_norm": 0.04461,
+        "proj_dist": 0.00048,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9062
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 300,
+        "lr": 0.001883,
+        "lm_loss": 0.00103,
+        "disp_norm": 0.02916,
+        "proj_dist": 0.00021,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 325,
+        "lr": 0.00166,
+        "lm_loss": 0.00138,
+        "disp_norm": 0.0326,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9062
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 350,
+        "lr": 0.001451,
+        "lm_loss": 0.00095,
+        "disp_norm": 0.0277,
+        "proj_dist": 0.0,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.875
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 375,
+        "lr": 0.00126,
+        "lm_loss": 0.00124,
+        "disp_norm": 0.02102,
+        "proj_dist": 0.00011,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9688
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 400,
+        "lr": 0.001091,
+        "lm_loss": 0.00077,
+        "disp_norm": 0.01556,
+        "proj_dist": 0.00046,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 425,
+        "lr": 0.000949,
+        "lm_loss": 0.00111,
+        "disp_norm": 0.012,
+        "proj_dist": 0.00201,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 450,
+        "lr": 0.000837,
+        "lm_loss": 0.001,
+        "disp_norm": 0.01151,
+        "proj_dist": 0.00067,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 475,
+        "lr": 0.000757,
+        "lm_loss": 0.00086,
+        "disp_norm": 0.01396,
+        "proj_dist": 9e-05,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 500,
+        "lr": 0.000711,
+        "lm_loss": 0.00088,
+        "disp_norm": 0.00958,
+        "proj_dist": 6e-05,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      },
+      {
+        "stage": "stage7_FUNC_KL_DIFFICULTY_PRES",
+        "update": 520,
+        "lr": 0.0007,
+        "lm_loss": 0.00087,
+        "disp_norm": 0.01404,
+        "proj_dist": 0.00036,
+        "acc_s7_mys": 1.0,
+        "acc_s5_cp8": 1.0,
+        "acc_s6_kac": 0.9375
+      }
+    ]
+  },
+  "free_running_samples": {
+    "stage5_anlu_heldout": [
+      {
+        "prompt": "<BOS> shark is an >",
+        "expected": "animal <EOS>",
+        "generated": "animal <EOS>",
+        "exact_match": true,
+        "cat": "unseen_trans"
+      },
+      {
+        "prompt": "<BOS> salmon is an >",
+        "expected": "animal <EOS>",
+        "generated": "animal <EOS>",
+        "exact_match": true,
+        "cat": "unseen_trans"
+      },
+      {
+        "prompt": "<BOS> is shark alive ? >",
+        "expected": "yes <EOS>",
+        "generated": "yes <EOS>",
+        "exact_match": true,
+        "cat": "unseen_trans"
+      },
+      {
+        "prompt": "<BOS> is salmon alive ? >",
+        "expected": "yes <EOS>",
+        "generated": "yes <EOS>",
+        "exact_match": true,
+        "cat": "unseen_trans"
+      },
+      {
+        "prompt": "<BOS> define salmon >",
+        "expected": "salmon is a fish , swims <EOS>",
+        "generated": "salmon is a fish , swims <EOS>",
+        "exact_match": true,
+        "cat": "unseen_def"
+      },
+      {
+        "prompt": "<BOS> define wolf >",
+        "expected": "wolf is a mammal , howls <EOS>",
+        "generated": "wolf is <EOS>",
+        "exact_match": false,
+        "cat": "unseen_def"
+      },
+      {
+        "prompt": "<BOS> what does small salmon do ? >",
+        "expected": "salmon swims <EOS>",
+        "generated": "salmon swims <EOS>",
+        "exact_match": true,
+        "cat": "unseen_comp_sem"
+      },
+      {
+        "prompt": "<BOS> what does big wolf do ? >",
+        "expected": "wolf howls <EOS>",
+        "generated": "wolf howls <EOS>",
+        "exact_match": true,
+        "cat": "unseen_comp_sem"
+      },
+      {
+        "prompt": "<BOS> hello . what does shark do ? >",
+        "expected": "shark swims <EOS>",
+        "generated": "eagle <EOS>",
+        "exact_match": false,
+        "cat": "unseen_dial"
+      },
+      {
+        "prompt": "<BOS> hello . is salmon alive ? >",
+        "expected": "yes <EOS>",
+        "generated": "no <EOS>",
+        "exact_match": false,
+        "cat": "unseen_dial"
+      }
+    ],
+    "stage5_copy_unseen8": [
+      {
+        "prompt": "<BOS> let mira is a car . what does mira do ? >",
+        "expected": "mira drives <EOS>",
+        "generated": "mira drives <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let ivo is a cat . what does ivo do ? >",
+        "expected": "ivo meows <EOS>",
+        "generated": "ivo meows <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let nate is a wolf . what does nate do ? >",
+        "expected": "nate howls <EOS>",
+        "generated": "nate howls <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let mira is a shark . what does mira do ? >",
+        "expected": "mira swims <EOS>",
+        "generated": "mira swims <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let nate is a car . what does nate do ? >",
+        "expected": "nate drives <EOS>",
+        "generated": "nate drives <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let nate is a cat . what does nate do ? >",
+        "expected": "nate meows <EOS>",
+        "generated": "nate meows <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let pia is a dog . what does pia do ? >",
+        "expected": "pia barks <EOS>",
+        "generated": "pia barks <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let mira is a car . what does mira do ? >",
+        "expected": "mira drives <EOS>",
+        "generated": "mira drives <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let mira is a salmon . what does mira do ? >",
+        "expected": "mira swims <EOS>",
+        "generated": "mira swims <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      },
+      {
+        "prompt": "<BOS> let pia is a car . what does pia do ? >",
+        "expected": "pia drives <EOS>",
+        "generated": "pia drives <EOS>",
+        "exact_match": true,
+        "cat": "single_copy"
+      }
+    ],
+    "stage6_kac_unseen": [
+      {
+        "prompt": "<BOS> let ivo = 4 , let pia = 0 . add ivo pia then add 14 >",
+        "expected": "4 , 2 <EOS>",
+        "generated": "4 , 2 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let kora = 9 , let ivo = 14 . add kora ivo then max 8 >",
+        "expected": "7 , 8 <EOS>",
+        "generated": "7 , 8 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let mira = 14 , let kora = 0 . max mira kora then add 15 >",
+        "expected": "14 , 13 <EOS>",
+        "generated": "14 , 13 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let omar = 13 , let ivo = 14 . add omar ivo then max 9 >",
+        "expected": "11 , 11 <EOS>",
+        "generated": "11 , 11 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let nate = 10 , let jude = 5 . add nate jude then max 10 >",
+        "expected": "15 , 15 <EOS>",
+        "generated": "15 , 15 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let pia = 14 , let omar = 2 . sub pia omar then add 15 >",
+        "expected": "12 , 11 <EOS>",
+        "generated": "12 , 11 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let nate = 8 , let kora = 11 . max nate kora then add 15 >",
+        "expected": "11 , 10 <EOS>",
+        "generated": "11 , 10 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let leo = 3 , let ivo = 12 . max leo ivo then add 5 >",
+        "expected": "12 , 1 <EOS>",
+        "generated": "14 , 3 <EOS>",
+        "exact_match": false,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let mira = 4 , let ivo = 1 . add mira ivo then max 7 >",
+        "expected": "5 , 7 <EOS>",
+        "generated": "5 , 7 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      },
+      {
+        "prompt": "<BOS> let ivo = 5 , let jude = 11 . add ivo jude then max 0 >",
+        "expected": "0 , 0 <EOS>",
+        "generated": "0 , 0 <EOS>",
+        "exact_match": true,
+        "cat": "bind_sp_unseen"
+      }
+    ],
+    "stage6_kac_unfam": [
+      {
+        "prompt": "<BOS> let ivo = 8 , let kora = 9 . sub ivo kora then max 2 >",
+        "expected": "15 , 15 <EOS>",
+        "generated": "15 , 15 <EOS>",
+        "exact_match": true,
+        "cat": "unfam_sub_max"
+      },
+      {
+        "prompt": "<BOS> let jude = 9 , let mira = 14 . sub jude mira then max 0 >",
+        "expected": "11 , 11 <EOS>",
+        "generated": "11 , 11 <EOS>",
+        "exact_match": true,
+        "cat": "unfam_sub_max"
+      },
+      {
+        "prompt": "<BOS> let kora = 2 , let nate = 2 . sub kora nate then max 8 >",
+        "expected": "0 , 8 <EOS>",
+        "generated": "0 , 8 <EOS>",
+        "exact_match": true,
+        "cat": "unfam_sub_max"
+      },
+      {
+        "prompt": "<BOS> let mira = 15 , let pia = 7 . sub mira pia then max 2 >",
+        "expected": "8 , 8 <EOS>",
+        "generated": "7 , 7 <EOS>",
+        "exact_match": false,
+        "cat": "unfam_sub_max"
+      },
+      {
+        "prompt": "<BOS> let omar = 12 , let mira = 13 . sub omar mira then max 8 >",
+        "expected": "15 , 15 <EOS>",
+        "generated": "15 , 7 <EOS>",
+        "exact_match": false,
+        "cat": "unfam_sub_max"
+      },
+      {
+        "prompt": "<BOS> let omar = 14 , let leo = 10 . sub omar leo then max 10 >",
+        "expected": "4 , 10 <EOS>",
+        "generated": "4 , 10 <EOS>",
+        "exact_match": true,
+        "cat": "unfam_sub_max"
+      }
+    ],
+    "stage7_mystery_sp": [
+      {
+        "prompt": "<BOS> mystery 13 9 1 >",
+        "expected": "4 , 1 <EOS>",
+        "generated": "4 , 1 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 3 5 7 >",
+        "expected": "14 , 11 <EOS>",
+        "generated": "14 , 11 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 12 3 6 >",
+        "expected": "9 , 7 <EOS>",
+        "generated": "9 , 7 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 11 10 9 >",
+        "expected": "1 , 10 <EOS>",
+        "generated": "1 , 10 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 12 5 3 >",
+        "expected": "7 , 4 <EOS>",
+        "generated": "7 , 4 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 15 3 8 >",
+        "expected": "12 , 8 <EOS>",
+        "generated": "12 , 8 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 5 15 0 >",
+        "expected": "6 , 4 <EOS>",
+        "generated": "6 , 4 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      },
+      {
+        "prompt": "<BOS> mystery 1 15 4 >",
+        "expected": "2 , 8 <EOS>",
+        "generated": "2 , 8 <EOS>",
+        "exact_match": true,
+        "cat": "mystery_sp"
+      }
+    ]
+  },
+  "promoted_stage7_arm": "FUNC_KL_DIFFICULTY_PRES",
+  "total_wall_seconds": 1003.69
+}

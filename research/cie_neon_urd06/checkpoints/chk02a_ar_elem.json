@@ -1,0 +1,75 @@
+{
+  "step": 3150,
+  "lr_sched": {
+    "lr": 0.0012,
+    "base_lr": 0.005,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.28,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "304071248376987103873624460547155529749",
+      "inc": "224165160052941692659755860252874121627"
+    },
+    "has_uint32": 0,
+    "uinteger": 3485012729
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 76232,
+  "metadata": {
+    "stage": "stage2a_v1_1",
+    "metrics": {
+      "s1_retention_exact": 1.0,
+      "s2a_elem_heldout_exact": 0.8775,
+      "s2a_by_op": {
+        "add": 1.0,
+        "max": 1.0,
+        "sub": 0.5098,
+        "xor": 1.0
+      },
+      "z16_dft_spectrum": {
+        "power_by_k": {
+          "1": 0.2959,
+          "2": 0.0496,
+          "3": 0.2541,
+          "4": 0.0149,
+          "5": 0.012,
+          "6": 0.0199,
+          "7": 0.0187,
+          "8": 0.3349
+        },
+        "top3_k": [
+          8,
+          1,
+          3
+        ],
+        "top3_power": 0.885
+      },
+      "unseen_geo": {
+        "norms": {
+          "ivo": 1.9994,
+          "jude": 1.9998,
+          "kora": 1.9992,
+          "leo": 1.9997
+        },
+        "mean_offdiag_cosine": 0.0624,
+        "max_offdiag_cosine": 0.2313
+      },
+      "ledger": {
+        "train_flops": 895365611520,
+        "diag_flops": 0,
+        "verif_flops": 12442299392,
+        "total_flops": 907807910912,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 2800,
+        "wall_seconds": 92.2287
+      }
+    }
+  }
+}

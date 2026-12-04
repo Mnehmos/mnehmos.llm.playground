@@ -1,0 +1,81 @@
+{
+  "step": 1900,
+  "lr_sched": {
+    "lr": 0.0008,
+    "base_lr": 0.004,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.02,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "203744868618380639467968465647900664678",
+      "inc": "233236144446554484710125695848302323175"
+    },
+    "has_uint32": 0,
+    "uinteger": 1249924725
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 85579,
+  "metadata": {
+    "stage": "chk07_v2_scratchpad_kac01",
+    "metrics": {
+      "CIE_KAC01": {
+        "KAC1_unseen_integrated_exact": 0.9563,
+        "KAC1_by_cat": {
+          "bind_sp_unseen": 0.9125,
+          "integrated_unseen": 1.0
+        },
+        "KAC2_unfamiliar_graphs_exact": 0.475,
+        "KAC3_causal_intermediate_reuse": 0.975,
+        "KAC4_shuffled_control_eval": 0.0,
+        "KAC4_structured_minus_shuffled_gap": 0.9563,
+        "CIE_KAC01_QUALIFIED": true
+      },
+      "retention": {
+        "S1": 1.0,
+        "S2a": 0.9363,
+        "S2a_by_op": {
+          "add": 1.0,
+          "max": 1.0,
+          "sub": 0.7451,
+          "xor": 1.0
+        },
+        "S5_anlu_ho": 0.4444,
+        "S5_copy_un8": 0.59
+      },
+      "z16_dft_top3": 0.8602,
+      "unseen8_geo": {
+        "mean_offdiag_cosine": 0.0741,
+        "max_offdiag_cosine": 0.3063,
+        "min_norm": 1.9979,
+        "mean_norm": 1.999
+      },
+      "ledger": {
+        "train_flops": 2002417228800,
+        "diag_flops": 0,
+        "verif_flops": 68583037888,
+        "total_flops": 2071000266688,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 1000,
+        "wall_seconds": 253.7055
+      },
+      "shuffled_ctrl_ledger": {
+        "train_flops": 1566058793472,
+        "diag_flops": 0,
+        "verif_flops": 9662374912,
+        "total_flops": 1575721168384,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 900,
+        "wall_seconds": 203.6239
+      }
+    }
+  }
+}

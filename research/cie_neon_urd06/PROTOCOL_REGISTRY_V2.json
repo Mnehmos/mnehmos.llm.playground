@@ -1,0 +1,73 @@
+{
+  "directive": "CIE-URD-06 — Next Developmental Checkpoint (NEON-AR v1.1 -> v2)",
+  "registered_utc": "2026-12-04T13:55:00Z",
+  "parent_canonical_checkpoint": "research/cie_neon_urd06/checkpoints/chk04_ar_mystery (.npz/.json, commit 7d4f1366, 76,232 params)",
+  "non_restart_commitment": "Canonical lineage NEVER restarts; chk04_ar_mystery is grown in-place via GLM-TR-01 zero/near-zero-perturbation asymmetric insertion into chk05_v2_grown -> chk06_v2_anlu_copy -> chk07_v2_scratchpad_kac01 -> chk08_v2_preserved.",
+  "collective_findings_recovered": {
+    "GLM03_5916a511": [
+      "GLM-TR-01: Asymmetric zero-output-projection insertion with strictly positive blend gate (never magnitude-gated -> avoids doubly_zeroed_slot_deadlock); verify non-zero initial gradient norm per parameter group.",
+      "GLM-F08: Auxiliary type-prediction loss erodes content memory decodability when applied to content-binding batches -> restrict ANLU-R auxiliary loss strictly to semantic batches.",
+      "GLM-F04: Log both on-phrasing and held-out-phrasing free-running metrics at every supervision boundary."
+    ],
+    "Claude_UNI01_b03c31eb": [
+      "T-ANLU-1 / ANLU-A10-1: Tied lexical readout enables open-vocabulary scoring.",
+      "T-ANLU-2: Generative gradient norm clipping prevents rare BPTT spikes from damaging shared representations.",
+      "T-ANLU-3: Keep educated representation objectives active while training new consumers; monitor representation-specific metrics beyond surface episodes.",
+      "ANLU-A10-5: Linear probe decodability does not certify true semantic generalization (shuffled trunks remain 75% decodable) -> require free-running generalization on structurally held-out items and shuffled-rule controls."
+    ],
+    "CIE_KAC01_status": "No standalone KAC01 file found on origin/main, GLM03, or Claude consolidation branches; NEON registers and publishes a portable CIE-KAC01 Structured Knowledge Acquisition & Procedural Reuse Qualification Suite with matched shuffled-rule controls."
+  },
+  "registered_experiments": {
+    "EXP1_COMP_DEPTH": {
+      "script": "src/exp1_comp_depth.py",
+      "priority": 1,
+      "arms": [
+        "ARM_BASE_L2",
+        "ARM_REC_SHARED",
+        "ARM_WORKSPACE",
+        "ARM_SCRATCHPAD_AR",
+        "ARM_TRANSPORT_DIRECT",
+        "ARM_ADAPTIVE_DEPTH"
+      ],
+      "generalization_tests": [
+        "heldout_2stage_compositions (add_add, sub_add, max_add, add_max)",
+        "unfamiliar_graphs (sub_max, max_sub — ZERO training exposure!)",
+        "unfamiliar_depth_T3 (3-stage chains op1 a b then op2 c then op3 d — ZERO T=3 training exposure!)"
+      ]
+    },
+    "EXP2_IDENTITY_COPY": {
+      "script": "src/exp2_identity_copy.py",
+      "priority": 2,
+      "arms": [
+        "COPY_ATTN_LEARNED",
+        "COPY_ID_TRANSPORT",
+        "COPY_PTR_SHARED"
+      ],
+      "evaluation": "100% native free-running generation on strictly unseen identifiers (ivo, jude, kora, leo + extra withheld mira, nate, omar, pia), contextual references, and multi-entity combinations; zero external string manipulation."
+    },
+    "EXP3_OPTIMIZER_PRESERVATION": {
+      "script": "src/exp3_optimizer_study.py",
+      "priority": 3,
+      "arms": [
+        "STD_ADAMW",
+        "ADAM_NO_WD",
+        "ACTIVE_WD_ONLY",
+        "SPARSE_TAIL_SGD",
+        "SELECTIVE_MOMENT_ONLY",
+        "PER_TOKEN_STEP_SPARSE_ADAMW"
+      ],
+      "replications": "3 seeds ([101, 202, 303]) x 2 vocabularies (V=128, V=512) + explicit inactive->active and active->inactive transition diagnostics."
+    },
+    "CANONICAL_V2_EVOLUTION": {
+      "script": "src/run_urd06_v2_lineage.py",
+      "priorities": [1, 2, 4, 5, 6, 8],
+      "checkpoints": [
+        "chk05_v2_grown (function-preserving growth from chk04_ar_mystery)",
+        "chk06_v2_anlu_copy (expanded ANLU typed vs untyped free-running + native unseen-ID copy-pointer)",
+        "chk07_v2_scratchpad_kac01 (integrated linguistic + scratchpad computation + CIE-KAC01 vs shuffled control)",
+        "chk08_v2_preserved (matched-FLOP preservation study: STRONG_UNIFORM_REPLAY vs FUNC_KL_DIFFICULTY_PRES)"
+      ],
+      "supervision_interval_updates": 25
+    }
+  }
+}

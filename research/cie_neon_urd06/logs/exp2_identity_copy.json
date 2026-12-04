@@ -1,0 +1,281 @@
+{
+  "COPY_ATTN_LEARNED": {
+    "param_count": 76616,
+    "seen_train_sub_exact": 1.0,
+    "unseen8_exact": 0.16,
+    "unseen8_by_cat": {
+      "multi_ent_copy": 0.0,
+      "multi_mem": 0.5333,
+      "single_copy": 0.0
+    },
+    "samples": [
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let mira is a car . what does mira do ? >",
+        "expected": "mira drives <EOS>",
+        "generated": "means drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let kora is a car . what does kora do ? >",
+        "expected": "kora drives <EOS>",
+        "generated": "bird drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let omar is a sparrow . what does omar do ? >",
+        "expected": "omar flies <EOS>",
+        "generated": "fay flies <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let ivo is a car . what does ivo do ? >",
+        "expected": "ivo drives <EOS>",
+        "generated": "sport drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let omar is a car , let ivo is a dog . what does omar do ? >",
+        "expected": "omar drives <EOS>",
+        "generated": "fay barks <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let ivo is a sparrow , let jude is a car . what does ivo do ? >",
+        "expected": "ivo flies <EOS>",
+        "generated": "eli flies <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let kora is a cat , let pia is a dog . what does kora do ? >",
+        "expected": "kora meows <EOS>",
+        "generated": "alice barks <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let omar is a cat , let leo is a car . what does omar do ? >",
+        "expected": "omar meows <EOS>",
+        "generated": "fay drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let jude is a eagle , let mira is a cat . what does jude do ? >",
+        "expected": "jude flies <EOS>",
+        "generated": "<EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let jude is a car , let pia is a wolf . what does pia do ? >",
+        "expected": "pia howls <EOS>",
+        "generated": "alice howls <EOS>",
+        "exact_match": false
+      }
+    ],
+    "ledger": {
+      "train_flops": 334894694400,
+      "diag_flops": 0,
+      "verif_flops": 0,
+      "total_flops": 334894694400,
+      "txn_snapshots": 0,
+      "txn_rollbacks": 0,
+      "txn_bytes_copied": 0,
+      "updates": 700,
+      "wall_seconds": 36.6099
+    }
+  },
+  "COPY_ID_TRANSPORT": {
+    "param_count": 80777,
+    "seen_train_sub_exact": 1.0,
+    "unseen8_exact": 0.205,
+    "unseen8_by_cat": {
+      "multi_ent_copy": 0.0875,
+      "multi_mem": 0.4833,
+      "single_copy": 0.0833
+    },
+    "samples": [
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let mira is a car . what does mira do ? >",
+        "expected": "mira drives <EOS>",
+        "generated": "wood drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let kora is a car . what does kora do ? >",
+        "expected": "kora drives <EOS>",
+        "generated": "7 drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let omar is a sparrow . what does omar do ? >",
+        "expected": "omar flies <EOS>",
+        "generated": "bat flies <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let ivo is a car . what does ivo do ? >",
+        "expected": "ivo drives <EOS>",
+        "generated": "metal drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let omar is a car , let ivo is a dog . what does omar do ? >",
+        "expected": "omar drives <EOS>",
+        "generated": "bat barks <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let ivo is a sparrow , let jude is a car . what does ivo do ? >",
+        "expected": "ivo flies <EOS>",
+        "generated": "metal flies <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let kora is a cat , let pia is a dog . what does kora do ? >",
+        "expected": "kora meows <EOS>",
+        "generated": "7 barks <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let omar is a cat , let leo is a car . what does omar do ? >",
+        "expected": "omar meows <EOS>",
+        "generated": "bat drives <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let jude is a eagle , let mira is a cat . what does jude do ? >",
+        "expected": "jude flies <EOS>",
+        "generated": "7 flies <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let jude is a car , let pia is a wolf . what does pia do ? >",
+        "expected": "pia howls <EOS>",
+        "generated": "pia howls <EOS>",
+        "exact_match": true
+      }
+    ],
+    "ledger": {
+      "train_flops": 360770457600,
+      "diag_flops": 0,
+      "verif_flops": 0,
+      "total_flops": 360770457600,
+      "txn_snapshots": 0,
+      "txn_rollbacks": 0,
+      "txn_bytes_copied": 0,
+      "updates": 700,
+      "wall_seconds": 36.8439
+    }
+  },
+  "COPY_PTR_SHARED": {
+    "param_count": 80777,
+    "seen_train_sub_exact": 1.0,
+    "unseen8_exact": 0.69,
+    "unseen8_by_cat": {
+      "multi_ent_copy": 0.6,
+      "multi_mem": 0.5,
+      "single_copy": 1.0
+    },
+    "samples": [
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let mira is a car . what does mira do ? >",
+        "expected": "mira drives <EOS>",
+        "generated": "mira drives <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let kora is a car . what does kora do ? >",
+        "expected": "kora drives <EOS>",
+        "generated": "kora drives <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let omar is a sparrow . what does omar do ? >",
+        "expected": "omar flies <EOS>",
+        "generated": "omar flies <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "single_copy",
+        "prompt": "<BOS> let ivo is a car . what does ivo do ? >",
+        "expected": "ivo drives <EOS>",
+        "generated": "ivo drives <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let omar is a car , let ivo is a dog . what does omar do ? >",
+        "expected": "omar drives <EOS>",
+        "generated": "omar drives <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let ivo is a sparrow , let jude is a car . what does ivo do ? >",
+        "expected": "ivo flies <EOS>",
+        "generated": "ivo flies <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let kora is a cat , let pia is a dog . what does kora do ? >",
+        "expected": "kora meows <EOS>",
+        "generated": "kora barks <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let omar is a cat , let leo is a car . what does omar do ? >",
+        "expected": "omar meows <EOS>",
+        "generated": "omar meows <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let jude is a eagle , let mira is a cat . what does jude do ? >",
+        "expected": "jude flies <EOS>",
+        "generated": "jude meows <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "multi_ent_copy",
+        "prompt": "<BOS> let jude is a car , let pia is a wolf . what does pia do ? >",
+        "expected": "pia howls <EOS>",
+        "generated": "pia howls <EOS>",
+        "exact_match": true
+      }
+    ],
+    "ledger": {
+      "train_flops": 355080499200,
+      "diag_flops": 0,
+      "verif_flops": 0,
+      "total_flops": 355080499200,
+      "txn_snapshots": 0,
+      "txn_rollbacks": 0,
+      "txn_bytes_copied": 0,
+      "updates": 700,
+      "wall_seconds": 29.9808
+    }
+  }
+}

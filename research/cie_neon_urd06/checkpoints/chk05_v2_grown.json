@@ -1,0 +1,51 @@
+{
+  "step": 0,
+  "lr_sched": {
+    "lr": 0.004,
+    "base_lr": 0.004,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.03,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "243319047126000718251904155283501702694",
+      "inc": "233236144446554484710125695848302323175"
+    },
+    "has_uint32": 0,
+    "uinteger": 3499256104
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 85579,
+  "metadata": {
+    "stage": "chk05_v2_grown",
+    "metrics": {
+      "inherited_v1_params": 76232,
+      "v2_total_params": 85579,
+      "added_params": 9347,
+      "insertion_retention": {
+        "S1": 1.0,
+        "S2a": 0.7157,
+        "S3_unseen": 0.6533,
+        "S4_mystery": 0.4967
+      },
+      "glm_tr01_initial_grad_norms": {
+        "W_rec_out": 4.549083,
+        "W_q_cp": 2.413801,
+        "W_k_cp": 2.342926,
+        "w_cp_g": 1.617602,
+        "b_cp_g": 0.120558,
+        "s_id_match": 0.025549
+      },
+      "unseen8_geo": {
+        "mean_offdiag_cosine": 0.0741,
+        "max_offdiag_cosine": 0.3063,
+        "min_norm": 1.998,
+        "mean_norm": 1.9991
+      }
+    }
+  }
+}

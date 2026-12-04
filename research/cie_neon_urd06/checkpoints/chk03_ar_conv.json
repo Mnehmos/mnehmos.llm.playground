@@ -1,0 +1,131 @@
+{
+  "step": 6450,
+  "lr_sched": {
+    "lr": 0.0008,
+    "base_lr": 0.005,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.03,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "280388577177203225386840726771347214933",
+      "inc": "224165160052941692659755860252874121627"
+    },
+    "has_uint32": 0,
+    "uinteger": 1491793189
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 76232,
+  "metadata": {
+    "stage": "stage3_v1_1_FULLRANK",
+    "metrics": {
+      "s1_retention_exact": 1.0,
+      "s2a_elem_retention_exact": 0.7157,
+      "s2b_comp_retention_exact": 0.3895,
+      "s3_unseen_ids_exact": 0.6867,
+      "s3_unseen_by_cat": {
+        "concept_gen_action": 0.0,
+        "concept_gen_alive": 1.0,
+        "conv_mem": 0.6,
+        "var_bind_add": 1.0
+      },
+      "s3_unseen_concept_action_token_acc": 1.0,
+      "z16_dft_spectrum": {
+        "power_by_k": {
+          "1": 0.3592,
+          "2": 0.0865,
+          "3": 0.1057,
+          "4": 0.0333,
+          "5": 0.0254,
+          "6": 0.0303,
+          "7": 0.0556,
+          "8": 0.3042
+        },
+        "top3_k": [
+          1,
+          8,
+          3
+        ],
+        "top3_power": 0.769
+      },
+      "unseen_geo": {
+        "norms": {
+          "ivo": 1.999,
+          "jude": 1.9997,
+          "kora": 1.9992,
+          "leo": 1.9997
+        },
+        "mean_offdiag_cosine": 0.0627,
+        "max_offdiag_cosine": 0.2315
+      },
+      "causal_workspace_patching": {
+        "conv_mem_base_acc": 0.45,
+        "conv_mem_l0_clause_causal_flip": 0.2167,
+        "var_bind_add_base_acc": 1.0,
+        "var_bind_add_l0_clause_causal_flip": 0.5167,
+        "concept_gen_base_full_exact": 0.0,
+        "concept_gen_l0_clause_full_causal_flip": 0.0,
+        "concept_gen_l0_clause_action_causal_flip": 0.0,
+        "examples": [
+          {
+            "orig_prompt": "<BOS> let leo is a wolf . what does leo do ? >",
+            "orig_gen": "gus howls <EOS>",
+            "patched_clause_layer0": "wolf -> dog",
+            "patched_gen": "gus howls <EOS>",
+            "expected_cf": "leo barks <EOS>"
+          },
+          {
+            "orig_prompt": "<BOS> let ivo is a dog . what does ivo do ? >",
+            "orig_gen": "eli barks <EOS>",
+            "patched_clause_layer0": "dog -> cat",
+            "patched_gen": "eli barks <EOS>",
+            "expected_cf": "ivo meows <EOS>"
+          },
+          {
+            "orig_prompt": "<BOS> let leo is a dog . what does leo do ? >",
+            "orig_gen": "gus barks <EOS>",
+            "patched_clause_layer0": "dog -> boat",
+            "patched_gen": "gus barks <EOS>",
+            "expected_cf": "leo floats <EOS>"
+          },
+          {
+            "orig_prompt": "<BOS> let ivo is a cat . what does ivo do ? >",
+            "orig_gen": "eli meows <EOS>",
+            "patched_clause_layer0": "cat -> car",
+            "patched_gen": "eli meows <EOS>",
+            "expected_cf": "ivo drives <EOS>"
+          },
+          {
+            "orig_prompt": "<BOS> let jude is a eagle . what does jude do ? >",
+            "orig_gen": "bird flies <EOS>",
+            "patched_clause_layer0": "eagle -> cat",
+            "patched_gen": "bird flies <EOS>",
+            "expected_cf": "jude meows <EOS>"
+          },
+          {
+            "orig_prompt": "<BOS> let kora is a boat . what does kora do ? >",
+            "orig_gen": "fay floats <EOS>",
+            "patched_clause_layer0": "boat -> dog",
+            "patched_gen": "fay floats <EOS>",
+            "expected_cf": "kora barks <EOS>"
+          }
+        ]
+      },
+      "ledger": {
+        "train_flops": 1307737866240,
+        "diag_flops": 0,
+        "verif_flops": 20603302912,
+        "total_flops": 1328341169152,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 1500,
+        "wall_seconds": 170.6941
+      }
+    }
+  }
+}

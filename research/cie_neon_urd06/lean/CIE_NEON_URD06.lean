@@ -1,0 +1,16 @@
+import CIE_NEON_URD06.AutoregressiveSpec
+import CIE_NEON_URD06.AttentionBindingAndPreservation
+import CIE_NEON_URD06.V2Mechanisms
+
+#print axioms CIE_NEON_URD06.isA_trans
+#print axioms CIE_NEON_URD06.polysemy_disjoint_senses
+#print axioms CIE_NEON_URD06.urd06_kv_exact_binding
+#print axioms CIE_NEON_URD06.urd06_autoregressive_exact_match_preservation
+#print axioms CIE_NEON_URD06.urd06_anlu_aux_zero_inference_cost
+#print axioms CIE_NEON_URD06.urd06_tied_embedding_unseen_id_copy
+#print axioms CIE_NEON_URD06.urd06_low_rank_key_blindspot
+#print axioms CIE_NEON_URD06.urd06_adamw_softmax_tail_collapse
+#print axioms CIE_NEON_URD06.urd06v2_shared_copy_exact_unseen_id
+#print axioms CIE_NEON_URD06.urd06v2_adamw_tail_threshold
+#print axioms CIE_NEON_URD06.urd06v2_first_activation_exact_recovery
+#print axioms CIE_NEON_URD06.urd06v2_functional_dist_preserves_argmax

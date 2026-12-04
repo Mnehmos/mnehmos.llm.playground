@@ -1,0 +1,377 @@
+{
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "vocabs": [
+    128,
+    512
+  ],
+  "by_vocab": {
+    "V128": {
+      "std_adamw": {
+        "phaseA_unseen_cos": {
+          "mean": 0.465,
+          "std": 0.0396
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.0402,
+          "std": 0.0471
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.984,
+          "std": 0.0701
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 1.82,
+          "std": 0.2903
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.3583,
+          "std": 0.0236
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.4781,
+          "std": 0.0391
+        }
+      },
+      "adam_no_wd": {
+        "phaseA_unseen_cos": {
+          "mean": 0.4262,
+          "std": 0.0394
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.2765,
+          "std": 0.0495
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.9792,
+          "std": 0.0704
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 2.0565,
+          "std": 0.3669
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.3964,
+          "std": 0.0206
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.4255,
+          "std": 0.038
+        }
+      },
+      "active_wd_only": {
+        "phaseA_unseen_cos": {
+          "mean": 0.4294,
+          "std": 0.0393
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.2812,
+          "std": 0.0497
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.9844,
+          "std": 0.07
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 2.0607,
+          "std": 0.3651
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.3963,
+          "std": 0.0207
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.4294,
+          "std": 0.0378
+        }
+      },
+      "sparse_tail_sgd": {
+        "phaseA_unseen_cos": {
+          "mean": -0.004,
+          "std": 0.0127
+        },
+        "phaseA_unseen_norm": {
+          "mean": 1.9967,
+          "std": 0.0015
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 2.126,
+          "std": 0.0012
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 3.4961,
+          "std": 0.5647
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.0002,
+          "std": 0.0001
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.4167,
+          "std": 0.1179
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": -0.0486,
+          "std": 0.0249
+        }
+      },
+      "selective_moment": {
+        "phaseA_unseen_cos": {
+          "mean": -0.0042,
+          "std": 0.0124
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 2.1259,
+          "std": 0.0012
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 3.5242,
+          "std": 0.5735
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.4167,
+          "std": 0.1179
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": -0.0485,
+          "std": 0.0257
+        }
+      },
+      "per_token_step": {
+        "phaseA_unseen_cos": {
+          "mean": -0.0039,
+          "std": 0.0129
+        },
+        "phaseA_unseen_norm": {
+          "mean": 1.995,
+          "std": 0.0023
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.0003,
+          "std": 0.0012
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 6.6982,
+          "std": 0.7968
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.0002,
+          "std": 0.0001
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": -0.0486,
+          "std": 0.0244
+        }
+      }
+    },
+    "V512": {
+      "std_adamw": {
+        "phaseA_unseen_cos": {
+          "mean": 0.6496,
+          "std": 0.0084
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.2755,
+          "std": 0.0173
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.8445,
+          "std": 0.0624
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 2.8703,
+          "std": 0.0625
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.3931,
+          "std": 0.0265
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.9792,
+          "std": 0.0295
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.686,
+          "std": 0.004
+        }
+      },
+      "adam_no_wd": {
+        "phaseA_unseen_cos": {
+          "mean": 0.6075,
+          "std": 0.0086
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.4882,
+          "std": 0.0183
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.8391,
+          "std": 0.0619
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 3.1251,
+          "std": 0.0776
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.4338,
+          "std": 0.0276
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.9792,
+          "std": 0.0295
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.6372,
+          "std": 0.0048
+        }
+      },
+      "active_wd_only": {
+        "phaseA_unseen_cos": {
+          "mean": 0.6081,
+          "std": 0.0086
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.4895,
+          "std": 0.0183
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.845,
+          "std": 0.0625
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 3.1233,
+          "std": 0.0771
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.4336,
+          "std": 0.0276
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.9792,
+          "std": 0.0295
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.6379,
+          "std": 0.0048
+        }
+      },
+      "sparse_tail_sgd": {
+        "phaseA_unseen_cos": {
+          "mean": -0.0039,
+          "std": 0.0032
+        },
+        "phaseA_unseen_norm": {
+          "mean": 1.9984,
+          "std": 0.0003
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.948,
+          "std": 0.0628
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 4.6352,
+          "std": 0.2115
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.0003,
+          "std": 0.0
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.2292,
+          "std": 0.0295
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.0002,
+          "std": 0.0099
+        }
+      },
+      "selective_moment": {
+        "phaseA_unseen_cos": {
+          "mean": -0.004,
+          "std": 0.0032
+        },
+        "phaseA_unseen_norm": {
+          "mean": 2.0,
+          "std": 0.0
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 1.948,
+          "std": 0.0628
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 4.662,
+          "std": 0.2101
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.2292,
+          "std": 0.0295
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.0001,
+          "std": 0.0099
+        }
+      },
+      "per_token_step": {
+        "phaseA_unseen_cos": {
+          "mean": -0.0039,
+          "std": 0.0032
+        },
+        "phaseA_unseen_norm": {
+          "mean": 1.9974,
+          "std": 0.0004
+        },
+        "phaseB_first_wake_ratio": {
+          "mean": 0.9162,
+          "std": 0.0296
+        },
+        "phaseB_wake_loss_25": {
+          "mean": 6.5811,
+          "std": 0.1587
+        },
+        "phaseC_sleep_drift": {
+          "mean": 0.0009,
+          "std": 0.0001
+        },
+        "phaseC_wake_acc_retained": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "phaseC_still_unseen_cos": {
+          "mean": 0.0003,
+          "std": 0.0099
+        }
+      }
+    }
+  }
+}

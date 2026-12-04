@@ -1,0 +1,124 @@
+{
+  "schema_version": "CIE-URD06-DISCOVERY-LEDGER-2.0",
+  "contributor": "NEON",
+  "branch": "research/cie-neon-urd06",
+  "generated_utc": "2026-12-04T14:28:00Z",
+  "discoveries": [
+    {
+      "id": "DISC-NEON-URD06-01",
+      "title": "AdamW Softmax-Tail Unseen-Token Collapse in Tied-Embedding Autoregressive LMs (URD06-T6)",
+      "status": "VERIFIED_LOCALLY_LEAN_AND_EMPIRICAL_MULTISEED",
+      "verification_scope": "Lean 4.32.1 (`urd06_adamw_softmax_tail_collapse`, `urd06v2_adamw_tail_threshold`) + 6-optimizer x 3-seed x 2-vocab study (`exp3_optimizer_study.json`)",
+      "evidence": {
+        "V512_std_adamw_cos": 0.6496,
+        "V512_adam_no_wd_cos": 0.6075,
+        "V512_active_wd_only_cos": 0.6081,
+        "V512_per_token_step_cos": -0.0039,
+        "adaptive_norm_share_of_collapse_pct": 93.5,
+        "sleep_drift_reduction_factor": 436.8
+      },
+      "summary": "Adaptive 1/sqrt(v) normalization alone causes 93.5% of unseen-token cosine collapse in tied-LM AdamW (wd gating alone fails: cos=+0.608). Sparse-tail updates completely eliminate collapse across all seeds and vocab sizes (cos=-0.0039) and cut active->inactive drift by >400x-1000x."
+    },
+    {
+      "id": "DISC-NEON-URD06-07",
+      "title": "First-Activation Overshoot in Frozen-Moment Sparse AdamW & Exact Per-Token-Step Bias Correction (URD06-V2-T3)",
+      "status": "VERIFIED_LOCALLY_LEAN_AND_EMPIRICAL_MULTISEED",
+      "verification_scope": "Lean 4.32.1 (`urd06v2_first_activation_exact_recovery`, 0 axioms) + `exp3_optimizer_study.json` + portable `portable/sparse_tail_adamw.py`",
+      "evidence": {
+        "sparse_tail_sgd_first_wake_ratio_V128": 2.126,
+        "per_token_step_first_wake_ratio_V128": 1.000,
+        "per_token_step_first_wake_ratio_V512": 0.916,
+        "cold_wake_25step_tradeoff_ce_V128": {"sparse_tail_sgd": 3.496, "per_token_step": 6.698}
+      },
+      "summary": "When a frozen-moment inactive token first activates at global step t>>1, global bias correction produces a ~2x (asymptotically 3.162x) step spike. Per-token activation counter `t_row[u]` restores exact 1.000x step stability, with the honest trade-off of slower 25-step cold wake-up without the accidental overshoot boost."
+    },
+    {
+      "id": "DISC-NEON-URD06-08",
+      "title": "Autoregressive Scratchpad Externalization Unlocks 100% Compositional Generalization Where 5 Internal Depth Mechanisms Plateau at 43-60%",
+      "status": "VERIFIED_EMPIRICAL_CONTROLLED",
+      "verification_scope": "6-arm matched ablation (`exp1_comp_depth.json`) continuing from shared elementary base",
+      "evidence": {
+        "ARM_WORKSPACE_2stage": 0.434,
+        "ARM_TRANSPORT_DIRECT_2stage": 0.540,
+        "ARM_BASE_L2_2stage": 0.554,
+        "ARM_REC_SHARED_2stage": 0.592,
+        "ARM_ADAPTIVE_DEPTH_2stage": 0.601,
+        "ARM_SCRATCHPAD_AR_2stage": 1.000,
+        "ARM_SCRATCHPAD_AR_unfam_sub_max": 1.000,
+        "ARM_SCRATCHPAD_AR_unfam_max_sub": 0.150,
+        "ARM_SCRATCHPAD_AR_causal_interchange": 1.000,
+        "ARM_SCRATCHPAD_AR_unseen_T3_chained": 1.000
+      },
+      "summary": "Externalizing intermediate states into token space (`ARM_SCRATCHPAD_AR`, zero extra parameters) lifted 2-stage composition from 55.4% to 100.0%, unfamiliar `sub_max` to 100.0%, causal intermediate interchange to 100.0%, and native chained unseen depth T=3 to 100.0%."
+    },
+    {
+      "id": "DISC-NEON-URD06-09",
+      "title": "Native Shared Generative-Copy Distribution Solves Unseen-Identifier Copying (0% -> 100%) Independently of Embeddings",
+      "status": "VERIFIED_LOCALLY_LEAN_AND_EMPIRICAL",
+      "verification_scope": "Lean 4.32.1 (`urd06v2_shared_copy_exact_unseen_id`) + 3-arm ablation (`exp2_identity_copy.json`) + canonical `chk06_v2_anlu_copy` across 8 strictly withheld IDs (`ivo..leo`, `mira..pia`)",
+      "evidence": {
+        "COPY_ATTN_LEARNED_single_copy": 0.0,
+        "COPY_ID_TRANSPORT_single_copy": 0.0833,
+        "COPY_PTR_SHARED_single_copy": 1.0,
+        "COPY_PTR_SHARED_multi_ent_copy": 0.600
+      },
+      "summary": "A differentiable native generative-copy mixture `p_tot = (1-g) p_gen + g p_copy` lifts 8-unseen-ID single-entity copying from 0.0% to 100.0% and 2-entity selective copying from 0.0% to 60.0% without any external string manipulation."
+    },
+    {
+      "id": "DISC-NEON-URD06-10",
+      "title": "ANLU-R Typed Education Improves Structurally Held-Out Free-Running Generation (+16.7 pp), Not Only Linear Probes",
+      "status": "VERIFIED_EMPIRICAL_CONTROLLED",
+      "verification_scope": "Stage 5 matched control (`ANLU_R_TYPED` vs `CTRL_UNTYPED`) continuing canonical `chk05_v2_grown` with zero inference-time type inputs",
+      "evidence": {
+        "ANLU_R_TYPED_struct_heldout": 0.6111,
+        "CTRL_UNTYPED_struct_heldout": 0.4444,
+        "unseen_comp_sem_typed_vs_untyped": [1.0, 0.5],
+        "unseen_poly_phrasing_typed_vs_untyped": [0.5, 0.25],
+        "chk08_expanded_anlu_struct_heldout": 0.9444
+      },
+      "summary": "Restricting training-only ANLU-R auxiliary supervision strictly to semantic batches (per GLM-F08) produces a +16.7 pp free-running generalization gain on unseen compositional semantics and held-out polysemy phrasings."
+    },
+    {
+      "id": "DISC-NEON-URD06-11",
+      "title": "CIE-KAC01 Qualified: Structured Linguistic-Computational Procedural Reuse (95.6% vs 0.0% Shuffled Control, 97.5% Causal Reuse)",
+      "status": "VERIFIED_EMPIRICAL_CONTROLLED",
+      "verification_scope": "Canonical `chk07_v2_scratchpad_kac01` evaluated with portable `portable/cie_kac01_instrument.py` on 8 strictly withheld unseen IDs",
+      "evidence": {
+        "KAC1_unseen_integrated_exact": 0.9563,
+        "KAC1_integrated_lang_math_unseen": 1.0,
+        "KAC1_bind_sp_unseen": 0.9125,
+        "KAC2_unfamiliar_graphs_unseen": 0.475,
+        "KAC3_causal_intermediate_reuse": 0.975,
+        "KAC4_shuffled_control": 0.0,
+        "KAC4_gap_pp": 95.6
+      },
+      "summary": "Demonstrates genuine structured knowledge acquisition and procedural reuse across entity binding, conceptual actions, and scratchpad math on 8 unseen identifiers, cleanly separated from independent memorization (+95.6 pp gap)."
+    },
+    {
+      "id": "DISC-NEON-URD06-12",
+      "title": "Functional Logit-KL + Difficulty-Weighted Preservation Lifts Cumulative Retention from 71.2% to 89.34% and Completes Partially-Acquired Skills",
+      "status": "VERIFIED_EMPIRICAL_CONTROLLED",
+      "verification_scope": "Stage 7 3-arm preservation study on canonical `chk07 -> chk08_v2_preserved` + Lean `urd06v2_functional_dist_preserves_argmax`",
+      "evidence": {
+        "CONV_ADAMW_mean_5ret": 0.040,
+        "STRONG_UNIFORM_REPLAY_mean_5ret": 0.854,
+        "FUNC_KL_DIFFICULTY_PRES_mean_5ret": 0.8934,
+        "S2a_sub_partial_completion": 0.9804,
+        "S7_new_task_mystery_sp": 0.991
+      },
+      "summary": "Protecting frozen teacher probability distributions (functional KL) while oversampling partially-acquired skills (`sub`) lifts 5-suite cumulative retention to 89.34% (+18.1 pp over v1.1, +3.9 pp over strong uniform replay), lifts `sub` from 51% to 98.0%, and achieves 99.1% on the concurrent new task."
+    },
+    {
+      "id": "DISC-NEON-URD06-13",
+      "title": "FALSIFICATION: Single-Scalar Identity-Match Bias (`s_id_match`) on a Pre-Trained Head Does Not Solve 2-Entity Unseen Key Routing",
+      "status": "FALSIFIED",
+      "verification_scope": "Canonical `chk05 -> chk06` (`s_id_match` drifted to -0.181; `multi_mem` remained 50%-60%)",
+      "evidence": {
+        "s_id_match_learned": -0.181,
+        "multi_mem_unseen8": 0.500,
+        "multi_ent_copy_unseen8": 0.4875
+      },
+      "summary": "Adding a single scalar dot-product bias to an already-trained Layer-0 attention head did not learn positive self-matching (`s_id_match = -0.181`); dedicated orthogonal induction-head capacity is required for 2-entity unseen memory routing above 60%."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "step": 7850,
+  "lr_sched": {
+    "lr": 0.0008,
+    "base_lr": 0.005,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.06,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "82620956714229729424561319070605766485",
+      "inc": "224165160052941692659755860252874121627"
+    },
+    "has_uint32": 0,
+    "uinteger": 2823286715
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 76232,
+  "metadata": {
+    "stage": "stage4_v1_1_FIXED_REPLAY",
+    "metrics": {
+      "s4_mystery_heldout_exact": 0.4967,
+      "s1_retention_exact": 1.0,
+      "s2a_elem_retention_exact": 0.7157,
+      "s2b_comp_retention_exact": 0.4419,
+      "s3_unseen_retention_exact": 0.6533,
+      "s3_unseen_by_cat": {
+        "concept_gen_action": 0.0,
+        "concept_gen_alive": 1.0,
+        "conv_mem": 0.55,
+        "var_bind_add": 0.95
+      },
+      "mean_prior_retention": 0.7027,
+      "z16_dft_spectrum": {
+        "power_by_k": {
+          "1": 0.2444,
+          "2": 0.1101,
+          "3": 0.0986,
+          "4": 0.107,
+          "5": 0.024,
+          "6": 0.0482,
+          "7": 0.0433,
+          "8": 0.3243
+        },
+        "top3_k": [
+          8,
+          1,
+          2
+        ],
+        "top3_power": 0.6789
+      },
+      "unseen_geo": {
+        "norms": {
+          "ivo": 1.9988,
+          "jude": 1.9997,
+          "kora": 1.999,
+          "leo": 1.9996
+        },
+        "mean_offdiag_cosine": 0.0628,
+        "max_offdiag_cosine": 0.2315
+      },
+      "hidden_latent_u_diagnostics": {
+        "latent_u_probe_l0_pos_b": 0.52,
+        "latent_u_probe_l1_pos_b": 0.54,
+        "mystery_base_acc": 0.6125,
+        "causal_interchange_l0_pos_b": 0.15,
+        "causal_interchange_l1_pos_b": 0.075
+      },
+      "ledger": {
+        "train_flops": 1129030336512,
+        "diag_flops": 0,
+        "verif_flops": 20678253568,
+        "total_flops": 1149708590080,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 1400,
+        "wall_seconds": 126.6386
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "directive": "CIE-URD-06",
+  "lineage": "NEON-AR-v1 (Unified Persistent Autoregressive Neural Computer)",
+  "parent_lineage": "CIE-NEON12 (45f6a23a, chk08_neon12_recurrent preserved unchanged)",
+  "starting_Q_matrix_gap": {
+    "qualified_in_NEON11_12": ["Q00", "Q02", "Q05", "Q06", "Q07", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17"],
+    "highest_priority_bottlenecks_targeted_by_NEON_AR_v1": [
+      "Q01 (Native free-running autoregressive generation)",
+      "Q03 (Lexical and conceptual representation)",
+      "Q04 (Contextual semantic discrimination / polysemy)",
+      "Q08 (Concept-grounded free-running language generation)",
+      "Q09 (Conversational grounding and memory on unseen identifiers)"
+    ]
+  },
+  "collective_mechanisms_integrated": [
+    "ANLU-R auxiliary contextual type-prediction loss (training-time only, untyped inference; from research/nri/docs/02_anlu_comparison.md)",
+    "Causal multi-head self-attention associative KV workspace (from CIE-GLM02 Exp 2)",
+    "Complete-displacement PreservingAdamW + Split-Transaction 8-component rollback (from CIE-FV02 / CIE-GLM02 Exp 1 / NEON10-F1)",
+    "Autonomous cyclic geometry via decoupled weight decay (from CIE-NEON11)",
+    "Tied LM embedding projection (W_lm = E^T, zero LM bias, 76,232 exact params) + zero-gradient-safe active-row embedding weight decay for zero-shot copying of strictly unseen identifiers (ivo, jude, kora, leo)"
+  ],
+  "pre_registered_qualification_criteria": {
+    "evaluation_mode": "100% FREE-RUNNING AUTOREGRESSIVE GENERATION (zero teacher forcing, zero templates, zero external solver)",
+    "Stage1_Q01_Q03_Q04_exact_free_running_min": 0.95,
+    "Stage2_Q02_Q07_math_heldout_exact_free_running_min": 0.95,
+    "Stage3_Q05_Q08_Q09_unseen_identifier_free_running_min": 0.90,
+    "Stage3_causal_workspace_interchange_min": 0.85,
+    "Stage4_Q13_mystery_zero_mid_loss_free_running_min": 0.90,
+    "Stage4_Q15_cumulative_retention_all_prior_free_running_min": 0.95,
+    "active_supervision_interval_updates": 25
+  }
+}
