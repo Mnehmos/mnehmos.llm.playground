@@ -140,3 +140,50 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
   - What remains is not access to trained concepts. It is generalization to unseen material and contextual sense, the ANLU-S-2 accessibility problem, now the binding constraint.
   - Continued dictionary training is a preservation mechanism during generative training, not a generative driver.
 - **Artifacts:** `research/uni01/anlu/REPORT_A10.md` §5, `SUPERVISION_A10.md`, `results/a10_5/`.
+
+### ANLU-A11-1: Contextual sense is absent in the trunk, not inaccessible; this revises ANLU-S-2 (appended 2026-12-04)
+
+- **Classification:** experimentally qualified (registered A11.1 ladder, 3 states) · architecture-specific (hashed n-gram trunk, ±3-token receptive field).
+- **Statement.** On 3,000 balanced same-POS contrast items (chance 0.412), the best sense probe on the trunk's focus state is 0.546 for G-L b40.
+  - The **frame floor** is 0.537. That floor zeroes the context's content words but keeps function words and the target's position.
+  - The real state is not above the floor + 0.03. The same holds for G-conv (0.549 vs 0.535) and G-orig (0.493 vs 0.506).
+- **Generated text** picks the right sense 0.149 of the time, against 0.175 for its context-free floor.
+- **Correction.** S-2 compared only against a context-zeroed floor (0.462) and read the gap as "present but inaccessible". The gap is function-word and position signal, not contextual meaning.
+- **Method (transfer candidate):** every contextual-representation claim should be tested against a frame floor that keeps function words, not only a lexical floor.
+- **Artifacts:** `research/uni01/anlu/a11_loc.py`, `results/a11/loc/`, `SUPERVISION_A11.md`.
+
+### ANLU-A11-2: Supplying a sense code does not causally steer generation once lexical recall and population narrowness are controlled (negative; appended 2026-12-04)
+
+- **Classification:** negative · experimentally qualified (registered amend-2 and amend-4).
+- **Narrow result.** A narrow synonym oracle passed: 141 items over 19 words, 37% of them the word "only". It scored +0.163 over floor.
+- **Broad result.** On a broader, balanced population (157 items, 73 words, non-MFS gold, per-word macro, echo-stripped), the same condition is +0.033 [−0.063, 0.130].
+  - The focus-half transplant is +0.082 [−0.007, 0.178] on G-L; it passes only on G-conv.
+  - Transplanting a donor sense makes generation pick the donor **less** often than leaving c alone (−0.091 [−0.171, −0.002]).
+- **Recall cannot be separated from access here.** Every eligible synonym in this lexicon is a dictionary-taught word.
+- **Lesson:** oracle positives on small, word-concentrated subsets must be re-run on a balanced population before they direct architecture work.
+- **Artifacts:** `a11_oracle2.py`, `a11_oracle3.py`, `results/a11/loc/*_osyn.json`, `*_o3.json`.
+
+### ANLU-A11-3: The shuffled-definition trunk never learned its own curriculum at scale; this revises ANLU-A10-5 (appended 2026-12-04)
+
+- **Classification:** experimentally qualified (registered A11.3).
+- **Statement.** Judged against its own shuffled dictionary, G-shuf recalls MRR 0.005, against G-L's 0.050 on the true one.
+- **Correction to A10-5.** "Shuffled trunks are nearly as decodable" holds only at K = 128 isolated items. An arbitrary word-definition mapping is much harder to acquire than the internally consistent true dictionary.
+- **Artifacts:** `a11_shuf.py`, `results/a11/shuf.json`.
+
+### ANLU-A11-4: Diagnostics: property maps, dialogue and arithmetic (negative; appended 2026-12-04)
+
+- **Property maps.** A ridge map from a concept to its genus (MRR 0.044) loses to the no-map identity baseline (0.113, n = 46). The signal is shared word form, not a property code.
+- **Dialogue.** Two-turn dialogue breaks response format: 23% well-formed, balanced accuracy 0.114, against 0.516 single-turn.
+- **Arithmetic.** "what is a plus b ?" is correct on 2/100. G-L was never taught arithmetic.
+- **Artifacts:** `a11_diag.py`, `results/a11/diag/`.
+
+### Recovery note: the NEON ANLU-R typing figure (appended 2026-12-04)
+
+- **What was searched:** "41.7% without typing, 83.3% with ANLU-R typing", in every fetched NEON ref (15 branches, including NEON-UNI01 checkpoint 2 at 8515a9c) and in `research/nri`. It was not found as a typing result.
+- **NEON-UNI01's committed values:**
+  - same-POS polysemy `B` is 0.417 for its hybrid-150 and no-workspace controls;
+  - its conventional LM scores 0.583;
+  - its canonical state scores 0.167, and checkpoint 2 scores 0.083;
+  - 0.833 is G8 multi-turn ALU, not typing.
+- **ANLU-R's origin.** In NRI doc 08, aux_only role supervision improved causal editability (5 seeds, uncorrected). The preregistered confirmatory test (doc 12, S4) was **not supported** (+0.013, p = 0.32).
+- **Status:** not adopted. It will be re-read if the source is identified.
