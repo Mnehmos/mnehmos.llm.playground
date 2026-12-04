@@ -322,3 +322,25 @@ T-edu-shuf runs faster (it has a core to itself) and is at b10. Its b3–b10 tra
   - It also suggests that the amend-9 R3 (contribution cap) and R6 (verified activation) regimes are the relevant tests.
   - This is a hypothesis for A11.10, not a change to A11.2. The registered conditions continue unaltered to b20.
 - **Preservation holds in every arm** (G2a ≥ 0.957).
+
+## A11.2 b4 (100 updates): supervisor's reading
+
+| Arm | R6 (F-lex) | G2 MRR | G2a | gen | R1 trunk real / frame | WS: R3f real / frame; r/hf; WS step; entropy; WS-ablated R6 |
+|---|---|---|---|---|---|---|
+| T-ctl | 0.160 (0.188) | 0.060 | 0.963 | 3.357 | 0.539 / 0.531 | — |
+| T-edu | 0.175 (0.207) | 0.055 | 0.961 | 3.321 | 0.532 / 0.535 | — (edu acc 0.794) |
+| T-ws | 0.135 (0.181) | 0.043 | 0.956 | 3.637 | 0.540 / 0.526 | 0.539 / 0.534; 0.69; 0.42; 0.91; **0.164** |
+| T-edu+ws | 0.158 (0.183) | 0.052 | 0.953 | 3.574 | (inspection pending) | WS-ablated R6 0.156 |
+| T-edu-shuf b11→b14 | 0.168–0.196, 0.011–0.029 below F-lex | 0.056–0.072 | ≥0.961 | 3.14–3.30 | margin over frame +0.008 to +0.021 (peak b12) | — (edu acc ≈0.72) |
+
+**Reading.**
+- **No arm's R6 is above its context-free floor.** No trunk margin over the frame floor has reached 0.03 in any arm. The largest seen, +0.021, is in the *shuffled-label* control (T-edu-shuf b12) and fell back to +0.008 by b14. That fixes the noise band for the trunk probe at roughly ±0.02. A treatment effect would have to clear it.
+- **The WS arms are recovering on G2 by turning the workspace down, not by using it.**
+  - T-ws: ‖r‖/‖h_f‖ fell from 0.80 to 0.69 and the WS step from 0.57 to 0.42. Attention entropy stays near uniform (0.91), and the R3f margin over its frame floor fell to +0.005.
+  - G2 recovered from 0.023 to 0.043, and generation loss from 3.77 to 3.64.
+  - R6 has not recovered. Ablating the workspace still raises it by +0.029.
+  - Reading: the decoder is learning to compensate for a large, unselective read, and the read is shrinking. The read is not becoming informative.
+- **T-edu+ws.** Ablating the workspace now changes R6 by −0.002, i.e. no effect. The small b3 benefit (−0.007) was noise, as anticipated. G2 0.052 is close to T-ctl.
+- **Preservation.** G2a is lowest in the WS arms (0.953–0.956), within 0.01 of T-ctl's 0.963 and above the 0.938 stop line. To watch.
+- **T-ctl's yes/no relation samples (G5) flip polarity between boundaries.** b3: 7/8 "no". b4: 7/8 "yes". The decoder's answer follows a training-phase bias, not the question. This is relevant to the A11.7 native-computation diagnostics: yes/no accuracy at any single boundary can be a bias artifact. It must be read against the base rate of "yes" in that boundary's outputs.
+- **Supervisor's judgement.** Unchanged from b3. No condition change is warranted under amend-3. The run continues to b20.
