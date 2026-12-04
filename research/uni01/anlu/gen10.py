@@ -35,7 +35,7 @@ class LexEmb:
 
 
 # ---- parameters ----------------------------------------------------------------------------
-def insert_decoder(r, vocab_counts, Hd=128, Ht=128, cond="c", seed=1010):
+def insert_decoder(r, vocab_counts, Hd=128, Ht=128, cond="c", seed=1010, wo_scale=0.1):
     """Add D's parameters (idempotent). cond: 'c' pooled+focus conditioning, 'attn' c plus additive
     attention over the prompt memory, 'prefix' no trunk access (the prompt is a decoder prefix)."""
     if "G_Wu" in r.p:
@@ -48,7 +48,7 @@ def insert_decoder(r, vocab_counts, Hd=128, Ht=128, cond="c", seed=1010):
         lim = np.sqrt(6.0 / (a + b)); return rng.uniform(-lim, lim, (a, b))
     add = {"G_Wu": glorot(Din, 3 * Hd), "G_Wszr": glorot(Hd, 2 * Hd), "G_Wsn": glorot(Hd, Hd),
            "G_b": np.concatenate([np.ones(Hd), np.zeros(2 * Hd)]),          # update-gate bias +1
-           "G_Wo": glorot(Hd, ED), "G_bo": np.zeros(ED)}
+           "G_Wo": glorot(Hd, ED) * wo_scale, "G_bo": np.zeros(ED)}   # A10.1: Wo starts near the prior
     if Cd:
         add["G_Wc0"] = glorot(Cd, Hd); add["G_b0"] = np.zeros(Hd)
     else:

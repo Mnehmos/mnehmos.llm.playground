@@ -236,3 +236,29 @@ same judge for every arm.
 - **A10-P6.** D-attn improves G4 and G6 over pooled conditioning.
 - **A10-P7.** Substitution moves the output toward w′ in ≥ 0.6 of cases in every conditioned arm,
   and most strongly in G-L.
+
+## 8. Amendment 10.1 (registered 2026-12-04, before any training)
+
+The registered initialization check (§1: b0 CE within 0.05 nats of the training-target unigram entropy) failed. On 4,000 training items, the gap was +0.16 to +0.18 nats for c/attn and +0.11 for prefix (`results/a10/init_checks.json`, first run).
+
+The gap decomposes into two parts:
+
+1. **≈ 0.095–0.11 nats is not the decoder's.** The empirical entropy of a 4,000-item sample is biased low by its rare tokens. Even the β prior itself scores 0.095 nats above it when β is fitted on 200,000 items.
+2. **≈ 0.07 nats is the random output map.** The term (s Wo)·e(v), with a Glorot-scaled Wo, perturbs the prior.
+
+Two corrections, applied before the pilot:
+
+- **Wo is initialized at 0.1 × Glorot.** β is estimated from 200,000 sampled training items.
+- **The check is re-specified against the prior's own CE on the same items.** "D at b0 adds no more than 0.05 nats to the β prior". This is what the check was meant to establish: D starts at the unigram prior.
+
+Result: every Hd ∈ {64, 128} × cond ∈ {c, attn, prefix} passes, with |gap| ≤ 0.002 nats. The Amendment 9 measures are bitwise unchanged after insertion. G-orig's start (`canonical/b0`) carries `q1_b100`'s E/W1/b1 exactly. Parameter counts:
+
+| Hd | c | attn | prefix |
+|---|---|---|---|
+| 64 | 96,117 | 128,885 | 30,581 |
+| 128 | 211,061 | 276,597 | 79,989 |
+
+Two further details are fixed here:
+
+- **G-orig's start.** The registered `q1_b100` trunk is carried by `.tmp/canonical/b0.pkl` (Stage O's b0: `q1_b100` plus function-preserving heads). It is used with `onto2.insert` for the conditioning path.
+- **G-shuf's curriculum.** It is built from the shuffled lexicon, so its define responses are the shuffled definitions. It is evaluated against the true dictionary, as in Amendment 9.
