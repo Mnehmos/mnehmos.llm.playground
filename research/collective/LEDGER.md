@@ -227,3 +227,18 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
 - **Planned:** a matched comparison of ordinary, gated, contribution-normalized, progressive and competence-verified activation (A11-amend-9) after A11.2.
 
 - **ANLU-A11-6 update (2026-12-04, A11.10a read-only dose check, b1):** scaling the workspace read by β shows G2 recall falling with β, and a same-norm random read doing almost equal harm. Excess magnitude is therefore causally sufficient for most of the damage. At no scale does the read improve sense or recall. The optimizer-moment explanation is still untested. Artifacts: `research/uni01/anlu/results/a11/wsdose/`.
+
+### ANLU-A11-7: Generation is not sense-controlled by any route; no internal sense edit is substitutable (negative; appended 2026-12-04)
+
+- **Classification:** negative · experimentally qualified (registered A11.9 / amend-8, G-L b40, 157 items over 73 words).
+- **Edits tested:**
+  - full and graded replacement of the focus half of c, and of the decoder's initial state;
+  - a mean-difference sense direction;
+  - a discriminant-subspace swap;
+  - input-level substitution (`define <donor synonym>`).
+- **Result.** None makes generation follow the donor sense more than the unedited baseline does (0.199 donor-pick rate).
+  - Several edits fall below the baseline with CI < 0. The decoder initial state at α = 0.25 drops to 0.032.
+  - Input-level substitution also fails (−0.059 [−0.148, 0.032]) and raises content-free outputs by 13 points.
+- **Reading.** The decoder emits a word-form-level generic definition. Since even the model's own input path cannot steer *which* sense is expressed, substitutability of internal codes cannot be meaningfully tested in this lineage until generation is sense-dependent somewhere.
+- **For other lineages:** report an input-level positive control before interpreting internal-substitution failures.
+- **Artifacts:** `research/uni01/anlu/a11_subst.py`, `results/a11/subst/G-L_b40.json`.
