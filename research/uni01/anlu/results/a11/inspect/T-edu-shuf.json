@@ -2812,5 +2812,316 @@
    "C_focus_ablate_G2_mrr_drop": 0.065239476374521,
    "C_focus_ablate_G3_acc_drop": 0.1825
   }
+ },
+ "b9": {
+  "n_test": 620,
+  "n_mem": 3816,
+  "R1|real": 0.5387096774193548,
+  "R1|lex": 0.47096774193548385,
+  "R1|frame": 0.532258064516129,
+  "params": {
+   "trunk": {
+    "theta": 240.44323225211187,
+    "drift_from_prev": 3.908710144243082,
+    "adam_m_norm": 0.31224202221701447,
+    "mean_sqrt_v": 0.001900145035423948,
+    "mean_eff_step": 0.14700078846392228,
+    "optimised_frac": 1.0
+   },
+   "decoder": {
+    "theta": 884.5236970509644,
+    "drift_from_prev": 7.536675151115889,
+    "adam_m_norm": 0.11442458890186649,
+    "mean_sqrt_v": 0.0005581245086980716,
+    "mean_eff_step": 0.25180257703966735,
+    "optimised_frac": 1.0
+   }
+  },
+  "adam_t": 5275,
+  "run": {
+   "grad_norms": {
+    "gen_total_max": 0.6790804288483698,
+    "edu_total_max": 0.13538815924625563
+   },
+   "decision": []
+  },
+  "probes": [
+   {
+    "prompt": "define research",
+    "split": "train",
+    "task": "define",
+    "output": "a step or step of the act of something is know",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define escape",
+    "split": "train",
+    "task": "define",
+    "output": "move from a certain or an act",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define impel",
+    "split": "train",
+    "task": "define",
+    "output": "be either",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "another word for attack",
+    "split": "train",
+    "task": "synonym",
+    "output": "upon",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what kind of thing is character ?",
+    "split": "train",
+    "task": "kind",
+    "output": "of is a kind of people",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what kind of thing is distance ?",
+    "split": "train",
+    "task": "kind",
+    "output": "real is a kind of something",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is meaning a kind of hostility ?",
+    "split": "train",
+    "task": "yesno",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "is reason a kind of calculate ?",
+    "split": "train",
+    "task": "yesno",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what is the opposite of accept ?",
+    "split": "train",
+    "task": "opposite",
+    "output": "accept",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what is minute part of ?",
+    "split": "train",
+    "task": "part",
+    "output": "minute is part of hour",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "define take in : where an opportunity to enjoy boating has not been created by bringing bodies of water to the people , means have been found to take the people and their boats to the water .",
+    "split": "train",
+    "task": "define_ctx",
+    "output": "have a certain , or , a certain",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "use job meaning : a specific piece of work required to be done as a duty or for a specific fee",
+    "split": "train",
+    "task": "use",
+    "output": "it in the as a whole as a point",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define penalize",
+    "split": "dev",
+    "task": "G2",
+    "output": "move in size",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define increase",
+    "split": "dev",
+    "task": "G2",
+    "output": "a sense that is be in a specific state or something",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define ability",
+    "split": "dev",
+    "task": "G2u",
+    "output": "a human being",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define impact",
+    "split": "dev",
+    "task": "G2u",
+    "output": "a unit that act or senses",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define tell in : we have learned much about interstellar drives since a hundred years ago ; that is all i can tell you about them .",
+    "split": "dev",
+    "task": "G3",
+    "output": "express in words",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define own in : so , for all practical purposes , it was an independent nation and by now had its own organized government ( unrecognized outside its own borders ) .",
+    "split": "dev",
+    "task": "G3",
+    "output": "give to a certain state or a",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define a level",
+    "split": "dev",
+    "task": "G4",
+    "output": "the mental of something",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "define abstract art",
+    "split": "dev",
+    "task": "G4",
+    "output": "a great of high or great or great",
+    "wellformed": false,
+    "on_topic": false
+   },
+   {
+    "prompt": "is accompany a kind of travel ?",
+    "split": "dev",
+    "task": "G5",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": true
+   },
+   {
+    "prompt": "is travel a kind of accompany ?",
+    "split": "dev",
+    "task": "G5",
+    "output": "yes",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "what kind of thing is accompany ?",
+    "split": "dev",
+    "task": "kind",
+    "output": "the is a kind of change",
+    "wellformed": true,
+    "on_topic": false
+   },
+   {
+    "prompt": "another word for about",
+    "split": "dev",
+    "task": "synonym",
+    "output": "of",
+    "wellformed": true,
+    "on_topic": false
+   }
+  ],
+  "samples": {
+   "G2": [
+    {
+     "prompt": "define bank",
+     "output": "a way of a way",
+     "gold": "sloping land ( especially the slope beside a body of water )"
+    },
+    {
+     "prompt": "define figuring",
+     "output": "a way that act",
+     "gold": "problem solving that involves numbers or quantities"
+    }
+   ],
+   "G2u": [
+    {
+     "prompt": "define publicize",
+     "output": "an idea of a effort",
+     "gold": "make public"
+    },
+    {
+     "prompt": "define rush",
+     "output": "move a person , as , or act",
+     "gold": "move fast"
+    }
+   ],
+   "G3": [
+    {
+     "prompt": "define person in : since mr . mckinley had to give a lecture , rachel and scotty drove home alone in the plymouth .",
+     "output": "a human being",
+     "gold": "a human being"
+    },
+    {
+     "prompt": "define begin in : one soft evening - that marvelous sea blessed time when the sun ' s departing warmth lingers and a smell of spume and wrack haunts everything - amy had picked herself off the floor and begun",
+     "output": "how out an effort",
+     "gold": "take the first step or steps in carrying out an action"
+    }
+   ],
+   "G4": [
+    {
+     "prompt": "define ship building",
+     "output": "a of being",
+     "gold": "the act of constructing something"
+    },
+    {
+     "prompt": "define standing committee",
+     "output": "have the person of something or its a",
+     "gold": "a special group delegated to consider some matter ; - milton berle"
+    }
+   ],
+   "G5": [
+    {
+     "prompt": "is amount a kind of property ?",
+     "output": "yes"
+    },
+    {
+     "prompt": "is electrode a kind of device ?",
+     "output": "yes"
+    }
+   ],
+   "kind": [
+    {
+     "prompt": "what kind of thing is reality ?",
+     "output": "reality is a kind of quality"
+    },
+    {
+     "prompt": "what kind of thing is shake ?",
+     "output": "used is a kind of move"
+    }
+   ],
+   "synonym": [
+    {
+     "prompt": "another word for military_force",
+     "output": "time"
+    },
+    {
+     "prompt": "another word for passage",
+     "output": "part"
+    }
+   ]
+  },
+  "causal": {
+   "G3_ablate_flip_correct": 0.1968503937007874,
+   "G3_ablate_flip_correct_minor": 0.7333333333333333
+  }
  }
 }
