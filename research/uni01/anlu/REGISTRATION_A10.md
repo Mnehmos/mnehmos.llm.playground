@@ -438,3 +438,10 @@ The complete parameter counts of each decoder are reported with the results (own
 - (P2) G-shuf is close to G-L on trained-concept G2 (decodability, ANLU-A10-5), but below G-L on G2u (unseen definitions).
 - (P3) G-conv again erodes A9 G2a relative to G-L (ANLU-A10-2).
 - (P4) Grammatical form (G1, G5 well-formed) saturates early in every arm and does not discriminate arms. Semantic gates do.
+
+**§12 Hd reading (A10.4c at N = 4800, S_top1):**
+- Hd 64: 0.170.
+- Hd 128: **0.981** (exact match 0.913).
+- Hd 256: 0.996 at u = 3600 (final pending).
+
+By the §11.2 rule, the smallest qualifying width is **Hd = 128**. The runner's value stands, and A10.5 starts.
