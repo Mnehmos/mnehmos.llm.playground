@@ -385,3 +385,32 @@ Rule 2 is honoured as registered, and a dose-matched test is added so that its r
 - If (b) reaches S_top1 ≥ 0.5, the K = 1024 failure was dose, not capacity, and rule 1 (exposure-limited) holds.
 - If (b) is < 0.2 while (a) shows h128 ≥ 2× h64, then capacity binds at scale and Hd = 128 is adopted for any resumed phase.
 - Anything else is reported as mixed, and both factors carry into A10.5.
+
+### 11.2 Reading of A10.4b, and A10.4c (registered 2026-12-04, after A10.4b, before A10.4c runs)
+
+**A10.4b results:**
+- **(a) Decoder size:** Hd 128 reaches 0.073 (NLL 2.84) against 0.022 (NLL 3.91) for Hd 64, which is ≥ 2×.
+- **(b) Dose-matched run, G-L b14, K = 1024:**
+
+| Updates | 600 | 1200 | 2400 | 3600 | 4800 |
+|---|---|---|---|---|---|
+| S_top1 | 0.029 | 0.047 | 0.109 | 0.161 | **0.150** |
+
+  - NLL falls 3.77 → 2.03.
+  - At matched exposure (about 150 per item), K = 1024 reaches 0.109, against 0.406 at K = 128.
+  - S_top1 plateaus from 3600 to 4800.
+
+**Reading, under the rule fixed in §11.1:** (b) < 0.2 and (a) ≥ 2×, so **decoder capacity binds at scale.** Hd = 64 is retired for any resumed phase.
+- This reverses the §5.0 pilot choice. That pilot measured the saturated composite at b4, where both sizes were at the floor. The diagnosis, not the pilot, governs.
+- Dose is a real but secondary factor: the K = 128 vs K = 1024 per-exposure gap is about 4×.
+
+**A10.4c (capacity curve; diagnosis only).** Before any arm is re-run, the adopted size is measured rather than assumed.
+- **Setup.** Fresh decoders (seed 1010, the A10.1 initialization, the β prior from 200k items) at Hd ∈ {64, 128, 256} are inserted on the **G-L b14 trunk**, frozen. Each runs D1 at K = 1024, N = 4800.
+- **Fresh-decoder flag.** This is `a10_diag.py --fresh-hd`. It only replaces the decoder; the trunk, S and the measurement are unchanged.
+
+**Readings, fixed now:**
+- The smallest Hd that reaches S_top1 ≥ 0.5 at N = 4800 is adopted for A10.5.
+- If none does, but the curve rises with Hd, Hd 256 is adopted. The single-vector conditioning (s0 = tanh(c·Wc0)) is then flagged as the next capacity suspect.
+- If the curve is flat across Hd, the limit is not decoder width. It is the conditioning bottleneck, and A10.5 instead tests conditioning at every step versus only at initialization.
+
+The complete parameter counts of each decoder are reported with the results (owner checkpoint requirement).

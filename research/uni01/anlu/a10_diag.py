@@ -30,9 +30,11 @@ CLIP = 5.0
 
 
 def main():
-    label, path = sys.argv[1], sys.argv[2]
-    K = int(sys.argv[3]) if len(sys.argv) > 3 else 128
-    N = int(sys.argv[4]) if len(sys.argv) > 4 else 600
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    fresh = [int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--fresh-hd=")]
+    label, path = args[0], args[1]
+    K = int(args[2]) if len(args) > 2 else 128
+    N = int(args[3]) if len(args) > 3 else 600
     out = os.path.join(HERE, "results", "a10", "diag"); os.makedirs(out, exist_ok=True)
     fn = os.path.join(out, f"{label}_K{K}.json")
     r, cs, _ = pickle.load(open(path, "rb"))
@@ -44,6 +46,11 @@ def main():
     pool = [w for w in T.def_words if lx.words[w] not in dev_words]
     S = [{"prompt": ["define", lx.words[w]], "focus": 1, "resp": list(lx.defs[T.mfs[w]]),
           "target": T.mfs[w], "task": "define"} for w in rng.choice(pool, K, replace=False)]
+    if fresh:                                            # A10.4c: replace D by a fresh decoder of width Hd
+        for k in [k for k in r.p if k.startswith("G_")]:
+            del r.p[k]; r.opt["m"].pop(k, None); r.opt["v"].pop(k, None)
+        _, cnt = T.vocab_counts(np.random.default_rng(0), 200000)
+        gen10.insert_decoder(r, cnt, Hd=fresh[0], cond=spec["cond"])
     o = Onto2(r, lx, cs["cfg"], 0)
     dec = gen10.Decoder(r, cs["vocab"], spec["cond"])
     for k in r.opt["m"]:                                 # fresh optimizer moments for the decoder: the
@@ -82,7 +89,7 @@ def main():
             # in-progress results stay in .tmp; the committed file is written once, at the end
             dst = fn if u == N else os.path.join(HERE, ".tmp", "a10", "diag", os.path.basename(fn))
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            json.dump({"label": label, "state": os.path.relpath(path, HERE), "arm": cs["arm"], "t": cs["t"],
+            json.dump({"label": label, "hd": dec.Hd, "dec_params": int(sum(r.p[k].size for k in r.p if k.startswith("G_"))), "state": os.path.relpath(path, HERE), "arm": cs["arm"], "t": cs["t"],
                        "cond": spec["cond"], "K": K, "N": N, "hist": hist}, open(dst, "w"), indent=1)
 
 
