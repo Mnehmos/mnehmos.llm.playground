@@ -92,7 +92,7 @@ class Qual:
 
     def g3_pick(self, it, out):
         s = self.J.sims(out, it["senses"])
-        return it["senses"][int(np.argmax(s))] if s.max() > 0 else it["mfs"]
+        return it["senses"][int(np.argmax(s))] if s.max() > 0 else None     # A10.1: no content, no pick
 
     def measure(self, o, dec, causal=False, seed=0):
         D, lx, J = self.D, self.lx, self.J
@@ -102,7 +102,7 @@ class Qual:
         # G1 fluency over every output
         allo = [x for k in outs for x in outs[k]]
         L = np.array([len(x) for x in allo])
-        m["G1_eos"] = float(np.mean(L < 24))          # ended with </s> before the 24-token cap
+        m["G1_eos"] = float(np.mean((L < 24) & (L > 0)))   # non-empty and ended with </s> before the 24-token cap (A10.1)
         m["G1_len"] = float(L.mean()); m["G1_empty"] = float((L == 0).mean())
         bg = [tuple(x[i:i + 2]) for x in allo for i in range(len(x) - 1)]
         m["G1_distinct2"] = float(len(set(bg)) / max(1, len(bg)))

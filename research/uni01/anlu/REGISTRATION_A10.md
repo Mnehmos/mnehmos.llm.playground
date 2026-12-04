@@ -262,3 +262,8 @@ Two further details are fixed here:
 
 - **G-orig's start.** The registered `q1_b100` trunk is carried by `.tmp/canonical/b0.pkl` (Stage O's b0: `q1_b100` plus function-preserving heads). It is used with `onto2.insert` for the conditioning path.
 - **G-shuf's curriculum.** It is built from the shuffled lexicon, so its define responses are the shuffled definitions. It is evaluated against the true dictionary, as in Amendment 9.
+
+**A10.1 (continued; found at the pilot's b0 measurement, before any update).** At b0, D emits `</s>` first for every prompt, its prior's most frequent token. This exposed two scoring defects, now corrected:
+
+- **G3 credited empty output with the MFS sense.** The judge's argmax fell back to the MFS when no content word appeared, so the b0 reading was G3 = 0.67. An output with no content now makes no pick and is scored wrong.
+- **G1's `</s>` rate counted empty output.** G1_eos now requires a non-empty response ended by `</s>` before the cap. The G1 gate adds: empty-response rate ≤ 0.05.
