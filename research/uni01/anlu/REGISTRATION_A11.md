@@ -339,3 +339,50 @@ The owner's formulation: z = f_θ(e_w, c). The same form in different contexts m
 - Then each A11.2 arm's final state.
 - No training and no architectural change.
 - Script `a11_subst.py`; output `results/a11/subst/<label>.json`.
+
+## §A11-amend-9 (2026-12-04): A11.10, developmentally controlled modular integration (owner request; registered before any measurement)
+
+A11.2 continues unaltered. This adds:
+- (a) a read-only causal check of the b1 explanation, run now on saved boundary states;
+- (b) a matched comparison of insertion regimes, run only after A11.2 completes.
+
+**Frame.** h' = h + α·M_φ(h). Six quantities are measured separately for every regime:
+1. **Insertion preservation:** max |Δoutput| at t = 0.
+2. **Gradient accessibility:** ‖∂𝓛/∂φ‖ and ‖∂𝓛/∂α‖ per boundary.
+3. **Optimizer compatibility:** mean |m|/(√v + ε) of the module ÷ that of the incumbent.
+4. **Activation magnitude:** ρ = ‖α M‖ / ‖h‖.
+5. **Functional influence:** the change from ablating the module (α → 0) in R6, G2 MRR and the focus-half sense probe, signed so that positive means the module helps.
+6. **Cumulative preservation:** G2a, G2 and G3 against the matched T-ctl boundary.
+
+**(a) A11.10a, causal check of "the read is too large, too early"** (read-only; `a11_wsdose.py`). On T-ws and T-edu+ws at every available boundary:
+- the read is scaled by β ∈ {0, 0.1, 0.25, 0.5, 1}, and also replaced by a norm-matched random vector (β = 1, seed 1114);
+- measures: G2 MRR on 400 fixed G2 items (seed 1115), R6 on 600 fixed contrast items (seed 1116), and the focus-half sense probe on the amend-5 subsample.
+
+**Predictions** (stated before measurement):
+- **(P-mag)** If magnitude is the damage, G2 falls monotonically in β, and the random read does about as much damage as the real one.
+- **(P-dir)** If the read's *direction* is also harmful, the real read damages more than the random one at β = 1.
+- **(P-use)** If the read carries useful signal at small scale, some β ∈ (0, 1) beats β = 0 on R6 or the probe by ≥ 0.01.
+
+The optimizer explanation is confirmed only by (b), regime R5, not by (a).
+
+**(b) A11.10 regimes.** All start from G-L b40 with the same WS module, run 8 boundaries of 25 updates, and use the same data order and seeds as T-ws. Each arm runs alone, to avoid the contention measured in amend-10.
+
+| Code | Regime |
+|---|---|
+| R1 ordinary | T-ws as registered (Wv = 0, norm-aligned, joint Adam) |
+| R2 gated | r ← α·r with a learnable scalar α = 0 at insertion. Wv is initialized N(0, 1/128) so ∂𝓛/∂α ≠ 0 at t = 0. α has its own lr (0.1× base). |
+| R3 contribution-normalized | as R1, but r is rescaled so ρ ≤ ρ_max = 0.1 (no gradient through the cap's scale) |
+| R4 progressive | as R2 with α fixed on a linear ramp 0 → 1 over the 8 boundaries |
+| R5 optimizer-isolated | as R1, with the module's lr warmed up linearly over its first 100 updates, and bias-corrected moments initialized from the incumbent's mean √v |
+| R6 verified functional activation | as R2, but α is changed only at boundaries: × 2 (from 0.05) when ablating the module lowers R6 or G2 by ≥ 0.005 (the module helps), halved when ablation raises either by ≥ 0.005 (it hurts), otherwise held |
+| R7 isolated development | the module is trained only through an auxiliary sense head on its own read (the T-edu objective on r, with r detached from c), while α = 0 in the forward path. At b4 it opens under R6's rule. |
+
+**Success** (per regime, at b8):
+- functional influence > 0 on R6 or G2, with CI over items > 0;
+- cumulative preservation within 0.01 of T-ctl on G2 and G2a.
+
+**Reading.**
+- A regime that achieves positive influence without preservation loss is the collective candidate for "controlled neural maturation".
+- If none does, the module carries no usable signal, and the problem is upstream (the read sees only a ±3-token trunk).
+
+**Cost.** 7 regimes × 8 boundaries. This is not launched before the A11.2 arms finish and the profile (amend-10) is in hand.
