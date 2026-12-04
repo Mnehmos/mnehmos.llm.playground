@@ -1,0 +1,463 @@
+{
+  "step_end": 400,
+  "steps_run": 25,
+  "mode": "standard",
+  "lr": 0.025,
+  "wd": 0.01,
+  "stage_weights": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 7.0,
+    "D": 7.0,
+    "E": 1.0,
+    "F": 3.0
+  },
+  "intervention": null,
+  "proj_hits": 0,
+  "note": "Boundary 16 (v0.1, 375->400): Direct in-prompt s_r operand grounding on PreNormScalarAttentionBridge + PointerCopyGate warmup (frozen trunk, zero trunk drift)",
+  "elapsed_sec": 17.32,
+  "step_logs": [
+    {
+      "update": 376,
+      "total_loss": 3.68036,
+      "lm_loss": 0.29073,
+      "type_loss": 0.0,
+      "concept_loss": 0.0,
+      "alu_loss": 2.25976,
+      "grad_norm": 0.0519,
+      "disp_norm": 0.68424,
+      "m_norm": 0.4065,
+      "v_norm": 0.56854,
+      "proj_active": false
+    },
+    {
+      "update": 388,
+      "total_loss": 6.02134,
+      "lm_loss": 0.41628,
+      "type_loss": 0.0,
+      "concept_loss": 0.0,
+      "alu_loss": 3.73671,
+      "grad_norm": 0.1091,
+      "disp_norm": 1.4584,
+      "m_norm": 0.4058,
+      "v_norm": 0.56854,
+      "proj_active": false
+    },
+    {
+      "update": 400,
+      "total_loss": 5.07959,
+      "lm_loss": 0.33113,
+      "type_loss": 0.0,
+      "concept_loss": 0.0,
+      "alu_loss": 3.16564,
+      "grad_norm": 0.0602,
+      "disp_norm": 0.72619,
+      "m_norm": 0.4203,
+      "v_norm": 0.56854,
+      "proj_active": false
+    }
+  ],
+  "eval_summary": {
+    "G0_defs_syll": {
+      "n": 20,
+      "exact_acc": 1.0,
+      "eos_rate": 1.0,
+      "distinct_preds": 20,
+      "alu_native_acc": null
+    },
+    "B_polysemy_held": {
+      "n": 12,
+      "exact_acc": 0.0833,
+      "eos_rate": 1.0,
+      "distinct_preds": 9,
+      "alu_native_acc": null
+    },
+    "G1_math_held": {
+      "n": 32,
+      "exact_acc": 0.4688,
+      "eos_rate": 1.0,
+      "distinct_preds": 32,
+      "alu_native_acc": 0.6562
+    },
+    "G2_phrasing": {
+      "n": 20,
+      "exact_acc": 0.0,
+      "eos_rate": 1.0,
+      "distinct_preds": 9,
+      "alu_native_acc": null
+    },
+    "G3_comp_syll": {
+      "n": 24,
+      "exact_acc": 0.0833,
+      "eos_rate": 1.0,
+      "distinct_preds": 21,
+      "alu_native_acc": 0.1875
+    },
+    "G4_range_extrap": {
+      "n": 16,
+      "exact_acc": 0.0,
+      "eos_rate": 1.0,
+      "distinct_preds": 15,
+      "alu_native_acc": 0.0
+    },
+    "G5_word_math": {
+      "n": 4,
+      "exact_acc": 0.0,
+      "eos_rate": 1.0,
+      "distinct_preds": 4,
+      "alu_native_acc": 1.0
+    },
+    "G6_novel_fn": {
+      "n": 16,
+      "exact_acc": 0.0,
+      "eos_rate": 1.0,
+      "distinct_preds": 13,
+      "alu_native_acc": 0.0625
+    },
+    "G8_multiturn": {
+      "n": 12,
+      "exact_acc": 0.0,
+      "eos_rate": 1.0,
+      "distinct_preds": 12,
+      "alu_native_acc": 0.5833
+    },
+    "G7_stage_g": {
+      "n": 16,
+      "exact_acc": 0.125,
+      "eos_rate": 1.0,
+      "distinct_preds": 7,
+      "alu_native_acc": null
+    }
+  },
+  "geometry": {
+    "E_frobenius_norm": 21.5343,
+    "E_effective_rank": 27.108,
+    "H_effective_rank": 20.1,
+    "anlu_type_acc": 0.9932,
+    "route_mean_probs": [
+      0.3273,
+      0.1833,
+      0.1641,
+      0.3253
+    ],
+    "route_entropy": 0.845,
+    "ws_mean_usage": 0.4287,
+    "g_mem_out_mean": 0.0489,
+    "W_tr_frobenius": 7.6624,
+    "polysemy_cross_sense_cos": 0.2459
+  },
+  "causal_interventions": {
+    "CI_ALU": {
+      "n": 5,
+      "output_shift_rate": 1.0,
+      "exact_new_value_rate": 0.6,
+      "cases": [
+        {
+          "prompt": "<BOS> <Q> what is 7 plus 5 ? <A>",
+          "orig_gen": "7 plus 5 is 12 .",
+          "patched_r_a": 9,
+          "patched_gen": "7 plus 5 is 16 .",
+          "expected_new_val": 14,
+          "changed": true,
+          "hit_new_val": false
+        },
+        {
+          "prompt": "<BOS> <Q> what is 6 plus 4 ? <A>",
+          "orig_gen": "6 plus 4 is 10 .",
+          "patched_r_a": 11,
+          "patched_gen": "6 plus 4 is 16 .",
+          "expected_new_val": 15,
+          "changed": true,
+          "hit_new_val": false
+        },
+        {
+          "prompt": "<BOS> <Q> what is 8 plus 3 ? <A>",
+          "orig_gen": "8 plus 3 is 11 .",
+          "patched_r_a": 12,
+          "patched_gen": "8 plus 3 is 15 .",
+          "expected_new_val": 15,
+          "changed": true,
+          "hit_new_val": true
+        },
+        {
+          "prompt": "<BOS> <Q> what is 5 plus 6 ? <A>",
+          "orig_gen": "5 plus 6 is 11 .",
+          "patched_r_a": 10,
+          "patched_gen": "5 plus 6 is 16 .",
+          "expected_new_val": 16,
+          "changed": true,
+          "hit_new_val": true
+        },
+        {
+          "prompt": "<BOS> <Q> what is 4 plus 7 ? <A>",
+          "orig_gen": "4 plus 7 is 11 .",
+          "patched_r_a": 9,
+          "patched_gen": "4 plus 7 is 16 .",
+          "expected_new_val": 16,
+          "changed": true,
+          "hit_new_val": true
+        }
+      ]
+    },
+    "CI_WS": {
+      "n": 4,
+      "flip_rate": 1.0,
+      "both_exact_rate": 0.25,
+      "cases": [
+        {
+          "x_orig": 3,
+          "x_donor": 10,
+          "b": 5,
+          "gen_with_ws_orig": "x plus 5 is 7 .",
+          "gen_with_ws_donor": "x plus 5 is 15 .",
+          "flipped": true,
+          "both_exact": false
+        },
+        {
+          "x_orig": 4,
+          "x_donor": 11,
+          "b": 3,
+          "gen_with_ws_orig": "x plus 3 is 7 .",
+          "gen_with_ws_donor": "x plus 3 is 13 .",
+          "flipped": true,
+          "both_exact": false
+        },
+        {
+          "x_orig": 2,
+          "x_donor": 9,
+          "b": 7,
+          "gen_with_ws_orig": "x plus 7 is 9 .",
+          "gen_with_ws_donor": "x plus 7 is 17 .",
+          "flipped": true,
+          "both_exact": false
+        },
+        {
+          "x_orig": 5,
+          "x_donor": 12,
+          "b": 2,
+          "gen_with_ws_orig": "x plus 2 is 7 .",
+          "gen_with_ws_donor": "x plus 2 is 14 .",
+          "flipped": true,
+          "both_exact": true
+        }
+      ]
+    },
+    "CI_TR": {
+      "n": 35,
+      "open_exact_acc": 0.2571428571428571,
+      "ablated_Wtr0_exact_acc": 0.0,
+      "drop": 0.2571
+    },
+    "CI_GENUS": {
+      "n": 3,
+      "exact_acc": 0.3333333333333333,
+      "eos_rate": 1.0,
+      "distinct_preds": 3,
+      "alu_native_acc": null,
+      "alu_n": 0,
+      "samples": [
+        {
+          "family": "genus_cf",
+          "prompt": "<BOS> <Q> a square is a rectangle . a rectangle has four right angles . does a square have four right angles ? <A>",
+          "target": "yes . a square has four right angles because it is a rectangle .",
+          "generated": "yes . a square has four right angles because it is a rectangle .",
+          "exact": true,
+          "eos": true,
+          "alu": null
+        },
+        {
+          "family": "genus_cf",
+          "prompt": "<BOS> <Q> a square is a bird . a bird has wings . does a square have wings ? <A>",
+          "target": "yes . a square has wings because it is a bird .",
+          "generated": "yes . a square has wings because it is a tree .",
+          "exact": false,
+          "eos": true,
+          "alu": null
+        },
+        {
+          "family": "genus_cf",
+          "prompt": "<BOS> <Q> a dog is a fish . a fish has fins . does a dog have fins ? <A>",
+          "target": "yes . a dog has fins because it is a fish .",
+          "generated": "yes . a dog has fur because it is a mammal .",
+          "exact": false,
+          "eos": true,
+          "alu": null
+        }
+      ]
+    }
+  },
+  "iconic_samples": {
+    "math_words": {
+      "prompt": "<BOS> <Q> what is seven plus five ? <A>",
+      "turn1": null,
+      "generated": "12 plus 4 is 16 .",
+      "eos": true,
+      "alu_r_out": 12.062,
+      "alu_regs": [
+        6.68,
+        5.38,
+        0.01,
+        0.15
+      ],
+      "route_probs": [
+        0.344,
+        0.412,
+        0.236,
+        0.008
+      ],
+      "g_mem_out": 0.289
+    },
+    "math_digits": {
+      "prompt": "<BOS> <Q> what is 7 plus 5 ? <A>",
+      "turn1": null,
+      "generated": "7 plus 5 is 12 .",
+      "eos": true,
+      "alu_r_out": 11.416,
+      "alu_regs": [
+        6.6,
+        4.81,
+        0.0,
+        0.28
+      ],
+      "route_probs": [
+        0.277,
+        0.372,
+        0.338,
+        0.013
+      ],
+      "g_mem_out": 0.015
+    },
+    "define_dax": {
+      "prompt": "<BOS> <Q> define dax as twice x plus 3 . what is dax of 4 ? <A>",
+      "turn1": null,
+      "generated": "dax of 4 is 11 .",
+      "eos": true,
+      "alu_r_out": 9.763,
+      "alu_regs": [
+        3.59,
+        2.6,
+        0.0,
+        -0.04
+      ],
+      "route_probs": [
+        0.074,
+        0.778,
+        0.114,
+        0.034
+      ],
+      "g_mem_out": 0.005
+    },
+    "syllogism_sq": {
+      "prompt": "<BOS> <Q> a square is a rectangle . a rectangle has four right angles . does a square have four right angles ? <A>",
+      "turn1": null,
+      "generated": "yes . a square has four right angles because it is a rectangle .",
+      "eos": true,
+      "alu_r_out": 3.676,
+      "alu_regs": [
+        3.31,
+        4.16,
+        -0.06,
+        0.48
+      ],
+      "route_probs": [
+        0.06,
+        0.807,
+        0.125,
+        0.009
+      ],
+      "g_mem_out": 0.053
+    },
+    "poly_bank_river": {
+      "prompt": "<BOS> <Q> in water near the bank , what is bank ? <A>",
+      "turn1": null,
+      "generated": "near on water .",
+      "eos": true,
+      "alu_r_out": 7.559,
+      "alu_regs": [
+        2.64,
+        9.6,
+        0.08,
+        0.07
+      ],
+      "route_probs": [
+        0.376,
+        0.416,
+        0.185,
+        0.023
+      ],
+      "g_mem_out": 0.06
+    },
+    "poly_bank_money": {
+      "prompt": "<BOS> <Q> in my money in the bank , what is bank ? <A>",
+      "turn1": null,
+      "generated": "place money .",
+      "eos": true,
+      "alu_r_out": 8.254,
+      "alu_regs": [
+        5.6,
+        7.35,
+        0.01,
+        0.22
+      ],
+      "route_probs": [
+        0.434,
+        0.151,
+        0.391,
+        0.024
+      ],
+      "g_mem_out": 0.024
+    },
+    "multiturn_x": {
+      "prompt": "<BOS> <Q> what is x plus 5 ? <A>",
+      "turn1": "<BOS> <TURN> let x be 7 . <EOS>",
+      "generated": "x plus 5 is 11 .",
+      "eos": true,
+      "alu_r_out": 11.403,
+      "alu_regs": [
+        6.74,
+        4.66,
+        0.0,
+        0.15
+      ],
+      "route_probs": [
+        0.276,
+        0.373,
+        0.337,
+        0.013
+      ],
+      "g_mem_out": 0.064
+    },
+    "discover_blick": {
+      "prompt": "<BOS> <Q> what is blick of 5 and 3 ? <A>",
+      "turn1": null,
+      "generated": "10 .",
+      "eos": true,
+      "alu_r_out": 9.597,
+      "alu_regs": [
+        5.54,
+        4.06,
+        -0.01,
+        0.29
+      ],
+      "route_probs": [
+        0.135,
+        0.241,
+        0.599,
+        0.025
+      ],
+      "g_mem_out": 0.085
+    }
+  },
+  "flop_meter": {
+    "forward_flops": 15284872960.0,
+    "backward_flops": 30569745920.0,
+    "generation_flops": 9123179520.0,
+    "observation_flops": 423370752.0,
+    "verification_flops": 79944448.0,
+    "total_flops": 55481113600.0,
+    "rollback_count": 0,
+    "forward_tokens": 79715,
+    "backward_tokens": 79715
+  },
+  "checkpoint_sha256": "3cb2aad6b3ce79a330407d42e823bed1fbf388098fd4dfdd37915e5a2add6a18"
+}

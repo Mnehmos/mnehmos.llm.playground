@@ -1,0 +1,54 @@
+{
+  "CTRL-CONV-LM-350": {
+    "params": 99813,
+    "steps": 350,
+    "elapsed_sec": 51.62,
+    "eval_acc": {
+      "G0": 0.95,
+      "B": 0.3333,
+      "G1": 0.1562,
+      "G3": 0.0,
+      "G4": 0.0,
+      "G6": 0.0,
+      "G7": 0.0,
+      "G8": 0.0
+    },
+    "flop_meter": {
+      "forward_flops": 90370457600.0,
+      "backward_flops": 180740915200.0,
+      "generation_flops": 2614082560.0,
+      "observation_flops": 0.0,
+      "verification_flops": 0.0,
+      "total_flops": 273725455360.0,
+      "rollback_count": 0,
+      "forward_tokens": 477040,
+      "backward_tokens": 477040
+    }
+  },
+  "CTRL-NO-ALU-350": {
+    "params": 99429,
+    "steps": 350,
+    "elapsed_sec": 99.47,
+    "eval_acc": {
+      "G0": 0.85,
+      "B": 0.3333,
+      "G1": 0.0938,
+      "G3": 0.0,
+      "G4": 0.0,
+      "G6": 0.0,
+      "G7": 0.0625,
+      "G8": 0.0
+    },
+    "flop_meter": {
+      "forward_flops": 107968675840.0,
+      "backward_flops": 215937351680.0,
+      "generation_flops": 2507855872.0,
+      "observation_flops": 0.0,
+      "verification_flops": 17596416.0,
+      "total_flops": 326431479808.0,
+      "rollback_count": 0,
+      "forward_tokens": 589040,
+      "backward_tokens": 589040
+    }
+  }
+}

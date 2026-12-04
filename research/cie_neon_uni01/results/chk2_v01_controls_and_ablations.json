@@ -1,0 +1,170 @@
+{
+  "canonical_ckpt_audited": "chk21_v01_step500",
+  "live_modular_ablations": {
+    "FULL_V01": {
+      "G0": 0.9,
+      "B": 0.0833,
+      "G1": 0.2812,
+      "G1_alu": 0.875,
+      "G3": 0.0833,
+      "G4": 0.0,
+      "G4_mae": 8.405,
+      "G4_alu": 0.0,
+      "G5_alu": 0.75,
+      "G6_alu": 0.1875,
+      "G7": 0.1875,
+      "G7_distinct": 10,
+      "G8_alu": 0.8333,
+      "CI_GENUS": 0.6667
+    },
+    "ABLATE_BRIDGE_OFF": {
+      "G0": 0.85,
+      "B": 0.1667,
+      "G1": 0.0312,
+      "G1_alu": 0.0,
+      "G3": 0.0,
+      "G4": 0.0,
+      "G4_mae": 6.277,
+      "G4_alu": 0.05,
+      "G5_alu": 0.0,
+      "G6_alu": 0.0,
+      "G7": 0.0,
+      "G7_distinct": 10,
+      "G8_alu": 0.0833,
+      "CI_GENUS": 0.6667
+    },
+    "ABLATE_COPY_OFF": {
+      "G0": 0.95,
+      "B": 0.0833,
+      "G1": 0.2812,
+      "G1_alu": 0.875,
+      "G3": 0.0833,
+      "G4": 0.0,
+      "G4_mae": 8.405,
+      "G4_alu": 0.0,
+      "G5_alu": 0.75,
+      "G6_alu": 0.1875,
+      "G7": 0.1875,
+      "G7_distinct": 10,
+      "G8_alu": 0.8333,
+      "CI_GENUS": 0.3333
+    },
+    "ABLATE_BOTH_OFF": {
+      "G0": 0.9,
+      "B": 0.0833,
+      "G1": 0.0312,
+      "G1_alu": 0.0,
+      "G3": 0.0,
+      "G4": 0.0,
+      "G4_mae": 6.277,
+      "G4_alu": 0.05,
+      "G5_alu": 0.0,
+      "G6_alu": 0.0,
+      "G7": 0.0625,
+      "G7_distinct": 10,
+      "G8_alu": 0.0833,
+      "CI_GENUS": 0.3333
+    }
+  },
+  "matched_100step_controls_from_350": {
+    "CTRL-V0-CONTINUED": {
+      "control": "CTRL-V0-CONTINUED",
+      "params": 99429,
+      "steps_from_350": 100,
+      "elapsed_sec": 43.05,
+      "metrics": {
+        "G0": 1.0,
+        "B": 0.1667,
+        "G1": 0.25,
+        "G1_alu": 0.5938,
+        "G3": 0.0417,
+        "G4": 0.0,
+        "G4_mae": 12.587,
+        "G4_alu": 0.0,
+        "G5_alu": 1.0,
+        "G6_alu": 0.0,
+        "G7": 0.125,
+        "G7_distinct": 8,
+        "G8_alu": 0.5833,
+        "CI_GENUS": 0.3333
+      },
+      "flop_meter": {
+        "forward_flops": 31299624960.0,
+        "backward_flops": 62599249920.0,
+        "generation_flops": 2802229248.0,
+        "observation_flops": 0.0,
+        "verification_flops": 50589696.0,
+        "total_flops": 96751693824.0,
+        "rollback_count": 0,
+        "forward_tokens": 170760,
+        "backward_tokens": 170760
+      }
+    },
+    "CTRL-V0.1-NO-BRIDGE": {
+      "control": "CTRL-V0.1-NO-BRIDGE",
+      "params": 101543,
+      "steps_from_350": 100,
+      "elapsed_sec": 32.02,
+      "metrics": {
+        "G0": 1.0,
+        "B": 0.0833,
+        "G1": 0.3125,
+        "G1_alu": 0.5312,
+        "G3": 0.0833,
+        "G4": 0.0,
+        "G4_mae": 12.869,
+        "G4_alu": 0.0,
+        "G5_alu": 0.5,
+        "G6_alu": 0.0,
+        "G7": 0.125,
+        "G7_distinct": 7,
+        "G8_alu": 0.5833,
+        "CI_GENUS": 0.3333
+      },
+      "flop_meter": {
+        "forward_flops": 32031843840.0,
+        "backward_flops": 64063687680.0,
+        "generation_flops": 2834206656.0,
+        "observation_flops": 0.0,
+        "verification_flops": 51773184.0,
+        "total_flops": 98981511360.0,
+        "rollback_count": 0,
+        "forward_tokens": 170760,
+        "backward_tokens": 170760
+      }
+    },
+    "CTRL-V0.1-NO-COPY": {
+      "control": "CTRL-V0.1-NO-COPY",
+      "params": 101749,
+      "steps_from_350": 100,
+      "elapsed_sec": 36.49,
+      "metrics": {
+        "G0": 1.0,
+        "B": 0.0833,
+        "G1": 0.4688,
+        "G1_alu": 0.8438,
+        "G3": 0.125,
+        "G4": 0.0,
+        "G4_mae": 6.563,
+        "G4_alu": 0.0,
+        "G5_alu": 0.5,
+        "G6_alu": 1.0,
+        "G7": 0.1875,
+        "G7_distinct": 11,
+        "G8_alu": 0.5,
+        "CI_GENUS": 0.3333
+      },
+      "flop_meter": {
+        "forward_flops": 32009986560.0,
+        "backward_flops": 64019973120.0,
+        "generation_flops": 2861703296.0,
+        "observation_flops": 0.0,
+        "verification_flops": 51737856.0,
+        "total_flops": 98943400832.0,
+        "rollback_count": 0,
+        "forward_tokens": 170760,
+        "backward_tokens": 170760
+      }
+    }
+  }
+}

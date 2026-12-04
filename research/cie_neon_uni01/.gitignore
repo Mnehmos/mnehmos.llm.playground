@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+lean/.lake/
+# Track all 17 checkpoint JSON manifests (with full SHA256 hashes); keep binary .npz weights local to avoid HTTP 408 upload timeouts
+checkpoints/*.npz
