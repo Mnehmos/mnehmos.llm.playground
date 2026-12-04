@@ -1,0 +1,845 @@
+{
+ "label": "G-L.fresh64",
+ "hd": 64,
+ "dec_params": 96117,
+ "state": ".tmp/a10/G-L/b14.pkl",
+ "arm": "G-L.h64",
+ "t": 14,
+ "cond": "c",
+ "K": 1024,
+ "N": 4800,
+ "hist": [
+  {
+   "u": 0,
+   "S_top1": 0.0,
+   "S_top10": 0.0,
+   "S_mrr": 0.0003527336860670193,
+   "S_f1": 0.0,
+   "S_exact": 0.0,
+   "S_nll": 6.048445828088972,
+   "dev_G2_mrr": 0.00035273368606701937,
+   "samples": [
+    "define plant_organ -> ",
+    "define juvenile -> ",
+    "define doctor -> ",
+    "define feed -> "
+   ]
+  },
+  {
+   "u": 100,
+   "S_top1": 0.0009765625,
+   "S_top10": 0.0166015625,
+   "S_mrr": 0.006900437640451174,
+   "S_f1": 0.022560907857595403,
+   "S_exact": 0.0,
+   "S_nll": 5.290511804109075,
+   "dev_G2_mrr": 0.0050738691921804946,
+   "samples": [
+    "define plant_organ -> a of of",
+    "define juvenile -> a activity of a something of a something",
+    "define doctor -> a part of a part",
+    "define feed -> have or the"
+   ],
+   "sec": 28.33431839942932
+  },
+  {
+   "u": 200,
+   "S_top1": 0.005859375,
+   "S_top10": 0.029296875,
+   "S_mrr": 0.014849937371806185,
+   "S_f1": 0.04589674157038698,
+   "S_exact": 0.0,
+   "S_nll": 4.91725334764488,
+   "dev_G2_mrr": 0.0048651813088979815,
+   "samples": [
+    "define plant_organ -> a who who work or the who",
+    "define juvenile -> a something of a something or",
+    "define doctor -> a part of a people of a people of a people of",
+    "define feed -> have in the"
+   ],
+   "sec": 54.240057945251465
+  },
+  {
+   "u": 300,
+   "S_top1": 0.0068359375,
+   "S_top10": 0.0380859375,
+   "S_mrr": 0.017850949958261777,
+   "S_f1": 0.056468957557012076,
+   "S_exact": 0.0,
+   "S_nll": 4.589259646680291,
+   "dev_G2_mrr": 0.008575350367405091,
+   "samples": [
+    "define plant_organ -> a who who part or the who ( or the",
+    "define juvenile -> a person of something",
+    "define doctor -> a part of a people",
+    "define feed -> have the kind of"
+   ],
+   "sec": 81.94836401939392
+  },
+  {
+   "u": 400,
+   "S_top1": 0.0126953125,
+   "S_top10": 0.05078125,
+   "S_mrr": 0.02586382001420998,
+   "S_f1": 0.07118391211544961,
+   "S_exact": 0.001953125,
+   "S_nll": 4.285459707537296,
+   "dev_G2_mrr": 0.007848700306778937,
+   "samples": [
+    "define plant_organ -> a person who who",
+    "define juvenile -> a person of a sky or something",
+    "define doctor -> a part of something",
+    "define feed -> come"
+   ],
+   "sec": 107.82701826095581
+  },
+  {
+   "u": 500,
+   "S_top1": 0.0166015625,
+   "S_top10": 0.068359375,
+   "S_mrr": 0.03381279376399093,
+   "S_f1": 0.08335180377451967,
+   "S_exact": 0.0029296875,
+   "S_nll": 4.050784600642459,
+   "dev_G2_mrr": 0.008251740486483762,
+   "samples": [
+    "define plant_organ -> a structure who being or any",
+    "define juvenile -> a young of something",
+    "define doctor -> a part something",
+    "define feed -> draw as a"
+   ],
+   "sec": 134.03411412239075
+  },
+  {
+   "u": 600,
+   "S_top1": 0.0263671875,
+   "S_top10": 0.0771484375,
+   "S_mrr": 0.04516262211640671,
+   "S_f1": 0.0956987053437705,
+   "S_exact": 0.0029296875,
+   "S_nll": 3.8286498413976453,
+   "dev_G2_mrr": 0.004237291307444205,
+   "samples": [
+    "define plant_organ -> a structure who but any who ( or anatomical )",
+    "define juvenile -> a person of something",
+    "define doctor -> a state of something",
+    "define feed -> be as a or sense"
+   ],
+   "sec": 159.1933934688568
+  },
+  {
+   "u": 700,
+   "S_top1": 0.03125,
+   "S_top10": 0.0830078125,
+   "S_mrr": 0.04905121906579693,
+   "S_f1": 0.09974569688977672,
+   "S_exact": 0.00390625,
+   "S_nll": 3.6498369572204985,
+   "dev_G2_mrr": 0.004871141071379356,
+   "samples": [
+    "define plant_organ -> a structure who being unit",
+    "define juvenile -> a person of something or only ( only to be be",
+    "define doctor -> a state of action",
+    "define feed -> be as of the"
+   ],
+   "sec": 184.7541298866272
+  },
+  {
+   "u": 800,
+   "S_top1": 0.02734375,
+   "S_top10": 0.0927734375,
+   "S_mrr": 0.05065045036899908,
+   "S_f1": 0.10111659142296704,
+   "S_exact": 0.005859375,
+   "S_nll": 3.498686779003188,
+   "dev_G2_mrr": 0.009608685612445494,
+   "samples": [
+    "define plant_organ -> a structure ( building which )",
+    "define juvenile -> a one of something usually usually or often",
+    "define doctor -> a a part of actions",
+    "define feed -> move as a on 100"
+   ],
+   "sec": 209.31263875961304
+  },
+  {
+   "u": 900,
+   "S_top1": 0.0341796875,
+   "S_top10": 0.109375,
+   "S_mrr": 0.05960927473204911,
+   "S_f1": 0.10655318078731553,
+   "S_exact": 0.005859375,
+   "S_nll": 3.3876883210616087,
+   "dev_G2_mrr": 0.006938380863788739,
+   "samples": [
+    "define plant_organ -> a structure who business",
+    "define juvenile -> a young leg or something",
+    "define doctor -> a state of something",
+    "define feed -> draw as on ; size"
+   ],
+   "sec": 233.4164319038391
+  },
+  {
+   "u": 1000,
+   "S_top1": 0.0400390625,
+   "S_top10": 0.115234375,
+   "S_mrr": 0.06695501910958992,
+   "S_f1": 0.11435011703220535,
+   "S_exact": 0.00390625,
+   "S_nll": 3.2748476018356216,
+   "dev_G2_mrr": 0.009410618171524127,
+   "samples": [
+    "define plant_organ -> a structure ( structure part of a",
+    "define juvenile -> a young being , usually only no more",
+    "define doctor -> a state of action",
+    "define feed -> draw as on"
+   ],
+   "sec": 258.83538603782654
+  },
+  {
+   "u": 1100,
+   "S_top1": 0.0419921875,
+   "S_top10": 0.130859375,
+   "S_mrr": 0.07301134043251004,
+   "S_f1": 0.11924413213550267,
+   "S_exact": 0.0068359375,
+   "S_nll": 3.1848011133925285,
+   "dev_G2_mrr": 0.008898752988741097,
+   "samples": [
+    "define plant_organ -> a structure ( which unit ) of a structure and sex of any or and used",
+    "define juvenile -> a person of something usually or often to , fully more",
+    "define doctor -> ( the state , different a different something",
+    "define feed -> "
+   ],
+   "sec": 284.2806770801544
+  },
+  {
+   "u": 1200,
+   "S_top1": 0.0498046875,
+   "S_top10": 0.1435546875,
+   "S_mrr": 0.08303098917052254,
+   "S_f1": 0.12699291973176213,
+   "S_exact": 0.0068359375,
+   "S_nll": 3.0754672956538673,
+   "dev_G2_mrr": 0.006879009115120499,
+   "samples": [
+    "define plant_organ -> a structure who giving",
+    "define juvenile -> a young of something usually or often",
+    "define doctor -> a considered part of something",
+    "define feed -> draw as such"
+   ],
+   "sec": 311.0150783061981
+  },
+  {
+   "u": 1300,
+   "S_top1": 0.0654296875,
+   "S_top10": 0.16015625,
+   "S_mrr": 0.0999394480451041,
+   "S_f1": 0.1329501329431857,
+   "S_exact": 0.0068359375,
+   "S_nll": 2.990417402476359,
+   "dev_G2_mrr": 0.010652350890467129,
+   "samples": [
+    "define plant_organ -> a structure who things",
+    "define juvenile -> a new of something leg or that , given but not",
+    "define doctor -> a visible way of a natural state",
+    "define feed -> draw as one"
+   ],
+   "sec": 340.47426104545593
+  },
+  {
+   "u": 1400,
+   "S_top1": 0.0673828125,
+   "S_top10": 0.16796875,
+   "S_mrr": 0.1012427571828015,
+   "S_f1": 0.14163586442866308,
+   "S_exact": 0.0078125,
+   "S_nll": 2.9148267970771604,
+   "dev_G2_mrr": 0.005129944174930195,
+   "samples": [
+    "define plant_organ -> a structure ( structure part of words or",
+    "define juvenile -> a young from a sky of something",
+    "define doctor -> a keep place",
+    "define feed -> be as through"
+   ],
+   "sec": 368.17165780067444
+  },
+  {
+   "u": 1500,
+   "S_top1": 0.0625,
+   "S_top10": 0.162109375,
+   "S_mrr": 0.09422916609515367,
+   "S_f1": 0.13792547875021796,
+   "S_exact": 0.0068359375,
+   "S_nll": 2.872093534197893,
+   "dev_G2_mrr": 0.014075000979558373,
+   "samples": [
+    "define plant_organ -> a structure ( which unit or room",
+    "define juvenile -> a young from something or fully that , often been",
+    "define doctor -> a keep limb of a natural state",
+    "define feed -> be as through"
+   ],
+   "sec": 396.14086532592773
+  },
+  {
+   "u": 1600,
+   "S_top1": 0.0751953125,
+   "S_top10": 0.1767578125,
+   "S_mrr": 0.10981549623331605,
+   "S_f1": 0.13768299508444165,
+   "S_exact": 0.0078125,
+   "S_nll": 2.7463939939320317,
+   "dev_G2_mrr": 0.011714586287574146,
+   "samples": [
+    "define plant_organ -> a structure who business unit ( used of the",
+    "define juvenile -> a young from",
+    "define doctor -> a keep limb of its opinion",
+    "define feed -> send as food"
+   ],
+   "sec": 424.865909576416
+  },
+  {
+   "u": 1700,
+   "S_top1": 0.078125,
+   "S_top10": 0.1875,
+   "S_mrr": 0.11407270710297877,
+   "S_f1": 0.14591311185579336,
+   "S_exact": 0.0068359375,
+   "S_nll": 2.73354629962792,
+   "dev_G2_mrr": 0.014286424661210516,
+   "samples": [
+    "define plant_organ -> a structure who business work or used natural things",
+    "define juvenile -> a young from a ` fully not",
+    "define doctor -> a keep limb in a anatomical state",
+    "define feed -> go as food"
+   ],
+   "sec": 452.259375333786
+  },
+  {
+   "u": 1800,
+   "S_top1": 0.076171875,
+   "S_top10": 0.20703125,
+   "S_mrr": 0.11952900537122191,
+   "S_f1": 0.15232948897884288,
+   "S_exact": 0.0048828125,
+   "S_nll": 2.6831334787510346,
+   "dev_G2_mrr": 0.013110121428377442,
+   "samples": [
+    "define plant_organ -> a structure who building unit ( but that the body posed of the punishment or different",
+    "define juvenile -> a young person , usually fully often",
+    "define doctor -> a keep limb of something",
+    "define feed -> reach as food"
+   ],
+   "sec": 480.1288917064667
+  },
+  {
+   "u": 1900,
+   "S_top1": 0.0712890625,
+   "S_top10": 0.2021484375,
+   "S_mrr": 0.11365813029771545,
+   "S_f1": 0.1467038153586065,
+   "S_exact": 0.005859375,
+   "S_nll": 2.6518984930866747,
+   "dev_G2_mrr": 0.00856402161999067,
+   "samples": [
+    "define plant_organ -> a other for which things ( usually through ; used to 12 you ` and woman",
+    "define juvenile -> a young being fully no different often",
+    "define doctor -> a keep limb of something",
+    "define feed -> reach as fast"
+   ],
+   "sec": 508.2141308784485
+  },
+  {
+   "u": 2000,
+   "S_top1": 0.0869140625,
+   "S_top10": 0.2060546875,
+   "S_mrr": 0.12534080655921706,
+   "S_f1": 0.15659093287616993,
+   "S_exact": 0.0087890625,
+   "S_nll": 2.632757259886935,
+   "dev_G2_mrr": 0.014292462704895384,
+   "samples": [
+    "define plant_organ -> a other for which things ) of action",
+    "define juvenile -> a young person , not fully not used",
+    "define doctor -> a more limb of something",
+    "define feed -> draw as fast"
+   ],
+   "sec": 536.3807516098022
+  },
+  {
+   "u": 2100,
+   "S_top1": 0.0830078125,
+   "S_top10": 0.208984375,
+   "S_mrr": 0.12509083836823076,
+   "S_f1": 0.15489903316076373,
+   "S_exact": 0.009765625,
+   "S_nll": 2.5552143945183308,
+   "dev_G2_mrr": 0.024306893007901856,
+   "samples": [
+    "define plant_organ -> a other for something which )",
+    "define juvenile -> a young a sky ( often or used or used or used of something used in a place now safely to been given",
+    "define doctor -> a temporal symbol",
+    "define feed -> draw as food"
+   ],
+   "sec": 564.2546350955963
+  },
+  {
+   "u": 2200,
+   "S_top1": 0.087890625,
+   "S_top10": 0.228515625,
+   "S_mrr": 0.13491820414176608,
+   "S_f1": 0.15992594194439058,
+   "S_exact": 0.0078125,
+   "S_nll": 2.4818549774405305,
+   "dev_G2_mrr": 0.012285773323401795,
+   "samples": [
+    "define plant_organ -> a other for something which ( of conclusion ( fully the made which lungs place or people",
+    "define juvenile -> a young from value or short or often",
+    "define doctor -> ( be ) a manual or different something",
+    "define feed -> reach as through"
+   ],
+   "sec": 592.7667608261108
+  },
+  {
+   "u": 2300,
+   "S_top1": 0.1025390625,
+   "S_top10": 0.232421875,
+   "S_mrr": 0.14618078104551752,
+   "S_f1": 0.17067114861771826,
+   "S_exact": 0.015625,
+   "S_nll": 2.425240384322474,
+   "dev_G2_mrr": 0.013928968459627843,
+   "samples": [
+    "define plant_organ -> a other for unit group ( usually through ; but but ) that sex accuracy of the used or surrounding",
+    "define juvenile -> a young not send to now often",
+    "define doctor -> a keep limb in a form particular story",
+    "define feed -> reach as fast"
+   ],
+   "sec": 622.0749862194061
+  },
+  {
+   "u": 2400,
+   "S_top1": 0.1064453125,
+   "S_top10": 0.2392578125,
+   "S_mrr": 0.15171489942275906,
+   "S_f1": 0.16499885119694582,
+   "S_exact": 0.0107421875,
+   "S_nll": 2.432411350203004,
+   "dev_G2_mrr": 0.016924331286834213,
+   "samples": [
+    "define plant_organ -> a other for unit group ( fully through ; but but disturb",
+    "define juvenile -> a one of something no not often , as given of",
+    "define doctor -> a more limb of a weapons state",
+    "define feed -> reach as fast"
+   ],
+   "sec": 650.5723671913147
+  },
+  {
+   "u": 2500,
+   "S_top1": 0.09375,
+   "S_top10": 0.216796875,
+   "S_mrr": 0.13464047712445928,
+   "S_f1": 0.15816839297918905,
+   "S_exact": 0.0126953125,
+   "S_nll": 2.4810147267642595,
+   "dev_G2_mrr": 0.017096462210838156,
+   "samples": [
+    "define plant_organ -> a other for unit group ( or that",
+    "define juvenile -> a young not expressed fully between no end used",
+    "define doctor -> a more limb of a natural state",
+    "define feed -> draw as food"
+   ],
+   "sec": 679.4200241565704
+  },
+  {
+   "u": 2600,
+   "S_top1": 0.107421875,
+   "S_top10": 0.228515625,
+   "S_mrr": 0.14647166094128472,
+   "S_f1": 0.1667160105713772,
+   "S_exact": 0.0166015625,
+   "S_nll": 2.382056776512571,
+   "dev_G2_mrr": 0.02178423663136694,
+   "samples": [
+    "define plant_organ -> a other for structures who )",
+    "define juvenile -> a young person , ` fully to made given of",
+    "define doctor -> a keep limb of a according state differ",
+    "define feed -> reach as through"
+   ],
+   "sec": 707.6239774227142
+  },
+  {
+   "u": 2700,
+   "S_top1": 0.103515625,
+   "S_top10": 0.2451171875,
+   "S_mrr": 0.14955218308653068,
+   "S_f1": 0.17291496087692065,
+   "S_exact": 0.0146484375,
+   "S_nll": 2.3006639897333514,
+   "dev_G2_mrr": 0.02364512766133974,
+   "samples": [
+    "define plant_organ -> a other for unit who ( or which",
+    "define juvenile -> a young value or different or d or pumped in",
+    "define doctor -> a more limb abstract something",
+    "define feed -> reach as fast"
+   ],
+   "sec": 734.8100817203522
+  },
+  {
+   "u": 2800,
+   "S_top1": 0.107421875,
+   "S_top10": 0.248046875,
+   "S_mrr": 0.1550016947308296,
+   "S_f1": 0.17355080455676483,
+   "S_exact": 0.013671875,
+   "S_nll": 2.3754050764514867,
+   "dev_G2_mrr": 0.018030128074358293,
+   "samples": [
+    "define plant_organ -> a other who things you for any plant",
+    "define juvenile -> a young person , now closely not",
+    "define doctor -> a more form of a natural state different something",
+    "define feed -> reach as through"
+   ],
+   "sec": 762.9812114238739
+  },
+  {
+   "u": 2900,
+   "S_top1": 0.119140625,
+   "S_top10": 0.2646484375,
+   "S_mrr": 0.16668518549925365,
+   "S_f1": 0.18246999920275309,
+   "S_exact": 0.0166015625,
+   "S_nll": 2.262504142243772,
+   "dev_G2_mrr": 0.019484650801281842,
+   "samples": [
+    "define plant_organ -> a other for someone who ( or military , or things )",
+    "define juvenile -> a one not fully not fully between not send",
+    "define doctor -> a more form of something",
+    "define feed -> reach as through"
+   ],
+   "sec": 791.4996585845947
+  },
+  {
+   "u": 3000,
+   "S_top1": 0.1162109375,
+   "S_top10": 0.2587890625,
+   "S_mrr": 0.16376745616125535,
+   "S_f1": 0.17770314619041977,
+   "S_exact": 0.015625,
+   "S_nll": 2.255794611454927,
+   "dev_G2_mrr": 0.015188394490772871,
+   "samples": [
+    "define plant_organ -> a other for someone who ( or military , or things )",
+    "define juvenile -> a young person , not fully d",
+    "define doctor -> a more limb indicate something",
+    "define feed -> reach as food"
+   ],
+   "sec": 818.4148290157318
+  },
+  {
+   "u": 3100,
+   "S_top1": 0.1318359375,
+   "S_top10": 0.2578125,
+   "S_mrr": 0.17463885550448263,
+   "S_f1": 0.18538235281578322,
+   "S_exact": 0.025390625,
+   "S_nll": 2.1937298966389625,
+   "dev_G2_mrr": 0.016374244962609263,
+   "samples": [
+    "define plant_organ -> a other who belongs a room to might plant of man",
+    "define juvenile -> a young stage or different , d to prevent seated different",
+    "define doctor -> a more form of something",
+    "define feed -> go as food"
+   ],
+   "sec": 845.4938654899597
+  },
+  {
+   "u": 3200,
+   "S_top1": 0.140625,
+   "S_top10": 0.2646484375,
+   "S_mrr": 0.18204381069829184,
+   "S_f1": 0.18509216008487112,
+   "S_exact": 0.0234375,
+   "S_nll": 2.1752270279249357,
+   "dev_G2_mrr": 0.02155407920361145,
+   "samples": [
+    "define plant_organ -> a other for building who )",
+    "define juvenile -> a young not fully to even no made fall",
+    "define doctor -> a sunrise form of something",
+    "define feed -> go as food"
+   ],
+   "sec": 877.1374413967133
+  },
+  {
+   "u": 3300,
+   "S_top1": 0.1279296875,
+   "S_top10": 0.259765625,
+   "S_mrr": 0.1712705097877375,
+   "S_f1": 0.1831564037988601,
+   "S_exact": 0.0205078125,
+   "S_nll": 2.248809928508391,
+   "dev_G2_mrr": 0.01482385461370864,
+   "samples": [
+    "define plant_organ -> a other for something which )",
+    "define juvenile -> a young not expressed or housed or send",
+    "define doctor -> a more form of something",
+    "define feed -> go"
+   ],
+   "sec": 908.0917055606842
+  },
+  {
+   "u": 3400,
+   "S_top1": 0.1298828125,
+   "S_top10": 0.2744140625,
+   "S_mrr": 0.17660444364219635,
+   "S_f1": 0.1904108510998268,
+   "S_exact": 0.021484375,
+   "S_nll": 2.168594422163878,
+   "dev_G2_mrr": 0.0158461448048116,
+   "samples": [
+    "define plant_organ -> a other for something which )",
+    "define juvenile -> a young value or not safely d fully",
+    "define doctor -> a more way of a information",
+    "define feed -> go as food"
+   ],
+   "sec": 938.9144899845123
+  },
+  {
+   "u": 3500,
+   "S_top1": 0.146484375,
+   "S_top10": 0.28125,
+   "S_mrr": 0.18955811929093125,
+   "S_f1": 0.19752277070393626,
+   "S_exact": 0.0283203125,
+   "S_nll": 2.1109897870977647,
+   "dev_G2_mrr": 0.013871581005564364,
+   "samples": [
+    "define plant_organ -> a other for something which )",
+    "define juvenile -> a young value or different ( closely of state ( seated often ; the different ( especially given",
+    "define doctor -> a sunrise form of a opinion",
+    "define feed -> reach as food"
+   ],
+   "sec": 967.3359735012054
+  },
+  {
+   "u": 3600,
+   "S_top1": 0.1591796875,
+   "S_top10": 0.287109375,
+   "S_mrr": 0.201955933688655,
+   "S_f1": 0.20304246670092166,
+   "S_exact": 0.0341796875,
+   "S_nll": 2.0193686766250685,
+   "dev_G2_mrr": 0.013282337821613501,
+   "samples": [
+    "define plant_organ -> a structure ( wholly unit ) of action ) which group of",
+    "define juvenile -> a young value or no often related fully",
+    "define doctor -> a more form of a action",
+    "define feed -> reach as food"
+   ],
+   "sec": 996.0016741752625
+  },
+  {
+   "u": 3700,
+   "S_top1": 0.1533203125,
+   "S_top10": 0.287109375,
+   "S_mrr": 0.19912493626318634,
+   "S_f1": 0.1990931406657363,
+   "S_exact": 0.03515625,
+   "S_nll": 2.0771742530174064,
+   "dev_G2_mrr": 0.01432924759606241,
+   "samples": [
+    "define plant_organ -> a structure ( right building ) or which that is owned or nurtures",
+    "define juvenile -> a young value or different or d or god to creek relatively",
+    "define doctor -> a more form of a activities position something to points",
+    "define feed -> reach as fast"
+   ],
+   "sec": 1023.0830881595612
+  },
+  {
+   "u": 3800,
+   "S_top1": 0.13671875,
+   "S_top10": 0.2685546875,
+   "S_mrr": 0.18268674256038314,
+   "S_f1": 0.19547872999317012,
+   "S_exact": 0.0263671875,
+   "S_nll": 2.0478186791553834,
+   "dev_G2_mrr": 0.0113652122158293,
+   "samples": [
+    "define plant_organ -> a structure ( wholly unit ) who used for someone who ( but having of desires",
+    "define juvenile -> a young value or not even related",
+    "define doctor -> a solid leg and something",
+    "define feed -> go as food"
+   ],
+   "sec": 1051.9344491958618
+  },
+  {
+   "u": 3900,
+   "S_top1": 0.1572265625,
+   "S_top10": 0.2900390625,
+   "S_mrr": 0.1998997818211083,
+   "S_f1": 0.20731012291481477,
+   "S_exact": 0.0390625,
+   "S_nll": 1.9847746384550484,
+   "dev_G2_mrr": 0.019486974370412895,
+   "samples": [
+    "define plant_organ -> a structure ( wholly unit ) who used for someone",
+    "define juvenile -> a young value or different or d or made or been or end or been often",
+    "define doctor -> a solid equal abstract something",
+    "define feed -> go as through"
+   ],
+   "sec": 1079.859451532364
+  },
+  {
+   "u": 4000,
+   "S_top1": 0.146484375,
+   "S_top10": 0.28515625,
+   "S_mrr": 0.19303753345486557,
+   "S_f1": 0.2014342735260298,
+   "S_exact": 0.03515625,
+   "S_nll": 2.068114848062958,
+   "dev_G2_mrr": 0.012473579652085927,
+   "samples": [
+    "define plant_organ -> a other for unit part - tag pumped of",
+    "define juvenile -> a young value fully",
+    "define doctor -> a solid limb of something",
+    "define feed -> go as through"
+   ],
+   "sec": 1107.7708849906921
+  },
+  {
+   "u": 4100,
+   "S_top1": 0.1650390625,
+   "S_top10": 0.3115234375,
+   "S_mrr": 0.21194564322111012,
+   "S_f1": 0.20776432139405754,
+   "S_exact": 0.0390625,
+   "S_nll": 1.9541886687505408,
+   "dev_G2_mrr": 0.011477717339605729,
+   "samples": [
+    "define plant_organ -> a structure ( wholly unit ) who used for someone who ( but having for number",
+    "define juvenile -> a young value or different or d or pumped or requesting",
+    "define doctor -> a sunrise limb symbol ; some",
+    "define feed -> go as through"
+   ],
+   "sec": 1135.525319814682
+  },
+  {
+   "u": 4200,
+   "S_top1": 0.1787109375,
+   "S_top10": 0.3232421875,
+   "S_mrr": 0.22512811859756643,
+   "S_f1": 0.22135042990917606,
+   "S_exact": 0.0419921875,
+   "S_nll": 1.980867292286016,
+   "dev_G2_mrr": 0.022926680152309687,
+   "samples": [
+    "define plant_organ -> a other for which people ) that paid",
+    "define juvenile -> a young person , now used or been or d or god or god or refer",
+    "define doctor -> a more way that words suffering",
+    "define feed -> go"
+   ],
+   "sec": 1162.5442028045654
+  },
+  {
+   "u": 4300,
+   "S_top1": 0.1357421875,
+   "S_top10": 0.275390625,
+   "S_mrr": 0.18505838492351773,
+   "S_f1": 0.1941305921592286,
+   "S_exact": 0.0234375,
+   "S_nll": 2.1978468138417653,
+   "dev_G2_mrr": 0.013953877712692577,
+   "samples": [
+    "define plant_organ -> a structure ( speed plant ) to used of the single plans you or undone",
+    "define juvenile -> a young value or different or d safely",
+    "define doctor -> a sunrise , state within abstract something",
+    "define feed -> go as food"
+   ],
+   "sec": 1193.1138625144958
+  },
+  {
+   "u": 4400,
+   "S_top1": 0.1806640625,
+   "S_top10": 0.314453125,
+   "S_mrr": 0.22669535215184367,
+   "S_f1": 0.2227444642229137,
+   "S_exact": 0.048828125,
+   "S_nll": 1.8479275006403735,
+   "dev_G2_mrr": 0.023911245431769635,
+   "samples": [
+    "define plant_organ -> a structure ( wholly factual or room",
+    "define juvenile -> a young value or different or d or related to",
+    "define doctor -> a solid equal indicate something",
+    "define feed -> go as through"
+   ],
+   "sec": 1221.5204694271088
+  },
+  {
+   "u": 4500,
+   "S_top1": 0.1708984375,
+   "S_top10": 0.30859375,
+   "S_mrr": 0.21873366877583386,
+   "S_f1": 0.21476948812481678,
+   "S_exact": 0.0458984375,
+   "S_nll": 1.8860765809281335,
+   "dev_G2_mrr": 0.007730139060773073,
+   "samples": [
+    "define plant_organ -> a structure ( right unit ) : of idea",
+    "define juvenile -> a young value or different or d safely",
+    "define doctor -> a sunrise psychological , something",
+    "define feed -> go"
+   ],
+   "sec": 1250.007996082306
+  },
+  {
+   "u": 4600,
+   "S_top1": 0.1826171875,
+   "S_top10": 0.3076171875,
+   "S_mrr": 0.2283827376016044,
+   "S_f1": 0.21885231860004167,
+   "S_exact": 0.046875,
+   "S_nll": 1.874482960152534,
+   "dev_G2_mrr": 0.013502256572467917,
+   "samples": [
+    "define plant_organ -> a structure ( right building ) for that by",
+    "define juvenile -> a young value or different or d or pumped or between many",
+    "define doctor -> a sunrise logical abstract something something",
+    "define feed -> go as food"
+   ],
+   "sec": 1278.0108757019043
+  },
+  {
+   "u": 4700,
+   "S_top1": 0.1787109375,
+   "S_top10": 0.3212890625,
+   "S_mrr": 0.22754929914157912,
+   "S_f1": 0.2259931008754285,
+   "S_exact": 0.0595703125,
+   "S_nll": 1.795131621819893,
+   "dev_G2_mrr": 0.015416436585894979,
+   "samples": [
+    "define plant_organ -> a structure ( structure whom ) alarmed pumped effect of musical",
+    "define juvenile -> a young value or different or d safely",
+    "define doctor -> a sunrise form of two piece",
+    "define feed -> go as through"
+   ],
+   "sec": 1304.2948279380798
+  },
+  {
+   "u": 4800,
+   "S_top1": 0.169921875,
+   "S_top10": 0.302734375,
+   "S_mrr": 0.21247108746301627,
+   "S_f1": 0.20795980298432637,
+   "S_exact": 0.041015625,
+   "S_nll": 1.9963370626250159,
+   "dev_G2_mrr": 0.012060263598887717,
+   "samples": [
+    "define plant_organ -> a structure ( structure whom )",
+    "define juvenile -> a young value or not more related to even different",
+    "define doctor -> a more fields , a chemistry of something",
+    "define feed -> go"
+   ],
+   "sec": 1331.314822435379
+  }
+ ]
+}
