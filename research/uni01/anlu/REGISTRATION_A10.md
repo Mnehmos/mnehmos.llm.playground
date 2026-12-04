@@ -1,0 +1,238 @@
+# UNI01-ANLU Amendment 10: concept-grounded autoregressive generation, registration
+
+The owner authorized this amendment on 2026-12-04, after accepting Amendment 9 as a completed
+negative result. It is registered here before any generative training runs. Changes to it are made
+as numbered sub-amendments (A10.1, …), never as edits.
+
+## 0. Scope, preserved states, sources
+
+- **Preserved:**
+  - `q1_b100` stays canonical: its digest is asserted at every boundary, and it is never promoted
+    over.
+  - `anlu_o_b068` and every Amendment 9 checkpoint are kept.
+- **Continuation checkpoint, `anlu_a9_L_b41`:** the Amendment 9 phase-2 lineage L at its stall
+  (b41).
+  - **Why:** it is the only trunk shown to carry definition knowledge that is causal and recoverable
+    by refitting its heads. Its G2a is 0.89, against 0.39 for C-frozen and 0.01 for C-shuffle, and
+    its refit reaches 0.86 where C-conv's falls to 0.25.
+  - **Saved** to `state/anlu_a9_L_b41`, with its digest recorded in `results/a10/sources.json`.
+  - **Status:** experimental, not canonical.
+- **Sealed:** the test splits (`SEALED.json`, the v2 and Stage O tests) remain sealed. No generative
+  evaluation reads them.
+- **Not available in this session, recorded rather than assumed:**
+  - **The ANLU papers.** *ANLU Foundation Specification* and *Pedagogy as Training* were located by
+    the owner but have not been placed in `research/anlu/papers/`. No search tool here reaches the
+    owner's library. Design decisions below that would depend on them are marked **[papers]**, and
+    will be reviewed against the originals once they are in the repository.
+  - **GLM01 and GLM02.** No branch, file or artifact of either exists in the repository.
+    `RECOVERY.json` records GLM01 / CCCR-Net as "local commit 0aaf75a; no remote artifact". Their
+    mechanisms are therefore not copied. The one idea named by the owner, directed transport from
+    concept representations to the decoder, is registered as its own intervention (D-attn, §4).
+
+## 1. Architecture: the smallest addition that can generate
+
+The learner is the existing Reader trunk:
+- hashed character n-gram embedding E (2048 × 48);
+- a ±3-token window;
+- W1 (343 × 128) with tanh, giving H = 128 per token.
+
+It is non-causal and has no generative pathway. One module is added, the **decoder D**. Nothing is
+replaced.
+
+**Reading the prompt.** The prompt is a token sequence. The *trunk* reads it unchanged, producing
+memory M (T × 128). The conditioning vector is c = [mean(M); M[focus]] (256), where focus is the
+prompt position of the word the question is about.
+
+**The decoder.** A GRU with hidden size Hd:
+
+    s0  = tanh(c Wc0 + b0)
+    u_t = [e(y_{t-1}); c]                       e(·) = the trunk's own lexical embedding:
+    z_t = σ(u_t Wuz + s_{t-1} Wsz + bz)               the mean of E over the token's hashed n-grams
+    r_t = σ(u_t Wur + s_{t-1} Wsr + br)
+    n_t = tanh(u_t Wun + (r_t ⊙ s_{t-1}) Wsn + bn)
+    s_t = (1 − z_t) ⊙ n_t + z_t ⊙ s_{t-1}
+    p(y_t = v) = softmax_v( (s_t Wo + bo) · e(v) + β_v )
+
+**Native consumption of acquired knowledge, in two places:**
+1. **Concept conditioning:** c is the trunk's own representation of the prompt, and the gradient
+   flows back into the trunk through it (when the trunk is trainable).
+2. **Tied lexical embeddings:** input and output words are embedded with the trunk's E, so the
+   output vocabulary is open. Any string has an embedding, including the token `</s>`.
+
+Inside D, E is read-only. It still changes through the trunk's own objectives and the gradient
+through M.
+
+**What D supports:**
+- causal sequence processing;
+- next-token prediction;
+- free-running greedy and sampled generation;
+- variable length;
+- end-of-sequence prediction (`</s>`);
+- concept conditioning.
+
+No template, answer prefix or forced first token is supplied at qualification. Decoding starts from
+`<s>` only.
+
+**Parameter budget** (Hd = 128; V ≈ 5,100 output tokens, the bias β only):
+
+| Block | Shape | Parameters |
+|---|---|---|
+| Wu* (3 gates) | 3 × (48 + 256) × 128 | 116,736 |
+| Ws* (3 gates) | 3 × 128 × 128 | 49,152 |
+| Gate biases, b0 | 4 × 128 | 512 |
+| Wc0 | 256 × 128 | 32,768 |
+| Wo, bo | 128 × 48 + 48 | 6,192 |
+| β | V | ≈ 5,100 |
+| **Total** | | **≈ 210,000** |
+
+For comparison, the trunk with its heads is about 350,000 parameters.
+
+**Sufficiency pilot, §5.0.** The smaller Hd = 64 decoder (≈ 85,000 parameters) is tried first.
+The smallest Hd whose readings at b4 are within 0.02 of the larger one's is adopted for all arms.
+
+**Initialization.**
+- **Decoder weights:** Glorot-uniform with a fixed seed. Biases are 0, except the update-gate bias
+  bz = +1, which favours carrying state.
+- **β:** the log unigram frequency of the training targets. At b0 the decoder therefore predicts
+  the training unigram distribution.
+- **Verified before training (`tests/a10_init.py`):**
+  - inserting D leaves every Amendment 9 measure of the continuation checkpoint bitwise unchanged;
+  - b0 cross-entropy equals the unigram entropy of the training targets, within 0.05 nats;
+  - every gradient path passes a finite-difference check (`tests/gradcheck_a10.py`, relative error
+    < 1e-4).
+
+## 2. The generative curriculum (train splits only)
+
+Each item is a prompt → response pair. Responses end with `</s>`. Statement responses are simple
+sentences built from dictionary facts; they are training targets only. Qualification scores the
+*content* of free-running output and never forces a template.
+
+| Task | Prompt | Response | Source (train) |
+|---|---|---|---|
+| define | `define w` | definition of w's MFS sense (SemCor train) | `defd_train` |
+| define-in-context | `define w in : <sentence>` | definition of the gold sense | WordNet examples, SemCor train |
+| synonym | `another word for w` | a co-lemma of the same concept | `synonyms` |
+| kind | `what kind of thing is w ?` | `w is a kind of p` | `edges` |
+| yes/no | `is w a kind of x ?` | `yes` / `no` | edges; negatives are reversed edges and random concepts of the same POS, balanced |
+| opposite | `what is the opposite of w ?` | `a` | `antonyms` |
+| part | `what is w part of ?` | `w is part of p` | `parts` |
+| attribute | `what does w describe ?` | `w describes a` | `attributes` |
+| use | `use w meaning : <definition>` | an example sentence with that sense | WordNet examples |
+
+**Mixture per update:** 64 items, drawn by task as
+- define .25, define-in-context .20, synonym .15, kind .15, yes/no .10, use .05;
+- opposite, part and attribute .10 together.
+
+The mixture is fixed. Changes to it are amendments.
+
+**Alongside semantic education.** In arms marked *semantic*, Amendment 9's objectives continue
+unchanged at L's weights: type/identity, def, syn, eq, sense, isa, ant/part/attr. So do replay (64
+canonical sentences per update) and block-local protection.
+
+## 3. Qualification instruments (`a10qual.py`, dev only, free-running greedy decoding, max 24 tokens)
+
+A fixed **learner-free lexical judge** scores the generated text against the dictionary's gold
+definitions. It is TF-IDF cosine over content words, fitted on train definitions only, and is the
+same judge for every arm.
+
+| Milestone | Reading |
+|---|---|
+| **G1** free-running generation | `</s>` rate; mean length; distinct-2; repetition rate (a token repeated 3 or more times); dev perplexity of gold responses (teacher-forced, reported only) |
+| **G2** acquired definitions | `define w` for 300 train concepts: judge rank of the target among all 2,835 concept definitions (MRR, top-1, top-10); token F1 to gold; genus hit (a lemma of a WordNet parent appears) |
+| **G2u** unseen definitions | as G2, for held-out-definition dev concepts whose word has no trained sense (definition never seen) |
+| **G3** contextual concepts | `define w in : <sentence>`, SemCor and WordNet dev: the judge picks the word's sense whose gold definition is closest to the output. Accuracy against the MFS; **same-POS items reported separately (A9.3)**; context-ablation flip rate |
+| **G4** unfamiliar combinations | `define m h` for 462 dev compositions: judge rank of the head concept; head-word or head-genus hit; modifier influence (output differs from `define h`) |
+| **G5** inference in language | `is w a kind of x ?`, free-running first token: dev edges (direct, untrained), **2-hop transitive** (`hop2`), reversed, random negatives. Balanced accuracy. Plus `what kind of thing is w ?` for dev edges: parent-lemma hit |
+| **G6** elementary interaction | a fixed probe set of 24 elementary questions across all task forms, half on train concepts and half on dev. All outputs printed and logged verbatim every boundary, and inspected |
+| **G7** cumulative acquisition | the Amendment 9 measures (G1a–c, G2a, Q1, G3a_dom, G4a/b, Q6c) and the C/D/G preservation panel, against the arm's b0 |
+
+**Causal tests of concept access, every 4th boundary:**
+- **Substitution:** for `define w`, replace c with the c of another word w′, computed from its own
+  prompt. Reading: fraction of outputs the judge assigns closer to w′'s definition than to w's.
+- **Ablation:** c = 0. Reading: the drop in G2 MRR.
+- **Trunk-state ablation:** zero M at the focus position only. Reading: the change in G2 / G3.
+
+**Every boundary also records:**
+- samples: 8 random dev items per task, plus the G6 probes;
+- decoder gradient norms per block;
+- the Adam state norm.
+
+## 4. Arms (each from its registered start; matched updates and replay; 25 updates per boundary)
+
+| Arm | Start trunk | Trunk | Semantic objectives | Decoder conditioning | Definitions | Contrast it serves |
+|---|---|---|---|---|---|---|
+| **G-L** (primary) | `anlu_a9_L_b41` | trainable | yes | c from trunk | correct | — |
+| G-conv | `anlu_a9_L_b41` | trainable | **no** | c | correct | structured vs conventional AR |
+| G-frozen | `anlu_a9_L_b41` | **frozen** | no | c | correct | frozen vs trainable (vs G-conv) |
+| G-orig | **`q1_b100`** | frozen | no | c | correct | educated vs original trunk (vs G-frozen) |
+| G-shuf | **A9 C-shuffle b11** | trainable | yes, shuffled | c | **shuffled** | correct vs shuffled (vs G-L) |
+| G-noacc | `anlu_a9_L_b41` | unused | no | **none**: the prompt is fed as a prefix through the decoder itself | correct | concept access vs none (vs G-frozen) |
+| D-attn | as G-L | trainable | yes | c **plus** additive attention over M at every step (directed transport; +≈ 49k parameters) | correct | directed transport vs pooled conditioning |
+
+**Matching.**
+- **Updates and replay:** every arm has the same number of updates and replay sentences.
+- **Generative items:** every arm has 64 generative items per update.
+- **Total items:** G-L and G-shuf also carry the Amendment 9 objective items. Their totals are
+  recorded, and comparisons against G-conv are also made at matched *total* items (G-conv's
+  boundary with the nearest cumulative item count).
+- **Early stops:** an arm that stops early keeps its last checkpoint, and comparisons are made at
+  matched boundaries.
+- **Selected settings:** D-attn and the pilot-selected Hd apply to all arms once chosen.
+
+## 5. Procedure
+
+- **§5.0 Pilot:**
+  - Hd ∈ {64, 128} on G-L, 4 boundaries each.
+  - The Hd rule is in §1. The selection is logged in `SUPERVISION_A10.md` before the arms start.
+- **§5.1 Arms:**
+  - Every arm runs up to 40 boundaries in this session.
+  - **Stall:** an arm stops when its generative satisfaction does not improve by 0.01 in 8
+    boundaries. Generative satisfaction is the mean over G2 top-10, G3 accuracy, G4 head hit, G5
+    balanced accuracy and G1 `</s>` rate.
+  - **Preservation alarm:** an arm also stops on G < 190, incumbent < 0.95, a parent digest change,
+    or NaN.
+- **§5.2 Supervision:** every boundary is inspected before the next block of decisions, with the
+  generated samples read. Curriculum or architectural changes are registered as A10.x before they
+  apply.
+- **§5.3 Studies registered now, run after the generative arms are under way:**
+  - **S-sense (owner §3).**
+    1. Build balanced same-POS contrast sets from WordNet examples and SemCor. Each word has ≥ 2
+       same-POS senses, with equal items per sense.
+    2. Before any learner is trained on them, establish information sufficiency: a learner-free
+       reference (kNN on context overlap, and the gold gloss–context overlap), measured on
+       sentences held out from the reference's memory.
+    3. Separate contextual discrimination from sentence memorization: test on unseen sentences for
+       seen senses.
+    4. Compare sources (WordNet examples, SemCor, and synthetic examples verified against WordNet
+       glosses), and data size, against context width and computation, at matched expenditure.
+  - **S-hier (owner §4).** A trunk-carried hierarchy objective: the parent's definition encoding
+    is predicted from the child's trunk state through the generative decoder, as `what kind of
+    thing is w ?`. It is measured against the existing bilinear relation head at matched
+    expenditure, on held-out is-a, 2-hop transitivity, reversal and the G5 language readings.
+
+## 6. Gates (milestones advance on demonstrated competence; dev)
+
+| Gate | Criterion (2 consecutive boundaries) |
+|---|---|
+| G1 | `</s>` rate ≥ 0.95; repetition rate ≤ 0.05; distinct-2 ≥ 0.5 |
+| G2 | train-concept definitions: judge top-10 ≥ 0.60 and genus hit ≥ 0.40 |
+| G2u | unseen definitions: judge MRR ≥ 2× G-noacc's, and above the lexical-overlap baseline (the judge applied to the prompt word alone) |
+| G3 | same-POS contextual definitions: accuracy ≥ C-shuffle's (G-shuf) + 0.10, and context ablation flips ≥ 0.30 of correct items |
+| G4 | compositions: head-concept judge top-10 ≥ 0.30 and modifier influence ≥ 0.50 |
+| G5 | yes/no balanced accuracy ≥ 0.75 on dev direct edges and ≥ 0.70 on 2-hop |
+| G6 | probes: ≥ 18 of 24 judged on-topic and well-formed. The judge applies the G2–G5 readings to the probe's own task; no human scoring |
+| G7 | G ≥ 190 throughout; A9 G2a no more than 0.05 below the start; Q1 MRR not below the start |
+
+## 7. Predictions
+
+- **A10-P1.** G1 is met by every arm within 4 boundaries. Free-running fluency needs no educated
+  trunk.
+- **A10-P2.** G-L > G-orig and G-L > G-shuf on G2, G2u, G4 and G5 by a wide margin; G-L ≥ G-frozen.
+- **A10-P3.** G-noacc reaches G2 on train concepts by memorization. It is far below G-L on G2u, G4
+  and the substitution test, which it cannot pass by construction.
+- **A10-P4.** G5 2-hop is the hardest gate. It is reached only if the trunk's hierarchy is reused.
+- **A10-P5.** G3 on same-POS items stays near the frequency prior in every arm, the A9 result
+  carried over. S-sense is needed before G3 can pass.
+- **A10-P6.** D-attn improves G4 and G6 over pooled conditioning.
+- **A10-P7.** Substitution moves the output toward w′ in ≥ 0.6 of cases in every conditioned arm,
+  and most strongly in G-L.
