@@ -85,6 +85,21 @@ def sense_items(lx, pool, rng, key="targets"):
     return items
 
 
+_COARSE = {}
+
+
+def is_coarse(lx, g, m):
+    """A9.1 §8.2: gold vs MFS differ in POS, or WordNet path similarity < 0.1. WordNet only."""
+    k = (lx.concepts[g], lx.concepts[m])
+    if k not in _COARSE:
+        if lx.cpos[g] != lx.cpos[m]:
+            _COARSE[k] = True
+        else:
+            from nltk.corpus import wordnet as wn
+            _COARSE[k] = (wn.synset(k[0]).path_similarity(wn.synset(k[1])) or 0.0) < 0.1
+    return _COARSE[k]
+
+
 def choose(en, Zt, items):
     return np.array([en.lx.senses_nh[x["w"]][int(np.argmax(en.Zd[en.lx.senses_nh[x["w"]]] @ Zt[i]))] for i, x in enumerate(items)])
 
@@ -104,6 +119,12 @@ def sense_block(en, items, mfs, prefix, ablate=False):
     out[prefix + "_minor_acc"] = float((pred[minor] == gold[minor]).mean()) if minor.any() else None
     out[prefix + "_minor_ci"] = wilson(int((pred[minor] == gold[minor]).sum()), int(minor.sum()))
     out[prefix + "_pred_is_mfs"] = float((pred == m).mean())
+    cz = np.array([bool(mi) and is_coarse(en.lx, g, mm) for mi, g, mm in zip(minor, gold, m)])
+    for nm, sel in (("coarse", cz), ("fine", minor & ~cz)):
+        k = int((pred[sel] == gold[sel]).sum()) if sel.any() else 0
+        out[f"{prefix}_n_{nm}_minor"] = int(sel.sum())
+        out[f"{prefix}_{nm}_minor_acc"] = float(k / sel.sum()) if sel.any() else None
+        out[f"{prefix}_{nm}_minor_ci"] = wilson(k, int(sel.sum())) if sel.any() else None
     if ablate:   # context ablation: every token but the target is zeroed
         st = np.concatenate([[0], np.cumsum([len(t) for t in toks])[:-1]])
         zero = [int(st[i] + j) for i, t in enumerate(toks) for j in range(len(t)) if j != pos[i]]
@@ -113,6 +134,8 @@ def sense_block(en, items, mfs, prefix, ablate=False):
         out[prefix + "_ablate_acc"] = float((pa == gold).mean())
         out[prefix + "_ablate_flip_correct_minor"] = float((pa[okm] != pred[okm]).mean()) if okm.any() else None
         out[prefix + "_ablate_flip_correct_mfs"] = float((pa[ok0] != pred[ok0]).mean()) if ok0.any() else None
+        for nm, sel in (("coarse", okm & cz), ("fine", okm & ~cz)):
+            out[f"{prefix}_ablate_flip_correct_{nm}_minor"] = float((pa[sel] != pred[sel]).mean()) if sel.any() else None
         out["_Zt"], out["_Za"] = Zt, Za
     return out
 
@@ -226,6 +249,11 @@ def measure(r, lx, cfg, proj=None):
         if Mn.any():
             out["Q8_token_acc_minor"] = float(tok[Mn].mean()); out["Q8_word_acc_minor"] = float(wrd[Mn].mean())
             out["Q8_ablated_acc_minor"] = float(abl[Mn].mean())
+        Cz = np.array([bool(d) and is_coarse(lx, q2[i]["c"], mfs[q2[i]["w"]]) for i, d in zip(I, Mn)])
+        for nm, sel in (("coarse", Cz), ("fine", Mn & ~Cz)):
+            out[f"Q8_n_{nm}_minor"] = int(sel.sum())
+            out[f"Q8_token_acc_{nm}_minor"] = float(tok[sel].mean()) if sel.any() else None
+            out[f"Q8_word_acc_{nm}_minor"] = float(wrd[sel].mean()) if sel.any() else None
     # ---- Q6c definition counterfactuals: genus ablation / substitution -----------------------------------
     items = []
     for a, b in dv["edges"]:
