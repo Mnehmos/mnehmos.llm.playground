@@ -23,7 +23,7 @@ Contrast set: 444 words, 3,000 balanced same-POS dev items, 37,382 train memory 
   - F-lex 0.175; F-frame 0.157;
   - among content-bearing outputs, real is 0.40, against chance 0.41.
 
-**Verdict (registered rule, §3).**
+**Verdict (registered rule, §3; wording corrected after owner review, see the end of this log).**
 - **Absent at R1.** The real R1, 0.546, is not above the binding floor F-frame + 0.03 = 0.567. Almost all of the sense signal in the trunk comes from function words and the target's position. Content words add +0.009.
 - **This revises ANLU-S-2.** S-2 measured against F-lex only (0.462) and read the signal as "present but inaccessible". Against the frame floor, the contextual content is absent.
 - **Mechanistic reason:** the trunk's receptive field is ±3 tokens (cfg K = 3).
@@ -169,3 +169,10 @@ They were **not found as a typing result**. What the committed records do show:
   - The preregistered confirmatory test (doc 12, S4: aux_types > none on DAS M) was **not supported**: +0.013, p = 0.32.
 
 **Conclusion for the collective:** the 41.7% → 83.3% typing effect cannot be verified from committed artifacts. NEON-UNI01's own same-POS polysemy number is below its conventional-LM control. NEON's typing claim is therefore not adopted as a qualified mechanism here. If the owner has the source (branch, file), it will be re-read.
+
+## Owner review corrections (2026-12-04)
+
+- **"Absent" is the registered rule's label, not a proof.** These instruments have *not demonstrated* contextual sense beyond the frame floor. Absence, entanglement and inaccessibility remain open.
+- **The broad oracle (amend-4) replaces the amend-2 reading.** The decoder does *not* reliably express a supplied concept, and substituting another sense disrupts generation rather than redirecting it. The open question is now **computational substitutability**: can one semantic component be changed while the downstream computation is preserved?
+- **NEON source:** `research/cie-neon-urd06` @ `7d4f1366` (not pushed). It reports a linear-probe result, so it is unverified here.
+- **T-edu-shuf was a no-op (amend-7).** It has been corrected and relaunched from b0.

@@ -187,3 +187,22 @@ Classifications follow Directive 06 §15. Evidence links are relative to the rep
   - 0.833 is G8 multi-turn ALU, not typing.
 - **ANLU-R's origin.** In NRI doc 08, aux_only role supervision improved causal editability (5 seeds, uncorrected). The preregistered confirmatory test (doc 12, S4) was **not supported** (+0.013, p = 0.32).
 - **Status:** not adopted. It will be re-read if the source is identified.
+
+### Correction to ANLU-A11-1 and the NEON recovery note (owner review, appended 2026-12-04)
+
+- **ANLU-A11-1 wording.** "Absent" is the label the registered A11.1 rule assigns. It must not be read as proof that the trunk holds no contextual information.
+  - **What is established:** with the current instruments (centroid, linear and kNN probes on the focus state, against a frame floor), contextual sense information beyond function words and position *has not been demonstrated*.
+  - **What remains open:** absence, entanglement (present but not linearly or locally readable) and inaccessibility (present but not used) are still distinguishable possibilities, and these instruments do not separate them.
+  - **Correction to S-2:** S-2's "present but inaccessible" was not supported by its floor. It is not replaced by a proven "absent".
+- **NEON ANLU-R source** (identified by the owner).
+  - The 41.7% → 83.3% figure is a leave-one-word-out contextual-polysemy *linear probe* result, comparing CTRL-NO-ANLU with ANLU-R.
+  - It comes from NEON-AR v1 (76,232 parameters), CIE-URD-06, branch `research/cie-neon-urd06`, commit `7d4f1366`, report `research/cie_neon_urd06/CIE_NEON_URD06_REPORT.md`.
+  - The branch was never pushed, and commit `7d4f1366` is not reachable from this repository.
+  - **Status:** reported, not independently verified, small population. Note that it is a probe result, so it speaks to linear readability, not to generation.
+
+### ANLU-A11-5: A label-permutation "shuffled supervision" control can be an exact no-op (method; appended 2026-12-04)
+
+- **Classification:** method defect, found and corrected · transferable.
+- **Statement.** If class prototypes or heads are keyed by the same permuted labels used as targets, a fixed per-class permutation only renames the classes. The control is then identical to the treatment. A11.2's T-edu-shuf matched T-edu to about 1e-17 at b1.
+- **Rule for the collective:** a shuffled-supervision control must break the *example-to-label* correspondence (for example, a size-preserving permutation of labels across examples), not rename the classes. Check that control and treatment diverge at the first boundary.
+- **Artifacts:** `REGISTRATION_A11.md` amend-7, `results/a11/T-edu-shuf_amend3_noop/`.
