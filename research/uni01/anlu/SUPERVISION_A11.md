@@ -116,3 +116,56 @@ Contrast set: 444 words, 3,000 balanced same-POS dev items, 37,382 train memory 
 - The educated states carry more frame-level signal (0.537 vs 0.506) but no content-level sense signal.
 - **Dictionary education did not create contextual sense.** Removing the curriculum (G-conv) does not remove what little there is.
 - On G-orig the decoder hardly follows the oracle (changed 0.39). With the educated trunks, changes are 0.91–0.93.
+
+## amend-4: the broad, balanced oracle (`results/a11/loc/<state>_b40_o3.json`)
+
+**Population.**
+- 157 items, 73 words (previously 141 items over 19 words); 103 items have a gold sense that is not the word's MFS.
+- Scores are stripped of echoed w and v tokens, restricted to non-MFS gold, and macro-averaged per word.
+- Δ is given with its 95% bootstrap CI over words.
+
+| State | BASE | SYN-full | SYN-focus | HYP-focus | RAND-focus | SYN-focus − BASE | SYN-focus − RAND | donor follows_meaningful − BASE picks donor | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| G-L b40 | 0.118 | 0.151 | 0.200 | 0.180 | 0.039 | +0.082 [−0.007, 0.178] | +0.161 [0.081, 0.248] | −0.091 [−0.171, −0.002] | **not accessible** |
+| G-conv b40 | 0.094 | 0.143 | 0.205 | 0.112 | 0.089 | +0.112 [0.039, 0.189] | +0.116 [0.016, 0.210] | −0.030 [−0.107, 0.057] | taught only, untaught undetermined |
+| G-orig b40 | 0.017 | 0.007 | 0.014 | 0.031 | 0.021 | −0.003 | −0.007 | −0.017 | not accessible |
+
+**Lexical-shortcut controls** (G-L):
+- The echo rate is low: 0.045 for SYN-full and 0.032 for SYN-focus. Stripping changes SYN-full from 0.178 to 0.151.
+- The synonym string alone, judged directly, picks the gold sense on 0.184 of items. That is about as high as any model condition, so a model that merely echoed v would score at this level.
+
+**Reading.**
+1. **The amend-2 O-syn positive does not survive a broader, balanced population.**
+   - On the narrow subset (19 words, dominated by "only" and "have"), the full synonym code beat the floor by +0.163.
+   - Here the same SYN-full condition is +0.033 over BASE, and its CI includes 0.
+   - The narrow subset overstated the decoder's ability to express a supplied sense.
+2. **The focus-half transplant does slightly better than the whole synonym code**, but on G-L it misses the registered rule because the CI touches 0.
+   - On G-conv it passes both comparisons. G-conv was trained without the dictionary curriculum but with the same decoder tasks.
+   - So the dictionary curriculum did not make a supplied concept code more expressible.
+3. **Causal transfer fails everywhere.**
+   - Transplanting a donor sense's code makes the output pick the donor *less* often than the untouched BASE does (G-L −0.091, CI below 0).
+   - The transplant disrupts generation rather than redirecting it.
+4. **HYP vs RAND passes on G-L** (+0.317, 30 words), but it is not interpretable as graded access: RAND outputs are 83% content-free, so the RAND floor is depressed by breakage, not by specificity.
+5. **The untaught split is structurally empty.** In this lexicon every word whose MFS is a non-held-out sense is a dictionary define-word, so a synonym is always taught.
+   - Recall therefore cannot be separated from access by untaught synonyms. The registered verdict for that branch is "undetermined".
+   - The only untaught route is held-out concepts, which A10's G2u already measures (G-L 0.010).
+   - The honest summary: no state shows access to a supplied concept that exceeds what recall of a taught synonym explains.
+
+## Collective recovery: NEON ANLU-R typing (requirement 13)
+
+The owner's figures ("NEON without typing 41.7%, with ANLU-R typing 83.3%") were searched for in every fetched NEON ref:
+- `research/cie-neon-uni01` at 8515a9c, checkpoint 2;
+- the 14 other NEON audit branches;
+- this repository's `research/nri`.
+
+They were **not found as a typing result**. What the committed records do show:
+
+- **NEON-UNI01 `REPORT.md` §3.2:**
+  - 0.417 is the same-POS polysemy score `B` of `UNI01-HYBRID-150` and of `CTRL-NO-WORKSPACE`.
+  - The conventional-LM control scores 0.583.
+  - The canonical state scores `B` = 0.167; at checkpoint 2 (step 500) it is 0.083, against a target ≥ 0.50.
+- **NEON-UNI01 checkpoint 2:** 0.833 is `G8_alu` (multi-turn workspace arithmetic), not typing.
+- **ANLU-R's origin**, this repository's `research/nri` doc 08: aux_only role supervision beats no supervision on causal editability (DAS-guided edit +0.36), with 5 seeds and uncorrected p = 0.008.
+  - The preregistered confirmatory test (doc 12, S4: aux_types > none on DAS M) was **not supported**: +0.013, p = 0.32.
+
+**Conclusion for the collective:** the 41.7% → 83.3% typing effect cannot be verified from committed artifacts. NEON-UNI01's own same-POS polysemy number is below its conventional-LM control. NEON's typing claim is therefore not adopted as a qualified mechanism here. If the owner has the source (branch, file), it will be re-read.
