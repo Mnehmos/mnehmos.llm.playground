@@ -1,0 +1,50 @@
+{
+  "step": 0,
+  "lr_sched": {
+    "lr": 0.004,
+    "base_lr": 0.004,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.02,
+    "eps": 1e-08
+  },
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": "171365812406491342543290320486131020580",
+      "inc": "330722419344722749350020060937071205953"
+    },
+    "has_uint32": 0,
+    "uinteger": 3108965924
+  },
+  "data_cursor": {},
+  "K_dev": [],
+  "param_count": 100431,
+  "metadata": {
+    "stage": "chk09_v21_grown",
+    "metrics": {
+      "inherited_v2_params": 85579,
+      "v21_total_params": 100431,
+      "added_params": 14852,
+      "insertion_retention": {
+        "S1": 1.0,
+        "S2a": 0.9902,
+        "S5_anlu_ho": 0.9444,
+        "S6_kac_unseen": 0.9375
+      },
+      "glm_tr01_step0_grad_norms": {
+        "W_ind_out": 2.432036,
+        "W_ind_v": 0.0,
+        "W_ind_q": 0.0,
+        "W_ind_k": 0.0,
+        "s_ind_bilin": 0.0
+      },
+      "unseen32_geo": {
+        "mean_offdiag_cosine": 0.0083,
+        "max_offdiag_cosine": 0.3638,
+        "min_norm": 1.9979,
+        "mean_norm": 1.9997
+      }
+    }
+  }
+}

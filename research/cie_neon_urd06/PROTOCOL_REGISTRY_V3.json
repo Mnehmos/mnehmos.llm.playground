@@ -1,0 +1,37 @@
+{
+  "directive": "CIE-URD-06 — Checkpoint 3 (NEON-AR v2 -> v2.1: Scaling Generality, Variable-Depth Rollouts, Multi-Entity Induction, V=256 Growth & Marginal KAC01 Efficiency)",
+  "registered_utc": "2026-12-04T15:10:00Z",
+  "parent_canonical_checkpoint": "research/cie_neon_urd06/checkpoints/chk08_v2_preserved (.npz/.json, commit 8b1dcc75, 85,579 params, V=128)",
+  "collective_remote_parent": "origin/research/cie-neon-urd06-collective @ 9cbf1bb2",
+  "non_restart_commitment": "Canonical lineage NEVER restarts; chk08_v2_preserved is grown in-place (V=128 -> V=256 + dedicated zero-init bilinear induction head) into chk09_v21_grown -> chk10_v21_induction_dialogue -> chk11_v21_vardepth_kac01 -> chk12_v21_exactflop_pres.",
+  "registered_experiments": {
+    "EXP4_MULTI_ENTITY_INDUCTION": {
+      "script": "src/exp4_induction_ablation.py",
+      "goal": "Resolve the 59.5%-60% multi-entity unseen-ID selection bottleneck without assuming only one architectural solution.",
+      "arms": [
+        "IND_ARM_A_BASE_SCRATCHPAD (unmodified chk08 weights + multi-entity training/scratchpad, +0 induction params)",
+        "IND_ARM_B_BILINEAR_INDUCTION (dedicated zero-output-init learned-offset bilinear induction head, +4,229 params)",
+        "IND_ARM_C_EXTRA_BLOCK_LEARNED (general zero-output-init extra Transformer block, zero explicit E.E bias, +24,960 params)"
+      ],
+      "evaluation": "100% free-running on 24 strictly withheld unseen identifiers across 2-entity memory, 3-entity memory, and 2-entity selective concept copying."
+    },
+    "EXP5_VARDEPTH_SINGLE_ROLLOUT": {
+      "script": "src/exp5_vardepth_scratchpad.py",
+      "goal": "Test single-rollout variable-depth reasoning (T=1,2,3 trained -> ZERO-SHOT T=4 single continuous rollout + unseen graph pairs sub_max AND max_sub where every op appears in both slots separately) + exact inference FLOP ledger."
+    },
+    "EXP6_KAC01_MARGINAL_COST": {
+      "script": "src/exp6_kac01_marginal_cost.py",
+      "goal": "Directly test the central CIE-KAC01 hypothesis: does accumulated knowledge reduce marginal FLOPs and updates required to acquire new conceptual and compositional knowledge (Waves 1->4 vs matched cold-start control)?"
+    },
+    "CANONICAL_V21_EVOLUTION_AND_EXACT_FLOP_PRES": {
+      "script": "src/run_urd06_v21_lineage.py",
+      "checkpoints": [
+        "chk09_v21_grown (V=128->256 + winning induction mechanism grown directly from chk08_v2_preserved)",
+        "chk10_v21_induction_dialogue (24-unseen-ID multi-entity binding + grounded multi-turn V=256 dialogue + new ontology branches)",
+        "chk11_v21_vardepth_kac01 (single-rollout T=1..3 -> unseen T=4 + unseen graphs sub_max/max_sub + KAC01 Waves)",
+        "chk12_v21_exactflop_pres (EXACT FLOP-budget-capped 1.00e12 FLOP comparison: STRONG_UNIFORM_REPLAY vs FUNC_KL_DIFFICULTY_PRES)"
+      ],
+      "supervision_interval_updates": 25
+    }
+  }
+}

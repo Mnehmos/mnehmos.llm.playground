@@ -1,6 +1,7 @@
 import CIE_NEON_URD06.AutoregressiveSpec
 import CIE_NEON_URD06.AttentionBindingAndPreservation
 import CIE_NEON_URD06.V2Mechanisms
+import CIE_NEON_URD06.V3Mechanisms
 
 #print axioms CIE_NEON_URD06.isA_trans
 #print axioms CIE_NEON_URD06.polysemy_disjoint_senses
@@ -14,3 +15,6 @@ import CIE_NEON_URD06.V2Mechanisms
 #print axioms CIE_NEON_URD06.urd06v2_adamw_tail_threshold
 #print axioms CIE_NEON_URD06.urd06v2_first_activation_exact_recovery
 #print axioms CIE_NEON_URD06.urd06v2_functional_dist_preserves_argmax
+#print axioms CIE_NEON_URD06.urd06v3_vocab_expansion_preserves_argmax
+#print axioms CIE_NEON_URD06.urd06v3_shifted_key_induction_exact
+#print axioms CIE_NEON_URD06.urd06v3_lifecycle_cost_tradeoff

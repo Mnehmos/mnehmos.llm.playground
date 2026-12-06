@@ -1,0 +1,1493 @@
+{
+  "directive": "CIE-URD-06 Checkpoint 3",
+  "parent_checkpoint": "checkpoints/chk08_v2_preserved.npz (NEON-AR v2, V=128, 85,579 params)",
+  "stages": {
+    "chk09_v21_grown": {
+      "inherited_v2_params": 85579,
+      "v21_total_params": 100431,
+      "added_params": 14852,
+      "insertion_retention": {
+        "S1": 1.0,
+        "S2a": 0.9902,
+        "S5_anlu_ho": 0.9444,
+        "S6_kac_unseen": 0.9375
+      },
+      "glm_tr01_step0_grad_norms": {
+        "W_ind_out": 2.432036,
+        "W_ind_v": 0.0,
+        "W_ind_q": 0.0,
+        "W_ind_k": 0.0,
+        "s_ind_bilin": 0.0
+      },
+      "unseen32_geo": {
+        "mean_offdiag_cosine": 0.0083,
+        "max_offdiag_cosine": 0.3638,
+        "min_norm": 1.9979,
+        "mean_norm": 1.9997
+      }
+    },
+    "stage8_induction_dialogue": {
+      "unseen24_induction_exact": 0.3875,
+      "unseen24_induction_by_cat": {
+        "copy_2ent": 0.3125,
+        "mem_2ent": 0.5,
+        "mem_3ent": 0.35
+      },
+      "unseen24_dialogue_exact": 0.5,
+      "unseen24_dialogue_by_cat": {
+        "v256_dial_unseen24": 0.5167,
+        "v256_unseen_def": 0.0
+      },
+      "learned_s_ind_bilin": [
+        8.066,
+        7.875,
+        8.022,
+        7.727
+      ],
+      "retention": {
+        "S1": 1.0,
+        "S2a": 0.9608,
+        "S5_anlu_ho": 0.9444
+      },
+      "unseen32_geo": {
+        "mean_offdiag_cosine": 0.0083,
+        "max_offdiag_cosine": 0.3638,
+        "min_norm": 1.9979,
+        "mean_norm": 1.9996
+      },
+      "ledger": {
+        "train_flops": 2538503046144,
+        "diag_flops": 0,
+        "verif_flops": 65300483744,
+        "total_flops": 2603803529888,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 1000,
+        "wall_seconds": 187.2708
+      }
+    },
+    "stage9_vardepth": {
+      "vardepth_T1": {
+        "exact_full": 0.9804,
+        "exact_final": 0.9804,
+        "by_cat": {
+          "T1_add": 1.0,
+          "T1_max": 1.0,
+          "T1_sub": 0.9412
+        },
+        "mean_inf_flops_per_query": 2812832,
+        "single_pass_ref_flops_per_query": 2812832,
+        "inf_cost_multiplier_vs_single_pass": 1.0,
+        "samples": [
+          {
+            "prompt": "<BOS> add 0 4 >",
+            "expected": "4 <EOS>",
+            "generated": "4 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> add 0 9 >",
+            "expected": "9 <EOS>",
+            "generated": "9 <EOS>",
+            "exact_full": true
+          }
+        ]
+      },
+      "vardepth_T2": {
+        "exact_full": 0.9961,
+        "exact_final": 0.9961,
+        "by_cat": {
+          "T2_add_add": 1.0,
+          "T2_add_max": 1.0,
+          "T2_add_sub": 1.0,
+          "T2_max_add": 1.0,
+          "T2_max_max": 1.0,
+          "T2_sub_add": 1.0,
+          "T2_sub_sub": 0.9697
+        },
+        "mean_inf_flops_per_query": 9881024,
+        "single_pass_ref_flops_per_query": 4400672,
+        "inf_cost_multiplier_vs_single_pass": 2.245,
+        "samples": [
+          {
+            "prompt": "<BOS> add 2 3 then add 1 >",
+            "expected": "5 , 6 <EOS>",
+            "generated": "5 , 6 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> add 3 0 then add 2 >",
+            "expected": "3 , 5 <EOS>",
+            "generated": "3 , 5 <EOS>",
+            "exact_full": true
+          }
+        ]
+      },
+      "vardepth_T3": {
+        "exact_full": 0.9375,
+        "exact_final": 0.9375,
+        "by_cat": {
+          "T3": 0.9375
+        },
+        "mean_inf_flops_per_query": 21411552,
+        "single_pass_ref_flops_per_query": 6026528,
+        "inf_cost_multiplier_vs_single_pass": 3.553,
+        "samples": [
+          {
+            "prompt": "<BOS> sub 3 7 then add 10 then add 12 >",
+            "expected": "12 , 6 , 2 <EOS>",
+            "generated": "12 , 6 , 2 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> sub 6 13 then sub 14 then sub 1 >",
+            "expected": "9 , 11 , 10 <EOS>",
+            "generated": "9 , 11 , 10 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> max 5 12 then add 14 then add 11 >",
+            "expected": "12 , 10 , 5 <EOS>",
+            "generated": "12 , 10 , 5 <EOS>",
+            "exact_full": true
+          }
+        ]
+      },
+      "vardepth_unfam": {
+        "exact_full": 1.0,
+        "exact_final": 1.0,
+        "by_cat": {
+          "unfam_max_sub": 1.0,
+          "unfam_sub_max": 1.0
+        },
+        "mean_inf_flops_per_query": 9881024,
+        "single_pass_ref_flops_per_query": 4400672,
+        "inf_cost_multiplier_vs_single_pass": 2.245,
+        "samples": [
+          {
+            "prompt": "<BOS> sub 9 9 then max 10 >",
+            "expected": "0 , 10 <EOS>",
+            "generated": "0 , 10 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> sub 12 9 then max 15 >",
+            "expected": "3 , 15 <EOS>",
+            "generated": "3 , 15 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> sub 4 14 then max 10 >",
+            "expected": "6 , 10 <EOS>",
+            "generated": "6 , 10 <EOS>",
+            "exact_full": true
+          },
+          {
+            "prompt": "<BOS> sub 12 6 then max 2 >",
+            "expected": "6 , 6 <EOS>",
+            "generated": "6 , 6 <EOS>",
+            "exact_full": true
+          }
+        ]
+      },
+      "retention": {
+        "S1": 1.0,
+        "S5_anlu_ho": 0.7778,
+        "S8_ind_un24": 0.4417,
+        "S8_ind_by_cat": {
+          "copy_2ent": 0.2875,
+          "mem_2ent": 0.625,
+          "mem_3ent": 0.4125
+        },
+        "S8_dial_un24": 0.5484
+      },
+      "ledger": {
+        "train_flops": 2895424540416,
+        "diag_flops": 0,
+        "verif_flops": 60849529760,
+        "total_flops": 2956274070176,
+        "txn_snapshots": 0,
+        "txn_rollbacks": 0,
+        "txn_bytes_copied": 0,
+        "updates": 1100,
+        "wall_seconds": 214.8112
+      }
+    },
+    "stage10_exactflop_pres": {
+      "CONV_ADAMW": {
+        "stage10_triple_bind_unseen24": 1.0,
+        "retention_6suite": {
+          "S1_lang": 0.0,
+          "S2a_elem": 0.0392,
+          "S5_anlu_ho": 0.0,
+          "S8_ind_unseen24": 0.0,
+          "S8_ind_by_cat": {
+            "copy_2ent": 0.0,
+            "mem_2ent": 0.0,
+            "mem_3ent": 0.0
+          },
+          "S8_dial_unseen24": 0.0,
+          "S9_unfam_graphs": 0.0063
+        },
+        "mean_6suite_retention": 0.0076,
+        "unseen32_geo": {
+          "mean_offdiag_cosine": 0.0083,
+          "max_offdiag_cosine": 0.3638,
+          "min_norm": 1.9979,
+          "mean_norm": 1.9996
+        },
+        "ledger": {
+          "train_flops": 467215257600,
+          "diag_flops": 0,
+          "verif_flops": 39481976320,
+          "total_flops": 506697233920,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 450,
+          "wall_seconds": 49.0625
+        }
+      },
+      "STRONG_UNIFORM_REPLAY": {
+        "stage10_triple_bind_unseen24": 0.9625,
+        "retention_6suite": {
+          "S1_lang": 1.0,
+          "S2a_elem": 0.7549,
+          "S5_anlu_ho": 0.9444,
+          "S8_ind_unseen24": 0.4458,
+          "S8_ind_by_cat": {
+            "copy_2ent": 0.25,
+            "mem_2ent": 0.7125,
+            "mem_3ent": 0.375
+          },
+          "S8_dial_unseen24": 0.4355,
+          "S9_unfam_graphs": 0.9437
+        },
+        "mean_6suite_retention": 0.754,
+        "unseen32_geo": {
+          "mean_offdiag_cosine": 0.0083,
+          "max_offdiag_cosine": 0.3638,
+          "min_norm": 1.9979,
+          "mean_norm": 1.9996
+        },
+        "ledger": {
+          "train_flops": 1002654466560,
+          "diag_flops": 0,
+          "verif_flops": 31349908480,
+          "total_flops": 1034004375040,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 367,
+          "wall_seconds": 81.7313
+        }
+      },
+      "FUNC_KL_DIFFICULTY_PRES": {
+        "stage10_triple_bind_unseen24": 0.9875,
+        "retention_6suite": {
+          "S1_lang": 1.0,
+          "S2a_elem": 0.7598,
+          "S5_anlu_ho": 0.9444,
+          "S8_ind_unseen24": 0.4417,
+          "S8_ind_by_cat": {
+            "copy_2ent": 0.275,
+            "mem_2ent": 0.675,
+            "mem_3ent": 0.375
+          },
+          "S8_dial_unseen24": 0.5806,
+          "S9_unfam_graphs": 0.8812
+        },
+        "mean_6suite_retention": 0.768,
+        "unseen32_geo": {
+          "mean_offdiag_cosine": 0.0083,
+          "max_offdiag_cosine": 0.3639,
+          "min_norm": 1.9979,
+          "mean_norm": 1.9996
+        },
+        "ledger": {
+          "train_flops": 1002593163264,
+          "diag_flops": 0,
+          "verif_flops": 26810632992,
+          "total_flops": 1029403796256,
+          "txn_snapshots": 0,
+          "txn_rollbacks": 0,
+          "txn_bytes_copied": 0,
+          "updates": 293,
+          "wall_seconds": 79.7617
+        }
+      }
+    }
+  },
+  "supervision_logs": {
+    "stage8": [
+      {
+        "stage": "stage8_ind_dial",
+        "update": 25,
+        "train_flops": 63528622848,
+        "lm_loss": 0.47051,
+        "disp_norm": 0.32156,
+        "acc_un24_ind": 0.2812,
+        "acc_un24_dial": 0.0625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 50,
+        "train_flops": 127057093632,
+        "lm_loss": 0.4427,
+        "disp_norm": 0.22861,
+        "acc_un24_ind": 0.4375,
+        "acc_un24_dial": 0.125,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 75,
+        "train_flops": 190526805504,
+        "lm_loss": 0.36609,
+        "disp_norm": 0.20026,
+        "acc_un24_ind": 0.4062,
+        "acc_un24_dial": 0.1562,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 100,
+        "train_flops": 253996821504,
+        "lm_loss": 0.37488,
+        "disp_norm": 0.20823,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.0312,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 125,
+        "train_flops": 317505705984,
+        "lm_loss": 0.37695,
+        "disp_norm": 0.41336,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.2812,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 150,
+        "train_flops": 380995156224,
+        "lm_loss": 0.3103,
+        "disp_norm": 0.20141,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.1875,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 175,
+        "train_flops": 444523779072,
+        "lm_loss": 0.35772,
+        "disp_norm": 0.23245,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.4062,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 200,
+        "train_flops": 508032663552,
+        "lm_loss": 0.39082,
+        "disp_norm": 0.17265,
+        "acc_un24_ind": 0.4375,
+        "acc_un24_dial": 0.3125,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 225,
+        "train_flops": 571443768576,
+        "lm_loss": 0.41637,
+        "disp_norm": 0.21027,
+        "acc_un24_ind": 0.5312,
+        "acc_un24_dial": 0.4062,
+        "acc_s1": 0.9375
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 250,
+        "train_flops": 634733220096,
+        "lm_loss": 0.36284,
+        "disp_norm": 0.21955,
+        "acc_un24_ind": 0.4688,
+        "acc_un24_dial": 0.4375,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 275,
+        "train_flops": 698164215552,
+        "lm_loss": 0.37103,
+        "disp_norm": 0.16501,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.4688,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 300,
+        "train_flops": 761594754816,
+        "lm_loss": 0.26154,
+        "disp_norm": 0.18053,
+        "acc_un24_ind": 0.6562,
+        "acc_un24_dial": 0.4688,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 325,
+        "train_flops": 825103791360,
+        "lm_loss": 0.30895,
+        "disp_norm": 0.21065,
+        "acc_un24_ind": 0.4375,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 350,
+        "train_flops": 888593241600,
+        "lm_loss": 0.31105,
+        "disp_norm": 0.18802,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.4688,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 375,
+        "train_flops": 952121712384,
+        "lm_loss": 0.40027,
+        "disp_norm": 0.20291,
+        "acc_un24_ind": 0.6562,
+        "acc_un24_dial": 0.5,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 400,
+        "train_flops": 1015591576320,
+        "lm_loss": 0.37993,
+        "disp_norm": 0.21346,
+        "acc_un24_ind": 0.625,
+        "acc_un24_dial": 0.5938,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 425,
+        "train_flops": 1079120047104,
+        "lm_loss": 0.26555,
+        "disp_norm": 0.17176,
+        "acc_un24_ind": 0.4688,
+        "acc_un24_dial": 0.6562,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 450,
+        "train_flops": 1142550586368,
+        "lm_loss": 0.36524,
+        "disp_norm": 0.21975,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 475,
+        "train_flops": 1206059622912,
+        "lm_loss": 0.25102,
+        "disp_norm": 0.13416,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.5,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 500,
+        "train_flops": 1269470575872,
+        "lm_loss": 0.26042,
+        "disp_norm": 0.14844,
+        "acc_un24_ind": 0.4375,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 525,
+        "train_flops": 1332960330240,
+        "lm_loss": 0.15765,
+        "disp_norm": 0.16446,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.5938,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 550,
+        "train_flops": 1396449628416,
+        "lm_loss": 0.25333,
+        "disp_norm": 0.13369,
+        "acc_un24_ind": 0.4688,
+        "acc_un24_dial": 0.5938,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 575,
+        "train_flops": 1459919340288,
+        "lm_loss": 0.24732,
+        "disp_norm": 0.19592,
+        "acc_un24_ind": 0.4375,
+        "acc_un24_dial": 0.625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 600,
+        "train_flops": 1523330445312,
+        "lm_loss": 0.17307,
+        "disp_norm": 0.11285,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 625,
+        "train_flops": 1586819895552,
+        "lm_loss": 0.17221,
+        "disp_norm": 0.11883,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 650,
+        "train_flops": 1650309193728,
+        "lm_loss": 0.18767,
+        "disp_norm": 0.11744,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.5,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 675,
+        "train_flops": 1713798491904,
+        "lm_loss": 0.18937,
+        "disp_norm": 0.10138,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.5312,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 700,
+        "train_flops": 1777107529728,
+        "lm_loss": 0.08121,
+        "disp_norm": 0.09963,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.5938,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 725,
+        "train_flops": 1840636000512,
+        "lm_loss": 0.10875,
+        "disp_norm": 0.10026,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.5938,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 750,
+        "train_flops": 1904105864448,
+        "lm_loss": 0.0847,
+        "disp_norm": 0.10284,
+        "acc_un24_ind": 0.5312,
+        "acc_un24_dial": 0.625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 775,
+        "train_flops": 1967356295424,
+        "lm_loss": 0.13823,
+        "disp_norm": 0.0832,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 800,
+        "train_flops": 2030923938816,
+        "lm_loss": 0.08542,
+        "disp_norm": 0.07372,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.5312,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 825,
+        "train_flops": 2094374216448,
+        "lm_loss": 0.08702,
+        "disp_norm": 0.07577,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.5938,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 850,
+        "train_flops": 2157605517312,
+        "lm_loss": 0.10645,
+        "disp_norm": 0.0766,
+        "acc_un24_ind": 0.5312,
+        "acc_un24_dial": 0.5,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 875,
+        "train_flops": 2221055642880,
+        "lm_loss": 0.06645,
+        "disp_norm": 0.05268,
+        "acc_un24_ind": 0.5312,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 900,
+        "train_flops": 2284525506816,
+        "lm_loss": 0.09036,
+        "disp_norm": 0.0453,
+        "acc_un24_ind": 0.5625,
+        "acc_un24_dial": 0.5,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 925,
+        "train_flops": 2348053977600,
+        "lm_loss": 0.1105,
+        "disp_norm": 0.03887,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.5,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 950,
+        "train_flops": 2411524297728,
+        "lm_loss": 0.04738,
+        "disp_norm": 0.03543,
+        "acc_un24_ind": 0.5938,
+        "acc_un24_dial": 0.5312,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 975,
+        "train_flops": 2475013595904,
+        "lm_loss": 0.07602,
+        "disp_norm": 0.04509,
+        "acc_un24_ind": 0.5,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      },
+      {
+        "stage": "stage8_ind_dial",
+        "update": 1000,
+        "train_flops": 2538503046144,
+        "lm_loss": 0.0207,
+        "disp_norm": 0.03701,
+        "acc_un24_ind": 0.5312,
+        "acc_un24_dial": 0.5625,
+        "acc_s1": 1.0
+      }
+    ],
+    "stage9": [
+      {
+        "stage": "stage9_vardepth",
+        "update": 25,
+        "train_flops": 65843702784,
+        "lm_loss": 0.63858,
+        "disp_norm": 0.60758,
+        "acc_vd_t3": 0.0,
+        "acc_vd_unfam": 0.625,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 50,
+        "train_flops": 131687557632,
+        "lm_loss": 0.45653,
+        "disp_norm": 0.3139,
+        "acc_vd_t3": 0.0625,
+        "acc_vd_unfam": 0.8438,
+        "acc_un24_ind": 0.6875
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 75,
+        "train_flops": 197511978240,
+        "lm_loss": 0.36719,
+        "disp_norm": 0.25741,
+        "acc_vd_t3": 0.1875,
+        "acc_vd_unfam": 0.8438,
+        "acc_un24_ind": 0.5
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 100,
+        "train_flops": 263316660480,
+        "lm_loss": 0.2784,
+        "disp_norm": 0.29962,
+        "acc_vd_t3": 0.3125,
+        "acc_vd_unfam": 0.8125,
+        "acc_un24_ind": 0.5625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 125,
+        "train_flops": 329199535872,
+        "lm_loss": 0.24048,
+        "disp_norm": 0.2227,
+        "acc_vd_t3": 0.2812,
+        "acc_vd_unfam": 0.9062,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 150,
+        "train_flops": 395004370176,
+        "lm_loss": 0.24824,
+        "disp_norm": 0.22438,
+        "acc_vd_t3": 0.3438,
+        "acc_vd_unfam": 0.9062,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 175,
+        "train_flops": 460848225024,
+        "lm_loss": 0.14039,
+        "disp_norm": 0.19869,
+        "acc_vd_t3": 0.4375,
+        "acc_vd_unfam": 0.9062,
+        "acc_un24_ind": 0.6875
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 200,
+        "train_flops": 526672493568,
+        "lm_loss": 0.1061,
+        "disp_norm": 0.23026,
+        "acc_vd_t3": 0.375,
+        "acc_vd_unfam": 0.875,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 225,
+        "train_flops": 592438155264,
+        "lm_loss": 0.03765,
+        "disp_norm": 0.22104,
+        "acc_vd_t3": 0.5312,
+        "acc_vd_unfam": 0.8438,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 250,
+        "train_flops": 658262271744,
+        "lm_loss": 0.10343,
+        "disp_norm": 0.23495,
+        "acc_vd_t3": 0.5938,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5312
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 275,
+        "train_flops": 724125712896,
+        "lm_loss": 0.10483,
+        "disp_norm": 0.19415,
+        "acc_vd_t3": 0.625,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 300,
+        "train_flops": 789910656768,
+        "lm_loss": 0.05019,
+        "disp_norm": 0.17358,
+        "acc_vd_t3": 0.6562,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 325,
+        "train_flops": 855695752704,
+        "lm_loss": 0.09341,
+        "disp_norm": 0.18385,
+        "acc_vd_t3": 0.6562,
+        "acc_vd_unfam": 0.9375,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 350,
+        "train_flops": 921520021248,
+        "lm_loss": 0.0523,
+        "disp_norm": 0.16133,
+        "acc_vd_t3": 0.75,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 375,
+        "train_flops": 987305117184,
+        "lm_loss": 0.03408,
+        "disp_norm": 0.16103,
+        "acc_vd_t3": 0.5938,
+        "acc_vd_unfam": 0.9375,
+        "acc_un24_ind": 0.6875
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 400,
+        "train_flops": 1053148819968,
+        "lm_loss": 0.03742,
+        "disp_norm": 0.15406,
+        "acc_vd_t3": 0.7812,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 425,
+        "train_flops": 1118894743296,
+        "lm_loss": 0.06124,
+        "disp_norm": 0.14195,
+        "acc_vd_t3": 0.7812,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 450,
+        "train_flops": 1184738446080,
+        "lm_loss": 0.05579,
+        "disp_norm": 0.14878,
+        "acc_vd_t3": 0.7812,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5312
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 475,
+        "train_flops": 1250504107776,
+        "lm_loss": 0.04751,
+        "disp_norm": 0.14745,
+        "acc_vd_t3": 0.7188,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 500,
+        "train_flops": 1316230444800,
+        "lm_loss": 0.01339,
+        "disp_norm": 0.13788,
+        "acc_vd_t3": 0.8125,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 525,
+        "train_flops": 1382093733888,
+        "lm_loss": 0.02897,
+        "disp_norm": 0.11838,
+        "acc_vd_t3": 0.8438,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 550,
+        "train_flops": 1447839809280,
+        "lm_loss": 0.01704,
+        "disp_norm": 0.13058,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 575,
+        "train_flops": 1513624905216,
+        "lm_loss": 0.02027,
+        "disp_norm": 0.10433,
+        "acc_vd_t3": 0.875,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 600,
+        "train_flops": 1579468608000,
+        "lm_loss": 0.01056,
+        "disp_norm": 0.09079,
+        "acc_vd_t3": 0.9688,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 625,
+        "train_flops": 1645312462848,
+        "lm_loss": 0.02672,
+        "disp_norm": 0.08645,
+        "acc_vd_t3": 0.9062,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.5625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 650,
+        "train_flops": 1711136579328,
+        "lm_loss": 0.00347,
+        "disp_norm": 0.06669,
+        "acc_vd_t3": 0.9375,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.6875
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 675,
+        "train_flops": 1776862764288,
+        "lm_loss": 0.01957,
+        "disp_norm": 0.08863,
+        "acc_vd_t3": 0.9375,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.5312
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 700,
+        "train_flops": 1842687032832,
+        "lm_loss": 0.04317,
+        "disp_norm": 0.09559,
+        "acc_vd_t3": 0.875,
+        "acc_vd_unfam": 0.9688,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 725,
+        "train_flops": 1908471976704,
+        "lm_loss": 0.00243,
+        "disp_norm": 0.06686,
+        "acc_vd_t3": 0.9062,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 750,
+        "train_flops": 1974276658944,
+        "lm_loss": 0.00638,
+        "disp_norm": 0.05981,
+        "acc_vd_t3": 0.875,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 775,
+        "train_flops": 2040022582272,
+        "lm_loss": 0.00607,
+        "disp_norm": 0.04623,
+        "acc_vd_t3": 0.9688,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.6875
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 800,
+        "train_flops": 2105768353536,
+        "lm_loss": 0.01381,
+        "disp_norm": 0.04203,
+        "acc_vd_t3": 0.9688,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 825,
+        "train_flops": 2171553449472,
+        "lm_loss": 0.00096,
+        "disp_norm": 0.03723,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 850,
+        "train_flops": 2237416890624,
+        "lm_loss": 0.00103,
+        "disp_norm": 0.03886,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 875,
+        "train_flops": 2303201834496,
+        "lm_loss": 0.00617,
+        "disp_norm": 0.04765,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 900,
+        "train_flops": 2369045537280,
+        "lm_loss": 0.00158,
+        "disp_norm": 0.03769,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 925,
+        "train_flops": 2434850371584,
+        "lm_loss": 0.00244,
+        "disp_norm": 0.03282,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 950,
+        "train_flops": 2500635315456,
+        "lm_loss": 0.00724,
+        "disp_norm": 0.02555,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 975,
+        "train_flops": 2566381086720,
+        "lm_loss": 0.00085,
+        "disp_norm": 0.02447,
+        "acc_vd_t3": 0.9688,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 1000,
+        "train_flops": 2632146748416,
+        "lm_loss": 0.00077,
+        "disp_norm": 0.0254,
+        "acc_vd_t3": 0.9688,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.6562
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 1025,
+        "train_flops": 2697990755328,
+        "lm_loss": 0.00152,
+        "disp_norm": 0.02091,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 1050,
+        "train_flops": 2763815023872,
+        "lm_loss": 0.00139,
+        "disp_norm": 0.02048,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.625
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 1075,
+        "train_flops": 2829658726656,
+        "lm_loss": 0.00096,
+        "disp_norm": 0.02144,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      },
+      {
+        "stage": "stage9_vardepth",
+        "update": 1100,
+        "train_flops": 2895424540416,
+        "lm_loss": 0.00066,
+        "disp_norm": 0.02372,
+        "acc_vd_t3": 1.0,
+        "acc_vd_unfam": 1.0,
+        "acc_un24_ind": 0.5938
+      }
+    ],
+    "stage10_promoted": [
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 25,
+        "train_flops": 86025980928,
+        "lm_loss": 0.13812,
+        "disp_norm": 0.77695,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.4688,
+        "acc_s9_unfam": 0.5938
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 50,
+        "train_flops": 170922160128,
+        "lm_loss": 0.05038,
+        "disp_norm": 0.73987,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.3125,
+        "acc_s9_unfam": 0.6875
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 75,
+        "train_flops": 257026486272,
+        "lm_loss": 0.03886,
+        "disp_norm": 0.30357,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.5312,
+        "acc_s9_unfam": 0.75
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 100,
+        "train_flops": 341922665472,
+        "lm_loss": 0.05014,
+        "disp_norm": 0.23981,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.5625,
+        "acc_s9_unfam": 0.8438
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 125,
+        "train_flops": 428027194368,
+        "lm_loss": 0.00369,
+        "disp_norm": 0.17785,
+        "acc_s10": 1.0,
+        "acc_s8_ind": 0.5312,
+        "acc_s9_unfam": 0.8438
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 150,
+        "train_flops": 512897461248,
+        "lm_loss": 0.01991,
+        "disp_norm": 0.19006,
+        "acc_s10": 1.0,
+        "acc_s8_ind": 0.5,
+        "acc_s9_unfam": 0.8125
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 175,
+        "train_flops": 598975672320,
+        "lm_loss": 0.00285,
+        "disp_norm": 0.21046,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.4375,
+        "acc_s9_unfam": 0.8438
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 200,
+        "train_flops": 683820026880,
+        "lm_loss": 0.01151,
+        "disp_norm": 0.1715,
+        "acc_s10": 1.0,
+        "acc_s8_ind": 0.625,
+        "acc_s9_unfam": 0.8438
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 225,
+        "train_flops": 769924353024,
+        "lm_loss": 0.00616,
+        "disp_norm": 0.3007,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.5312,
+        "acc_s9_unfam": 0.875
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 250,
+        "train_flops": 854794417152,
+        "lm_loss": 0.01984,
+        "disp_norm": 0.19687,
+        "acc_s10": 1.0,
+        "acc_s8_ind": 0.7188,
+        "acc_s9_unfam": 0.75
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 275,
+        "train_flops": 940820398080,
+        "lm_loss": 0.004,
+        "disp_norm": 0.14691,
+        "acc_s10": 0.9688,
+        "acc_s8_ind": 0.5625,
+        "acc_s9_unfam": 0.9375
+      },
+      {
+        "stage": "stage10_FUNC_KL_DIFFICULTY_PRES",
+        "update": 293,
+        "train_flops": 1002593163264,
+        "lm_loss": 0.00382,
+        "disp_norm": 0.13466,
+        "acc_s10": 1.0,
+        "acc_s8_ind": 0.5938,
+        "acc_s9_unfam": 0.8438
+      }
+    ]
+  },
+  "free_running_samples": {
+    "stage8_unseen24_ind": [
+      {
+        "prompt": "<BOS> remember elen has 2 , vera has 4 . what has elen ? >",
+        "expected": "2 <EOS>",
+        "generated": "2 <EOS>",
+        "exact_match": true,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember wade has 9 , hope has 13 . what has wade ? >",
+        "expected": "9 <EOS>",
+        "generated": "13 <EOS>",
+        "exact_match": false,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember elen has 13 , zara has 7 . what has elen ? >",
+        "expected": "13 <EOS>",
+        "generated": "7 <EOS>",
+        "exact_match": false,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember vera has 10 , luna has 15 . what has vera ? >",
+        "expected": "10 <EOS>",
+        "generated": "15 <EOS>",
+        "exact_match": false,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember orin has 15 , iris has 2 . what has orin ? >",
+        "expected": "15 <EOS>",
+        "generated": "15 <EOS>",
+        "exact_match": true,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember gael has 7 , uma has 15 . what has uma ? >",
+        "expected": "15 <EOS>",
+        "generated": "7 <EOS>",
+        "exact_match": false,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember orin has 10 , paul has 5 . what has paul ? >",
+        "expected": "5 <EOS>",
+        "generated": "5 <EOS>",
+        "exact_match": true,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember quinn has 7 , iris has 5 . what has quinn ? >",
+        "expected": "7 <EOS>",
+        "generated": "7 <EOS>",
+        "exact_match": true,
+        "cat": "mem_2ent"
+      },
+      {
+        "prompt": "<BOS> remember paul has 2 , jake has 6 . what has jake ? >",
+        "expected": "6 <EOS>",
+        "generated": "2 <EOS>",
+        "exact_match": false,
+        "cat": "mem_2ent"
+      }
+    ],
+    "stage8_unseen24_dial": [
+      {
+        "prompt": "<BOS> define tiger >",
+        "expected": "tiger is a mammal , roars <EOS>",
+        "generated": "tiger is a 0 <EOS>",
+        "exact_match": false,
+        "cat": "v256_unseen_def"
+      },
+      {
+        "prompt": "<BOS> define gecko >",
+        "expected": "gecko is a reptile , crawls <EOS>",
+        "generated": "gecko is a reptile , hits <EOS>",
+        "exact_match": false,
+        "cat": "v256_unseen_def"
+      },
+      {
+        "prompt": "<BOS> user : let dave is a hammer , let gael is a cobra . where lives dave and what does dave do ? >",
+        "expected": "dave land , hits <EOS>",
+        "generated": "dave land , hits <EOS>",
+        "exact_match": true,
+        "cat": "v256_dial_unseen24"
+      },
+      {
+        "prompt": "<BOS> user : let paul is a lion , let orin is a gecko . where lives paul and what does paul do ? >",
+        "expected": "paul forest , roars <EOS>",
+        "generated": "paul forest , roars <EOS>",
+        "exact_match": true,
+        "cat": "v256_dial_unseen24"
+      },
+      {
+        "prompt": "<BOS> user : let elen is a turtle , let cyra is a gecko . where lives elen and what does elen do ? >",
+        "expected": "elen ocean , crawls <EOS>",
+        "generated": "elen ocean , crawls <EOS>",
+        "exact_match": true,
+        "cat": "v256_dial_unseen24"
+      },
+      {
+        "prompt": "<BOS> user : let orin is a tiger , let elen is a bee . where lives orin and what does orin do ? >",
+        "expected": "orin forest , roars <EOS>",
+        "generated": "orin forest , roars <EOS>",
+        "exact_match": true,
+        "cat": "v256_dial_unseen24"
+      }
+    ],
+    "stage9_unfam_graphs": [
+      {
+        "prompt": "<BOS> sub 9 9 then max 10 >",
+        "expected": "0 , 10 <EOS>",
+        "generated": "0 , 10 <EOS>",
+        "exact_full": true
+      },
+      {
+        "prompt": "<BOS> sub 12 9 then max 15 >",
+        "expected": "3 , 15 <EOS>",
+        "generated": "3 , 15 <EOS>",
+        "exact_full": true
+      },
+      {
+        "prompt": "<BOS> sub 4 14 then max 10 >",
+        "expected": "6 , 10 <EOS>",
+        "generated": "6 , 10 <EOS>",
+        "exact_full": true
+      },
+      {
+        "prompt": "<BOS> sub 12 6 then max 2 >",
+        "expected": "6 , 6 <EOS>",
+        "generated": "6 , 6 <EOS>",
+        "exact_full": true
+      }
+    ],
+    "stage9_T3": [
+      {
+        "prompt": "<BOS> sub 3 7 then add 10 then add 12 >",
+        "expected": "12 , 6 , 2 <EOS>",
+        "generated": "12 , 6 , 2 <EOS>",
+        "exact_full": true
+      },
+      {
+        "prompt": "<BOS> sub 6 13 then sub 14 then sub 1 >",
+        "expected": "9 , 11 , 10 <EOS>",
+        "generated": "9 , 11 , 10 <EOS>",
+        "exact_full": true
+      },
+      {
+        "prompt": "<BOS> max 5 12 then add 14 then add 11 >",
+        "expected": "12 , 10 , 5 <EOS>",
+        "generated": "12 , 10 , 5 <EOS>",
+        "exact_full": true
+      }
+    ],
+    "stage10_triple_unseen24": [
+      {
+        "prompt": "<BOS> let cyra = 2 , let jake = 8 , let milo = 6 . add cyra jake then max milo >",
+        "expected": "10 , 10 <EOS>",
+        "generated": "10 , 10 <EOS>",
+        "exact_match": true,
+        "cat": "s10_triple_unseen24"
+      },
+      {
+        "prompt": "<BOS> let dave = 12 , let brin = 13 , let luna = 4 . add dave brin then max luna >",
+        "expected": "9 , 9 <EOS>",
+        "generated": "9 , 9 <EOS>",
+        "exact_match": true,
+        "cat": "s10_triple_unseen24"
+      },
+      {
+        "prompt": "<BOS> let wade = 14 , let luna = 13 , let rosa = 9 . add wade luna then max rosa >",
+        "expected": "11 , 11 <EOS>",
+        "generated": "11 , 11 <EOS>",
+        "exact_match": true,
+        "cat": "s10_triple_unseen24"
+      },
+      {
+        "prompt": "<BOS> let nora = 9 , let quinn = 15 , let kyle = 1 . add nora quinn then max kyle >",
+        "expected": "8 , 8 <EOS>",
+        "generated": "8 , 8 <EOS>",
+        "exact_match": true,
+        "cat": "s10_triple_unseen24"
+      },
+      {
+        "prompt": "<BOS> let rosa = 10 , let wade = 13 , let dave = 14 . add rosa wade then max dave >",
+        "expected": "7 , 14 <EOS>",
+        "generated": "7 , 14 <EOS>",
+        "exact_match": true,
+        "cat": "s10_triple_unseen24"
+      },
+      {
+        "prompt": "<BOS> let seth = 13 , let quinn = 3 , let finn = 0 . add seth quinn then max finn >",
+        "expected": "0 , 0 <EOS>",
+        "generated": "0 , 0 <EOS>",
+        "exact_match": true,
+        "cat": "s10_triple_unseen24"
+      }
+    ]
+  },
+  "promoted_stage10_arm": "FUNC_KL_DIFFICULTY_PRES",
+  "total_wall_seconds": 614.0
+}

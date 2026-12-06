@@ -1,0 +1,226 @@
+{
+  "IND_ARM_A_BASE": {
+    "param_count": 94283,
+    "seen_train_sub_exact": 0.9333,
+    "unseen24_exact": 0.425,
+    "unseen24_by_cat": {
+      "copy_2ent": 0.4125,
+      "mem_2ent": 0.575,
+      "mem_3ent": 0.2875
+    },
+    "unseen24_geo": {
+      "mean_offdiag_cosine": 0.0065,
+      "max_offdiag_cosine": 0.3639,
+      "min_norm": 1.9993,
+      "mean_norm": 1.9999
+    },
+    "extra": {},
+    "samples": [
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember elen has 2 , vera has 4 . what has elen ? >",
+        "expected": "2 <EOS>",
+        "generated": "4 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember wade has 9 , hope has 13 . what has wade ? >",
+        "expected": "9 <EOS>",
+        "generated": "13 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember elen has 13 , zara has 7 . what has elen ? >",
+        "expected": "13 <EOS>",
+        "generated": "7 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember tess has 9 , gael has 6 . what has gael ? >",
+        "expected": "6 <EOS>",
+        "generated": "6 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_3ent",
+        "prompt": "<BOS> remember wade has 14 , nora has 10 , finn has 5 . what has finn ? >",
+        "expected": "5 <EOS>",
+        "generated": "10 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_3ent",
+        "prompt": "<BOS> remember tess has 8 , orin has 1 , quinn has 12 . what has tess ? >",
+        "expected": "8 <EOS>",
+        "generated": "8 <EOS>",
+        "exact_match": true
+      }
+    ],
+    "ledger": {
+      "train_flops": 616992768000,
+      "diag_flops": 0,
+      "verif_flops": 0,
+      "total_flops": 616992768000,
+      "txn_snapshots": 0,
+      "txn_rollbacks": 0,
+      "txn_bytes_copied": 0,
+      "updates": 800,
+      "wall_seconds": 55.9601
+    }
+  },
+  "IND_ARM_B_BILINEAR_INDUCTION": {
+    "param_count": 100432,
+    "seen_train_sub_exact": 1.0,
+    "unseen24_exact": 0.4917,
+    "unseen24_by_cat": {
+      "copy_2ent": 0.3875,
+      "mem_2ent": 0.8,
+      "mem_3ent": 0.2875
+    },
+    "unseen24_geo": {
+      "mean_offdiag_cosine": 0.0065,
+      "max_offdiag_cosine": 0.3638,
+      "min_norm": 1.9993,
+      "mean_norm": 1.9999
+    },
+    "extra": {
+      "learned_w_ind_off": [
+        0.1988,
+        0.2086,
+        0.2276,
+        0.1968
+      ],
+      "learned_s_ind_bilin": 1.8452
+    },
+    "samples": [
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember elen has 2 , vera has 4 . what has elen ? >",
+        "expected": "2 <EOS>",
+        "generated": "2 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember wade has 9 , hope has 13 . what has wade ? >",
+        "expected": "9 <EOS>",
+        "generated": "13 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember elen has 13 , zara has 7 . what has elen ? >",
+        "expected": "13 <EOS>",
+        "generated": "13 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember tess has 9 , gael has 6 . what has gael ? >",
+        "expected": "6 <EOS>",
+        "generated": "6 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_3ent",
+        "prompt": "<BOS> remember wade has 14 , nora has 10 , finn has 5 . what has finn ? >",
+        "expected": "5 <EOS>",
+        "generated": "5 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_3ent",
+        "prompt": "<BOS> remember tess has 8 , orin has 1 , quinn has 12 . what has tess ? >",
+        "expected": "8 <EOS>",
+        "generated": "8 <EOS>",
+        "exact_match": true
+      }
+    ],
+    "ledger": {
+      "train_flops": 658099814400,
+      "diag_flops": 0,
+      "verif_flops": 0,
+      "total_flops": 658099814400,
+      "txn_snapshots": 0,
+      "txn_rollbacks": 0,
+      "txn_bytes_copied": 0,
+      "updates": 800,
+      "wall_seconds": 59.2266
+    }
+  },
+  "IND_ARM_C_EXTRA_BLOCK_LEARNED": {
+    "param_count": 127371,
+    "seen_train_sub_exact": 0.9,
+    "unseen24_exact": 0.4125,
+    "unseen24_by_cat": {
+      "copy_2ent": 0.4,
+      "mem_2ent": 0.55,
+      "mem_3ent": 0.2875
+    },
+    "unseen24_geo": {
+      "mean_offdiag_cosine": 0.0065,
+      "max_offdiag_cosine": 0.3638,
+      "min_norm": 1.9993,
+      "mean_norm": 1.9999
+    },
+    "extra": {},
+    "samples": [
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember elen has 2 , vera has 4 . what has elen ? >",
+        "expected": "2 <EOS>",
+        "generated": "2 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember wade has 9 , hope has 13 . what has wade ? >",
+        "expected": "9 <EOS>",
+        "generated": "9 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember elen has 13 , zara has 7 . what has elen ? >",
+        "expected": "13 <EOS>",
+        "generated": "7 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_2ent",
+        "prompt": "<BOS> remember tess has 9 , gael has 6 . what has gael ? >",
+        "expected": "6 <EOS>",
+        "generated": "9 <EOS>",
+        "exact_match": false
+      },
+      {
+        "cat": "mem_3ent",
+        "prompt": "<BOS> remember wade has 14 , nora has 10 , finn has 5 . what has finn ? >",
+        "expected": "5 <EOS>",
+        "generated": "5 <EOS>",
+        "exact_match": true
+      },
+      {
+        "cat": "mem_3ent",
+        "prompt": "<BOS> remember tess has 8 , orin has 1 , quinn has 12 . what has tess ? >",
+        "expected": "8 <EOS>",
+        "generated": "8 <EOS>",
+        "exact_match": true
+      }
+    ],
+    "ledger": {
+      "train_flops": 788543078400,
+      "diag_flops": 0,
+      "verif_flops": 0,
+      "total_flops": 788543078400,
+      "txn_snapshots": 0,
+      "txn_rollbacks": 0,
+      "txn_bytes_copied": 0,
+      "updates": 800,
+      "wall_seconds": 64.7468
+    }
+  }
+}

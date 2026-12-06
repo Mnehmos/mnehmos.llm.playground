@@ -1,0 +1,204 @@
+{
+  "ledger": {
+    "train_flops": 1078984704000,
+    "diag_flops": 0,
+    "verif_flops": 0,
+    "total_flops": 1078984704000,
+    "txn_snapshots": 0,
+    "txn_rollbacks": 0,
+    "txn_bytes_copied": 0,
+    "updates": 1400,
+    "wall_seconds": 119.5841
+  },
+  "evals": {
+    "te_t1": {
+      "exact_full": 1.0,
+      "exact_final": 1.0,
+      "by_cat": {
+        "T1_add": 1.0,
+        "T1_max": 1.0,
+        "T1_sub": 1.0
+      },
+      "mean_inf_flops_per_query": 2664000,
+      "single_pass_ref_flops_per_query": 2664000,
+      "inf_cost_multiplier_vs_single_pass": 1.0,
+      "samples": [
+        {
+          "prompt": "<BOS> add 0 4 >",
+          "expected": "4 <EOS>",
+          "generated": "4 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> add 0 9 >",
+          "expected": "9 <EOS>",
+          "generated": "9 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> add 0 14 >",
+          "expected": "14 <EOS>",
+          "generated": "14 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> add 1 0 >",
+          "expected": "1 <EOS>",
+          "generated": "1 <EOS>",
+          "exact_full": true
+        }
+      ]
+    },
+    "te_t2": {
+      "exact_full": 0.9882,
+      "exact_final": 0.9882,
+      "by_cat": {
+        "T2_add_add": 1.0,
+        "T2_add_max": 1.0,
+        "T2_add_sub": 1.0,
+        "T2_max_add": 1.0,
+        "T2_max_max": 0.9778,
+        "T2_sub_add": 1.0,
+        "T2_sub_sub": 0.9394
+      },
+      "mean_inf_flops_per_query": 9332096,
+      "single_pass_ref_flops_per_query": 4159296,
+      "inf_cost_multiplier_vs_single_pass": 2.244,
+      "samples": [
+        {
+          "prompt": "<BOS> add 2 3 then add 1 >",
+          "expected": "5 , 6 <EOS>",
+          "generated": "5 , 6 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> add 3 0 then add 2 >",
+          "expected": "3 , 5 <EOS>",
+          "generated": "3 , 5 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> add 8 10 then add 2 >",
+          "expected": "2 , 4 <EOS>",
+          "generated": "2 , 4 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> add 7 8 then add 11 >",
+          "expected": "15 , 10 <EOS>",
+          "generated": "15 , 10 <EOS>",
+          "exact_full": true
+        }
+      ]
+    },
+    "te_t3": {
+      "exact_full": 0.8884,
+      "exact_final": 0.8929,
+      "by_cat": {
+        "T3": 0.8884
+      },
+      "mean_inf_flops_per_query": 20167360,
+      "single_pass_ref_flops_per_query": 5684544,
+      "inf_cost_multiplier_vs_single_pass": 3.548,
+      "samples": [
+        {
+          "prompt": "<BOS> sub 3 7 then add 10 then add 12 >",
+          "expected": "12 , 6 , 2 <EOS>",
+          "generated": "12 , 6 , 2 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> sub 6 13 then sub 14 then sub 1 >",
+          "expected": "9 , 11 , 10 <EOS>",
+          "generated": "9 , 11 , 10 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> max 5 12 then add 14 then add 11 >",
+          "expected": "12 , 10 , 5 <EOS>",
+          "generated": "12 , 10 , 5 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> max 8 10 then max 13 then add 15 >",
+          "expected": "10 , 13 , 12 <EOS>",
+          "generated": "10 , 13 , 12 <EOS>",
+          "exact_full": true
+        }
+      ]
+    },
+    "te_unfam": {
+      "exact_full": 0.9875,
+      "exact_final": 0.9875,
+      "by_cat": {
+        "unfam_max_sub": 0.975,
+        "unfam_sub_max": 1.0
+      },
+      "mean_inf_flops_per_query": 9332096,
+      "single_pass_ref_flops_per_query": 4159296,
+      "inf_cost_multiplier_vs_single_pass": 2.244,
+      "samples": [
+        {
+          "prompt": "<BOS> sub 9 9 then max 10 >",
+          "expected": "0 , 10 <EOS>",
+          "generated": "0 , 10 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> sub 12 9 then max 15 >",
+          "expected": "3 , 15 <EOS>",
+          "generated": "3 , 15 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> sub 4 14 then max 10 >",
+          "expected": "6 , 10 <EOS>",
+          "generated": "6 , 10 <EOS>",
+          "exact_full": true
+        },
+        {
+          "prompt": "<BOS> sub 12 6 then max 2 >",
+          "expected": "6 , 6 <EOS>",
+          "generated": "6 , 6 <EOS>",
+          "exact_full": true
+        }
+      ]
+    },
+    "te_t4": {
+      "exact_full": 0.0,
+      "exact_final": 0.025,
+      "by_cat": {
+        "T4_unseen": 0.0
+      },
+      "mean_inf_flops_per_query": 7841856,
+      "single_pass_ref_flops_per_query": 7239744,
+      "inf_cost_multiplier_vs_single_pass": 1.083,
+      "samples": [
+        {
+          "prompt": "<BOS> sub 1 8 then sub 10 then sub 2 then add 9 >",
+          "expected": "9 , 15 , 13 , 6 <EOS>",
+          "generated": "9 <EOS>",
+          "exact_full": false
+        },
+        {
+          "prompt": "<BOS> add 15 15 then add 5 then max 9 then add 14 >",
+          "expected": "14 , 3 , 9 , 7 <EOS>",
+          "generated": "14 , <EOS>",
+          "exact_full": false
+        },
+        {
+          "prompt": "<BOS> max 13 0 then sub 9 then sub 9 then max 10 >",
+          "expected": "13 , 4 , 11 , 11 <EOS>",
+          "generated": "13 <EOS>",
+          "exact_full": false
+        },
+        {
+          "prompt": "<BOS> add 15 15 then sub 1 then sub 11 then max 1 >",
+          "expected": "14 , 13 , 2 , 2 <EOS>",
+          "generated": "14 <EOS>",
+          "exact_full": false
+        }
+      ]
+    }
+  }
+}
