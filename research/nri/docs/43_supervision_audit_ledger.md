@@ -223,6 +223,10 @@ were seen, and that every post-hoc change is labelled.
 | 111 | Part 11 A/D: A draft of this report claimed the two-step chain works (about 0.99) before it was run; the run gave 0.26. Corrected before release (same failure mode as doc 43 item 8) | A | post | claim reversed | Mnemosyne Part 11 A/D report (external) |
 | 112 | Part 11 A/D: Affine rank 64 scored below rank 32 (11 vs 14 of 40) with the same optimizer | A | post | optimisation noise of about ±3 pairs on affine counts | Mnemosyne Part 11 A/D report (external) |
 | 113 | Part 11 A/D: One optimizer setting (Adam 3e-3) for all interfaces; no per-family tuning | A | pre | small-width results may be pessimistic | Mnemosyne Part 11 A/D report (external) |
+| 114 | **Correction to item 100:** a progressive network tuned over 13 configurations reaches 0.955 on G2 (composite 0.90) at 24.4 M against 4.7 M MFLOP; the winning setting is isolated; on G4 it reaches 0.24 (composite 0.65). The sprint-1 statement that all baselines collapse no longer holds for the progressive network | A | grid pre; extensions post (after edge results) | item 100 superseded for progressive networks; composite advantage on G2 is compute, not accuracy | Mnemosyne Part 11 B/C sprint 2 report (external) |
+| 115 | Part 11 B sprint 2: fine-tune, transfer and scratch stay ≤ 0.35 on G2/G4 after tuning; fine-tuning keeps F at 0.18-0.20 | A | pre | item 100 confirmed for these baselines | Mnemosyne Part 11 B/C sprint 2 report (external) |
+| 116 | Part 11 C sprint 2: G4 composite capped at 0.65; factor errors compound and data is limited (five whys in report) | A | post | G4 composite not qualified | Mnemosyne Part 11 B/C sprint 2 report (external) |
+| 117 | Part 11 C sprint 2: recursive joins for H1/H2 at 0.6% of flat's cost with equal or better accuracy; other accuracy differences not specific (unrelated controls gain too); G3 regression from a correlated composite shortcut | A | controls pre; interpretation post | recursion saves search cost on H1/H2 only; no compositional accuracy gain shown | Mnemosyne Part 11 B/C sprint 2 report (external) |
 
 ## Ledger after Phase VIII
 
