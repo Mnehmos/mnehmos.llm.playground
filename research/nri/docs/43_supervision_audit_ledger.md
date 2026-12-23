@@ -227,6 +227,13 @@ were seen, and that every post-hoc change is labelled.
 | 115 | Part 11 B sprint 2: fine-tune, transfer and scratch stay ≤ 0.35 on G2/G4 after tuning; fine-tuning keeps F at 0.18-0.20 | A | pre | item 100 confirmed for these baselines | Mnemosyne Part 11 B/C sprint 2 report (external) |
 | 116 | Part 11 C sprint 2: G4 composite capped at 0.65; factor errors compound and data is limited (five whys in report) | A | post | G4 composite not qualified | Mnemosyne Part 11 B/C sprint 2 report (external) |
 | 117 | Part 11 C sprint 2: recursive joins for H1/H2 at 0.6% of flat's cost with equal or better accuracy; other accuracy differences not specific (unrelated controls gain too); G3 regression from a correlated composite shortcut | A | controls pre; interpretation post | recursion saves search cost on H1/H2 only; no compositional accuracy gain shown | Mnemosyne Part 11 B/C sprint 2 report (external) |
+| 118 | Part 12 III: **Correction to item 103:** Part 11 "product-of-accuracies cap" withdrawn. Discrete chains obey an additive union bound over distinct modules; continuous chains have no bound in stage accuracies (0.999 and 0.995 → 0.26) | A | theory before; checks after | item 103 superseded | Levario Ramirez Part 12 III report (external) |
+| 119 | Part 12 III: Snap to the valid codebook by decoded symbol restores the programmed chain from 0.26 to 0.9926, equal to the push-forward union bound | A | prediction before run | reported | Levario Ramirez Part 12 III report (external) |
+| 120 | Part 12 III: Trained joins: exact-join accuracy beats the product in all cases, and min(p, q) through zero absorption (K2 0.43); parent errors coincide 1.4–2.9× more often than chance | A | after | reported | Levario Ramirez Part 12 III report (external) |
+| 121 | Part 12 III: Exact chains stop degrading at depth 4 (0.48 = depth 3; tree product 0.18); learned-lookup chains degrade (0.24) from node error; tables match the true relation on 38–88% of cells | A | after | reported | Levario Ramirez Part 12 III report (external) |
+| 122 | Part 12 III: Averaging 3 disjoint-parent replicas: G1 0.91 → 0.96, H1 0.70 → 0.83, K1 0.55 → 0.71; levels off at error ≈ 0.035; fails on unseen (61–74% all wrong) | A | after | reported | Levario Ramirez Part 12 III report (external) |
+| 123 | Part 12 III: Joint latent decode (expressions supplied, reference only) is depth-flat: 0.84–0.90 at depth 2, 0.84–0.86 at depths 3–4 | A | after | reported | Levario Ramirez Part 12 III report (external) |
+| 124 | Part 12 III: Negative: confidence-filtered tables, soft joins, plurality vote, weak representation matching | A | after | reported | Levario Ramirez Part 12 III report (external) |
 
 ## Ledger after Phase VIII
 
