@@ -234,6 +234,14 @@ were seen, and that every post-hoc change is labelled.
 | 122 | Part 12 III: Averaging 3 disjoint-parent replicas: G1 0.91 → 0.96, H1 0.70 → 0.83, K1 0.55 → 0.71; levels off at error ≈ 0.035; fails on unseen (61–74% all wrong) | A | after | reported | Levario Ramirez Part 12 III report (external) |
 | 123 | Part 12 III: Joint latent decode (expressions supplied, reference only) is depth-flat: 0.84–0.90 at depth 2, 0.84–0.86 at depths 3–4 | A | after | reported | Levario Ramirez Part 12 III report (external) |
 | 124 | Part 12 III: Negative: confidence-filtered tables, soft joins, plurality vote, weak representation matching | A | after | reported | Levario Ramirez Part 12 III report (external) |
+| 125 | Part 12 I-II: Functional equivalence through the receiving module's own decoder (logit distillation; post-MLP state matching) does not make interfaces chain: 0.07-0.52 vs 0.99 for representation matching; ruled out as the weakest constraint | A | post | ruled out | Levario Ramirez Part 12 I-II report (external) |
+| 126 | Part 12 I-II: Matching only the receiving code's subspace fails (0.47-0.61): consumers read null-space directions arbitrarily | A | post | ruled out | Levario Ramirez Part 12 I-II report (external) |
+| 127 | Part 12 I-II: A DAgger-style consumer refit reaches 0.54 (Part 11 data), below representation matching | A | post | reported | Levario Ramirez Part 12 I-II report (external) |
+| 128 | Part 12 I-II: A canonical one-hot interface (supplied factors, reference arm) fits familiar prompts but fails unseen renderings (0.27) | A | post | reference arm limited | Levario Ramirez Part 12 I-II report (external) |
+| 129 | Part 12 I-II: NEGATIVE: autonomous input reconstruction (4 new nets, seeds 300-303) makes M and A readable (0.94-1.00) but lowers G2-G4 fresh-head accuracy to 0.08-0.11 (plain nets 0.19-0.24); preserving information is not sufficient, invariance is | A | post | hypothesis 'preserve information' not supported | Levario Ramirez Part 12 I-II report (external) |
+| 130 | Part 12 I-II: 4 of the 8 factor-supervised zoo runs at seeds 300-303 (mass_only s301, s303; acc_only s302, s303) never converged (own F about 0.59); excluded from the reference means | A | post | exclusion disclosed | Levario Ramirez Part 12 I-II report (external) |
+| 131 | Part 12 I-II: **Correction to item 99 and Part 11 B/D wording:** Part 11 called all zoo networks 'F-only'; mass_only and acc_only also had IIT factor supervision; only 'neither' is plain F training. Part 11 donor findings should read 'neither = plain, others = factor-supervised' | A | post | item 99 wording superseded | Levario Ramirez Part 12 I-II report (external) |
+| 132 | Part 12 I-II: Open: the raw circle code at 6,000 examples (0.35) did not improve as the coverage law predicts | A | post | prediction failed; open | Levario Ramirez Part 12 I-II report (external) |
 
 ## Ledger after Phase VIII
 
