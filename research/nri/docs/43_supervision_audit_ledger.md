@@ -213,6 +213,16 @@ were seen, and that every post-hoc change is labelled.
 | 101 | Part 11 C run 1: recursive library worse than flat (biased linear screen; composite outputs memorized) | A | post | recursion not supported | Mnemosyne Part 11 B/C report (external) |
 | 102 | Part 11 C run 2: recursion gain equal on unrelated-task controls, so not compositional | A | controls pre, verdict post | apparent gain attributed to non-compositional effects | Mnemosyne Part 11 B/C report (external) |
 | 103 | Part 11 C run 4: second-generation joins capped by the product of parent accuracies; no task ≥ 0.9; per-task cost rises with library size | A | post | cumulative development not demonstrated | Mnemosyne Part 11 B/C report (external) |
+| 104 | Part 11 A/D: Part 10 §2.5 hypothesis "pairs differ by characters and that explains affine failure": **not supported as a predictor** (coverage ρ ≈ 0 with affine success); supported as a mechanism on programmed codes | A | post | Part 10 §2.5 must be read as mechanism, not predictor | Mnemosyne Part 11 A/D report (external) |
+| 105 | Part 11 A/D: CKA, matched R², decoder-weighted R², LogME do not predict stitching success (AUC 0.5–0.7) | A | post | static similarity is not a valid pair screen on this benchmark | Mnemosyne Part 11 A/D report (external) |
+| 106 | Part 11 A/D: Linear probe of the target as a module screen fails cross-task (ρ −0.53 to −0.75) | A | post | first selection rule sent to C was corrected within the hour | Mnemosyne Part 11 A/D report (external) |
+| 107 | Part 11 A/D: Programmed product → canonical predicted impossible; it works affinely through a section | A | post | prediction rule revised (sections); counted as a failed prediction | Mnemosyne Part 11 A/D report (external) |
+| 108 | Part 11 A/D: Programmed raw k1 → raw k1 affine failed from random start (0.69); 1.00 from least squares | A | post | some "affine fails" are optimisation; checked on real pairs (not the cause there) | Mnemosyne Part 11 A/D report (external) |
+| 109 | Part 11 A/D: Programmed raw k5 → canonical k1: every single interface fails (best 0.50: MLP-256, two-layer MLP, degree 6); the two halves each work (0.995–0.999) | A | post | a chain of the two working halves also fails (0.26; 0.54 refitted): stitched outputs are off-manifold and do not compose | Mnemosyne Part 11 A/D report (external) |
+| 110 | Part 11 A/D: Validation-passing fits that fail test: 19 of 920 sweep fits; 0–8% of sequentially selected pairs | A | — | all reported successes are test-based | Mnemosyne Part 11 A/D report (external) |
+| 111 | Part 11 A/D: A draft of this report claimed the two-step chain works (about 0.99) before it was run; the run gave 0.26. Corrected before release (same failure mode as doc 43 item 8) | A | post | claim reversed | Mnemosyne Part 11 A/D report (external) |
+| 112 | Part 11 A/D: Affine rank 64 scored below rank 32 (11 vs 14 of 40) with the same optimizer | A | post | optimisation noise of about ±3 pairs on affine counts | Mnemosyne Part 11 A/D report (external) |
+| 113 | Part 11 A/D: One optimizer setting (Adam 3e-3) for all interfaces; no per-family tuning | A | pre | small-width results may be pessimistic | Mnemosyne Part 11 A/D report (external) |
 
 ## Ledger after Phase VIII
 
