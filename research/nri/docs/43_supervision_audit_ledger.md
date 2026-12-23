@@ -242,6 +242,10 @@ were seen, and that every post-hoc change is labelled.
 | 130 | Part 12 I-II: 4 of the 8 factor-supervised zoo runs at seeds 300-303 (mass_only s301, s303; acc_only s302, s303) never converged (own F about 0.59); excluded from the reference means | A | post | exclusion disclosed | Levario Ramirez Part 12 I-II report (external) |
 | 131 | Part 12 I-II: **Correction to item 99 and Part 11 B/D wording:** Part 11 called all zoo networks 'F-only'; mass_only and acc_only also had IIT factor supervision; only 'neither' is plain F training. Part 11 donor findings should read 'neither = plain, others = factor-supervised' | A | post | item 99 wording superseded | Levario Ramirez Part 12 I-II report (external) |
 | 132 | Part 12 I-II: Open: the raw circle code at 6,000 examples (0.35) did not improve as the coverage law predicts | A | post | prediction failed; open | Levario Ramirez Part 12 I-II report (external) |
+| 133 | Part 12 III sprint 2: Theorems 7-9: replication removes independent error at O(log n) cost; common-mode error floor; readout shift has no free extrapolation (no-free-lunch on the finite domain) | A | proofs | reported (analytical) | Levario Ramirez Part 12 III report §12 (external) |
+| 134 | Part 12 III sprint 2: **Correction to item 122:** unseen G2-G4 failures are not information loss. No exact collisions (tier 1 empty); a panel-trained MLP reads 0.69-0.88, against 0.18-0.62 for familiar-trained readers | A | tiers fixed pre; result post | item 122's interpretation superseded | Levario Ramirez Part 12 III report §12 (external) |
+| 135 | Part 12 III sprint 2: Cost of the unseen region: 0.22 → 0.89 (G2) and 0.27 → 0.94 (G3) with 0 → 888 unseen labels, about +0.15 per doubling | A | post | reported | Levario Ramirez Part 12 III report §12 (external) |
+| 136 | Part 12 III sprint 2: Failed inference kept: 'information missing from all copies' (sprint 1) was an accessibility measurement, not an information measurement | A | post | sprint-1 inference withdrawn | Levario Ramirez Part 12 III report §12 (external) |
 
 ## Ledger after Phase VIII
 
